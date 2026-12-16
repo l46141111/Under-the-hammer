@@ -408,7 +408,7 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .lastday{margin-left:8px;font-size:12px;font-weight:400;color:var(--warn)}
 .calhd{margin:0 0 6px;font-size:16px}
 .exfail{margin:0 0 8px;padding:6px 10px;border-left:3px solid var(--warn);color:var(--warn);font-size:16px}
-#bugModal{z-index:96}
+#bugModal{z-index:96}#aaModal{z-index:96}
 .bugtypes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .bugtypes label{cursor:pointer;position:relative}
 .bugtypes input{position:absolute;opacity:0;pointer-events:none}
@@ -990,6 +990,7 @@ h1{font-size:24px;letter-spacing:.08em}
       <div class="setsec"><h3>存檔</h3><p class="fine" id="autoSaveTxt"></p><div id="slots"></div>
         <div class="setrow"><div><b>匯出／匯入</b><p>把進度變成一段代碼或檔案，可以帶到別的瀏覽器或裝置。</p></div><div class="xbtns"><button class="btn" id="expBtn" type="button">匯出</button><button class="btn" id="impBtn" type="button">匯入</button></div></div>
         <div class="xpanel" id="xpanel" hidden></div></div>
+      <div class="setrow"><div><b>遠古水族箱聯動</b><p>和遠古水族箱互換代碼。換到的只有紀念品，不影響進度和數值。</p></div><button class="btn" id="aaBtn" type="button">打開</button></div>
       <div class="setrow"><div><b>回報問題</b><p>遇到 bug、看不懂下一步，或發現標本資料有錯，可以直接傳給開發者。</p></div><button class="btn" id="bugBtn" type="button">回報</button></div>
       <div class="setrow"><div><b>重新開始</b><p>清除這個瀏覽器裡的遊戲進度（存檔欄位不會被清掉）。</p></div><button class="btn" id="resetBtn" type="button">重新開始</button></div>
     </div>
@@ -997,6 +998,12 @@ h1{font-size:24px;letter-spacing:.08em}
   </div>
 </div>
 
+<div class="modal" id="aaModal" hidden role="dialog" aria-modal="true" aria-labelledby="aaH">
+  <div class="msheet narrow">
+    <div class="mhead"><h2 id="aaH">遠古水族箱聯動</h2><button class="btn" data-close type="button">關閉</button></div>
+    <div id="aaBody"></div>
+  </div>
+</div>
 <div class="modal" id="credModal" hidden role="dialog" aria-modal="true" aria-labelledby="credH">
   <div class="msheet narrow credsheet"><div class="mhead"><h2 id="credH">片尾</h2><button class="btn" data-close type="button">關閉</button></div><div id="credBody"></div></div>
 </div>
@@ -1513,7 +1520,7 @@ function fresh(){const t=Date.now();return{v:2,money:5000,stam:20,ocLeft:OC_BASE
   day:1,dayStart:t,arr:[],todayV:0,todayM:0,lastV:null,lastM:null,rep:8,bestDay:0,mk:null,pairN:0,
   fever:0,techs:[],techN:0,todayCost:0,lastC:null,wx:'sun',wxHome:'sun',wxPrev:null,wxPrevReg:null,bonus:1,quakeAt:null,ev:null,cardPending:false,cardNotes:[],rainDay:0,shop:[],claims:[],todayShop:0,lastShop:null,sales:[],shopNew:false,dayMin:4,
   stats:{broken:0,splits:0,prepped:0,displayed:0,bought:0,appraised:0,earned:0,visitors:0,playMs:0,abroad:0},
-  sound:true,lastSeen:t,view:'field',lastLine:'',pausedAt:null,pauseTotal:0,wdv:2,dig:null,bigs:[],plat:[],star:1,exDone:0,ex:null,exHist:[],cal:[],calTo:0,pressBoost:0,unl:{},qdone:{},npcQ:[],npcMet:{},visited:{dahan:1},tools:{},comm:[],npcLv:{},nov:{},novPend:null,tool:'hammer'};}
+  sound:true,lastSeen:t,view:'field',lastLine:'',pausedAt:null,pauseTotal:0,wdv:2,dig:null,bigs:[],plat:[],star:1,exDone:0,ex:null,exHist:[],cal:[],calTo:0,pressBoost:0,unl:{},qdone:{},npcQ:[],npcMet:{},visited:{dahan:1},tools:{},comm:[],npcLv:{},nov:{},novPend:null,tool:'hammer',aa:{}};}
 const stamMax=()=>20+5*S.upg.hammer+modA('stam');
 const ocMax=()=>OC_BASE+S.upg.map+modA('oc');
 const canRest=()=>!!S&&!ovBusy&&!dayOpen;
@@ -3376,6 +3383,11 @@ function bind(){
   document.getElementById('toolBar').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool);});
   document.getElementById('commBox').addEventListener('click',e=>{const b=e.target.closest('[data-comm]');if(b&&!b.disabled)commDeliver(b.dataset.comm);});
   E.setBtn.addEventListener('click',()=>openModal(E.setModal));
+  document.getElementById('aaBtn').addEventListener('click',openAA);
+  document.getElementById('aaBody').addEventListener('click',async e=>{
+    const c=e.target.closest('[data-aacopy]');if(c){if(await copyText(c.dataset.aacopy))toast('代碼複製好了。');return;}
+    if(e.target.closest('#aaGo')){const v=document.getElementById('aaIn').value;renderAA(aaRedeem(v));}});
+  document.getElementById('aaBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aaIn'){renderAA(aaRedeem(e.target.value));}});
   document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))closeModal(m);}));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dayOpen){closeDayCard();return;}if(e.key==='Escape'&&!E.ov.hidden){if(ovBusy)ovSkipAll();else ovClose();return;}if(e.key==='Escape')document.querySelectorAll('.modal').forEach(m=>{if(!m.hidden)closeModal(m);});});
   E.dayLen.addEventListener('click',e=>{const b=e.target.closest('[data-min]');if(b)setDayLen(+b.dataset.min);});
@@ -4559,6 +4571,36 @@ function novMorning(){
 }
 function novRetry(){if(S.novWait&&placeItem(S.novWait,null)){S.novWait=null;toast('正模標本送到標本工坊了。');renderGrid();}}
 const novList=()=>Object.keys(NOV).filter(k=>(S.nov||{})[k]==='pub').map(k=>NOV[k].nov);
+
+/* ================= 遠古水族箱聯動 ================= */
+// 兩款遊戲用同一套演算法產生、驗證代碼（遠古水族箱 src/core/codes.js）。這裡是開源的，演算法看得到，
+// 所以兩邊換到的都只能是紀念品，不能影響數值。
+const AA_SALT='deep-time-aquarium',AA_ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function aaHash(str){let h1=0xdeadbeef^str.length,h2=0x41c6ce57^str.length;for(let i=0;i<str.length;i++){const ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);return h1>>>0;}
+function aaCode(id){let h=aaHash(AA_SALT+':'+id),s='';for(let i=0;i<4;i++){s+=AA_ALPHA[h%AA_ALPHA.length];h=Math.floor(h/AA_ALPHA.length);}return `${id}-${s}`;}
+// 這邊達成條件 → 拿到代碼，到遠古水族箱兌換
+const AA_OUT=[
+  {id:'UTH-MUSEUM',how:'開放第一間展廳',get:'博物館標本台（擺飾）＋200 經費',ok:()=>wingsOpen()>=1},
+  {id:'UTH-NEWSPECIES',how:'發表第一個新種',get:'晶洞 ×2',ok:()=>novList().length>0}];
+// 遠古水族箱的代碼 → 這邊的紀念章
+const AA_IN={'AA-CAMBRIAN':{name:'寒武紀紀念章',d:'在遠古水族箱打倒奇蝦之王。'},'AA-ORDOVICIAN':{name:'奧陶紀紀念章',d:'在遠古水族箱撐過奧陶紀末大滅絕。'},'AA-SILURIAN':{name:'志留紀紀念章',d:'在遠古水族箱趕走翼肢鱟之王。'}};
+function aaRedeem(raw){
+  const code=String(raw||'').trim().toUpperCase().replace(/\s+/g,'');if(!code)return '先填上代碼。';
+  for(const id of Object.keys(AA_IN)){if(aaCode(id)!==code)continue;S.aa=S.aa||{};if(S.aa[id])return '這個代碼已經換過了。';
+    S.aa[id]=S.day;save();toast(`收到了：${AA_IN[id].name}`);return `換到了：${AA_IN[id].name}`;}
+  return '代碼不正確。遠古水族箱的代碼開頭是 AA-。';
+}
+function renderAA(msg){
+  const el=document.getElementById('aaBody');if(!el||!S)return;S.aa=S.aa||{};
+  let h='<p class="fine" style="margin-top:0">兩款遊戲互相換代碼，換到的只有紀念品。</p><h3>這邊拿到的代碼</h3>';
+  h+=AA_OUT.map(o=>{const ok=o.ok();return `<div class="setrow"><div><b>${ok?aaCode(o.id):'還沒達成'}</b><p>${o.how}・在遠古水族箱換：${o.get}</p></div>${ok?`<button class="btn" type="button" data-aacopy="${aaCode(o.id)}">複製</button>`:''}</div>`;}).join('');
+  h+='<h3>填入遠古水族箱的代碼</h3><div class="xbtns"><input class="bugin" id="aaIn" type="text" maxlength="40" autocomplete="off" placeholder="AA-XXXXX-XXXX" style="flex:1;min-width:0"><button class="btn primary" id="aaGo" type="button">確認</button></div>';
+  if(msg)h+=`<p class="fine" role="status">${msg}</p>`;
+  h+='<h3>紀念章</h3>'+Object.entries(AA_IN).map(([id,b])=>`<div class="setrow"><div><b>${S.aa[id]?b.name:'？？？'}</b><p>${S.aa[id]?`${b.d} 第 ${S.aa[id]} 天收到。`:b.d}</p></div></div>`).join('');
+  el.innerHTML=h;
+}
+function openAA(){renderAA('');openModal(document.getElementById('aaModal'));}
 
 /* ================= 市集、商店、網路商店的動畫場景 ================= */
 // 跟展示廳同一套人物點陣圖。邏輯高度固定、寬依畫面 240–520，一律整數倍放大（不然像素會一格寬一格窄）。
