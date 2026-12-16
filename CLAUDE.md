@@ -18,6 +18,7 @@
 - 美術調整先給靜態對照圖或 A/B，Wei 點頭才進遊戲，不拿上線版本試錯。剖開岩塊的裂縫連改好幾版都直接上線，最後只好退回（最新一個 commit 就是那次退回）。
 - push 之後要確認 Pages 部署完成，再打開網址確認線上是新版本。
 - 和遠古水族箱互換代碼的功能在 `aa-link` 分支，還沒做完、還沒合併。
+- Android App 在 `android` 分支（2026/11 做的，還沒合併）：用 Capacitor 把遊戲包成 App（`app/`），GitHub Actions 建 APK 並在 Android 模擬器上試跑；也有隱私權政策草稿 `privacy.html`、商店圖示和截圖草稿 `app/store/`。上架時從這個分支接著做。
 - 另外還有一個遊戲 artifact（https://claude.ai/artifact/WpFu9eg447C5k8uozpGMet），版本比 repo 舊，以 repo 為準。
 
 ## 檔案
