@@ -1,0 +1,48 @@
+:root{--f-display:"PixelTC",monospace;--f-body:"PixelTC",sans-serif;--f-mono:"PixelTC",monospace}
+html{font-synthesis:none}
+*,*::before,*::after{border-radius:0!important}
+body{font-size:16px;line-height:1.6}
+.pix,.tile,.rock,.column i,.matrix,.surface{image-rendering:pixelated}
+.tile,.rock,.column i,.matrix{background-size:32px 32px}
+h1{font-size:24px;letter-spacing:.08em}
+@media (min-width:700px){h1{font-size:36px}}
+.sub{font-size:12px}
+.phead h2,.mhead h2{font-size:24px}
+.panel,.msheet{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--rule)}
+.stat,.tabs,.up,.dx,.lot,.dest,.notice,.cinfo{border:2px solid var(--ink)}
+.stat .k,.meta,.dest p,.yday,.ops,.dx p,.lot .claim,.up .d,.fine,.setrow p,.mfoot,.lyr{font-size:12px}
+.stat .v{font-size:18px}
+.btn{border:2px solid var(--ink);box-shadow:inset -2px -2px 0 rgba(0,0,0,.18),inset 2px 2px 0 rgba(255,255,255,.4);font-size:16px;padding:5px 12px}
+.btn small{font-size:12px}
+.btn:active:not(:disabled){transform:translate(1px,1px);box-shadow:inset 2px 2px 0 rgba(0,0,0,.2)}
+.btn.primary{box-shadow:inset -2px -2px 0 rgba(0,0,0,.3),inset 2px 2px 0 rgba(255,255,255,.3)}
+.tab{font-size:16px}
+.tab[aria-selected="true"]{box-shadow:inset -2px -2px 0 rgba(0,0,0,.15),inset 2px 2px 0 rgba(255,255,255,.5)}
+.meter{height:10px;border:2px solid var(--ink);background:var(--tray)}
+.meter i,.meter.day i{background:repeating-linear-gradient(90deg,var(--accent) 0 4px,transparent 4px 6px)}
+.meter.day i{background:repeating-linear-gradient(90deg,var(--ink-soft) 0 4px,transparent 4px 6px)}
+.slot{border:2px dashed var(--rule)}
+.tile{box-shadow:inset -3px -3px 0 rgba(0,0,0,.22),inset 3px 3px 0 rgba(255,255,255,.2),2px 2px 0 rgba(0,0,0,.2);font-size:12px}
+.tile .nm{padding:0 3px}
+.chipb{font:12px/1.4 var(--f-body);padding:0 3px}
+.glass{background:var(--case);box-shadow:inset 4px 4px 0 var(--glass),inset 0 -10px 0 var(--tray)}
+.label b{font-size:16px}
+.label{font-size:12px}
+.toast{border:2px solid var(--sheet);box-shadow:4px 4px 0 var(--shadow);font-size:16px}
+.log-text{font-size:18px}
+.log-head,.qk,.qr{font-size:12px}
+.quest{font-size:16px}
+.info h3,.cinfo h3,.dx h4,.lot h4,.up b,.dest b{font-size:18px}
+.info p,.cinfo p,.lot .pitch,.ftips{font-size:16px;line-height:1.5}
+.info .from,.info .st,.info .hint{font-size:12px}
+.visitor{font-size:16px}
+.spark{border-radius:0}
+.float{font-size:16px;text-shadow:2px 2px 0 var(--sheet)}
+.cue{border:2px solid rgba(0,0,0,.45)}
+.ovbig{font-size:36px}
+.ovmsg{font-size:18px}
+.ovtitle,.ovskip,.ovcues{font-size:12px}
+.ovacts .btn{box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.15)}
+.badge{border:2px solid var(--ink);line-height:14px;font-size:12px}
+.fbanner{font-size:48px}
+@media (max-width:520px){.tile .g{width:32px;height:32px}.tile,.rock,.matrix{background-size:24px 24px}.stat .v{font-size:16px}.tab{font-size:14px}.ovbig{font-size:30px}}

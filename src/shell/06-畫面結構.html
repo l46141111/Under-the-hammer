@@ -1,0 +1,274 @@
+</style>
+
+<div class="app" id="app" data-view="field">
+  <header class="mast">
+    <div class="brand">
+      <i class="logo" id="column" aria-hidden="true"></i>
+      <div><h1>Under the Hammer</h1><p class="sub">到真實產地敲石頭，經營自己的地質博物館</p></div>
+    </div>
+    <div class="mast-actions">
+      <button class="btn" id="pauseBtn" type="button" aria-pressed="false"><i class="hico i-pause" aria-hidden="true"></i>暫停</button>
+      <button class="btn" id="calBtn" type="button"><i class="hico i-cal" aria-hidden="true"></i>行事曆<i class="caldot" id="calDot" hidden></i></button>
+      <button class="btn" id="dexBtn" type="button"><span class="bkl">圖鑑</span> <b class="num" id="dexCount">0</b><i class="bkdot" hidden></i></button>
+      <button class="btn" id="setBtn" type="button">設定</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="stats">
+      <div class="stat money"><span class="k">經費<span class="xs-hide"> NT$</span></span><span class="v num" id="money">NT$0</span></div>
+      <div class="stat daystat" id="calStat" role="button" tabindex="0" title="行事曆" aria-label="時間和天氣，點一下打開行事曆"><span class="k dk"><i class="dwx" id="dayWx" role="img"></i><span id="dayK">今天 · 週六</span></span><div class="dayrow"><canvas id="dayClock" width="26" height="26" role="img" aria-label="今天的時間"></canvas><div class="dayt"><b class="num" id="dayTime">08:00</b><span id="todayV">0 人</span></div></div></div>
+      <div class="stat"><span class="k">口碑 <b class="hstar" id="starK"></b></span><span class="v num" id="rep">8</span><span class="meter"><i id="repBar"></i></span></div>
+      <div class="stat" id="stamStat"><span class="k">體力 <span class="num" id="stamNext"></span></span><span class="v num" id="stam">10/10</span><span class="meter"><i id="stamBar"></i></span></div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="場景">
+      <button class="tab" role="tab" data-tab="field" type="button">野外</button>
+      <button class="tab" role="tab" data-tab="lab" type="button">標本工坊 <span class="badge" id="badge" hidden>0</span></button>
+      <button class="tab" role="tab" data-tab="museum" type="button">博物館 <span class="dot" id="musDot" hidden></span></button>
+      <button class="tab" role="tab" data-tab="market" type="button">市集 <span class="dot" id="mkDot" hidden></span></button>
+      <button class="tab" role="tab" data-tab="shop" type="button">網路商店 <span class="dot" id="shopDot" hidden></span></button>
+    </nav>
+  </div>
+
+  <section class="log" id="log" tabindex="0" aria-label="館長日誌，點一下繼續">
+    <div class="log-head"><span>館長日誌</span><span id="where"></span></div>
+    <p class="log-text" id="logText" aria-hidden="true"></p>
+    <span class="sr" id="logSr" aria-live="polite"></span>
+    <span class="log-more" id="logMore" hidden aria-hidden="true">▼</span>
+    <div class="quest"><span class="qk">任務</span><span id="questText"></span><span class="qr num" id="questReward"></span></div>
+  </section>
+
+  <main class="stage">
+    <section class="panel" id="v-field" aria-labelledby="siteName">
+      <div class="phead">
+        <div><h2 id="siteName"></h2><p class="meta" id="siteMeta"></p></div>
+        <button class="btn" id="travelBtn" type="button">移動・出國</button>
+      </div>
+      <div id="fieldBody">
+        <div class="wxbar" id="wxBar"></div>
+        <div class="toolbar" id="toolBar" hidden></div>
+        <div class="ofwrap" id="ofwrap"><div class="outcrop" id="outcrop"></div><div class="wxclosed" id="wxClosed" hidden></div></div>
+        <div class="fevbar" id="feverTag" hidden></div>
+        <div class="digp" id="digPanel" hidden></div>
+        <div class="ffoot">
+          <ul class="ftips" aria-label="提示">
+            <li>體力每天早上恢復</li>
+            <li>從地表或挖開的地方，往旁邊、往下挖</li>
+            <li>有化石紋路或礦物閃光的岩塊較常有東西</li>
+            <li>斜裂縫是節理，會連隔壁一起震開</li>
+            <li>敲到富集層，之後 8 鎚收穫變多</li>
+            <li id="tipTool" hidden>有紋路的岩塊改用鑿子，比較不會敲壞</li>
+          </ul>
+          <div class="factions"><span>標本箱 <b class="num" id="boxCountF">0/24</b></span><button class="btn" id="newOc" type="button">換一片露頭</button><button class="btn" type="button" data-rest>收工，休息到明天</button></div>
+        </div>
+      </div>
+      <div class="notice" id="mmNote" hidden>
+        <p id="mmNoteText">外國人進入抹谷需要特別許可和嚮導，寶石也只能透過政府許可的商人購買和出口。在緬甸，你沒辦法自己採集。</p>
+        <div class="factions"><button class="btn primary" id="goMarket" type="button">去市集</button><button class="btn" type="button" data-rest>收工，休息到明天</button></div>
+      </div>
+      <h3 class="sh">野外裝備</h3>
+      <div class="shop upg" data-upg="field"></div>
+    </section>
+
+    <section class="panel" id="v-lab" aria-label="標本工坊">
+      <div class="phead">
+        <div><h2>標本工坊</h2><p class="meta">點一下標本看處理方式 · 先點一件再點另一格可以移動</p></div>
+        <div class="boxctl"><span>標本箱 <b class="num" id="boxCount">0/24</b></span><button class="btn" id="takeAll" type="button">全部取出</button><button class="btn primary" id="splitAll" type="button">剖開全部岩塊</button></div>
+      </div>
+      <p class="boxlist" id="boxList"></p>
+      <div class="traylab"><b>工作台</b><span class="num" id="benchCount"></span><span>在這裡剖開、處理、鑑定標本</span></div>
+      <div class="sortbar" id="sortBar"><span>自動整理</span><button class="btn" type="button" data-sort="state">依進度</button><button class="btn" type="button" data-sort="kind">依種類</button><button class="btn" type="button" data-sort="value">依價值</button><button class="btn bulkbtn" id="bulkBtn" type="button">批量賣給標本商</button></div>
+      <div class="tray" id="tray"></div>
+      <div class="info empty" id="info"></div>
+      <div class="bigbox" id="bigBox" hidden></div>
+      <h3 class="sh" id="staffH">人手</h3>
+      <p class="meta staffwage" id="staffWage" hidden></p>
+      <div class="shop upg" id="staff"></div>
+      <h3 class="sh">工坊設備</h3>
+      <div class="shop upg" data-upg="lab"></div>
+    </section>
+
+    <section class="panel" id="v-market" aria-labelledby="mkName">
+      <div class="phead">
+        <div><h2 id="mkName"></h2><p class="meta" id="mkMeta"></p></div>
+      </div>
+      <div class="hallw scw" id="marketW"><canvas id="marketCv" role="img" aria-label="市集的樣子：攤商顧攤、客人在攤位間挑貨殺價"></canvas></div>
+      <p class="sccap" id="marketCap"></p>
+      <div id="mkBody"></div>
+      <p class="mfoot">市集上的東西可能是假貨，便宜得不合理的更要小心。買回來的標本可以在標本工坊送鑑定。</p>
+      <h3 class="sh">鑑別工具</h3>
+      <div class="shop upg" data-upg="market"></div>
+
+    </section>
+
+    <section class="panel" id="v-shop" aria-labelledby="shopH">
+      <div class="phead">
+        <div><h2 id="shopH">網路商店</h2><p class="meta" id="eshopMeta"></p></div>
+      </div>
+      <div class="hallw scw" id="shopW"><canvas id="shopCv" role="img" aria-label="館長的工作室：有人下單就從架上拿貨、打包，宅配來收件"></canvas></div>
+      <p class="sccap" id="shopCap"></p>
+      <h3 class="sh top">已上架</h3>
+      <div id="eshop"></div>
+      <h3 class="sh">工作台上可以上架的標本</h3>
+      <p class="meta">處理好的、還沒處理的都能上架。價錢越便宜賣得越快；平台會抽手續費。</p>
+      <div id="eshopPick"></div>
+      <h3 class="sh">最近的交易</h3>
+      <div id="eshopLog"></div>
+      <h3 class="sh">商店升級</h3>
+      <div class="shop upg" data-upg="shop"></div>
+    </section>
+
+    <aside class="panel" id="v-museum" aria-label="博物館">
+      <div class="phead">
+        <div><h2>博物館</h2><p class="meta" id="ops"></p></div>
+        <button class="btn" id="shareBtn" type="button">分享</button>
+      </div>
+      <div class="rooms" id="roomBar" hidden></div>
+      <div class="hallw" id="hallW"><canvas id="hallCv" role="img" aria-label="展示廳：訪客在展品之間走動。點展示櫃可以看展品"></canvas></div>
+      <div class="hallcap"><p class="visitor" id="visitor"></p><span class="hn num" id="hallN"></span></div>
+      <div class="winfo" id="wingInfo" hidden></div>
+      <p class="yday" id="yday" hidden></p>
+      <div class="commbox" id="commBox" hidden></div>
+      <div class="offer" id="offer" hidden></div>
+      <div class="offer" id="yrAsk" hidden></div>
+      <div class="starc" id="starCard"></div>
+      <div class="cases" id="cases"></div>
+      <div class="cinfo" id="cinfo" hidden></div>
+      <h3 class="sh" id="platH">大型展台</h3>
+      <div class="plats" id="plats"></div>
+      <h3 class="sh" id="exH">特展</h3>
+      <div class="exc" id="exCard"></div>
+      <h3 class="sh">展示廳設備</h3>
+      <div class="shop upg" id="shop" data-upg="museum"></div>
+    </aside>
+  </main>
+</div>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+<div class="ghost" id="ghost" hidden aria-hidden="true"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal" id="dexModal" hidden role="dialog" aria-modal="true" aria-labelledby="dexH">
+  <div class="msheet">
+    <div class="mhead"><h2 id="dexH">標本圖鑑<span class="num" id="dexTitleCount"></span></h2><button class="btn" data-close type="button">關閉</button></div>
+    <div class="btabs" id="bookTabs" role="tablist" aria-label="館長手冊" hidden></div>
+    <div data-bp="dex"><p class="fine" style="margin-top:0">自己採集的標本，或送鑑定確認是真品的，才會收進圖鑑。</p>
+    <div id="dexBody"></div></div>
+    <div data-bp="coll" id="collBody" hidden></div>
+    <div data-bp="sk" id="skBody" hidden></div>
+    <div data-bp="note" id="noteBody" hidden></div>
+  </div>
+</div>
+<div class="modal" id="travelModal" hidden role="dialog" aria-modal="true" aria-labelledby="travelH">
+  <div class="msheet">
+    <div class="mhead"><h2 id="travelH">移動・出國</h2><button class="btn" data-close type="button">關閉</button></div>
+    <ul class="fine tnotes"><li>在台灣換產地只付車資，不用住宿費。</li><li>出國買的是來回機票，回台灣不必再付錢。</li><li>待在國外每晚要付住宿；同一個國家裡換地方，只付車資。</li><li>你出國的這段時間，博物館照常營業。</li></ul>
+    <div id="travelBody"></div>
+  </div>
+</div>
+<div class="modal" id="calModal" hidden role="dialog" aria-modal="true" aria-labelledby="calH">
+  <div class="msheet">
+    <div class="mhead"><h2 id="calH">行事曆</h2><button class="btn" data-close type="button">關閉</button></div>
+    <div id="calBody"></div>
+  </div>
+</div>
+<div class="modal" id="jnoteModal" hidden role="dialog" aria-modal="true" aria-labelledby="jnoteH">
+  <div class="msheet">
+    <div class="mhead"><h2 id="jnoteH">賭石筆記</h2><button class="btn" data-close type="button">關閉</button></div>
+    <p class="fine" style="margin-top:0">每切完一顆賭石，就在這裡記一筆：它長什麼樣子、切開來是什麼。記多了，就看得出哪些線索比較準。這裡說的「切出綠」，是指切開後顏色是綠或濃綠。</p>
+    <div id="jnoteBody"></div>
+  </div>
+</div>
+<div class="modal" id="npcModal" hidden role="dialog" aria-modal="true" aria-labelledby="npcH">
+  <div class="msheet narrow npcsheet">
+    <div class="npchd"><canvas class="npcpic" id="npcPic" width="56" height="92" aria-hidden="true"></canvas><div><h2 id="npcH"></h2><p class="fine" id="npcT"></p></div></div>
+    <div class="npctx" id="npcTx"></div><span class="sr" id="npcSr" aria-live="polite"></span>
+    <div class="npcfoot"><span class="npcmore" id="npcMore" hidden>▼ 點一下繼續</span><button class="btn npcskip" id="npcSkip" type="button">跳過</button></div>
+    <div class="xbtns" id="npcActs"></div>
+  </div>
+</div>
+<div class="modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareH">
+  <div class="msheet narrow">
+    <div class="mhead"><h2 id="shareH">分享我的博物館</h2><button class="btn" data-close type="button">關閉</button></div>
+    <img class="shareimg" id="shareImg" alt="博物館的分享圖">
+    <p class="fine">手機上長按圖片可以儲存；電腦上可以按「下載圖片」。貼文的時候，可以附上這段文字：</p>
+    <textarea class="xcode" id="shareTxt" rows="3" readonly></textarea>
+    <div class="xbtns"><button class="btn" id="shareCopy" type="button">複製文字</button><button class="btn primary" id="shareDl" type="button">下載圖片</button></div>
+  </div>
+</div>
+<div class="modal" id="bugModal" hidden role="dialog" aria-modal="true" aria-labelledby="bugH">
+  <div class="msheet narrow">
+    <div class="mhead"><h2 id="bugH">回報問題</h2><button class="btn" data-close type="button">關閉</button></div>
+    <p class="fine" style="margin-top:0">遇到 bug、看不懂下一步，或發現標本資料有錯，都歡迎告訴我們。</p>
+    <div class="bugtypes" role="radiogroup" aria-label="回報的類型">
+      <label><input type="radio" name="bugt" value="遊戲出錯" checked><span>遊戲出錯</span></label>
+      <label><input type="radio" name="bugt" value="看不懂、卡關"><span>看不懂、卡關</span></label>
+      <label><input type="radio" name="bugt" value="標本資料有誤"><span>標本資料有誤</span></label>
+      <label><input type="radio" name="bugt" value="建議"><span>建議</span></label>
+    </div>
+    <label class="bugl" for="bugMsg">發生了什麼事？</label>
+    <textarea class="bugtx" id="bugMsg" rows="5" maxlength="2000" placeholder="在哪個畫面、做了什麼之後發生的？"></textarea>
+    <label class="bugl" for="bugContact">想收到回覆的話，留下 FB 名字或 Email（可以不填）</label>
+    <input class="bugin" id="bugContact" type="text" maxlength="100" autocomplete="off">
+    <input class="bughp" id="bugHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="bugck"><input type="checkbox" id="bugSave" checked>附上目前的進度和裝置資訊，方便重現問題</label>
+    <div class="xbtns"><button class="btn primary" id="bugSend" type="button">送出</button></div>
+    <div class="fine" id="bugStatus" aria-live="polite"></div>
+  </div>
+</div>
+<div class="modal" id="setModal" hidden role="dialog" aria-modal="true" aria-labelledby="setH">
+  <div class="msheet narrow">
+    <div class="mhead"><h2 id="setH">設定</h2><button class="btn" data-close type="button">關閉</button></div>
+    <div class="setrows">
+      <div class="setrow"><div><b>一天的長度</b><p>現實時間大約幾分鐘算一天。</p></div><div class="daylen" id="dayLen"><button class="btn" type="button" data-min="3">3 分</button><button class="btn" type="button" data-min="4">4 分</button><button class="btn" type="button" data-min="6">6 分</button></div></div>
+      <div class="setrow"><div><b>音效</b><p>敲擊、剖開和入帳的聲音。</p></div><button class="btn" id="soundBtn" type="button" aria-pressed="true">開</button></div>
+      <div class="setsec"><h3>存檔</h3><p class="fine" id="autoSaveTxt"></p><div id="slots"></div>
+        <div class="setrow"><div><b>匯出／匯入</b><p>把進度變成一段代碼或檔案，可以帶到別的瀏覽器或裝置。</p></div><div class="xbtns"><button class="btn" id="expBtn" type="button">匯出</button><button class="btn" id="impBtn" type="button">匯入</button></div></div>
+        <div class="xpanel" id="xpanel" hidden></div></div>
+      <div class="setrow"><div><b>回報問題</b><p>遇到 bug、看不懂下一步，或發現標本資料有錯，可以直接傳給開發者。</p></div><button class="btn" id="bugBtn" type="button">回報</button></div>
+      <div class="setrow"><div><b>重新開始</b><p>清除這個瀏覽器裡的遊戲進度（存檔欄位不會被清掉）。</p></div><button class="btn" id="resetBtn" type="button">重新開始</button></div>
+    </div>
+    <p class="fine">遊戲裡一天約 <span id="dayLenTxt">4</span> 分鐘，體力每天早上恢復；體力用完後可以收工，直接跳到隔天。進度自動存在這個瀏覽器裡。離開遊戲（關掉頁面或切到別的分頁）時，時間會自動停住，回來從離開的地方接著玩；畫面開著也想停下來，就按「暫停」。</p>
+  </div>
+</div>
+
+<div class="modal" id="credModal" hidden role="dialog" aria-modal="true" aria-labelledby="credH">
+  <div class="msheet narrow credsheet"><div class="mhead"><h2 id="credH">片尾</h2><button class="btn" data-close type="button">關閉</button></div><div id="credBody"></div></div>
+</div>
+
+<div class="pauseov" id="pauseov" hidden role="dialog" aria-modal="true" aria-labelledby="pauseH">
+  <div class="pausebox"><h2 id="pauseH">暫停中</h2><p class="pinfo" id="pauseInfo"></p>
+    <p class="fine">時間停在這一刻。野外、工坊和博物館，都會等你回來。</p>
+    <div class="pacts"><button class="btn primary" id="pauseGo" type="button">繼續</button><button class="btn" id="pauseSave" type="button">存檔</button><button class="btn" id="pauseBug" type="button">回報問題</button></div></div>
+</div>
+<div class="pauseov" id="lockov" hidden role="dialog" aria-modal="true" aria-labelledby="lockH">
+  <div class="pausebox"><h2 id="lockH">遊戲在別的地方開著</h2>
+    <p class="fine">這個遊戲已經在另一個視窗或分頁裡開著了。為了不讓兩邊的進度互相蓋掉，這裡先停下來。</p>
+    <div class="pacts"><button class="btn primary" id="lockTake" type="button">改在這裡玩</button></div></div>
+</div>
+<div class="dayov" id="dayov" hidden role="dialog" aria-modal="true" aria-labelledby="dayH">
+  <div class="daycard">
+    <div class="daydate" id="dayDate"></div>
+    <h2 id="dayH">新的一天</h2>
+    <div class="wxrow"><canvas id="wxIcon" width="32" height="32" aria-hidden="true"></canvas><div><b id="wxName"></b><p id="wxDesc"></p></div></div>
+    <ul class="daylist" id="dayList"></ul>
+    <div class="dayev" id="dayEv" hidden></div>
+    <div class="dayev" id="dayYr" hidden></div>
+    <div class="dayrem" id="dayRem" hidden></div>
+    <div class="acts"><button class="btn primary" id="dayGo" type="button">開始今天</button></div>
+  </div>
+</div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+  <div class="ovbox">
+    <div class="ovtitle" id="ovTitle"></div>
+    <div class="ovcues" id="ovCues"></div>
+    <div class="ovart" id="ovArt"></div>
+    <div class="ovbig" id="ovBig"></div>
+    <div class="ovmsg" id="ovMsg" aria-live="polite"></div>
+    <div class="ovbatch" id="ovBatch" hidden></div>
+    <div class="ovacts" id="ovActs"></div>
+    <div class="ovskip" id="ovSkip">點一下畫面可以快轉</div>
+  </div>
+</div>
+
+<script>

@@ -11,6 +11,23 @@
 - Wei 做了決定或改變想法時，直接改 repo 裡的文件（`FEEDBACK.md`、README、這份 CLAUDE.md），不要列待辦叫她自己改。
 - commit、push 只在 Wei 要求時做。
 
+## 改程式
+
+- **改 `src/`，不要改 `index.html`**：`index.html` 是 `src/` 的小檔照 `src/parts.json` 的順序接出來的。
+- 找東西先看 `src/MAP.md`（每個檔裡有哪些段落），再只打開需要的那一個檔。
+- 改完會自動重建；手動是 `node tools/build.mjs`，檢查用 `node tools/build.mjs --check`。
+- 別的地方（Duet、舊分支）改了整個 `index.html` 時：`node tools/absorb.mjs --from=origin/分支` 會把改動分回小檔，先預覽，沒問題再加 `--write`。
+
+## 部門地圖：改什麼就先讀哪一份
+
+| 部門 | 資料夾 | 先讀 |
+| --- | --- | --- |
+| 企劃（玩法、系統、數值） | `src/logic/` | `src/logic/CLAUDE.md` |
+| 美術（像素圖、動畫、音效、樣式） | `src/art/` `src/audio/` `src/styles/` | `src/art/CLAUDE.md` |
+| 文字與介面 | `src/ui/` `src/shell/` | `src/ui/CLAUDE.md` |
+| 考據（產地、標本） | `src/data/` | `src/data/CLAUDE.md` |
+| 技術（存檔、字型、測試） | `src/core/` | `src/core/CLAUDE.md` |
+
 ## 發布：push 到 main 就等於上線
 
 - 網站 https://l46141111.github.io/Under-the-hammer/ 由 GitHub Pages 從 `main` 的根目錄部署，**push 到 main 就是發布給所有玩家**。
@@ -19,38 +36,19 @@
 - push 之後要確認 Pages 部署完成，再打開網址確認線上是新版本。
 - 和遠古水族箱互換代碼的功能在 `aa-link` 分支，還沒做完、還沒合併。
 - Android App 在 `android` 分支（2026/11 做的，還沒合併）：用 Capacitor 把遊戲包成 App（`app/`），GitHub Actions 建 APK 並在 Android 模擬器上試跑；也有隱私權政策草稿 `privacy.html`、商店圖示和截圖草稿 `app/store/`。上架時從這個分支接著做。
-- 另外還有一個遊戲 artifact（https://claude.ai/artifact/WpFu9eg447C5k8uozpGMet），版本比 repo 舊，以 repo 為準。
+- 另外還有一個遊戲 artifact（https://claude.ai/artifact/WpFu9eg447C5k8uozpGMet），以 repo 為準。它是公開的，可能還有人從那裡玩；2026/12/23 比對過，遊戲程式跟 main 一樣。repo 改版後，先在那一頁放「已搬到新網址，請先匯出存檔」，不要直接關掉。
 
-## 檔案
+## 其他檔案
 
 | 檔案 | 用途 |
 |---|---|
-| `index.html` | 整個遊戲：程式、資料、內嵌字型，約 7,600 行 |
+| `index.html` | 建置出來的整個遊戲，玩家載入的就是它。不要讀，也不要直接改 |
 | `og.png` | 分享到社群時顯示的預覽圖 |
 | `report-server/` | 玩家「回報問題」用的 Google Apps Script（`Code.gs`）和設定說明。改完 `Code.gs` 要照它的 README「管理部署作業 → 新版本」重新部署，網址才不會變 |
 | `LICENSE`、`OFL.txt` | 程式用 MIT 授權；字型用 OFL 授權 |
 
-- 存檔放在 localStorage，key 是 `rock-cycle-museum-v3`（遊戲以前叫「岩石循環博物館」）。改存檔格式時，要寫舊存檔的升級程式。
-- 回報網址寫在 `index.html` 的 `REPORT_URL`。
-- 字型 PixelTC 是俐方體11號（Cubic 11）的子集，依 OFL 規定改了名字。**新增文字時，要確認新字有沒有在子集裡，缺字要重新裁切。**
-- repo 裡目前沒有測試檔（以前的測試放在雲端工作區，已經遺失）。需要測試時寫在 `tools/` 底下，要涵蓋：模擬幾百天、隨機亂按、舊存檔升級、兩個視窗同時開，以及手機和桌機截圖。
+## 發布部定案的事（Wei 說過的）
 
-## 已經定案的設計（Wei 說過的）
-
-- **寫實**：
-  - 新開的小博物館訪客很少。
-  - 展品是岩石裡找到的礦物、寶石和化石，沒人要看普通的石頭。
-  - 清修化石、拋光寶石都要花錢，東西也可能是假貨。
-  - 市集賣各國標本，裡面也會有假貨。
-- **產地要真的**：每個採集點都是真實的國家或地區，挖到的東西要符合地質。例如台灣的沉積岩挖到的是海膽化石，不是恐龍。出國（緬甸、美國等）要等存夠錢才能去。
-- **化石**：每一件都附正式學名，要詳細、正確。新種的學名是遊戲虛構的，要標明。
-- **慢慢解鎖**：一開始不要開放太多。出國、賭石這些系統隨進度一個一個開。
-- **體力**：每天有上限，不是按秒恢復。上限可以升級。遊戲裡的一天要長一點，每天換露頭的次數有限。
-- **開獎**：要有像柏青哥一樣刺激的開獎演出，但**沒有保底**。
-- **美術**：全部用像素風。素材用 Gemini（Nano Banana）生成再轉成像素圖，走 dev-hub 的美術管線 `/art-batch`，Wei 只看最後的審查圖（2026/12/17 決定，取代原本的「不用 AI 圖」）。博物館大廳要看得見，有訪客走動，要有高級博物館的感覺。
-- **故事**：要有完整的劇情和動畫。固定出場的 NPC 會給委託。長期目標是發現新種。
-- **辨假**：用玩家技術判斷真假的設計先延後。
 - **上架**：先做 Android（Google Play），之後考慮 App Store。準備文件見 Docs「Under the Hammer 安卓上架準備」（https://claude.ai/artifact/LLxffkeQy9JaHYC6zzHA4b）。
 - **收入**：外觀、支持者包和贊助。支持者限定的東西是博物館裡的贊助者牆、外觀和館內裝飾，以及支持者限定的標本筆記，**絕對不能影響玩法**。
 - **宣傳**：打算貼到 Facebook 的獨立遊戲社團，請大家公開試玩。
-- 遠古水族箱的鑽地玩法不要放進這款遊戲。
