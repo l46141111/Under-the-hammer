@@ -23,7 +23,6 @@ Wei 的回饋和待辦都記在這裡，流程見 skill `game-dev`。
 
 ## 搬家時狀態不明（下次開工先跟 Wei 對，再移到上面）
 
-- 先做 Android（Google Play）上架：準備到哪一步了（見 Docs「Under the Hammer 安卓上架準備」）。
+- 先做 Android（Google Play）上架：`android` 分支已經有 Capacitor 包好的 App、自動建 APK 的 Actions、隱私權政策草稿和商店素材草稿；開發者帳號、封閉測試做到哪一步要問 Wei（見 Docs「Under the Hammer 安卓上架準備」）。
 - 收入：贊助者牆、外觀、館內裝飾、支持者限定標本筆記，做了哪些。
 - 貼到 Facebook 獨立遊戲社團公開試玩：貼了沒有，有沒有收到回饋。
-- 舊工作區裡如果有更完整的回饋清單，要合併進來。
