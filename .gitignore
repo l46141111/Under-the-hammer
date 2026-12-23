@@ -3,3 +3,5 @@ art/raw/
 __pycache__/
 .claude/worktrees/
 .claude/settings.local.json
+.claude/studio/.reported.json
+.claude/studio/hub-report.json
