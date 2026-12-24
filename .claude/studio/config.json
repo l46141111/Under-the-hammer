@@ -4,7 +4,7 @@
   "publish": true,
   "owner": "l46141111",
   "map": "https://claude.ai/artifact/24n1EJ5CXckKfatFpyLonZ",
-  "departments": [
+  "groups": [
     "企劃",
     "美術",
     "文字",
@@ -17,7 +17,45 @@
     "name": "Under the Hammer",
     "type": "game",
     "play": "https://l46141111.github.io/Under-the-hammer/",
-    "deploy": "GitHub Pages"
+    "deploy": "GitHub Pages",
+    "departments": [
+      {
+        "id": "企劃",
+        "code": "plan",
+        "group": "企劃",
+        "desc": "野外、工坊、市集、博物館的規則，解鎖順序和數值"
+      },
+      {
+        "id": "美術",
+        "code": "art",
+        "group": "美術",
+        "desc": "博物館、標本、人物、場景、開獎演出（用 Gemini 生再轉像素）"
+      },
+      {
+        "id": "考據",
+        "code": "fact",
+        "group": "考據",
+        "desc": "產地、標本、學名都要是真的"
+      },
+      {
+        "id": "文字",
+        "code": "text",
+        "group": "文字",
+        "desc": "主線、人物故事、委託、對話、介面用字"
+      },
+      {
+        "id": "技術",
+        "code": "tech",
+        "group": "技術",
+        "desc": "存檔、效能、回報系統、測試"
+      },
+      {
+        "id": "發布",
+        "code": "release",
+        "group": "發布",
+        "desc": "網站更新、Google Play 上架"
+      }
+    ]
   },
   "setup": [
     "python -m pip install -q --break-system-packages playwright"
@@ -35,10 +73,7 @@
   ],
   "files": [
     ".claude/agents/art-pipeline.md",
-    ".claude/agents/doc-keeper.md",
-    ".claude/agents/fact-checker.md",
     ".claude/agents/qa-tester.md",
-    ".claude/agents/release-checker.md",
     ".claude/hooks/auto-build.mjs",
     ".claude/hooks/guard-built.mjs",
     ".claude/hooks/session-brief.mjs",
@@ -51,6 +86,7 @@
     ".claude/studio/breakit.py",
     ".claude/studio/integrate.mjs",
     ".claude/studio/lint.mjs",
+    ".claude/studio/project-instructions.md",
     ".claude/studio/report.mjs",
     ".claude/studio/smoke.py",
     ".github/workflows/studio.yml",
