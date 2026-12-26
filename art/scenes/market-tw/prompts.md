@@ -1,0 +1,7 @@
+# 建國假日玉市的提示詞
+
+Gemini 對話：https://gemini.google.com/app/b1b352467eb3dc45（Nano Banana 3，2026/12/26）。目前只有完整場景，部件表和空場地還沒生。
+
+## 1 完整場景
+
+Generate one image, aspect ratio 21:9. High-end 2D pixel art background for a mobile museum management game, in the quality of a premium modern pixel art indie game. Straight-on side view (flat orthographic). Strict pixel grid, every pixel block the same size, crisp edges, thin dark same-hue outlines (never pure black), no blur, no gradients, limited palette, colour ramps shifting hue (cool blue-green shadows, warm amber lights), rich small details, light from above. Subject: the weekend jade market in Taipei held in the car park underneath a concrete elevated road. Depth layers: 1) far layer: dim space between the piers with rows of more distant stalls, strings of bare bulbs, a sliver of daylight and street trees at the far side; 2) structure: underside of the concrete elevated road with girders and drain pipes along the top, two big square concrete piers with water stains; 3) stall layer: four neighbouring vendor tables with dark velvet cloths, glass-topped display boxes with jade bangles, pendants, bead strings and rough stones, small desk lamps, folding stools, a tea set, blank red cloth banners hanging above each stall, fluorescent tubes on chains; 4) floor layer: worn grey asphalt with faint white parking lines and small puddles of reflected light, taking the bottom third and left clear so characters can walk. No people, no animals, no text, no letters, no numbers, no user interface.

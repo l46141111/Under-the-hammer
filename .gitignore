@@ -5,3 +5,4 @@ __pycache__/
 .claude/settings.local.json
 .claude/studio/.reported.json
 .claude/studio/hub-report.json
+art/scenes/*/raw/
