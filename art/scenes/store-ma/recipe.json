@@ -32,33 +32,33 @@
    "names": [
     {
      "name": "door",
-     "scale": 0.51
+     "scale": 0.3917
     },
     null,
     null,
     {
      "name": "counter",
-     "scale": 0.47,
+     "scale": 0.3547,
      "spill": true
     },
     {
      "name": "till",
-     "scale": 0.36
+     "scale": 0.2137
     },
     null,
     null,
     {
      "name": "clock",
-     "scale": 0.36
+     "scale": 0.3086
     },
     null,
     {
      "name": "lamp",
-     "scale": 0.38
+     "scale": 0.2728
     },
     {
      "name": "carpet",
-     "scale": 0.5
+     "scale": 0.48
     },
     {
      "name": "rug",
@@ -78,49 +78,49 @@
    "names": [
     {
      "name": "a",
-     "scale": 0.245
+     "scale": 0.1977
     },
     {
      "name": "b",
-     "scale": 0.24
+     "scale": 0.1867
     },
     {
      "name": "c",
-     "scale": 0.235
+     "scale": 0.1751
     },
     {
      "name": "d",
-     "scale": 0.235
+     "scale": 0.1762
     },
     {
      "name": "lant",
-     "scale": 0.25,
+     "scale": 0.2447,
      "spill": true
     },
     {
      "name": "chest",
-     "scale": 0.23
+     "scale": 0.1359
     },
     {
      "name": "carpets",
-     "scale": 0.22
+     "scale": 0.1558
     },
     {
      "name": "teat",
-     "scale": 0.23
+     "scale": 0.1406
     },
     {
      "name": "jar",
-     "scale": 0.22,
+     "scale": 0.1821,
      "spill": true
     },
     {
      "name": "wheel",
-     "scale": 0.23
+     "scale": 0.1571
     },
     {
      "name": "bask",
-     "scale": 0.23,
+     "scale": 0.1314,
      "spill": true
     }
    ]

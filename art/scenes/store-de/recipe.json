@@ -32,32 +32,32 @@
    "names": [
     {
      "name": "door",
-     "scale": 0.525
+     "scale": 0.4065
     },
     null,
     null,
     {
      "name": "counter",
-     "scale": 0.47,
+     "scale": 0.3666,
      "spill": true
     },
     {
      "name": "till",
-     "scale": 0.3
+     "scale": 0.18
     },
     {
      "name": "cards",
-     "scale": 0.42
+     "scale": 0.3173
     },
     null,
     null,
     {
      "name": "books",
-     "scale": 0.46
+     "scale": 0.3366
     },
     {
      "name": "lamp",
-     "scale": 0.4
+     "scale": 0.3667
     },
     null,
     {
@@ -66,7 +66,7 @@
     },
     {
      "name": "plates",
-     "scale": 0.4
+     "scale": 0.1905
     },
     null
    ]
@@ -81,51 +81,51 @@
    "names": [
     {
      "name": "a",
-     "scale": 0.31
+     "scale": 0.2469
     },
     {
      "name": "b",
-     "scale": 0.3
+     "scale": 0.2345
     },
     {
      "name": "c",
-     "scale": 0.29,
+     "scale": 0.2285,
      "spill": true
     },
     {
      "name": "d",
-     "scale": 0.28
+     "scale": 0.2184
     },
     {
      "name": "pic",
-     "scale": 0.24
+     "scale": 0.2057
     },
     {
      "name": "sticks",
-     "scale": 0.22,
+     "scale": 0.1558,
      "spill": true
     },
     {
      "name": "block",
-     "scale": 0.23
+     "scale": 0.12
     },
     {
      "name": "stove",
-     "scale": 0.26
+     "scale": 0.2275
     },
     {
      "name": "barrow",
-     "scale": 0.22,
+     "scale": 0.1383,
      "spill": true
     },
     {
      "name": "flower",
-     "scale": 0.25,
+     "scale": 0.1466,
      "spill": true
     },
     {
      "name": "milk",
-     "scale": 0.22
+     "scale": 0.1167
     }
    ]
   }

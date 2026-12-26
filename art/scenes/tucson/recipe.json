@@ -30,22 +30,22 @@
    "names": [
     {
      "name": "s_canopy",
-     "scale": 0.31,
+     "scale": 0.2546,
      "spill": true
     },
     {
      "name": "s_van",
-     "scale": 0.33,
+     "scale": 0.2654,
      "spill": true
     },
     {
      "name": "s_truck",
-     "scale": 0.32,
+     "scale": 0.2536,
      "spill": true
     },
     {
      "name": "s_canvas",
-     "scale": 0.31
+     "scale": 0.2579
     }
    ]
   },
@@ -59,78 +59,78 @@
    "names": [
     {
      "name": "t_cloth",
-     "scale": 0.31
+     "scale": 0.1945
     },
     {
      "name": "t_door",
-     "scale": 0.32,
+     "scale": 0.2053,
      "spill": true
     },
     {
      "name": "t_crate",
-     "scale": 0.31,
+     "scale": 0.2024,
      "spill": true
     },
     {
      "name": "t_drum",
-     "scale": 0.31,
+     "scale": 0.193,
      "spill": true
     },
     {
      "name": "t_glass",
-     "scale": 0.36,
+     "scale": 0.2359,
      "spill": true
     },
     {
      "name": "t_rug",
-     "scale": 0.28
+     "scale": 0.21
     },
     {
      "name": "geode",
-     "scale": 0.33
+     "scale": 0.3072
     },
     {
      "name": "split",
-     "scale": 0.24
+     "scale": 0.195
     },
     {
      "name": "pallet",
-     "scale": 0.28,
+     "scale": 0.2036,
      "spill": true
     },
     {
      "name": "saw",
-     "scale": 0.27,
+     "scale": 0.18,
      "spill": true
     },
     {
      "name": "chair",
-     "scale": 0.25,
+     "scale": 0.1842,
      "spill": true
     },
     {
      "name": "sign",
-     "scale": 0.3,
+     "scale": 0.3192,
      "spill": true
     },
     {
      "name": "cactus",
-     "scale": 0.27,
+     "scale": 0.2511,
      "spill": true
     },
     {
      "name": "copper",
-     "scale": 0.24,
+     "scale": 0.1646,
      "spill": true
     },
     {
      "name": "hats",
-     "scale": 0.28,
+     "scale": 0.243,
      "spill": true
     },
     {
      "name": "barrow",
-     "scale": 0.25,
+     "scale": 0.1765,
      "spill": true
     }
    ]

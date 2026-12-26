@@ -32,35 +32,35 @@
    "names": [
     {
      "name": "door",
-     "scale": 0.51
+     "scale": 0.4013
     },
     null,
     null,
     {
      "name": "counter",
-     "scale": 0.47,
+     "scale": 0.3615,
      "spill": true
     },
     {
      "name": "till",
-     "scale": 0.32
+     "scale": 0.1986
     },
     {
      "name": "cards",
-     "scale": 0.36
+     "scale": 0.2782
     },
     null,
     {
      "name": "clock",
-     "scale": 0.36
+     "scale": 0.3086
     },
     {
      "name": "books",
-     "scale": 0.46
+     "scale": 0.3578
     },
     {
      "name": "lamp",
-     "scale": 0.36
+     "scale": 0.3086
     },
     null,
     {
@@ -81,49 +81,49 @@
    "names": [
     {
      "name": "a",
-     "scale": 0.31
+     "scale": 0.2414
     },
     {
      "name": "b",
-     "scale": 0.29
+     "scale": 0.2189
     },
     {
      "name": "c",
-     "scale": 0.33
+     "scale": 0.2509
     },
     {
      "name": "d",
-     "scale": 0.28
+     "scale": 0.2114
     },
     {
      "name": "barrel",
-     "scale": 0.23
+     "scale": 0.122
     },
     {
      "name": "map",
-     "scale": 0.24
+     "scale": 0.1788
     },
     {
      "name": "ladder",
-     "scale": 0.25,
+     "scale": 0.2338,
      "spill": true
     },
     {
      "name": "stove",
-     "scale": 0.27
+     "scale": 0.2002
     },
     {
      "name": "easel",
-     "scale": 0.25,
+     "scale": 0.1522,
      "spill": true
     },
     {
      "name": "gum",
-     "scale": 0.24
+     "scale": 0.1403
     },
     {
      "name": "crates",
-     "scale": 0.23,
+     "scale": 0.1894,
      "spill": true
     }
    ]

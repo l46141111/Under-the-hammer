@@ -32,29 +32,29 @@
    "names": [
     {
      "name": "door",
-     "scale": 0.56
+     "scale": 0.4407
     },
     null,
     null,
     {
      "name": "counter",
-     "scale": 0.47,
+     "scale": 0.3721,
      "spill": true
     },
     {
      "name": "till",
-     "scale": 0.32
+     "scale": 0.2057
     },
     {
      "name": "cards",
-     "scale": 0.42
+     "scale": 0.216
     },
     null,
     null,
     null,
     {
      "name": "lamp",
-     "scale": 0.38
+     "scale": 0.2906
     },
     null,
     {
@@ -75,50 +75,50 @@
    "names": [
     {
      "name": "a",
-     "scale": 0.245
+     "scale": 0.1934
     },
     {
      "name": "b",
-     "scale": 0.235
+     "scale": 0.1713
     },
     {
      "name": "c",
-     "scale": 0.23
+     "scale": 0.1516
     },
     {
      "name": "d",
-     "scale": 0.22,
+     "scale": 0.176,
      "spill": true
     },
     {
      "name": "pic",
-     "scale": 0.25
+     "scale": 0.2273
     },
     {
      "name": "mirror",
-     "scale": 0.2
+     "scale": 0.1913
     },
     {
      "name": "table",
-     "scale": 0.25,
+     "scale": 0.1556,
      "spill": true
     },
     {
      "name": "umb",
-     "scale": 0.23,
+     "scale": 0.14,
      "spill": true
     },
     {
      "name": "boots",
-     "scale": 0.22
+     "scale": 0.1185
     },
     {
      "name": "fire",
-     "scale": 0.25
+     "scale": 0.2321
     },
     {
      "name": "pot",
-     "scale": 0.23,
+     "scale": 0.1335,
      "spill": true
     }
    ]
