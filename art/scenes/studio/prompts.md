@@ -42,3 +42,11 @@ Ten items in two rows. Row 1: (1) an old standing electric fan with a pale green
 ## 8 窗外
 
 Four separate pictures arranged two by two with a wide magenta gap, each the SAME view from an old Taipei apartment window: far hazy green hills, middle layer of apartment blocks with rooftop steel water tanks, antennas and corrugated iron roof extensions, near layer of a neighbour's roof edge with potted plants. Picture 1: sunny morning, pale blue sky with small clouds. Picture 2: grey overcast. Picture 3: heavy rain, blue-grey, wet roofs with a few warm lit windows. Picture 4: dusk, orange and violet sky with many warm lit windows.
+
+## 進度（2026/12/27 凌晨）
+
+完整場景沒有生，直接照部件做。實際送出的開頭再加一句「as if drawn at 330x250 pixels and enlarged with nearest neighbour」，顆粒大小才會一致。
+
+- 已生：`furn1`、`furn2`、`wall`、`desk`（https://gemini.google.com/app/ec95fd64ef46c182）；`room`、`sky`、剖石的 `wall`（https://gemini.google.com/app/8322071c8033766d）
+- 還沒生：第 7 段「地上的東西」（加一塊從正面看的扁長編織地毯，會用來墊在書桌下）
+- 要重生：`room`。地板木板的接縫畫成斜的，不真實；淺色方塊的邊緣有網點。提示詞加上「plank ends meet in straight vertical joints, no slanted joints, no dithering, no pale rectangles」

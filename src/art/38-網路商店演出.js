@@ -76,7 +76,7 @@ function shopDraw2(o,g){
   const sh=o.shelf;if(sh)sh.sl.forEach((e,k)=>{if(!e)return;const d=SPEC[e.l.it.id];if(!d)return;
     if(sh.big)g.drawImage(specArt(d.g,d.fg,d.hi),L.sx+4+(k%3)*19,23+Math.floor(k/3)*18);else g.drawImage(sprMini(e.l.it.id),L.sx+5+(k%6)*9,31+Math.floor(k/6)*18);});
   // 螢幕：平常是網頁、有訂單就閃
-  const mx=L.tx+4,my=57;if(L.flash>0&&Math.floor(L.flash*4)%2===0){hR(g,'#F4F1EA',mx,my,20,12);hQ(g,'#4F86C6',mx,my,20,1.5);mkE(g,mx+10,my+6.5,4,4,'#E0505A');hQ(g,'#FFFFFF',mx+9.5,my+4,1,3);hQ(g,'#FFFFFF',mx+9.5,my+7.5,1,1);}
+  const art=shopArtOn(),mx=L.tx+4,my=art?50:57;if(L.flash>0&&Math.floor(L.flash*4)%2===0){hR(g,'#F4F1EA',mx,my,20,12);hQ(g,'#4F86C6',mx,my,20,1.5);mkE(g,mx+10,my+6.5,4,4,'#E0505A');hQ(g,'#FFFFFF',mx+9.5,my+4,1,3);hQ(g,'#FFFFFF',mx+9.5,my+7.5,1,1);}
   else{hR(g,'#EEF2F6',mx,my,20,12);hQ(g,'#4F86C6',mx,my,20,1.5);hQ(g,'#FFFFFF',mx+1,my+.5,3,.5);hQ(g,'#9FC4EE',mx+15,my+.5,4,.5);
     const sh2=o.shelf,its=sh2?sh2.sl.filter(Boolean):[];
     for(let k=0;k<8;k++){const cx=mx+1+(k%4)*4.5,cy=my+2.5+Math.floor(k/4)*4.5,e=its[k];hQ(g,'#DCE2E8',cx,cy,4,3);
@@ -84,7 +84,7 @@ function shopDraw2(o,g){
       hQ(g,'#C2453A',cx,cy+3.25,2,.5);}
     hQ(g,'#C8D0D8',mx+19.5,my+2,.5,9.5);hQ(g,'#8A96A2',mx+19.5,my+3,.5,2.5);}
   // 打包：放上桌 → 包氣泡紙 → 旁邊打開一個紙箱 → 放進去 → 闔上封膠帶 → 貼宅配單
-  const art=shopArtOn();if(art&&o.pack)shopPack2(o,g);
+  if(art&&o.pack)shopPack2(o,g);
   const P=o.pack;if(P&&!art){const t=P.t,ix=L.px+2,bx=L.px+12;
     if(t<2.3){g.drawImage(P.it,ix,68);if(t>.8){g.fillStyle='rgba(226,242,250,.8)';g.fillRect(ix-1,67,10,9);for(let k=0;k<4;k++)hR(g,'#FFFFFF',ix+1+(k%2)*4,69+Math.floor(k/2)*3,1,1);}}
     if(t>=1.5){hR(g,'#C9A46A',bx,69,12,7);hR(g,'#A88450',bx,75,12,1);hR(g,'#B8935E',bx,69,12,1);

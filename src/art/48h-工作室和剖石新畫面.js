@@ -73,31 +73,30 @@ function shopBg2(o,b,f,P){
   b.save();b.beginPath();b.rect(wx+1,wy+1,ww-2,wh-2);b.clip();b.drawImage(sk,hq(wx+(ww-arW(sk))/2),hq(wy+(wh-arH(sk))/2));b.restore();
   gaPut('shop',b,'window',wx,wy);if(!cmp)gaPut('shop',b,'curtain',wx+ww-3,wy-4);
   // 牆上的東西：照空位放，寬的畫面才放得下的在後面
-  stu(b,'map',px+13,40);
-  const gapL=dR+2,gapR=px-4;
-  if(gapR-gapL>=22)stu(b,'cork',(gapL+gapR)/2,30);
-  if(!cmp)stu(b,'calendar',wx+ww+15,40);
+  stu(b,'map',px+17,41);if(!cmp){stu(b,'cork',tx+37,36);stu(b,'calendar',wx+ww+17,33);}
   stu(b,'clock',(sx+sw+dx)/2-1,20);
   // 靠牆的家具：矮的壓在高的前面
   shStand(b,'door',dx+11,78);
   const bk=(dR+px)/2+1;shStand(b,'bookcase',bk,78);
   const cb=(pR+sx)/2+1;shStand(b,'cabinet',cb,78);stu(b,'microscope',cb-5,78-arH(im.cabinet)+.5);stu(b,'notebooks',cb+8,78-arH(im.cabinet)+.5);
-  if(cb-px>30)stu(b,'wallshelf',cb+3,36);
+  stu(b,'wallshelf',cb+3,34);
+  if(cb-pR>48){shStand(b,'plant',pR+16,79);stu(b,'photo1',pR+12,28);stu(b,'photo2',pR+23,33);stu(b,'photo3',pR+34,27);}
+  stu(b,'trays',bk,78-arH(im.bookcase)+1);
   shStand(b,'rack',sx+sw/2,78);
   if(dx-sx-sw>=26)shStand(b,'coat',(sx+sw+dx)/2-1,79);
   if(!cmp){shStand(b,'dehumid',12,80);shStand(b,'fan',33,82);}
   if(px-dR>60)shStand(b,'flatbox',dR+12,79);
   if(sx-pR>70)shStand(b,'bubble',pR+12,80);
-  mkText(b,'上架中','#F0DDB0','#5A3E26',sx+sw/2-17,7,12);
+  mkText(b,'上架中','#F0DDB0','#5A3E26',sx+sw/2-17,5,12);
   // 地毯在書桌下面
   const lit=day?'255,240,200':'150,170,220';
   haCone(b,wx+ww/2+6,wy+wh,112,ww/2-3,ww/2+8,lit,o.sky==='sky_sun'?.07:.03);
   // 書桌和上面的東西
   const DT=70,PT=76;
   shShadow(f,tx+23,86,46);stu(f,'desk',tx+23,86);
-  gaPut('shop',f,'monitor',tx+3,DT-arH(im.monitor)+.5);stu(f,'keyboard',tx+31,DT+1);stu(f,'mug',tx+42,DT+.5);stu(f,'lamp',tx-1+arW(im.lamp)/2-3,DT+.5);
+  gaPut('shop',f,'monitor',tx+3,48.5);stu(f,'keyboard',tx+33,DT+.5);stu(f,'mug',tx+44,DT-.5);stu(f,'lamp',tx-1,DT-.5);
   // 打包桌
-  shShadow(f,px+15,89,32);stu(f,'bench',px+15,89);stu(f,'scale',px+3,PT+.5);stu(f,'tape',px+27,PT+.5);
+  shShadow(f,px+15,89,32);stu(f,'bench',px+15,89);stu(f,'scale',px+4,PT);stu(f,'tape',px+27,PT+.5);
   if(!cmp)shStand(f,'basket',dR+5,88);
   // 吊燈和光
   if(!cmp){gaPut('shop',b,'pendant',px+15-arW(im.pendant)/2,0);haCone(b,px+15,arH(im.pendant)-1,PT,5,19,'255,214,140',day?.08:.15);}
