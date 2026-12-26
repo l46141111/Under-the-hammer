@@ -113,6 +113,8 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 
 /* field */
 .outcrop{display:grid;grid-template-columns:4.4em repeat(6,minmax(0,1fr));gap:3px;user-select:none;-webkit-user-select:none}
+.fascene{display:block;width:100%;position:relative;z-index:2;pointer-events:none;image-rendering:pixelated}
+.fascene[hidden],.outcrop.fa>.surface,.outcrop.fa>.lyr.hd{display:none}
 .surface{grid-column:2/-1;height:10px;background:var(--grassImg) left bottom/16px 8px repeat-x;border-bottom:2px solid var(--grass);image-rendering:pixelated}
 .lyr{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;font-size:11px;line-height:1.2;color:var(--ink-soft);padding-right:3px;min-width:0}
 .lyr.hd{justify-content:flex-end;font-size:10.5px;letter-spacing:.1em}

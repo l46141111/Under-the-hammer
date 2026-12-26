@@ -1,0 +1,13 @@
+{
+ "colors": 128,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/far.png", "kind": "sheet", "scale": 0.5, "fringe": 2, "names": ["far1", "far2", "terrace", "bank"]},
+  {"file": "raw/ground.png", "kind": "sheet", "scale": 0.5, "fringe": 2, "names": ["water", "cobbles", "lip"]},
+  {"file": "raw/props.png", "kind": "sheet", "scale": 0.3, "fringe": 2, "names": ["ledge1", "ledge2", "slab", "boulder1", "boulder2", "pile", "wood", "bag", "hammer", "bucket", "map"]},
+  {"file": "raw/front.png", "kind": "sheet", "scale": 0.25, "fringe": 2, "names": ["grass1", "grass2", "grass3", "sway1", "sway2", "sway3", "egret1", "egret2", "egret3", "egret4"]},
+  {"file": "raw/rocks.png", "kind": "sheet", "scale": 0.36, "names": ["rock_gravel", "rock_sand", "rock_mud", "rock_shell"]},
+  {"file": "../clouds.png", "kind": "sheet", "scale": 0.3, "fringe": 2, "names": ["cloud1", "cloud2", "cloud3", "cloud4", "cloud5", "cloud6"]}
+ ],
+ "pack": {"file": "src/assets/48i-野外圖-大溪.js", "name": "ART_F_DAHAN"}
+}
