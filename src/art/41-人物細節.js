@@ -16,7 +16,7 @@ function pplSprite(rows,pal,acc,opt){   // opt：動作用的（52-人物動作.
     q[y*2][x*2]=e0;q[y*2][x*2+1]=e1;q[y*2+1][x*2]=e2;q[y*2+1][x*2+1]=e3;}
   if(opt&&opt.mod)opt.mod(q);
   const Q=(x,y)=>(q[y]&&q[y][x])||'.';
-  if(opt)pal=Object.assign({},pal,{k:a32Tone(pal.p||'#444444',-.22),n:a32Tone(pal.s,-.2),j:a32Tone(pal.f,-.15)});
+  if(opt)pal=Object.assign({},pal,{k:a32Tone(pal.p||'#444444',-.36),n:a32Tone(pal.s,-.2),j:a32Tone(pal.f,-.15),m:a32Tone(pal.T||pal.t,-.26)});
   const c=cvs(W2,H2),X=c.getContext('2d'),col=Array.from({length:H2},()=>Array(W2).fill(null));
   const cloth='HtTpCKABFJVLDXQ',hat='HCKABFG';
   for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){const ch=q[y][x];if(ch==='.')continue;let cc=pal[ch]||'#f0f';
