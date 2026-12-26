@@ -3,6 +3,7 @@
    台灣公寓的鐵窗和窗簾、窗外屋頂上的水塔、冷氣、書櫃、軟木板、標本抽屜櫃和實體顯微鏡、
    掛著田野背心和帽子的衣帽架、雨傘、地毯、電子秤、膠帶台、氣泡紙。 */
 function shopBg(o,b,f,P){
+  if(shopArtOn())return shopBg2(o,b,f,P);
   const W=o.W,H=o.H,{cmp,tx,dR,dx,sw,sx,px,pR}=P;
   // 牆：淡淡的直條壁紙、上緣的線板、踢腳板
   sQ(b,'#E4DACA',0,0,W,78);for(let x=0;x<W;x+=6){sQ(b,'#E8DFD0',x,3,1.5,71);sQ(b,'#DDD2C0',x+3,3,.5,71);}

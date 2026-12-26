@@ -84,15 +84,17 @@ function shopDraw2(o,g){
       hQ(g,'#C2453A',cx,cy+3.25,2,.5);}
     hQ(g,'#C8D0D8',mx+19.5,my+2,.5,9.5);hQ(g,'#8A96A2',mx+19.5,my+3,.5,2.5);}
   // 打包：放上桌 → 包氣泡紙 → 旁邊打開一個紙箱 → 放進去 → 闔上封膠帶 → 貼宅配單
-  const P=o.pack;if(P){const t=P.t,ix=L.px+2,bx=L.px+12;
+  const art=shopArtOn();if(art&&o.pack)shopPack2(o,g);
+  const P=o.pack;if(P&&!art){const t=P.t,ix=L.px+2,bx=L.px+12;
     if(t<2.3){g.drawImage(P.it,ix,68);if(t>.8){g.fillStyle='rgba(226,242,250,.8)';g.fillRect(ix-1,67,10,9);for(let k=0;k<4;k++)hR(g,'#FFFFFF',ix+1+(k%2)*4,69+Math.floor(k/2)*3,1,1);}}
     if(t>=1.5){hR(g,'#C9A46A',bx,69,12,7);hR(g,'#A88450',bx,75,12,1);hR(g,'#B8935E',bx,69,12,1);
       if(t<2.9){hR(g,'#B8935E',bx-3,67,3,2);hR(g,'#B8935E',bx+12,67,3,2);hR(g,'#8C6A48',bx+1,70,10,2);}
       else{hR(g,'#E6D6B0',bx+5,69,2,7);if(t>=3.5){hR(g,'#F4F1EA',bx+8,71,3,3);hR(g,'#2B2420',bx+8,72,3,1);}}}}
   // 門邊待寄的包裹
-  for(let k=0;k<Math.min(o.parcels||0,6);k++){const x=L.pile-10+(k%2)*10,y=83-Math.floor(k/2)*7;hR(g,'#C9A46A',x,y-7,9,7);hQ(g,'#D8B47A',x,y-7,9,.5);hQ(g,'#B8935E',x,y-6.5,9,.5);hQ(g,'#A88450',x,y-1,9,1);hQ(g,'#9C7A48',x+8.5,y-6.5,.5,6);hQ(g,'#E6D6B0',x+4,y-7,1,7);hQ(g,'#F2E6C6',x+4,y-7,.5,7);hQ(g,'#F4F1EA',x+5.5,y-5.5,3,3);hQ(g,'#C2453A',x+6,y-5,2,.5);hQ(g,'#2B2420',x+6,y-4,2,.5);hQ(g,'#2B2420',x+6,y-3.25,1.5,.5);}
+  if(art)shopParcels(o,g);else for(let k=0;k<Math.min(o.parcels||0,6);k++){const x=L.pile-10+(k%2)*10,y=83-Math.floor(k/2)*7;hR(g,'#C9A46A',x,y-7,9,7);hQ(g,'#D8B47A',x,y-7,9,.5);hQ(g,'#B8935E',x,y-6.5,9,.5);hQ(g,'#A88450',x,y-1,9,1);hQ(g,'#9C7A48',x+8.5,y-6.5,.5,6);hQ(g,'#E6D6B0',x+4,y-7,1,7);hQ(g,'#F2E6C6',x+4,y-7,.5,7);hQ(g,'#F4F1EA',x+5.5,y-5.5,3,3);hQ(g,'#C2453A',x+6,y-5,2,.5);hQ(g,'#2B2420',x+6,y-4,2,.5);hQ(g,'#2B2420',x+6,y-3.25,1.5,.5);}
   // 門開著：外面的光
-  if(o.door){hR(g,'#E8E4D2',L.dx+2,28,18,50);hR(g,'#B8C8A8',L.dx+2,60,18,18);hR(g,'#9AA88A',L.dx+2,72,18,6);hR(g,'#7A5A3A',L.dx+2,28,3,50);g.fillStyle='rgba(255,246,214,.18)';g.fillRect(L.dx-2,78,26,8);}
+  if(o.door&&art)stu(g,'door_open',L.dx+11,78);
+  else if(o.door){hR(g,'#E8E4D2',L.dx+2,28,18,50);hR(g,'#B8C8A8',L.dx+2,60,18,18);hR(g,'#9AA88A',L.dx+2,72,18,6);hR(g,'#7A5A3A',L.dx+2,28,3,50);g.fillStyle='rgba(255,246,214,.18)';g.fillRect(L.dx-2,78,26,8);}
 }
 function shopCapLine(){
   const n=S.shop.length;
@@ -102,7 +104,7 @@ function shopCapLine(){
 function shopUpdate(o,dt){
   const L=o.lay;if(!L)return;
   if(o.pDay!==S.day){o.pDay=S.day;o.parcels=0;}
-  shopSync(o);
+  shopSync(o);if(shopArtOn())shopSkyTick(o);
   o.ppl.forEach(p=>{scStep(o,p,dt);shopDepth(o,p);});
   o.ppl=o.ppl.filter(p=>!p.gone);
   if(L.flash>0)L.flash-=dt;
