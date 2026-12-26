@@ -1,0 +1,11 @@
+{
+ "colors": 24,
+ "pack": {"file": "src/assets/48k-圖示圖.js", "name": "ART_ICON"},
+ "sources": [
+  {"file": "raw/stones1.png", "names": ["rosestone", "garnet", "quartz_tw", "bluechal", "chalcedony", "jade_tw"]},
+  {"file": "raw/stones2.png", "names": ["ark_quartz", "ark_cluster", "wenshi", "jadeite", "jade_rough", "amber"]},
+  {"file": "raw/stones3.png", "names": ["amethyst", "ruby", "spinel", "dendrite", "mbox"]},
+  {"file": "raw/tools.png", "names": ["hammer", "chisel", "kit", "uv", "torch", "map", "box"]},
+  {"file": "raw/upgrades.png", "names": ["case", "quake", "bench", "slots", "photo", "seller", "plat", "tech"]}
+ ]
+}

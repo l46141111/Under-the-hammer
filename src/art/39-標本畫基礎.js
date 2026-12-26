@@ -79,7 +79,7 @@ const AR=2;
 const arCv=(c,u)=>{c.__u=u||AR;return c;};
 // 標本的細緻圖（32×32），有快取
 const specArtC={};
-function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
+function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];const ic=iconOfSpec(g,fg,hi);if(ic)return specArtC[k]=arCv(iconCanvas(ic));let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
   if(!c){const s=spriteCanvas(g,fg,hi);c=cvs(32,32);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,32,32);}return specArtC[k]=arCv(c);}
 // 兩倍畫布的 context：之後一律用「單位」座標畫
 function arCtx(c){const x=c.getContext('2d');x.setTransform(AR,0,0,AR,0,0);x.imageSmoothingEnabled=false;return x;}

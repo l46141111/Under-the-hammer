@@ -122,7 +122,7 @@ function hR(c,col,x,y,w,h){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y
 function hL(c,col,x0,y0,x1,y1){c.fillStyle=col;let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,e=dx+dy;for(let k=0;k<600;k++){c.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx;}if(e2<=dx){e+=dx;y0+=sy;}}}
 function gridCanvas(g,pal){const h=g.length,w=g[0].length,c=cvs(w,h),x=c.getContext('2d');for(let y=0;y<h;y++)for(let i=0;i<w;i++){const v=g[y][i];if(v==null)continue;x.fillStyle=(pal&&pal[v])||v;x.fillRect(i,y,1,1);}return c;}
 // bigArtCanvas：V80 改成兩倍（Scale2x），放在 V80 共用模組（mod_hall2）
-function upiCanvas(id){const d=UPI[id];if(!d)return null;const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);return gridCanvas(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);}
+function upiCanvas(id){const ic=iconTool(id);if(ic)return arCv(ic);const d=UPI[id];if(!d)return null;const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);return gridCanvas(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);}
 // 用遊戲的像素字型寫字，再把半透明的邊緣去掉，放大後才會清楚
 function hallText(txt,col,size){
   const key=txt+col+size;if(HALL.txtC[key])return HALL.txtC[key];

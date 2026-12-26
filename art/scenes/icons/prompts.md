@@ -1,0 +1,56 @@
+# 圖示的提示詞：礦物、玉石、工具
+
+一張圖 5～8 件，每一件分開描述、造型都不同。先生 1，照 1 的畫風同一個對話接著生 2～5。化石不在這裡，維持原本的畫法。
+
+## 特徵（畫之前查的）
+
+標「推測」的是沒找到直接寫明的來源，照一般礦物知識畫。
+
+| 代號 | 一定要看得到 | 來源 |
+| --- | --- | --- |
+| rosestone 玫瑰石 | 粉紅薔薇輝石，石中有黑色錳氧化物的紋路，外緣留一段黑色氧化皮 | [花蓮縣教育處的報告](https://student.hlc.edu.tw/hualien/action/file/214/20150909123445592.pdf) |
+| garnet 石榴子石 | 暗紅、菱形面的十二面體，嵌在有雲母的片岩裡 | [Almandine](https://galleries.com/minerals/silicate/almandin/almandin.htm)；[瑞穗片岩的石榴子石是鐵鋁—錳鋁](https://etd.lib.ncu.edu.tw/detail/72fec978a5515bd3dc365b6f8804eb48) |
+| quartz_tw 石英 | 六角柱、尖頂是六個面、柱面有橫紋；短胖、底部乳白，連著一點母岩（母岩是推測） | [Quartz](https://galleries.com/minerals/silicate/quartz/quartz.htm) |
+| ark_quartz 阿肯色石英 | 細長、透明、玻璃光澤的單晶；橫紋、六面尖頂 | [阿肯色州地質調查所](https://www.geology.arkansas.gov/docs/pdf/education/arkansas-quartz-crystals.pdf) |
+| ark_cluster 石英晶簇 | 很多根長短不一、方向不同的透明晶體，底部乳白 | 同上；底部乳白是推測 |
+| bluechal 台灣藍寶 | 半透明的藍色蛋面，邊緣帶一點黃綠 | [花蓮縣教育處的報告](https://student.hlc.edu.tw/hualien/action/file/214/20150909123445592.pdf)；[GIA：都蘭山的藍玉髓](https://www.gia.edu/articles/summer-2015-gemnews-blue-chalcedony-partially-filled-epoxy-resin) |
+| chalcedony 玉髓 | 葡萄狀的表面、蠟的光澤、半透明，淡灰紫 | [Quartz](https://galleries.com/minerals/silicate/quartz/quartz.htm)；顏色照遊戲原本的設定 |
+| jade_tw 台灣閃玉 | 深綠到黃綠、油脂光澤、看得到小黑點（鉻鐵礦） | [科博館](https://libknowledge.nmns.edu.tw/nmns/upload/lib/000005856/209000c/2.pdf) |
+| wenshi 澎湖文石 | 黃褐色系、一圈一圈的同心圓和「眼」 | [Penghu Wenstone](https://en.wikipedia.org/wiki/Penghu_Wenstone)；褐色底是推測 |
+| jadeite 翡翠 | 手鐲，綠色濃淡不均、有白底（照原本的圖） | 遊戲原本的設定 |
+| jade_rough 賭石 | 圓圓的礫石、土黃色砂狀的皮，磨開一個小窗露出綠色 | [Minerals 2022, 12, 797](https://mdpi.com/2075-163X/12/7/797) |
+| amber 琥珀 | 不規則形，黃到橙到褐，部分透明、部分不透明。裡面不畫蟲 | [GIA](https://www.gia.edu/articles/historical-reading-baltic-amber) |
+| amethyst 紫水晶晶洞 | 外面是暗色火山岩，往內一圈玉髓、白色石英，中間是紫色尖晶 | [SciELO：玉髓、細石英、粗石英、紫水晶的順序，外圍有綠鱗石](https://www.scielo.br/j/aabc/a/qrz8dpnD8s6Tc8XqgdYhjYk/?lang=en)；由外往內的方向是推測 |
+| ruby 紅寶石 | 切磨好的橢圓刻面，深紅 | 遊戲裡的狀態是切磨後；切工是推測 |
+| spinel 尖晶石 | 切磨好的八角形刻面，亮粉紅。跟紅寶石的形狀要分得開 | 顏色 [GIA](https://gia.edu/gems-gemology/spring-2014-pardieu-jedi-spinels-in-mogok)；切工是推測 |
+| dendrite 樹枝石 | 米黃色石灰岩板，黑褐色分枝從一條裂縫往外長，不重疊 | [Wooster Geologists](https://woostergeologists.scotblogs.wooster.edu/?p=7424) |
+
+## 1 礦物和玉石（一）
+
+Generate one image, aspect ratio 4:3: a SPRITE SHEET of six game inventory icons on a completely flat pure magenta #FF00FF background, for cutting out as sprites. High-end 2D pixel art in the quality of a premium modern pixel art indie game about a geology museum. Every icon is drawn on its own strict 32x32 pixel grid and enlarged with nearest neighbour: big square pixel blocks, all the same size, crisp edges, no blur, no anti-aliasing, no gradients, no dithering, about 16 colours per icon. Strong readable silhouette, 1-pixel dark outline in a darker shade of the same hue (never pure black), light from the upper left, cool blue-green shadows, warm highlights, clear separation between light, middle and dark planes. Layout: 3 columns x 2 rows, wide empty magenta space between icons, nothing touching or cropped, no cast shadows, no glow, no sparkles, no text, no frames. These are real mineral specimens: each has its own irregular natural shape and surface; never reuse a shape.
+Row 1: (1) Polished slab of Taiwan rose stone (rhodonite): asymmetrical wedge, rose-pink face in three pink tones crossed by branching black manganese oxide veins, rough black oxidised crust left along the right and bottom edge. (2) One large dark red almandine garnet crystal, rhombic dodecahedron showing diamond-shaped faces, half embedded in a lump of silvery grey-green mica schist with wavy layers. (3) Short stout milky-white quartz crystal, hexagonal prism with a six-sided pointed tip and fine horizontal lines on the prism faces, leaning left, a smaller crystal beside it, growing from a bit of grey-green rock.
+Row 2: (4) Taiwan blue chalcedony: tall domed oval cabochon, translucent saturated sky blue, one soft window highlight, thin yellow-green tint on one edge, a faint paler vein. (5) Grey-lilac chalcedony: a natural botryoidal cluster of smooth rounded waxy bumps like grapes, wider than tall. (6) Taiwan nephrite jade from Fengtian: a flat polished rectangular pendant plaque with rounded corners and one small drilled hole at the top, deep green to yellow-green, greasy soft shine, a few tiny black chromite specks.
+
+## 2 礦物和玉石（二）
+
+Exactly the same style, pixel size, lighting, magenta background and layout rules: a new sprite sheet of six icons, 3 columns x 2 rows.
+Row 1: (1) One long slender water-clear quartz crystal from Arkansas, tilted diagonally to the upper right, glassy, pale blue-grey inner reflections, six-sided pointed tip, fine horizontal lines on the prism. (2) Quartz crystal cluster: about eight clear pointed crystals of very different lengths and thickness radiating in different directions from an irregular milky-white base. (3) Penghu wenshi: a polished rounded pebble, honey yellow, tan and brown concentric rings forming one large off-centre eye and one small second eye, cream rings between.
+Row 2: (4) Jadeite bangle seen at a slight angle so the inner wall shows, uneven colour: vivid green patches fading to pale icy green and white, glassy highlights. (5) Jadeite gambling boulder: heavy rounded river boulder with a sandy yellow-brown weathered skin, small pits and a dark patch, one small flat polished window on the front showing bright green. (6) Baltic amber: an irregular lump, honey orange and transparent in the middle with a few small round bubbles, opaque butter-yellow and brown crust at one side, no insects, nothing inside but bubbles.
+
+## 3 礦物和玉石（三）
+
+Exactly the same style, pixel size, lighting, magenta background and layout rules: a new sprite sheet of five icons, row 1 has three, row 2 has two.
+Row 1: (1) Amethyst geode half, taller than wide, open side facing us: rough dark grey-brown basalt outside with a thin green rim, then a thin pale banded chalcedony layer, then white quartz, then many pointed violet crystals of different sizes with a dark hollow in the centre. (2) Faceted oval ruby seen from above, deep blood red, clear table facet and triangular crown facets, each facet a flat colour. (3) Faceted octagonal step-cut spinel seen from above, taller than wide, bright hot pink, long parallel facets, each a flat colour.
+Row 2: (4) Thin broken slab of cream-yellow limestone, five-sided with chipped edges, visible slab thickness at the bottom; on its face black-brown fern-like mineral dendrites branch upward from one crack line, fine branches, never overlapping. (5) Old wooden specimen crate, lid pushed slightly aside with straw sticking out, iron corner brackets, rope handle, a blank paper label.
+
+## 4 工具
+
+Exactly the same style, pixel size, lighting, magenta background and layout rules, now field and lab tools: a sprite sheet of seven icons, row 1 has four, row 2 has three.
+Row 1: (1) Geologist's rock hammer: polished steel head with a square striking face on the left and a pointed pick on the right, steel shank, blue rubber grip, tilted diagonally. (2) Flat stone chisel, steel blade with bevelled edge at the lower left, wooden handle with black iron ring at the upper right, diagonal. (3) Fossil preparation kit: an open tan canvas tool roll with a brush, a dental pick, a small scalpel and a hand lens in pockets. (4) Handheld ultraviolet lamp: black rectangular lamp with a carrying handle and a long violet glowing tube on its underside, seen from the front.
+Row 2: (5) Black metal flashlight with knurled grip, pointing to the upper right, bright warm yellow lens, no light beam. (6) Folded geological map partly opened, coloured strata areas, a fold crease, a blue river line and a small brass compass on its corner. (7) Shallow wooden specimen box divided into compartments, seen from above at an angle, with different small mineral samples in the compartments: pink, green, violet, white.
+
+## 5 升級
+
+Exactly the same style, pixel size, lighting, magenta background and layout rules, now museum and shop upgrades: a sprite sheet of eight icons, 4 columns x 2 rows. No fossils and no bones anywhere.
+Row 1: (1) Small walnut and brass museum display case with a glass box, inside a violet crystal on a red velvet stand. (2) Earthquake-proof mount: a steel base plate on four short springs, two padded metal arms holding an upright pale green crystal. (3) Sturdy wooden workbench with a small vise, a drawer half open and a goose-neck lamp. (4) Shop shelf with a red and white striped awning, two shelves with parcels, a jar and a blue mineral.
+Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral inside, a small lamp on a stand at the left. (6) Gold medal with a star, hanging from a red and blue ribbon. (7) Low wide exhibition platform, walnut sides, dark green velvet top, empty, brass posts and red rope in front. (8) Head and shoulders of a museum preparator with short dark hair, safety glasses, a white lab coat over a green apron, friendly calm face.

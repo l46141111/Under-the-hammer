@@ -1428,12 +1428,12 @@ function spriteURL(g,fg,hi){
   return sprCache[key]=gridURL(P.g,pal);
 }
 const sprCv={};
-function spriteCanvas(g,fg,hi){const key=g+fg+hi;if(sprCv[key])return sprCv[key];const c=cvs(16,16),x=c.getContext('2d'),P=PX(16,16);(SPR[g]||SPR.cab)(P);const pal={o:shade(fg,-.62),d:shade(fg,-.28),m:fg,l:shade(fg,.22),h:shade(fg,.5),a:hi,b:shade(hi,-.35),c:shade(hi,.3),w:'#ffffff',k:'#15110d'};for(let j=0;j<16;j++)for(let i=0;i<16;i++){const v=P.g[j][i];if(v!=null){x.fillStyle=pal[v]||v;x.fillRect(i,j,1,1);}}return sprCv[key]=c;}
+function spriteCanvas(g,fg,hi){const key=g+fg+hi;if(sprCv[key])return sprCv[key];const ic=iconOfSpec(g,fg,hi);if(ic)return sprCv[key]=iconCanvas(ic,true);const c=cvs(16,16),x=c.getContext('2d'),P=PX(16,16);(SPR[g]||SPR.cab)(P);const pal={o:shade(fg,-.62),d:shade(fg,-.28),m:fg,l:shade(fg,.22),h:shade(fg,.5),a:hi,b:shade(hi,-.35),c:shade(hi,.3),w:'#ffffff',k:'#15110d'};for(let j=0;j<16;j++)for(let i=0;i<16;i++){const v=P.g[j][i];if(v!=null){x.fillStyle=pal[v]||v;x.fillRect(i,j,1,1);}}return sprCv[key]=c;}
 function glyph(g,fg,hi){return `<i class="g pix" style="background-image:url(${spriteURL(g,fg,hi)})"></i>`;}
 /* 升級與人手的點陣圖示（16×16，每格一個調色盤字母） */
 const UPI={"hammer":{"r":["................",".aaaa...........","abbbbaaaaaaaa...","accccbbbbbbbca..","acccccccccccdca.","addddaefaaaaaa..",".aaaaaffa.......",".....affa.......",".....agha.......",".....agia.......",".....agha.......",".....agia.......",".....agha.......",".....agia.......","......aa........","................"],"p":["#2a211a","#e6e9ec","#aab2ba","#6d7680","#b8c0c8","#8a9098","#4a7fd0","#2f5fa8","#1f3f78"]},"box":{"r":["................","....aaaa........","...abbbbaaaa....","...accccadeea...",".aaacccfaeegaaa.","ahhhhhhhhhhhhhha","aijiiiiiiiiiijia","aiiiiiiiiiiiiiia","akkkkkkkkkkkkkka","aiiiiiiiiiiiiiia","aiiiiiiiiiiiiiia","akkkkkkkkkkkkkka","aiiiiiiiiiiiiiia","aijiiiiiiiiiijia","akkkkkkkkkkkkkka",".aaaaaaaaaaaaaa."],"p":["#2a211a","#b3aa9d","#8d8478","#f3e2ae","#e0c98a","#6a6258","#b39a5a","#d9a466","#b9834a","#4a2f15","#7a4f25"]},"map":{"r":["................","................",".aaaaaaaaaaaaaa.","abbbbcddddeffffa","abbbbeddddgffffa","abbbdedddfgfffha","abbddeddifgffhha","abdddediifgfhhha","addddeffifghhhha","addddgffffjhhhha","adddfgfffhjhhhka","addffgffhhjhhkka","adfffgfhhhjhkkka",".aaaaaaaaaaaaaa.","................","................"],"p":["#2a211a","#e8c76a","#b49b52","#d98e5a","#a96e46","#9cc07a","#79955f","#7fb0c8","#c0392b","#63899c","#b48ac8"]},"case":{"r":[".aaaaaaaaaaaaaa.","abbbbbbbbbbbbbba","abcbbbbbbbbbbbba","abbcbbbdebbbbbba","abbbcbdeeeebbbba","abbbbcdfffebbbba","abbbbefegefebbba","abbbbbfffffbbbba","abbbbbefffebbbba","abbbbbbbebbbbbba","abbbbbbhhhbbbbba","aiiiiiiiiiiiiiia","ajjjjjjjjjjjjjja","akkkkkkkkkkkkkka",".aaaaaaaaaaaaaa.","................"],"p":["#2a211a","#d3e8ec","#ffffff","#e3c48c","#c9a46a","#8e6a3a","#6a4a22","#5a5a5a","#4a3a2a","#9a6a3a","#6a4422"]},"kit":{"r":["..aaa...a.......",".abbba.aca......",".abbda..aca.....",".abbda..aca.....",".aeffa..aca.....",".afffa..aca.....",".aghha..aca.....",".aghha.aijja....",".aghha.aijjaaa..",".aghha.aijjakka.",".aghha.aijjklmka",".aghha.aijjkmmka",".aghha.aijjakka.",".aghha..aaa.aaka","..aaa.........ak","...............a"],"p":["#2a211a","#d9b77a","#b8c0c8","#a8854a","#e6e9ec","#c0c6cc","#e05a4a","#c0392b","#5a9a6a","#3d6b4a","#5a5a5a","#ffffff","#bfe3f0"]},"uv":{"r":["................","...............a",".............aab","...........aabbb",".....aa..aabbbbc","aaaaadeaabbbbccc","fffffeegbbbchicc","jjjjjeegbccciicc","jjjjjeegbccccccc","aaaaaeeabbbccccc",".....aa.abbbbccc",".........aabbbbc","...........aabbb",".............aab","...............a","................"],"p":["#2a211a","#8a5cd6","#b48cff","#6d7680","#4a5058","#5d6570","#d6b8ff","#d8ffcf","#7dff6a","#3a3f47"]},"quake":{"r":["......abca......","......acca......",".....abccda.....","...aaabccdaaa...","..aeeebccdeeea..","..aeeebccdeeea..","..afaabccdaafa..","..afaabccdaafa..","..afaabccdaafa..",".aafaggggggafaa.","ahhhhhhhhhhhhhha","aiiiiiiiiiiiiiia",".agjggggggggjga.",".agggggggggggga.","..aaaaaaaaaaaa..","................"],"p":["#2a211a","#c9a8f0","#a77fd8","#7b55ad","#c0c6cc","#8a9098","#4a5058","#aab2ba","#6d7680","#e6e9ec"]},"bench":{"r":[".............a..","....bb......aaa.","..bbccb......a..",".bddddb.bbb.....",".beeeebbfggb....",".beeeebbgggbbbb.","bhhhhhhhhhhhhhhb","biiiiiiiiiiiiiib",".bjjbbbbbbbbjjb.",".bjjb......bjjb.",".bjjbbbbbbbbjjb.",".bjjkkkkkkkkjjb.",".bjjbbbbbbbbjjb.",".bjjb......bjjb.",".bjjb......bjjb.","..bb........bb.."],"p":["#3fae5a","#2a211a","#4a5058","#aab2ba","#6d7680","#b3aa9d","#8d8478","#d9a466","#b9834a","#8a5a2c","#7a4f25"]},"slots":{"r":["................",".aaaaaaaaaaaa...","abbccbbccbbcca..","abbddbbddbbdda..","aeaaaaaaaaaaea..","aeaaaaafggaaea..","aeahhhagggaaea..","aeahhhagggaaea..","aeiiiiiiiiiiea..","aeaaaaaaaaaaeaj.","aeaaaaklllaaejjj","aeammallllaaeaj.","aeammallllaaea..","aeiiiiiiiiiiea..","aeaaaaaaaaaaea..",".a..........a..."],"p":["#2a211a","#e05a4a","#c0392b","#e8ecef","#7a4f25","#b3aa9d","#8d8478","#d8c27a","#9a6a3a","#3fae5a","#d9a466","#b9834a","#a77fd8"]},"photo":{"r":["................","aaa.............","bbba............","bbbaaaaaaaaaaa..","acdeeeeeeeeeeea.","acafgggggggggea.","acaeeeeeeeeeeea.","acaeeeeeeeeeeea.","acaeeeeeheeeeea.","acaeeeeihheeeea.","acaeeeeihheeeea.","acaeeeeihheeeea.","acaeeeeihheeeea.","acajjjjjjjjjjja.","bbbaaaaaaaaaaa..","aaa............."],"p":["#2a211a","#3a3f47","#5d6570","#ffe58a","#f4f6f2","#fff3c2","#ffffff","#a77fd8","#c9a8f0","#d7dbd5"]},"seller":{"r":["...abcbaadeda...","...abcbaadeda...","...abcbaadeda...","...abcbaadeda...","...abcbaadeda...","...abcbaadeda...","....aaffffaa....","...afgfhhfffa...","...agfhiihffa...","..affhihhihffa..","..affhhiihhffa..","..affhihhihffa..","...affhiihffa...","...afffhhfffa...","....aaffffaa....","......aaaa......"],"p":["#2a211a","#2f5fa8","#4a7fd0","#c0392b","#e05a4a","#e2aa4c","#fff3c2","#f2c86a","#b07a20"]},"tech":{"r":[".....aaaaaa.....","....abbbbbba....","....abbbbbba....","....abccccba....","....adefdefa....","....acccccca....","....accggcca....","...aaaaccaaaa...","..ahijjjjjjija..","..ahjkkkkkkjja..","..ahjlllllljja..","..ahjlllllljja..","..ahjlllllljja..","..ahjlllllljja..","..ahjlllllljja..","...aaaaaaaaaa..."],"p":["#2a211a","#3a2a1e","#e8b98a","#2a2a2a","#7fc8e8","#bfe9f8","#c48e62","#ffffff","#cfd5da","#e8ecef","#5f9a72","#4a7a5a"]},"hire":{"r":[".....aaaaaa.....","....abbbbbba....","....abbbbbba....","....abccccba....","....adefdefa....","....acccccca....","....accggcca....","...aaaaccaaaa...","..ahijjjjjjija..","..ahjkkkkkkjjl..","..ahjmmmmmmjjl..","..ahjmmmmmmlllll","..ahjmmmmmmjjl..","..ahjmmmmmmjjl..","..ahjmmmmmmjja..","...aaaaaaaaaa..."],"p":["#2a211a","#757575","#cdcdcd","#727272","#c6c6c6","#dfdfdf","#b5b5b5","#f3f3f3","#d8d8d8","#e7e7e7","#a8a8a8","#3fae5a","#989898"]},"torch":{"r":["................","...............a",".............aab","...........aabbb",".....aa..aabbbbc","aaaaadeaabbbbccc","fffffeegbbbchicc","jjjjjeegbccciicc","jjjjjeegbccccccc","aaaaaeeabbbccccc",".....aa.abbbbccc",".........aabbbbc","...........aabbb",".............aab","...............a","................"],"p":["#2a211a","#e0b43c","#ffe58a","#6d7680","#4a5058","#5d6570","#fff4c4","#ffffff","#ffd84d","#3a3f47"]},"plat":{"r":["................","......aaaa......",".....abbbba.....","....abccccba....","...abccdccccba..","..aaaaaaaaaaaa..","..eeeeeeeeeeee..","..feeeeeeeeeef..","...ffffffffff...","....gg....gg....","....gg....gg....","....gg....gg....","...hhhh..hhhh...","................","................","................"],"p":["#2a211a","#7a5c3e","#a98a64","#c9a97e","#4a3a2c","#b8b2a6","#8e877a","#6d675c"]}};
 const upiCache={};
-function upIcon(id){if(upiCache[id])return upiCache[id];const d=UPI[id];if(!d)return '';const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);
+function upIcon(id){if(upiCache[id])return upiCache[id];const ic=iconTool(id);if(ic)return upiCache[id]=`<i class="upi" aria-hidden="true" style="background-image:url(${ic.toDataURL()})"></i>`;const d=UPI[id];if(!d)return '';const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);
   const url=gridURL(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);return upiCache[id]=`<i class="upi" aria-hidden="true" style="background-image:url(${url})"></i>`;}
 /* 富集點：化石紋路與礦物閃光 */
 const MOTIF={
@@ -2274,7 +2274,7 @@ async function playCrate(items){
   const cv=cvs(ST_W*AR,ST_H*AR);E.ovArt.appendChild(cv);
   const rock=buildCrate(),rx=Math.round(ST_W/2-rock.W/2),ry=GROUND-rock.H+1;
   A={alive:true,ctx:arCtx(cv),f:0,rock,rx,ry,rk:'gravel',tier:1,offL:{x:0,y:-46},offR:{x:0,y:-46},crackPts:[],crackN:0,cue:null,glow:0,opened:false,ham:{show:false,th:0},parts:[],shake:0,flash:0,spk:[],sprite:null,spark:null,hand:[74,25],extra:drawCrateItems,
-    items:items.map((it,k)=>{const d=SPEC[it.id];return{c:spriteCanvas(d.g,d.fg,d.hi),x:20+k*18,y:GROUND-20,show:false};})};
+    items:items.map((it,k)=>{const d=SPEC[it.id];return{c:specArt(d.g,d.fg,d.hi),x:20+k*18,y:GROUND-20,show:false};})};
   A.ctx.imageSmoothingEnabled=false;requestAnimationFrame(stageLoop);
   E.ovMsg.textContent='一個封得很緊的舊紙箱，上面寫著看不清楚的編號。';
   await tween(320,t=>{A.offL.y=A.offR.y=-46*(1-t);},easeIn);A.shake=3;dust(48,GROUND-1,10);sfx.thud();
@@ -3774,7 +3774,7 @@ function hR(c,col,x,y,w,h){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y
 function hL(c,col,x0,y0,x1,y1){c.fillStyle=col;let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,e=dx+dy;for(let k=0;k<600;k++){c.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx;}if(e2<=dx){e+=dx;y0+=sy;}}}
 function gridCanvas(g,pal){const h=g.length,w=g[0].length,c=cvs(w,h),x=c.getContext('2d');for(let y=0;y<h;y++)for(let i=0;i<w;i++){const v=g[y][i];if(v==null)continue;x.fillStyle=(pal&&pal[v])||v;x.fillRect(i,y,1,1);}return c;}
 // bigArtCanvas：V80 改成兩倍（Scale2x），放在 V80 共用模組（mod_hall2）
-function upiCanvas(id){const d=UPI[id];if(!d)return null;const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);return gridCanvas(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);}
+function upiCanvas(id){const ic=iconTool(id);if(ic)return arCv(ic);const d=UPI[id];if(!d)return null;const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);return gridCanvas(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);}
 // 用遊戲的像素字型寫字，再把半透明的邊緣去掉，放大後才會清楚
 function hallText(txt,col,size){
   const key=txt+col+size;if(HALL.txtC[key])return HALL.txtC[key];
@@ -5230,7 +5230,7 @@ function hallSrc(){
 function hallTheme(L){const T=HT[L.T],w=HALL.room!=='main'&&WING_BY[HALL.room];if(!w||!w.col)return T;return Object.assign({},T,{wall:w.col.wall,wallP:w.col.wallP});}
 function hallGhost(c,x,id){
   const B=HCASE_B;
-  if(id&&id!=='?'&&SPEC[id]){const d=SPEC[id],sp=specArt(d.g,'#9C9488','#B9B2A6');c.save();c.globalAlpha=.28;c.drawImage(sp,x+5,B-38);c.restore();}
+  if(id&&id!=='?'&&SPEC[id]){const d=SPEC[id],ic=iconOfSpec(d.g,d.fg,d.hi),sp=ic?arCv(iconCanvas(ic,false,true)):specArt(d.g,'#9C9488','#B9B2A6');c.save();c.globalAlpha=.28;c.drawImage(sp,x+5,B-38);c.restore();}
   else{hR(c,'rgba(255,255,255,.18)',x+11,B-34,4,1);hR(c,'rgba(255,255,255,.18)',x+14,B-33,1,3);hR(c,'rgba(255,255,255,.18)',x+12,B-30,2,1);hR(c,'rgba(255,255,255,.18)',x+12,B-28,2,1);}
   hR(c,'#F4EEE2',x+7,B-12,12,6);hR(c,'#B9AC92',x+9,B-10,8,1);hR(c,'#B9AC92',x+9,B-8,5,1);
 }
@@ -6091,7 +6091,7 @@ const AR=2;
 const arCv=(c,u)=>{c.__u=u||AR;return c;};
 // 標本的細緻圖（32×32），有快取
 const specArtC={};
-function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
+function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];const ic=iconOfSpec(g,fg,hi);if(ic)return specArtC[k]=arCv(iconCanvas(ic));let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
   if(!c){const s=spriteCanvas(g,fg,hi);c=cvs(32,32);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,32,32);}return specArtC[k]=arCv(c);}
 // 兩倍畫布的 context：之後一律用「單位」座標畫
 function arCtx(c){const x=c.getContext('2d');x.setTransform(AR,0,0,AR,0,0);x.imageSmoothingEnabled=false;return x;}
@@ -7364,7 +7364,7 @@ const toolNow=()=>S.tools&&S.tools.chisel&&S.tool==='chisel'?'chisel':'hammer';
 const CHISEL_ICO={r:["...........aaa..", "..........ahhha.", ".........ahhiiia", "........ahhiiija", "........ahiiijja", ".......aeeiijja.", "......abbffjja..", ".....abbcdfaa...", "....abbcdda.....", "...abbcdda......", "..abbcdda.......", ".abbcdda........", ".abbdda.........", ".abcda..........", ".agca...........", "..aa............"],p:["#1d1712", "#f2f4f6", "#c3cad1", "#8b949d", "#5d6670", "#272c32", "#ffffff", "#e3ad6e", "#b97a40", "#7f4c24"]};
 const toolIcoC={};
 function toolIco(id){
-  if(toolIcoC[id])return toolIcoC[id];
+  if(toolIcoC[id])return toolIcoC[id];const ic=iconTool(id);if(ic)return toolIcoC[id]=ic.toDataURL();
   const d=id==='chisel'?CHISEL_ICO:UPI.hammer,pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyz'[k]]=c);
   return toolIcoC[id]=gridURL(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);
 }
@@ -7446,6 +7446,34 @@ function haCase(c,T,x,it,ex){
 }
 function haBench(c,T,b){haPool(c,b.x+15,156,18,2,'14,8,4',.12);haStand(c,'bench',b.x+15,157);}
 function haPlant(c,T,L){const x=L.plant.x-12;haPool(c,x,117,9,2,'14,8,4',.12);haStand(c,'palm',x,118);}
+const ART_ICON={};
+/* ================= 圖示：Gemini 重繪的礦物、玉石、工具 =================
+   圖在 assets/48k（32×32 的文字格子，p 是配色、r 是格子、s 是 16×16 的小圖），原始流程在 art/scenes/icons/。
+   只換礦物、玉石和工具；化石還是 40-標本畫法 的圖。沒有新圖的就用原本的。
+   畫的地方都是用「字形＋顏色」查圖，所以這裡先把每一種礦物的字形和顏色對到它的新圖。 */
+const ICON_CH='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const ICON_KEY={};for(const id in SPEC){const d=SPEC[id];if(ART_ICON[id]&&d.cat!=='化石')ICON_KEY[d.g+d.fg+d.hi]=id;}
+const iconCv={};
+// 圖示的畫布；mini 是貨架上用的 16×16。grey：還沒收到的標本，只看得出形狀
+function iconCanvas(id,mini,grey){
+  const k=id+(mini?'/s':'')+(grey?'/g':'');if(iconCv[k])return iconCv[k];
+  const d=mini?ART_ICON[id].s:ART_ICON[id],n=mini?16:32,c=cvs(n,n),x=c.getContext('2d');
+  for(let i=0;i<n*n;i++){const ch=d.r[i];if(ch==='.')continue;const o=ICON_CH.indexOf(ch)*6;let col='#'+d.p.slice(o,o+6);
+    if(grey){const[r,g,b]=hx(col),l=Math.round(70+(r*.3+g*.59+b*.11)*.5);col=`rgb(${l},${l-4},${l-10})`;}
+    x.fillStyle=col;x.fillRect(i%n,(i/n)|0,1,1);}
+  return iconCv[k]=c;
+}
+const iconOfSpec=(g,fg,hi)=>ICON_KEY[g+fg+hi];
+// 「雇用」和「擴充」：同一張圖加上綠色的加號
+function iconPlus(c){const o=cvs(32,32),x=o.getContext('2d');x.drawImage(c,0,0);const r=(col,a,b,w,h)=>{x.fillStyle=col;x.fillRect(a,b,w,h);};
+  r('#173D22',20,24,12,6);r('#173D22',23,21,6,11);r('#4DB463',21,25,10,4);r('#4DB463',24,22,4,9);r('#9BE0A4',21,25,10,1);r('#9BE0A4',24,22,4,1);return o;}
+// 升級和工具的圖示
+function iconTool(id){
+  const k='tool/'+id;if(iconCv[k])return iconCv[k];
+  const src=id==='hire'?'tech':id;if(!ART_ICON[src])return null;
+  let c=iconCanvas(src,false,id==='hire');if(id==='hire'||id==='bench'||id==='slots')c=iconPlus(c);
+  return iconCv[k]=c;
+}
 /* ================= 分享卡 ================= */
 // 把展示廳畫面和博物館的數字做成一張圖，方便貼到社群
 function shareCardCanvas(){

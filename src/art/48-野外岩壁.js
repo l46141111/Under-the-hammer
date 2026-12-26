@@ -59,7 +59,7 @@ const toolNow=()=>S.tools&&S.tools.chisel&&S.tool==='chisel'?'chisel':'hammer';
 const CHISEL_ICO={r:["...........aaa..", "..........ahhha.", ".........ahhiiia", "........ahhiiija", "........ahiiijja", ".......aeeiijja.", "......abbffjja..", ".....abbcdfaa...", "....abbcdda.....", "...abbcdda......", "..abbcdda.......", ".abbcdda........", ".abbdda.........", ".abcda..........", ".agca...........", "..aa............"],p:["#1d1712", "#f2f4f6", "#c3cad1", "#8b949d", "#5d6670", "#272c32", "#ffffff", "#e3ad6e", "#b97a40", "#7f4c24"]};
 const toolIcoC={};
 function toolIco(id){
-  if(toolIcoC[id])return toolIcoC[id];
+  if(toolIcoC[id])return toolIcoC[id];const ic=iconTool(id);if(ic)return toolIcoC[id]=ic.toDataURL();
   const d=id==='chisel'?CHISEL_ICO:UPI.hammer,pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyz'[k]]=c);
   return toolIcoC[id]=gridURL(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);
 }
