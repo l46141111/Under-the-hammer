@@ -1,12 +1,13 @@
 {
- "colors": 160,
+ "colors": 220,
  "bg": "#3C4146",
  "sources": [
-  {
-   "file": "raw/concept.png",
-   "kind": "plate",
-   "name": "concept",
-   "w": 520
-  }
- ]
+  { "file": "raw/room.png", "kind": "plate", "name": "room", "w": 578, "h": 248 },
+  { "file": "raw/tables.png", "kind": "sheet", "scale": 0.387, "gap": 3, "fringe": 3, "names": ["table1", "table2", "table3", "table4"] },
+  { "file": "raw/props.png", "kind": "sheet", "scale": 0.54, "gap": 3, "fringe": 3, "names": [
+    { "name": "frame", "scale": 0.64 }, { "name": "pier", "scale": 0.69 }, { "name": "tube", "scale": 0.4 },
+    "car_white", "car_silver", "car_navy", "car_red", "truck",
+    { "name": "stool", "scale": 0.34 }, { "name": "stool2", "scale": 0.32 }, { "name": "boxes", "scale": 0.34 }, { "name": "scooter", "scale": 0.36 }, { "name": "tarp", "scale": 0.3 }, { "name": "cone", "scale": 0.3 } ] }
+ ],
+ "pack": { "file": "src/assets/48c-建國玉市圖.js", "name": "ART_MKTW" }
 }

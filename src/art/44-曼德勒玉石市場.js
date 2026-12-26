@@ -1,5 +1,6 @@
 /* ---------- 曼德勒玉石市場 ---------- */
 function mkBgMm(o,b,f,r,open){
+  if(mkArtOn('mm')){mkMmArt(o,b,f,r,open);return;}
   const W=o.W,H=o.H;
   // 鐵皮屋頂的底面：波浪板、鋼樑、生鏽、幾片透光的採光板和斜斜的光
   sQ(b,'#57524A',0,0,W,17);for(let x=0;x<W;x+=2){sQ(b,'#68635A',x,0,.5,16);sQ(b,'#47433C',x+1,0,.5,16);}

@@ -31,6 +31,7 @@ const MK_TW_GOODS=[['bangle','#5FA86E'],['bangle','#8FCB9A'],['pend','#4E9A5E'],
 function mkText(c,txt,col,bg,x,y,size){const t=hallText(txt,col,size||12);if(bg){hR(c,bg,x-2,y-1,t.width+3,t.height);}c.drawImage(t,x,y);return t.width;}
 /* 建國假日玉市：高架橋下面，一排攤位、日光燈 */
 function mkBgTw(o,b,f,r,open){
+  if(mkArtOn('tw')){mkTwArt(o,b,f,r,open);return;}
   const W=o.W,H=o.H;
   // 高架橋底面和樑
   hR(b,'#7A7D7A',0,0,W,12);hR(b,'#6A6D6A',0,4,W,1);hR(b,'#5E615E',0,11,W,2);hR(b,'#8C8F8B',0,0,W,1);

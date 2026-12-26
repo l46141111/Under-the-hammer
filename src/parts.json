@@ -52,6 +52,9 @@
     "art/48-野外岩壁.js",
     "assets/48a-展示廳圖.js",
     "art/48b-展示廳新畫面.js",
+    "assets/48c-建國玉市圖.js",
+    "assets/48c-曼德勒圖.js",
+    "art/48d-市集新畫面.js",
     "ui/49-分享卡.js",
     "core/50-暫停與存檔.js",
     "shell/51-結尾.html"

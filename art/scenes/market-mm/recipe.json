@@ -1,0 +1,15 @@
+{
+ "colors": 220,
+ "bg": "#8A7450",
+ "sources": [
+  { "file": "raw/room.png", "kind": "plate", "name": "room", "w": 578, "bands": [[0, 178, 142], [178, 217, 24], [217, 299, 82]] },
+  { "file": "raw/tables.png", "kind": "sheet", "scale": 0.437, "gap": 3, "fringe": 3, "names": ["table1", "table2", "table3", "table4"] },
+  { "file": "raw/props.png", "kind": "sheet", "scale": 0.5, "gap": 3, "fringe": 3, "names": [
+    { "name": "parasol_red", "scale": 0.8 }, { "name": "parasol_green", "scale": 0.8 },
+    { "name": "tarp_blue", "scale": 0.78 }, { "name": "tarp_orange", "scale": 0.78 },
+    { "name": "baskets", "scale": 0.5 }, { "name": "sacks", "scale": 0.45 }, { "name": "stool_red", "scale": 0.45 }, { "name": "stool_blue", "scale": 0.45 },
+    { "name": "grinder", "scale": 0.55 }, { "name": "boulder", "scale": 0.42 }, { "name": "covered", "scale": 0.9 } ] },
+  { "file": "raw/crowd.png", "kind": "sheet", "scale": 0.25, "gap": 2, "fringe": 3, "names": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12"] }
+ ],
+ "pack": { "file": "src/assets/48c-曼德勒圖.js", "name": "ART_MKMM" }
+}

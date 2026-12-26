@@ -26,6 +26,15 @@ def despill(a):
     f[..., 0] = np.where(bad, r - m + 8, r); f[..., 2] = np.where(bad, b - m + 8, b)
     return np.clip(f, 0, 255).astype(np.uint8)
 
+def defringe(a, key, n):
+    """離洋紅底 n 個像素以內：紅、藍同時高過綠的部分整個拿掉。細桿子、鍊條才不會變成紫紅色。"""
+    near = key.copy()
+    for _ in range(n): near = ~erode(~near)
+    f = a.astype(np.int16); m = np.minimum(f[..., 0], f[..., 2]) - f[..., 1]; cut = np.where(near & (m > 4), m - 4, 0)
+    f[..., 0] -= cut; f[..., 2] -= cut
+    d = f[..., 0] - f[..., 1]; pink = near & (d > 6) & (d < 60) & (f[..., 2] >= f[..., 1] - 6); f[..., 0] = np.where(pink, f[..., 1] + 6, f[..., 0])   # 灰色的細桿子沾到底色會偏粉紅
+    return np.clip(f, 0, 255).astype(np.uint8)
+
 def components(mask, gap):
     """切開部件：先把相距 gap 以內的像素連起來，再找連通區塊。回傳 (x0,y0,x1,y1)。"""
     h, w = mask.shape; k = max(1, gap)
@@ -68,10 +77,15 @@ def main():
         a = np.asarray(im)
         if s['kind'] == 'plate':
             w = s['w']; h = s.get('h') or round(a.shape[0] * w / a.shape[1])
-            rgb, al = shrink(a, np.ones(a.shape[:2], np.float32), w, h); items.append((s['name'], rgb, al)); continue
+            if s.get('bands'):   # 直的方向分段縮放：[原圖從, 到, 縮成幾像素高]，把地平線、柱腳對到遊戲裡的位置
+                rgb = np.vstack([shrink(a[y0:y1], np.ones((y1 - y0, a.shape[1]), np.float32), w, bh)[0] for y0, y1, bh in s['bands']]); al = np.ones(rgb.shape[:2], bool)
+            else: rgb, al = shrink(a, np.ones(a.shape[:2], np.float32), w, h)
+            items.append((s['name'], rgb, al)); continue
         # 單張圖外圍的框線不要：四邊各去掉 trim 像素
         t = s.get('trim', 2); a = a[t:-t, t:-t] if t else a
-        fg = ~key_mask(a); core = erode(fg); boxes = [b for b in components(fg, s.get('gap', 4)) if (b[2] - b[0]) * (b[3] - b[1]) > s.get('min', 150)]
+        fg = ~key_mask(a); core = erode(fg)
+        if s.get('fringe'): a = defringe(a, ~fg, s['fringe']); core = fg   # 邊緣已經清乾淨，不用往內縮，細桿子和鍊條才不會斷
+        boxes = [b for b in components(fg, s.get('gap', 4)) if (b[2] - b[0]) * (b[3] - b[1]) > s.get('min', 150)]
         boxes = reading_order(boxes); names = s['names']
         if len(boxes) != len(names): warn.append(f"{s['file']}：找到 {len(boxes)} 個部件，名單有 {len(names)} 個"); print('座標', boxes)
         scale = s['scale']
@@ -80,7 +94,7 @@ def main():
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
-            rgb, al = shrink(despill(sub), m.astype(np.float32), w, h)
+            rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
             if isinstance(n, dict) and n.get('glass'):   # 玻璃的部分挖空，遊戲裡再疊透明的反光
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8))
             if k > 1: warn.append(f'{name}：原圖太小，放大了 {k:.2f} 倍')
