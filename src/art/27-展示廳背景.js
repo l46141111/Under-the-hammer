@@ -21,6 +21,7 @@ function hallDrawCase(c,T,x,it,ex){
   hallCaseFine(c,T,x,I);
 }
 function hallDrawVit(c,T,x,it,ex){ // 地板上的獨立展示櫃
+  if(hallArtOn())return haVit(c,T,x,it,ex);
   const B=HVIT_B,I=it&&(it.st==='ok'||it.st==='frag')?it:null;
   c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(x+11,B,13,2,0,0,6.283);c.fill();
   hR(c,T.plinth,x+2,B-15,18,15);hR(c,T.plinthH,x+2,B-15,18,1);hR(c,T.plinthH,x+2,B-14,1,14);hR(c,T.plinthD,x+19,B-14,1,14);if(T.trim){hR(c,T.trim,x+2,B-15,18,1);hR(c,T.trim,x+2,B-2,18,1);}
@@ -114,6 +115,7 @@ function hallGlow(c,cx,cy,rx,ry){[[1,'rgba(255,226,170,.14)'],[.75,'rgba(255,226
 
 /* ---------- 會動的東西：大型展台、紅龍、獨立展示櫃、長椅、盆栽、人 ---------- */
 function hallDrawPlat(c,T,p){
+  if(hallArtOn())return haPlat(c,T,p);
   const it=hallSrc().plat[p.pi],x=p.x,B=HPLAT_B;
   c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x+PW/2,B,PW/2+4,3,0,0,6.283);c.fill();
   hR(c,T.dais,x,B-7,PW,7);hR(c,T.daisH,x,B-7,PW,1);hR(c,T.daisD,x,B-1,PW,1);hR(c,shade(T.dais,-.12),x,B-5,PW,4);if(T.trim)hR(c,T.trim,x,B-6,PW,1);

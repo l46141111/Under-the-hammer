@@ -68,6 +68,31 @@ def shrink(rgb, alpha, w, h):
     A = np.asarray(a, np.float32) / 255; P = np.asarray(pre, np.float32)
     return np.clip(P / np.maximum(A, 1e-3)[..., None], 0, 255).astype(np.uint8), A >= .5
 
+def widen(rgb, W, bands, ov=36):
+    """背景接長到 W 像素：不鏡射，每一段（牆、護牆板、地板）各找最像的地方接，沿著差異最小的彎線縫起來，每次接的位置都不同。"""
+    out = []
+    for y0, y1 in zip(bands, bands[1:]):
+        src = rgb[y0:y1].astype(np.float32); w = src.shape[1]; cur = src; used = []; last = w   # last：目前這一段結尾對應原圖的哪一欄
+        while cur.shape[1] < W:
+            best = None
+            for e in range(w * 3 // 4, w + 1, 1):   # 前一段用到第 e 欄為止
+                tail = cur[:, cur.shape[1] - (last - e) - ov:cur.shape[1] - (last - e)]
+                for a in range(0, w // 4):
+                    if any(abs(a - u) < 12 for u in used): continue
+                    c = float(((tail[::3, ::3] - src[::3, a:a + ov:3]) ** 2).mean())
+                    if best is None or c < best[0]: best = (c, e, a)
+            _, e, a = best; used.append(a); end = cur.shape[1] - (last - e); d = ((cur[:, end - ov:end] - src[:, a:a + ov]) ** 2).sum(-1)
+            cost = d.copy()
+            for y in range(1, len(d)):
+                p = np.pad(cost[y - 1], 1, constant_values=np.inf); cost[y] += np.minimum(np.minimum(p[:-2], p[1:-1]), p[2:])
+            x = int(cost[-1].argmin()); new = np.concatenate([cur[:, :end], src[:, a + ov:]], 1)
+            for y in range(len(d) - 1, -1, -1):
+                if y < len(d) - 1: lo = max(0, x - 1); x = lo + int(cost[y, lo:x + 2].argmin())
+                new[y, end - ov + x:end] = src[y, a + x:a + ov]
+            cur = new; last = w
+        out.append(cur[:, :W])
+    return np.vstack(out).astype(np.uint8)
+
 def main():
     rp = Path(sys.argv[1]).resolve(); root = rp.parent; R = json.loads(rp.read_text('utf8')); out = root / 'out'; out.mkdir(exist_ok=True)
     items, warn = [], []
@@ -80,6 +105,7 @@ def main():
             if s.get('bands'):   # 直的方向分段縮放：[原圖從, 到, 縮成幾像素高]，把地平線、柱腳對到遊戲裡的位置
                 rgb = np.vstack([shrink(a[y0:y1], np.ones((y1 - y0, a.shape[1]), np.float32), w, bh)[0] for y0, y1, bh in s['bands']]); al = np.ones(rgb.shape[:2], bool)
             else: rgb, al = shrink(a, np.ones(a.shape[:2], np.float32), w, h)
+            if s.get('wide'): rgb = widen(rgb, s['wide']['w'], s['wide']['bands']); al = np.ones(rgb.shape[:2], bool)
             items.append((s['name'], rgb, al)); continue
         # 單張圖外圍的框線不要：四邊各去掉 trim 像素
         t = s.get('trim', 2); a = a[t:-t, t:-t] if t else a
@@ -94,9 +120,10 @@ def main():
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
+            if isinstance(n, dict) and n.get('h'): h = n['h']   # 要壓扁或拉高時直接指定高度（像素）
             rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
             if isinstance(n, dict) and n.get('glass'):   # 玻璃的部分挖空，遊戲裡再疊透明的反光
-                f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8))
+                f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
             if k > 1: warn.append(f'{name}：原圖太小，放大了 {k:.2f} 倍')
             items.append((name, rgb, al))
     # 共用配色

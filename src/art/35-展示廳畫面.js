@@ -54,8 +54,8 @@ function hallWingDeco(c,T,L,src){
   src.groups.forEach(g=>{const a=L.wall.filter(o=>o.ci>=g.start&&o.ci<g.start+g.n);if(!a.length)return;
     const x0=a[0].x,x1=a[a.length-1].x+26,cx=Math.round((x0+x1)/2),pitch=L.wall.length>1?L.wall[1].x-L.wall[0].x:30,room=x1-x0+Math.max(8,pitch-30);
     let t=hallText(g.b.name,'#2B2420',12);if(t.width+6>room&&g.b.pl)t=hallText(g.b.pl,'#2B2420',12);const wd=t.width+6;
-    hR(c,'rgba(0,0,0,.18)',x0,63,x1-x0,1);
-    if(wd<=room){const px=Math.round(cx-wd/2),py=48;hR(c,'rgba(0,0,0,.25)',px+1,py+1,wd,14);hR(c,collDoneB(g.b)?'#EAD9A6':'#E4DDD0',px,py,wd,14);hR(c,shade(T.rail,-.2),px,py,wd,1);c.drawImage(t,px+3,py);}
+    if(!hallArtOn())hR(c,'rgba(0,0,0,.18)',x0,63,x1-x0,1);
+    if(wd<=room){const px=Math.round(cx-wd/2),py=hallArtOn()?43:48;hR(c,'rgba(0,0,0,.25)',px+1,py+1,wd,14);hR(c,collDoneB(g.b)?'#EAD9A6':'#E4DDD0',px,py,wd,14);hR(c,shade(T.rail,-.2),px,py,wd,1);c.drawImage(t,px+3,py);}
   });
   if(!wingOpen(w.id)){
     // 整修中：門口兩支三角錐和一塊牌子

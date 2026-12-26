@@ -2,20 +2,12 @@
  "palette": 200,
  "items": {
   "room": [
-   422,
+   1280,
    329
   ],
   "case": [
    48,
    110
-  ],
-  "vitrine": [
-   48,
-   69
-  ],
-  "platform": [
-   112,
-   42
   ],
   "door": [
    70,
@@ -60,6 +52,30 @@
   "arch": [
    69,
    115
+  ],
+  "case_shell": [
+   52,
+   110
+  ],
+  "case_mahogany": [
+   54,
+   103
+  ],
+  "case_oak": [
+   52,
+   102
+  ],
+  "case_black": [
+   52,
+   103
+  ],
+  "vitrine": [
+   48,
+   73
+  ],
+  "platform": [
+   210,
+   30
   ]
  },
  "warnings": []

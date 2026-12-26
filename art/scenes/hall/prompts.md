@@ -13,3 +13,7 @@ Excellent, keep exactly this style, palette, pixel size and lighting for everyth
 ## 3 空房間
 
 Perfect. Same style, palette and pixel size. Now generate the EMPTY ROOM as a background plate, aspect ratio 4:3: only architecture, nothing else. Straight-on flat front view, no vanishing point, no corners, designed so the left and right edges join seamlessly when repeated. From top to bottom: 0-7 percent of the height: dark ceiling band with a thin black lighting track; 7-10 percent: carved cream crown moulding; at 16 percent: a continuous brass picture rail; 10-57 percent: deep green damask wallpaper, evenly lit; 57-65 percent: dark walnut wainscot with regularly repeated bevelled panels and a skirting board; 65-100 percent: warm herringbone parquet floor seen from the front as flat regular rows, slightly darker right under the wall. No lamps, no light cones, no light pools, no doors, no arch, no pictures, no furniture, no plants, no people, no text.
+
+## 4 櫃子和展台（`raw/cases.png`）
+
+同一個對話接著生，寫法同「2 部件表」：洋紅底、正面、間隔大。六件，每件造型不同：貝殼雕花頂的胡桃木櫃、紅木抽屜櫃、有標籤的淺色橡木櫃、黑漆描金櫃、黃銅框的獨立方櫃、寬的展台（胡桃木側板、紅絨面）。這裡是內容整理，不是原文；原文在上面的 Gemini 對話裡。
