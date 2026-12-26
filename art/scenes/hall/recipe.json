@@ -6,7 +6,17 @@
    "file": "raw/room.png",
    "kind": "plate",
    "name": "room",
-   "w": 422, "wide": {"w": 1280, "bands": [0, 50, 182, 228, 329]},
+   "w": 422,
+   "wide": {
+    "w": 1280,
+    "bands": [
+     0,
+     50,
+     182,
+     228,
+     329
+    ]
+   },
    "crop": [
     24,
     3,
@@ -62,26 +72,10 @@
    "kind": "sheet",
    "scale": 0.42,
    "names": [
-    {
-     "name": "case_shell",
-     "scale": 0.42,
-     "glass": true
-    },
-    {
-     "name": "case_mahogany",
-     "scale": 0.42,
-     "glass": true
-    },
-    {
-     "name": "case_oak",
-     "scale": 0.42,
-     "glass": true
-    },
-    {
-     "name": "case_black",
-     "scale": 0.42,
-     "glass": true
-    },
+    null,
+    null,
+    null,
+    null,
     {
      "name": "vitrine",
      "scale": 0.4,

@@ -1,0 +1,156 @@
+{
+ "colors": 200,
+ "bg": "#3A2230",
+ "sources": [
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 422,
+   "bands": [
+    [
+     20,
+     62,
+     24
+    ],
+    [
+     62,
+     114,
+     32
+    ],
+    [
+     114,
+     318,
+     114
+    ],
+    [
+     318,
+     402,
+     50
+    ]
+   ],
+   "wide": {
+    "w": 1280,
+    "even": true,
+    "bands": [
+     0,
+     24,
+     56,
+     170,
+     220
+    ]
+   },
+   "floor": {
+    "from": 402,
+    "to": 494,
+    "h": 116,
+    "cx": 349,
+    "y0": 418,
+    "s": 1.54,
+    "slab": 49.7,
+    "period": 7,
+    "out": 1.25
+   }
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "names": [
+    {
+     "name": "chandelier",
+     "scale": 0.42,
+     "warm": true
+    },
+    {
+     "name": "door",
+     "scale": 0.45
+    },
+    {
+     "name": "arch",
+     "scale": 0.46
+    },
+    {
+     "name": "pic_map",
+     "scale": 0.36
+    },
+    {
+     "name": "pic_crystal",
+     "scale": 0.4
+    },
+    {
+     "name": "pic_badlands",
+     "scale": 0.36
+    },
+    {
+     "name": "bench",
+     "scale": 0.42
+    },
+    {
+     "name": "vase",
+     "scale": 0.4
+    },
+    {
+     "name": "palm",
+     "scale": 0.44
+    },
+    null,
+    {
+     "name": "umbrella",
+     "scale": 0.38
+    },
+    {
+     "name": "barometer",
+     "scale": 0.32
+    },
+    {
+     "name": "rope",
+     "scale": 0.4
+    },
+    {
+     "name": "sconce",
+     "scale": 0.36,
+     "warm": true
+    },
+    {
+     "name": "spot",
+     "scale": 0.42
+    },
+    {
+     "name": "pic_coast",
+     "scale": 0.36
+    }
+   ],
+   "fringe": 4
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "names": [
+    {
+     "name": "case_marble",
+     "scale": 0.4,
+     "glass": true
+    },
+    null,
+    null,
+    null,
+    {
+     "name": "vitrine",
+     "scale": 0.4,
+     "glass": true
+    },
+    {
+     "name": "platform",
+     "scale": 0.435,
+     "h": 36
+    }
+   ]
+  }
+ ],
+ "pack": {
+  "file": "src/assets/48a3-展示廳五星圖.js",
+  "name": "ART_HALL_GRAND"
+ }
+}

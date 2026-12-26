@@ -1,0 +1,82 @@
+{
+ "palette": 200,
+ "items": {
+  "room": [
+   1280,
+   336
+  ],
+  "chandelier": [
+   39,
+   55
+  ],
+  "door": [
+   68,
+   97
+  ],
+  "arch": [
+   62,
+   111
+  ],
+  "pic_map": [
+   51,
+   38
+  ],
+  "pic_crystal": [
+   32,
+   44
+  ],
+  "pic_badlands": [
+   38,
+   39
+  ],
+  "bench": [
+   53,
+   60
+  ],
+  "vase": [
+   16,
+   50
+  ],
+  "palm": [
+   26,
+   56
+  ],
+  "umbrella": [
+   18,
+   39
+  ],
+  "barometer": [
+   24,
+   32
+  ],
+  "rope": [
+   56,
+   29
+  ],
+  "sconce": [
+   21,
+   22
+  ],
+  "spot": [
+   17,
+   24
+  ],
+  "pic_coast": [
+   53,
+   28
+  ],
+  "case_marble": [
+   50,
+   99
+  ],
+  "vitrine": [
+   49,
+   69
+  ],
+  "platform": [
+   208,
+   36
+  ]
+ },
+ "warnings": []
+}

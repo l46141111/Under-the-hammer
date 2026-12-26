@@ -93,6 +93,22 @@ def widen(rgb, W, bands, ov=36):
         out.append(cur[:, :W])
     return np.vstack(out).astype(np.uint8)
 
+def even(rgb, bands):
+    """把左右的明暗拉平（原圖中間亮、兩邊暗）：接長之後才不會一段亮一段暗，光由遊戲自己打。"""
+    f = rgb.astype(np.float32)
+    for y0, y1 in zip(bands, bands[1:]):
+        m = f[y0:y1].mean((0, 2)); n = len(m) // 3 | 1; m = np.convolve(np.pad(m, n // 2, 'edge'), np.ones(n) / n, 'valid'); f[y0:y1] *= (np.median(m) / m)[None, :, None]
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+def persp_floor(a, F, W, k):
+    """有透視的方格地板接長到 W 像素：先照消失點拉直，每 period 個格子循環一次，再用比較平的透視（out）畫回去。
+    F：from/to 原圖的上下界、h 畫幾像素高、cx 消失點的欄、y0 量格子的那一列、s 到 to 為止放大幾倍、slab 格子寬、period 幾格一循環。"""
+    q = 4; h, H = F['h'], F['to'] - F['from']; P = F['slab'] * F['period']; y = (np.arange(h * q) + .5) / (h * q); ys = F['from'] + y * H
+    s = 1 + (F['s'] - 1) * (ys - F['y0']) / (F['to'] - F['y0']); o = 1 + (F['out'] - 1) * y; x = (np.arange(W * q) + .5) / q - W / 2
+    X = x[None] / k / o[:, None]; X = (X + P / 2) % P - P / 2; sx = np.clip(np.round(F['cx'] + X * s[:, None]), 0, a.shape[1] - 1).astype(int)
+    big = a[np.clip(ys.astype(int), 0, a.shape[0] - 1)[:, None], sx].astype(np.float32)
+    return big.reshape(h, q, W, q, 3).mean((1, 3)).astype(np.uint8)
+
 def main():
     rp = Path(sys.argv[1]).resolve(); root = rp.parent; R = json.loads(rp.read_text('utf8')); out = root / 'out'; out.mkdir(exist_ok=True)
     items, warn = [], []
@@ -105,7 +121,11 @@ def main():
             if s.get('bands'):   # 直的方向分段縮放：[原圖從, 到, 縮成幾像素高]，把地平線、柱腳對到遊戲裡的位置
                 rgb = np.vstack([shrink(a[y0:y1], np.ones((y1 - y0, a.shape[1]), np.float32), w, bh)[0] for y0, y1, bh in s['bands']]); al = np.ones(rgb.shape[:2], bool)
             else: rgb, al = shrink(a, np.ones(a.shape[:2], np.float32), w, h)
-            if s.get('wide'): rgb = widen(rgb, s['wide']['w'], s['wide']['bands']); al = np.ones(rgb.shape[:2], bool)
+            if s.get('wide'):
+                if s['wide'].get('even'): rgb = even(rgb, s['wide']['bands'])
+                rgb = widen(rgb, s['wide']['w'], s['wide']['bands'])
+                if s.get('floor'): rgb = np.vstack([rgb, even(persp_floor(a, s['floor'], s['wide']['w'], w / a.shape[1]), [0, s['floor']['h']])])
+                al = np.ones(rgb.shape[:2], bool)
             items.append((s['name'], rgb, al)); continue
         # 單張圖外圍的框線不要：四邊各去掉 trim 像素
         t = s.get('trim', 2); a = a[t:-t, t:-t] if t else a
@@ -124,6 +144,8 @@ def main():
             rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
             if isinstance(n, dict) and n.get('glass'):   # 玻璃的部分挖空，遊戲裡再疊透明的反光
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
+            if isinstance(n, dict) and n.get('warm'):   # 透明的水晶、燭光透出洋紅底：粉紅的地方改成暖白
+                f = rgb.astype(int); pink = f[..., 2] > f[..., 1] + 3; f[..., 1] = np.where(pink, np.maximum(f[..., 1], f[..., 0] * 84 // 100), f[..., 1]); f[..., 2] = np.where(pink, np.minimum(f[..., 2], f[..., 0] * 68 // 100), f[..., 2]); rgb = f.astype(np.uint8)
             if k > 1: warn.append(f'{name}：原圖太小，放大了 {k:.2f} 倍')
             items.append((name, rgb, al))
     # 共用配色
