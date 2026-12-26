@@ -51,7 +51,7 @@
   {
    "file": "raw/tables2.png",
    "kind": "sheet",
-   "scale": 0.42,
+   "scale": 0.335,
    "gap": 3,
    "fringe": 3,
    "min": 900,
@@ -73,47 +73,47 @@
    "names": [
     {
      "name": "parasol_red",
-     "scale": 0.8
+     "scale": 0.66
     },
     {
      "name": "parasol_green",
-     "scale": 0.8
+     "scale": 0.66
     },
     {
      "name": "tarp_blue",
-     "scale": 0.78
+     "scale": 0.62
     },
     {
      "name": "tarp_orange",
-     "scale": 0.78
+     "scale": 0.62
     },
     {
      "name": "baskets",
-     "scale": 0.5
+     "scale": 0.4
     },
     {
      "name": "sacks",
-     "scale": 0.45
+     "scale": 0.36
     },
     {
      "name": "stool_red",
-     "scale": 0.45
+     "scale": 0.32
     },
     {
      "name": "stool_blue",
-     "scale": 0.45
+     "scale": 0.32
     },
     {
      "name": "grinder",
-     "scale": 0.55
+     "scale": 0.46
     },
     {
      "name": "boulder",
-     "scale": 0.42
+     "scale": 0.36
     },
     {
      "name": "covered",
-     "scale": 0.9
+     "scale": 0.72
     }
    ]
   },
@@ -141,7 +141,7 @@
   {
    "file": "raw/goods1.png",
    "kind": "sheet",
-   "scale": 0.27,
+   "scale": 0.195,
    "gap": 3,
    "fringe": 3,
    "min": 900,
@@ -168,63 +168,54 @@
    "kind": "sheet",
    "scale": 0.4,
    "gap": 3,
-   "fringe": 3,
+   "fringe": 8,
    "min": 900,
    "names": [
     {
      "name": "sh_patch",
-     "scale": 0.8
+     "scale": 0.64
     },
-    {
-     "name": "sh_iron",
-     "scale": 0.8
-    },
-    {
-     "name": "sh_palm",
-     "scale": 0.8
-    },
+    null,
+    null,
     {
      "name": "sh_blue",
-     "scale": 0.85
+     "scale": 0.68
     },
     {
      "name": "s_pots",
-     "scale": 0.42
+     "scale": 0.36
     },
     {
      "name": "s_lathe",
-     "scale": 0.45
-    },
-    {
-     "name": "s_tea",
-     "scale": 0.42
-    },
-    {
-     "name": "s_bike",
-     "scale": 0.42
-    },
-    {
-     "name": "s_tiffin",
-     "scale": 0.3
-    },
-    {
-     "name": "s_rough",
      "scale": 0.38
     },
     {
-     "name": "s_barrow",
+     "name": "s_tea",
      "scale": 0.4
     },
     {
-     "name": "s_mats",
+     "name": "s_bike",
+     "scale": 0.38
+    },
+    null,
+    {
+     "name": "s_rough",
+     "scale": 0.3
+    },
+    {
+     "name": "s_barrow",
      "scale": 0.36
+    },
+    {
+     "name": "s_mats",
+     "scale": 0.28
     }
    ]
   },
   {
    "file": "raw/goods2.png",
    "kind": "sheet",
-   "scale": 0.21,
+   "scale": 0.16,
    "gap": 3,
    "fringe": 3,
    "min": 900,
@@ -255,12 +246,63 @@
     668,
     302
    ],
-   "scale": 0.21,
+   "scale": 0.16,
    "gap": 14,
    "fringe": 3,
    "min": 900,
    "names": [
     "h_discs"
+   ]
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "gap": 3,
+   "fringe": 3,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "n_sacks",
+     "scale": 0.72
+    },
+    null,
+    null,
+    null,
+    {
+     "name": "n_boulder",
+     "scale": 0.66
+    },
+    null
+   ]
+  },
+  {
+   "file": "raw/side.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "gap": 3,
+   "fringe": 8,
+   "min": 900,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "n_rough",
+     "scale": 0.62
+    },
+    null,
+    null
    ]
   }
  ],

@@ -19,7 +19,7 @@
   {
    "file": "raw/tables2.png",
    "kind": "sheet",
-   "scale": 0.387,
+   "scale": 0.312,
    "gap": 3,
    "fringe": 3,
    "min": 900,
@@ -41,7 +41,7 @@
    "names": [
     {
      "name": "frame",
-     "scale": 0.64
+     "scale": 0.51
     },
     {
      "name": "pier",
@@ -58,27 +58,24 @@
     "truck",
     {
      "name": "stool",
-     "scale": 0.34
+     "scale": 0.26
     },
     {
      "name": "stool2",
-     "scale": 0.32
+     "scale": 0.25
     },
     {
      "name": "boxes",
-     "scale": 0.34
+     "scale": 0.3
     },
     {
      "name": "scooter",
      "scale": 0.36
     },
-    {
-     "name": "tarp",
-     "scale": 0.3
-    },
+    null,
     {
      "name": "cone",
-     "scale": 0.3
+     "scale": 0.26
     }
    ]
   },
@@ -142,7 +139,7 @@
   {
    "file": "raw/goods1.png",
    "kind": "sheet",
-   "scale": 0.25,
+   "scale": 0.185,
    "gap": 3,
    "fringe": 3,
    "min": 900,
@@ -168,45 +165,39 @@
    "kind": "sheet",
    "scale": 0.4,
    "gap": 3,
-   "fringe": 3,
+   "fringe": 8,
    "min": 900,
    "names": [
-    {
-     "name": "fr_green",
-     "scale": 0.76
-    },
-    {
-     "name": "fr_stripe",
-     "scale": 0.76
-    },
+    null,
+    null,
     {
      "name": "fr_grid",
-     "scale": 0.8
+     "scale": 0.6
     },
     {
      "name": "fr_wood",
-     "scale": 0.76
+     "scale": 0.6
     },
     {
      "name": "s_shelf",
-     "scale": 0.42
+     "scale": 0.35
     },
     {
      "name": "s_cart",
-     "scale": 0.36
+     "scale": 0.28
     },
     {
      "name": "s_tubs",
-     "scale": 0.33
+     "scale": 0.25
     },
     {
      "name": "s_chair",
-     "scale": 0.36
+     "scale": 0.28
     },
     null,
     {
      "name": "s_cooler",
-     "scale": 0.32
+     "scale": 0.24
     },
     null,
     null
@@ -215,13 +206,19 @@
   {
    "file": "raw/goods2.png",
    "kind": "sheet",
-   "scale": 0.2,
+   "scale": 0.15,
    "gap": 3,
    "fringe": 3,
    "min": 900,
    "names": [
-    "h_lamp",
-    "h_scale",
+    {
+     "name": "h_lamp",
+     "scale": 0.17
+    },
+    {
+     "name": "h_scale",
+     "scale": 0.14
+    },
     null,
     null,
     "h_mirror",
@@ -232,7 +229,10 @@
     "h_beads",
     "h_news",
     "h_flask",
-    "h_chest",
+    {
+     "name": "h_chest",
+     "scale": 0.17
+    },
     null,
     "h_cord"
    ]
@@ -246,12 +246,15 @@
     410,
     175
    ],
-   "scale": 0.2,
+   "scale": 0.15,
    "gap": 14,
    "fringe": 3,
    "min": 900,
    "names": [
-    "h_loupe"
+    {
+     "name": "h_loupe",
+     "scale": 0.13
+    }
    ]
   },
   {
@@ -263,12 +266,41 @@
     470,
     470
    ],
-   "scale": 0.36,
+   "scale": 0.27,
    "gap": 3,
    "fringe": 60,
    "min": 900,
    "names": [
     "s_fan"
+   ]
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.62,
+   "gap": 3,
+   "fringe": 3,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "n_boxes",
+     "scale": 0.6
+    },
+    {
+     "name": "n_scooter",
+     "scale": 0.5
+    },
+    null,
+    null
    ]
   }
  ],

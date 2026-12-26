@@ -4,7 +4,7 @@ function mkKind(){const sh=yrShow();if(sh)return sh==='munich'?'hall':'tent';ret
 function mkBuild(o){
   const r=scRng(S.day*131+(S.region.charCodeAt(0)<<3)),open=mkOpen(),k=mkKind();
   o.outdoor=k!=='store'&&k!=='hall';o.lay={k,open,stalls:[]};
-  const b=o.bg.getContext('2d'),f=o.fg.getContext('2d');b.clearRect(0,0,o.W,o.H);f.clearRect(0,0,o.W,o.H);
+  const b=o.bg.getContext('2d'),f=o.fg.getContext('2d');b.clearRect(0,0,o.W,o.H);f.clearRect(0,0,o.W,o.H);o.near=null;
   if(k==='hall')mkBgHall(o,b,f,r,open);else if(k==='tent')mkBgTent(o,b,f,r,open);else if(k==='tw')mkBgTw(o,b,f,r,open);else if(k==='mm')mkBgMm(o,b,f,r,open);else mkBgStore(o,b,f,r,open);
   // 攤販、店員
   o.ppl=o.ppl.filter(p=>!p.staff);
