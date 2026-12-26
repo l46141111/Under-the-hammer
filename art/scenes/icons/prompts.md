@@ -1,6 +1,10 @@
 # 圖示的提示詞：礦物、玉石、工具
 
-一張圖 5～8 件，每一件分開描述、造型都不同。先生 1，照 1 的畫風同一個對話接著生 2～5。化石不在這裡，維持原本的畫法。
+一張圖 5～8 件，每一件分開描述、造型都不同。先生 1，照 1 的畫風同一個對話接著生 2～7。已生完（2026/12/27）：https://gemini.google.com/app/efd799889cef93a8 。
+
+- 2～5 實際送出時都多加一句：every object at most 30 pixel blocks wide and 30 pixel blocks tall。沒寫的話會畫到 37 格高，縮小會糊。
+- 圖會落在整齊的格子上：礦物一格 9 像素，工具和升級 4.5 像素。`tools/art/icons.py` 每格取一個顏色還原，不用縮圖。工具和升級直接用原本的 54 格。
+- 原圖備份在專案檔案的 `scenes-raw/icons/`。化石不在這裡，維持原本的畫法。
 
 ## 特徵（畫之前查的）
 
@@ -54,3 +58,11 @@ Row 2: (5) Black metal flashlight with knurled grip, pointing to the upper right
 Exactly the same style, pixel size, lighting, magenta background and layout rules, now museum and shop upgrades: a sprite sheet of eight icons, 4 columns x 2 rows. No fossils and no bones anywhere.
 Row 1: (1) Small walnut and brass museum display case with a glass box, inside a violet crystal on a red velvet stand. (2) Earthquake-proof mount: a steel base plate on four short springs, two padded metal arms holding an upright pale green crystal. (3) Sturdy wooden workbench with a small vise, a drawer half open and a goose-neck lamp. (4) Shop shelf with a red and white striped awning, two shelves with parcels, a jar and a blue mineral.
 Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral inside, a small lamp on a stand at the left. (6) Gold medal with a star, hanging from a red and blue ribbon. (7) Low wide exhibition platform, walnut sides, dark green velvet top, empty, brass posts and red rope in front. (8) Head and shoulders of a museum preparator with short dark hair, safety glasses, a white lab coat over a green apron, friendly calm face.
+
+## 6、7 重畫（第一次畫錯的）
+
+第一次的阿肯色石英尖端是平的、玫瑰石的紋路偏咖啡色、地質鎚像拔釘的羊角鎚，所以重畫。
+
+6：two icons side by side, each at most 30 blocks wide and 30 blocks tall. (1) One slender water-clear quartz crystal, tilted diagonally: the lower left end is a rough broken base, the upper right end narrows to ONE SHARP POINT formed by triangular faces; parallel long prism faces with fine short horizontal lines across them; pale icy blue-white. (2) Taiwan rose stone (rhodonite), a polished irregular lump: warm rose pink, bold thick jet-black branching manganese oxide veins that clearly contrast with the pink, rough coal-black crust on the right and lower side. Not a crystal, no facets.
+
+7：A geologist's rock hammer (Estwing type rock pick), NOT a carpenter's hammer and no claw: the head is one straight horizontal bar of polished steel, on the left a short block with a flat SQUARE striking face, on the right a long straight pick tapering evenly to a sharp point; thin flat steel shank, thick blue rubber grip with a few dark grooves; upright, handle straight down.
