@@ -8,7 +8,7 @@ recipe.json 寫每一張原圖怎麼處理（欄位說明見 art/scenes/README.m
 import base64, io, json, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 def key_mask(a):
     """洋紅底 → True。用色相判斷，JPEG 或縮放造成的雜色也抓得到。"""
@@ -93,17 +93,30 @@ def main():
         boxes = reading_order(boxes); names = s['names']
         if len(boxes) != len(names): warn.append(f"{s['file']}：找到 {len(boxes)} 個部件，名單有 {len(names)} 個"); print('座標', boxes)
         scale = s['scale']
-        for b, n in zip(boxes, names):
+        pairs = [(b, m) for b, n in zip(boxes, names) for m in ([n] + n.get('also', []) if isinstance(n, dict) else [n])]   # also：同一件再切出別的大小或一部分
+        for b, n in pairs:
             if n is None: continue
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
             q = s.get('inset', 0); b = (b[0] + q, b[1] + q, b[2] - q, b[3] - q)   # 方塊的岩面：四邊沾到底色的幾個像素不要
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
+            if isinstance(n, dict) and n.get('cut'):   # cut：[從, 到, 斜度]，照斜的岩層切一段（寬度的比例；斜度＝每往上一個像素往右幾個像素）
+                c0, c1, lean = n['cut']; H, W = m.shape; X = np.arange(W)[None] - lean * (H - 1 - np.arange(H))[:, None]; m = m & (X >= c0 * W) & (X < c1 * W)
+                xs = np.nonzero(m.any(0))[0]; ys = np.nonzero(m.any(1))[0]; sub, m = sub[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
             if isinstance(n, dict) and n.get('gain'): sub = np.clip(sub * float(n['gain']), 0, 255).astype(np.uint8)   # 調亮或調暗
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             if isinstance(n, dict) and n.get('h'): h = n['h']   # 只壓高度：整條的地面邊緣用
             rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
             if isinstance(n, dict) and n.get('glass'):   # 玻璃的部分挖空，遊戲裡再疊透明的反光
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8))
+            if s.get('sharp'): rgb = np.asarray(Image.fromarray(np.where(al[..., None], rgb, rgb[al].mean(0).astype(np.uint8))).filter(ImageFilter.UnsharpMask(1, s['sharp'], 0)))   # 粗像素：縮小後會糊，把明暗拉開
+            if s.get('edge'):   # 山和樹的上緣混到底色而偏紅的，換成底下附近的綠
+                rgb = rgb.copy(); src = rgb.astype(int); ok = al & (src[..., 1] >= src[..., 0] + 3); W = al.shape[1]
+                for x in range(W):
+                    ys = np.nonzero(al[:, x])[0]
+                    for d, y in enumerate(ys[:7]):
+                        if d and ok[y, x]: continue
+                        v = (x + (y * 5 + x * 3) % 5 - 2) % W; g = np.nonzero(ok[y + 1:, v])[0]   # 左右錯開取色，才不會拉出直條
+                        if len(g): rgb[y, x] = src[y + 1 + g[0], v]
             if k > 1: warn.append(f'{name}：原圖太小，放大了 {k:.2f} 倍')
             items.append((name, rgb, al))
     # 共用配色
