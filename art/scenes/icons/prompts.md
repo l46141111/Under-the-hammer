@@ -18,15 +18,17 @@
 | ark_quartz 阿肯色石英 | 細長、透明、玻璃光澤的單晶；橫紋、六面尖頂 | [阿肯色州地質調查所](https://www.geology.arkansas.gov/docs/pdf/education/arkansas-quartz-crystals.pdf) |
 | ark_cluster 石英晶簇 | 很多根長短不一、方向不同的透明晶體，底部乳白 | 同上；底部乳白是推測 |
 | bluechal 台灣藍寶 | 半透明的藍色蛋面，邊緣帶一點黃綠 | [花蓮縣教育處的報告](https://student.hlc.edu.tw/hualien/action/file/214/20150909123445592.pdf)；[GIA：都蘭山的藍玉髓](https://www.gia.edu/articles/summer-2015-gemnews-blue-chalcedony-partially-filled-epoxy-resin) |
-| chalcedony 玉髓 | 葡萄狀的表面、蠟的光澤、半透明，淡灰紫 | [Quartz](https://galleries.com/minerals/silicate/quartz/quartz.htm)；顏色照遊戲原本的設定 |
-| jade_tw 台灣閃玉 | 深綠到黃綠、油脂光澤、看得到小黑點（鉻鐵礦） | [科博館](https://libknowledge.nmns.edu.tw/nmns/upload/lib/000005856/209000c/2.pdf) |
+| chalcedony 玉髓 | 不規則的圓鈍原石，白到灰紫、蠟質半透明，外面裹一層米黃灰綠的粗皮（不是葡萄狀） | 都蘭「包漿白玉髓」原石的照片（2026/12/27 用 Google 圖片看的）；光澤 [Quartz](https://galleries.com/minerals/silicate/quartz/quartz.htm) |
+| jade_tw 台灣閃玉 | **原石，不是玉牌**：有稜角的板塊狀，片理明顯，外皮灰白粗糙，新鮮斷口深綠，夾黑色鉻鐵礦斑點和條紋 | 科博館[文章](https://libknowledge.nmns.edu.tw/nmns/upload/lib/000005856/209000c/2.pdf)和「臺灣閃玉之美」的原石照片 |
 | wenshi 澎湖文石 | 黃褐色系、一圈一圈的同心圓和「眼」 | [Penghu Wenstone](https://en.wikipedia.org/wiki/Penghu_Wenstone)；褐色底是推測 |
-| jadeite 翡翠 | 手鐲，綠色濃淡不均、有白底（照原本的圖） | 遊戲原本的設定 |
+| jadeite 翡翠 | 手鐲，綠色濃淡不均、有白底（照原本的圖） | 遊戲原本的設定；手鐲在市集賣，所以是成品 |
 | jade_rough 賭石 | 圓圓的礫石、土黃色砂狀的皮，磨開一個小窗露出綠色 | [Minerals 2022, 12, 797](https://mdpi.com/2075-163X/12/7/797) |
-| amber 琥珀 | 不規則形，黃到橙到褐，部分透明、部分不透明。裡面不畫蟲 | [GIA](https://www.gia.edu/articles/historical-reading-baltic-amber) |
+| amber 琥珀 | 原石：外皮紅褐到土色、霧面有小凹坑；敲開的貝殼狀斷口透明，蜂蜜黃到橙紅，薄的邊緣最亮。沒有氣泡、沒有蟲 | [GIA](https://www.gia.edu/articles/historical-reading-baltic-amber)和波羅的海琥珀原石的照片 |
 | amethyst 紫水晶晶洞 | 外面是暗色火山岩，往內一圈玉髓、白色石英，中間是紫色尖晶 | [SciELO：玉髓、細石英、粗石英、紫水晶的順序，外圍有綠鱗石](https://www.scielo.br/j/aabc/a/qrz8dpnD8s6Tc8XqgdYhjYk/?lang=en)；由外往內的方向是推測 |
 | ruby 紅寶石 | 切磨好的橢圓刻面，深紅 | 遊戲裡的狀態是切磨後；切工是推測 |
 | spinel 尖晶石 | 切磨好的八角形刻面，亮粉紅。跟紅寶石的形狀要分得開 | 顏色 [GIA](https://gia.edu/gems-gemology/spring-2014-pardieu-jedi-spinels-in-mogok)；切工是推測 |
+| uv 紫外線燈 | 礦物用的手持式：長條黑色燈身、正面一塊長方形濾光窗透出藍紫光、握把和電線。要跟手電筒分得開 | [Geology.com 的紫外線燈](https://geology.com/articles/fluorescent-minerals/)照片 |
+| quake 防震固定座 | 平的底座，幾支彎成標本形狀的細金屬爪，爪尖有軟墊，把標本扣住。沒有彈簧 | [Getty 的博物館防震固定](https://getty.edu/projects/seismic-mountmaking)（只看到固定座的照片，沒有細讀內文） |
 | dendrite 樹枝石 | 米黃色石灰岩板，黑褐色分枝從一條裂縫往外長，不重疊 | [Wooster Geologists](https://woostergeologists.scotblogs.wooster.edu/?p=7424) |
 
 ## 1 礦物和玉石（一）
@@ -66,3 +68,11 @@ Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral i
 6：two icons side by side, each at most 30 blocks wide and 30 blocks tall. (1) One slender water-clear quartz crystal, tilted diagonally: the lower left end is a rough broken base, the upper right end narrows to ONE SHARP POINT formed by triangular faces; parallel long prism faces with fine short horizontal lines across them; pale icy blue-white. (2) Taiwan rose stone (rhodonite), a polished irregular lump: warm rose pink, bold thick jet-black branching manganese oxide veins that clearly contrast with the pink, rough coal-black crust on the right and lower side. Not a crystal, no facets.
 
 7：A geologist's rock hammer (Estwing type rock pick), NOT a carpenter's hammer and no claw: the head is one straight horizontal bar of polished steel, on the left a short block with a flat SQUARE striking face, on the right a long straight pick tapering evenly to a sharp point; thin flat steel shank, thick blue rubber grip with a few dark grooves; upright, handle straight down.
+
+## 8、9 重畫（Wei 2026/12/27 退的）
+
+退回原因：玉要畫原石，不要畫加工好的成品（市集賣的除外）；玉髓、琥珀不像真的；紫外線燈、防震座不對。技師改用遊戲人物的畫法，程式在 `src/art/48l-圖示新畫面.js`，不用生圖。
+
+8：Same premium pixel art style, big square pixel blocks, flat pure magenta #FF00FF background, light from the upper left. A new sprite sheet of three NATURAL ROUGH MINERAL SPECIMENS in one row, wide empty space between them, every object at most 30 pixel blocks wide and 30 pixel blocks tall. All three are raw stones as a collector finds them: not polished, not carved, no holes, no jewellery, no crystals, no facets, no bubbles, no insects. (1) Rough Baltic amber: a chunky irregular lump, wider than tall. The left and lower side keep the natural crust: dull, matte, reddish-brown to tan with small pits. The upper right side is freshly broken with two or three curved shell-shaped fracture planes, transparent honey yellow to deep orange-red, darkest in the thick middle and glowing bright yellow along the thin edge. (2) Raw Taiwan nephrite jade: an angular slab-like block of rock, taller on the right, with broken wedge edges and clear parallel streaky layers running diagonally; pale grey-white rough weathered skin on the top and left, fresh broken front face in deep dark green to grey-green with a few black specks and short black streaks, only a soft greasy shine. (3) Raw white chalcedony nodule: a rounded lumpy potato-shaped stone, crusty beige and grey-green weathered skin around it, worn through on the front into two uneven patches of smooth waxy translucent milky white to pale lilac-grey, soft light inside. Not a grape cluster.
+
+9：Same premium pixel art style, same small pixel size as the tools sheet, flat pure magenta #FF00FF background, light from the upper left. A sprite sheet of two objects side by side, wide empty space between them, each at most 50 pixel blocks wide and 50 pixel blocks tall. (1) A handheld ultraviolet mineral lamp for finding fluorescent rocks, NOT a flashlight and NOT a barcode scanner: one long slim straight rectangular black metal housing lying diagonally from lower left to upper right; its front face has one long rectangular dark glass filter window with rounded ends, through which a thin straight tube glows blue-violet, brightest along the tube; ribbed grip section with one small red switch at the lower left end, and a short black power cord curling out of that end. (2) A museum specimen mount that holds a mineral safely in an earthquake: a flat low square black steel base plate with bevelled edge; from it rise four thin bent brass rods that follow the outline of the stone and hook over it like claws, each tip covered with a small pale felt pad; held firmly between them an upright natural smoky quartz crystal with a six-sided pointed tip. No springs, no machine parts, no pedestal.

@@ -214,7 +214,7 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .tile{position:absolute;inset:4px;border-radius:4px;background-color:var(--c);background-image:var(--p);color:#1F1A14;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3px 2px 5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.25),0 1px 2px rgba(0,0,0,.25);font-family:var(--f-display);font-weight:700;font-size:clamp(10.5px,2.8vw,14px);line-height:1.15;overflow:hidden}
 .tile.dk{color:#FBFAF6}
 .tile .nm{position:relative;z-index:3;background:var(--c);padding:1px 5px;border-radius:3px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.tile .g{position:absolute;left:50%;top:42%;width:48px;height:48px;transform:translate(-50%,-50%);z-index:1;background-size:100% 100%;image-rendering:pixelated}
+.tile .g{position:absolute;left:50%;top:calc(50% - 10px);/* 名字以上那塊的正中間 */width:48px;height:48px;transform:translate(-50%,-50%);z-index:1;background-size:100% 100%;image-rendering:pixelated}
 .tile.raw .g{filter:saturate(.35) brightness(.85)}
 .tile.frag .g{clip-path:polygon(0 0,60% 0,44% 100%,0 100%)}
 .matrix{position:absolute;inset:0;z-index:2;background-color:var(--c);opacity:.68}
@@ -317,7 +317,7 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .dx{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px;border:1px solid var(--rule);border-radius:4px;background:var(--case)}
 .dx .sw{width:52px;height:52px}
 .dx .tile .nm,.dx .tile .qd,.dx .tile .chipb{display:none}
-.dx .tile .g{top:50%}
+.dx .tile .g,.bslot .tile .g{top:50%}
 .unk{position:absolute;inset:0;border:1px dashed var(--ink-soft);border-radius:4px;display:grid;place-items:center;font-family:var(--f-display);color:var(--ink-soft);font-size:20px}
 .dx h4{margin:0;font-family:var(--f-display);font-size:16px}
 .dx p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
@@ -3842,7 +3842,8 @@ function navPath(N,a,b){
 }
 
 /* ---------- 背景（靜態的牆、地板、牆上的展示櫃） ---------- */
-function hallSpec(it){if(!it||it.t!=='spec')return null;const d=SPEC[it.id];return d?specArt(d.g,d.fg,d.hi):null;}
+const hallSpecC={};   // 櫃子裡的標本：底部貼齊展示台
+function hallSpec(it){if(!it||it.t!=='spec')return null;const d=SPEC[it.id];if(!d)return null;const k=d.g+d.fg+d.hi;return hallSpecC[k]||(hallSpecC[k]=artPlace(specArt(d.g,d.fg,d.hi),false));}
 function hallDrawCase(c,T,x,it,ex){
   if(hallArtOn())return haCase(c,T,x,it,ex);
   const B=HCASE_B,I=it&&(it.st==='ok'||it.st==='frag')?it:null;
@@ -6091,7 +6092,15 @@ const arCv=(c,u)=>{c.__u=u||AR;return c;};
 // 標本的細緻圖（32×32），有快取
 const specArtC={};
 function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];const ic=iconOfSpec(g,fg,hi);if(ic)return specArtC[k]=arCv(iconCanvas(ic,32));let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
-  if(!c){const s=spriteCanvas(g,fg,hi);c=cvs(32,32);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,32,32);}return specArtC[k]=arCv(c);}
+  if(!c){const s=spriteCanvas(g,fg,hi);c=cvs(32,32);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,32,32);}return specArtC[k]=artPlace(arCv(c),true);}
+// 置中：量出真正有畫東西的範圍，再擺到畫布正中間。mid 是 false 時左右置中、底部貼齊（放在展示台、桌上用，才不會浮著）
+function artPlace(c,mid){
+  const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,t=h,r=-1,b=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;b=y;}
+  if(r<0)return c;
+  const dx=Math.floor((w-(r-l+1))/2)-l,dy=(mid?Math.floor((h-(b-t+1))/2)-t:h-1-b);if(!dx&&!dy)return c;
+  const o=cvs(w,h);o.getContext('2d').drawImage(c,dx,dy,w,h);if(c.__u)o.__u=c.__u;return o;
+}
 // 兩倍畫布的 context：之後一律用「單位」座標畫
 function arCtx(c){const x=c.getContext('2d');x.setTransform(AR,0,0,AR,0,0);x.imageSmoothingEnabled=false;return x;}
 // 低解析度的螢幕（devicePixelRatio < 2）上，每一格單位要是偶數個裝置像素，細緻圖的像素才會一樣大
@@ -7497,11 +7506,32 @@ const iconOfSpec=(g,fg,hi)=>ICON_KEY[g+fg+hi];
 // 「雇用」和「擴充」：同一張圖加上綠色的加號
 function iconPlus(c){const n=c.width,o=cvs(n,n),x=o.getContext('2d'),a=n-17;x.drawImage(c,0,0);const r=(col,i,j,w,h)=>{x.fillStyle=col;x.fillRect(a+i,a+j,w,h);};
   r('#173D22',0,5,17,7);r('#173D22',5,0,7,17);r('#4DB463',1,6,15,5);r('#4DB463',6,1,5,15);r('#9BE0A4',1,6,15,1);r('#9BE0A4',6,1,5,1);return o;}
+// 修復技師：和遊戲裡的人物同一套畫法（26、41），白袍、綠圍裙、眼鏡，站在工作台後面清一塊紫水晶
+function iconTech(){
+  const body=['....tttt....','..LLttttLL..','.LLLAAAALLL.','.LLLAAAALLL.','.LLAAAAAALL.','.LLAAAAAALL.'];
+  const pal={H:'#5A3A26',s:'#E8B48A',E:'#2B2420',b:'#EFA08A',t:'#5B6E8C',L:'#F4F4F0',A:'#3F7D5C'};
+  const p=pplSprite([...PPL_HEAD.short,...body],pal,pplAcc({acc:['glasses']},{eyeRow:6,eyeCols:[4,9],bodyRow:11},false));
+  const c=cvs(54,54),x=c.getContext('2d'),R=(i,j,w,h,o)=>{x.fillStyle=o;x.fillRect(i,j,w,h);};
+  x.drawImage(p,0,0,28,34,13,1,28,34);
+  R(23,24,1,3,'#2F6247');R(30,24,1,3,'#2F6247');                                                   // 圍裙的肩帶
+  // 工作台：檯面、前緣、抽屜、桌腳
+  R(1,37,52,8,'#2B2420');R(2,38,50,3,'#C08F5E');R(2,38,50,1,'#DDB183');R(2,41,50,3,'#8A5E3A');R(2,41,50,1,'#6B4528');
+  R(3,45,48,8,'#2B2420');R(4,45,46,7,'#7A5233');R(4,45,46,1,'#4F331F');R(8,47,16,4,'#94683F');R(8,47,16,1,'#B08050');R(30,47,16,4,'#94683F');R(30,47,16,1,'#B08050');R(15,48,2,1,'#E6C46A');R(37,48,2,1,'#E6C46A');
+  // 左邊是放刷子和探針的杯子，右邊是標本，手上拿刷子正在清
+  R(4,31,7,7,'#2B2420');R(5,32,5,5,'#5F8FB0');R(5,32,1,5,'#8FBAD4');R(9,32,1,5,'#43698A');
+  R(5,24,1,7,'#C99A5B');R(4,21,3,3,'#E9DDBF');R(4,23,3,1,'#6B4528');R(9,22,1,9,'#AEB6BD');R(9,21,1,2,'#E2E8EC');
+  if(ART_ICON.amethyst)x.drawImage(iconCanvas('amethyst',16),38,23);
+  R(31,32,5,4,'#2B2420');R(32,33,3,2,'#E8B48A');R(27,33,4,2,'#2B2420');R(27,33,4,1,'#C99A5B');R(36,32,3,3,'#2B2420');R(36,33,3,1,'#E9DDBF');
+  return c;
+}
+const iconGrey=c=>{const o=cvs(c.width,c.height),x=o.getContext('2d');x.drawImage(c,0,0);const m=x.getImageData(0,0,o.width,o.height),d=m.data;
+  for(let i=0;i<d.length;i+=4){const l=Math.round(70+(d[i]*.3+d[i+1]*.59+d[i+2]*.11)*.5);d[i]=l;d[i+1]=l-4;d[i+2]=l-10;}x.putImageData(m,0,0);return o;};
 // 升級和工具的圖示：n 是 54（升級清單）或 32（工具列、展示廳）
 function iconTool(id,n){
   const k='tool/'+id+n;if(iconCv[k])return iconCv[k];
-  const src=id==='hire'?'tech':id;if(!ART_ICON[src]||!ART_ICON[src][n])return null;
-  let c=iconCanvas(src,n,id==='hire');if(id==='hire'||id==='bench'||id==='slots')c=iconPlus(c);
+  if(id==='tech'||id==='hire'){if(n!==54)return null;const t=iconTech();return iconCv[k]=id==='hire'?iconPlus(iconGrey(t)):t;}
+  if(!ART_ICON[id]||!ART_ICON[id][n])return null;
+  let c=iconCanvas(id,n);if(id==='bench'||id==='slots')c=iconPlus(c);
   return iconCv[k]=c;
 }
 /* ================= 分享卡 ================= */
