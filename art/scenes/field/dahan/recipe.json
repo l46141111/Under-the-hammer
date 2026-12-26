@@ -1,13 +1,15 @@
 {
- "colors": 128,
+ "colors": 200,
  "bg": "#9FC4D4",
  "sources": [
-  {"file": "raw/far.png", "kind": "sheet", "scale": 0.5, "fringe": 2, "names": ["far1", "far2", "terrace", "bank"]},
-  {"file": "raw/ground.png", "kind": "sheet", "scale": 0.5, "fringe": 2, "names": ["water", "cobbles", "lip"]},
-  {"file": "raw/props.png", "kind": "sheet", "scale": 0.3, "fringe": 2, "names": ["ledge1", "ledge2", "slab", "boulder1", "boulder2", "pile", "wood", "bag", "hammer", "bucket", "map"]},
-  {"file": "raw/front.png", "kind": "sheet", "scale": 0.25, "fringe": 2, "names": ["grass1", "grass2", "grass3", "sway1", "sway2", "sway3", "egret1", "egret2", "egret3", "egret4"]},
-  {"file": "raw/rocks.png", "kind": "sheet", "scale": 0.36, "names": ["rock_gravel", "rock_sand", "rock_mud", "rock_shell"]},
-  {"file": "../clouds.png", "kind": "sheet", "scale": 0.3, "fringe": 2, "names": ["cloud1", "cloud2", "cloud3", "cloud4", "cloud5", "cloud6"]}
+  {"file": "raw/far.png", "kind": "sheet", "leaf": true, "scale": 0.3704, "fringe": 8, "gap": 6, "names": ["far1", "far2", "terrace", "bank"]},
+  {"file": "raw/ground.png", "kind": "sheet", "scale": 0.3704, "fringe": 8, "gap": 10, "names": ["water", "cobbles", {"name": "lip", "h": 20}]},
+  {"file": "raw/props.png", "kind": "sheet", "scale": 0.2, "fringe": 8, "names": ["ledge1", "ledge2", "slab", {"name": "boulder1", "scale": 0.17}, {"name": "boulder2", "scale": 0.15}, {"name": "pile", "scale": 0.12}, {"name": "wood", "scale": 0.17}, {"name": "bag", "scale": 0.13}, {"name": "hammer", "scale": 0.1}, null, {"name": "map", "scale": 0.11}]},
+  {"file": "raw/front.png", "kind": "sheet", "leaf": "holes", "scale": 0.19, "fringe": 8, "names": ["grass1", "grass2", "grass3", "sway1", "sway2", "sway3", {"name": "egret1", "scale": 0.12}, {"name": "egret2", "scale": 0.12}, {"name": "egret3", "scale": 0.12}, {"name": "egret4", "scale": 0.12}]},
+  {"file": "raw/rocks.png", "kind": "sheet", "scale": 0.29, "inset": 5, "names": [null, null, "rock_mud", "rock_shell"]},
+  {"file": "raw/sky.png", "kind": "sheet", "scale": 0.27, "inset": 5, "names": [{"name": "rock_gravel", "gain": 1.3}, null, null, null, null, null, null, null]},
+  {"file": "raw/sand.png", "kind": "sheet", "scale": 0.28, "inset": 5, "names": [null, "rock_sand", "rock_sand2"]},
+  {"file": "raw/sky.png", "kind": "sheet", "scale": 0.24, "fringe": 8, "gap": 14, "names": [null, "cloud1", "cloud2", "cloud3", "cloud4", "cloud5", "cloud6"]}
  ],
  "pack": {"file": "src/assets/48i-野外圖-大溪.js", "name": "ART_F_DAHAN"}
 }

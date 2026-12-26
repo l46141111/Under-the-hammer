@@ -26,13 +26,17 @@ def despill(a):
     f[..., 0] = np.where(bad, r - m + 8, r); f[..., 2] = np.where(bad, b - m + 8, b)
     return np.clip(f, 0, 255).astype(np.uint8)
 
-def defringe(a, key, n):
+def defringe(a, key, n, leaf=False):
     """離洋紅底 n 個像素以內：紅、藍同時高過綠的部分整個拿掉。細桿子、鍊條才不會變成紫紅色。"""
     near = key.copy()
     for _ in range(n): near = ~erode(~near)
     f = a.astype(np.int16); m = np.minimum(f[..., 0], f[..., 2]) - f[..., 1]; cut = np.where(near & (m > 4), m - 4, 0)
     f[..., 0] -= cut; f[..., 2] -= cut
     d = f[..., 0] - f[..., 1]; pink = near & (d > 6) & (d < 60) & (f[..., 2] >= f[..., 1] - 6); f[..., 0] = np.where(pink, f[..., 1] + 6, f[..., 0])   # 灰色的細桿子沾到底色會偏粉紅
+    if leaf:
+        hole = np.minimum(f[..., 0], f[..., 2]) - f[..., 1] > 2   # 葉子之間小到沒去背的洞
+        fix = hole if leaf == 'holes' else near | hole            # 山和樹：靠近底色的地方也不該有比綠還高的紅
+        f[..., 0] = np.where(fix, np.minimum(f[..., 0], f[..., 1]), f[..., 0]); f[..., 2] = np.where(fix, np.minimum(f[..., 2], f[..., 1] + 14), f[..., 2])
     return np.clip(f, 0, 255).astype(np.uint8)
 
 def components(mask, gap):
@@ -84,7 +88,7 @@ def main():
         # 單張圖外圍的框線不要：四邊各去掉 trim 像素
         t = s.get('trim', 2); a = a[t:-t, t:-t] if t else a
         fg = ~key_mask(a); core = erode(fg)
-        if s.get('fringe'): a = defringe(a, ~fg, s['fringe']); core = fg   # 邊緣已經清乾淨，不用往內縮，細桿子和鍊條才不會斷
+        if s.get('fringe'): a = defringe(a, ~fg, s['fringe'], s.get('leaf')); core = fg   # 邊緣已經清乾淨，不用往內縮，細桿子和鍊條才不會斷
         boxes = [b for b in components(fg, s.get('gap', 4)) if (b[2] - b[0]) * (b[3] - b[1]) > s.get('min', 150)]
         boxes = reading_order(boxes); names = s['names']
         if len(boxes) != len(names): warn.append(f"{s['file']}：找到 {len(boxes)} 個部件，名單有 {len(names)} 個"); print('座標', boxes)
@@ -92,8 +96,11 @@ def main():
         for b, n in zip(boxes, names):
             if n is None: continue
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
+            q = s.get('inset', 0); b = (b[0] + q, b[1] + q, b[2] - q, b[3] - q)   # 方塊的岩面：四邊沾到底色的幾個像素不要
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
+            if isinstance(n, dict) and n.get('gain'): sub = np.clip(sub * float(n['gain']), 0, 255).astype(np.uint8)   # 調亮或調暗
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
+            if isinstance(n, dict) and n.get('h'): h = n['h']   # 只壓高度：整條的地面邊緣用
             rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
             if isinstance(n, dict) and n.get('glass'):   # 玻璃的部分挖空，遊戲裡再疊透明的反光
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8))

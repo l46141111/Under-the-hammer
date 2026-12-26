@@ -1,6 +1,6 @@
-# 大溪 大漢溪的提示詞（還沒生成）
+# 大溪 大漢溪的提示詞
 
-同一個對話依序做。第 1 張只當畫風參考，不放進遊戲。
+2026/12/27 生成。第 1 張參考圖沒有生，直接把畫風寫進每個對話的第一則。對話：[遠景、水和地面、砂岩](https://gemini.google.com/app/2dceb1bc1db8b0e6)、[物件、草和白鷺](https://gemini.google.com/app/cf71b70a0aa7327e)、[岩面、礫石和雲](https://gemini.google.com/app/837da8d87583b7b9)。原圖備份在專案檔案的 `scenes-raw/field-dahan/`。實際送出的比下面多寫了「左右兩半要不一樣」；水桶縮小後像杯子，沒有放進去。
 
 ## 1 完整場景（參考）
 
@@ -29,3 +29,11 @@ Same pixel style. New image, aspect ratio 4:3: four separate wide rock-face text
 ## 共用的雲
 
 Same style and pixel size. New image, aspect ratio 4:3: SPRITE SHEET of six separate clouds on flat pure magenta #FF00FF, generous magenta between them, each a different shape and size: two flat-bottomed cumulus, one tall cumulus, two long thin stratus, one small wisp. White tops, pale blue-grey shaded bottoms, hard pixel edges, three or four tones, no transparency, no text.
+
+## 補的砂岩（raw/sand.png）
+
+第 6 張的砂岩像球、礫石會重複，所以重畫。礫石跟雲同一張：左邊大石頭、中間細礫夾砂、右邊扁石頭疊在一起。砂岩：
+
+THREE separate wide sandstone rock-face textures, each about five times wider than tall. Warm yellow-brown fine marine sandstone. (1) thin uneven bedding with a cross-bedded lens, rusty iron stain; (2) massive and weathered: flaking patches, shallow honeycomb pits on the left, a thin darker clay seam that pinches out toward the right; (3) thicker beds separated by two wavy ledges, a few flat lens-shaped nodules flush with the rock, broken corner on the right. Clearly different from each other, nothing repeats. No round balls, no shells, no bones, no fossils, no crystals, no text.
+
+第 1 條像木板沒有用；第 2 條給「砂岩層」，第 3 條給「含化石砂岩」。
