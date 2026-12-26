@@ -1,0 +1,72 @@
+{
+ "colors": 160,
+ "bg": "#2C3A48",
+ "sources": [
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 440
+  },
+  {
+   "file": "raw/sheet.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "names": [
+    {
+     "name": "booth",
+     "scale": 0.38
+    },
+    {
+     "name": "tower",
+     "scale": 0.42
+    },
+    {
+     "name": "geode",
+     "scale": 0.33
+    },
+    {
+     "name": "table_navy",
+     "scale": 0.6
+    },
+    {
+     "name": "table_red",
+     "scale": 0.6
+    },
+    {
+     "name": "table_green",
+     "scale": 0.6
+    },
+    {
+     "name": "cart",
+     "scale": 0.45
+    },
+    {
+     "name": "vitrine",
+     "scale": 0.5
+    },
+    {
+     "name": "rope",
+     "scale": 0.42
+    },
+    null,
+    {
+     "name": "quartz",
+     "scale": 0.36
+    },
+    {
+     "name": "fluorite",
+     "scale": 0.42
+    },
+    {
+     "name": "pyrite",
+     "scale": 0.42
+    },
+    {
+     "name": "tourmaline",
+     "scale": 0.42
+    }
+   ]
+  }
+ ]
+}

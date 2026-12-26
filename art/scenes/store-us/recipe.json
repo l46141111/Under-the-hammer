@@ -1,0 +1,72 @@
+{
+ "colors": 160,
+ "bg": "#C9A870",
+ "sources": [
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 440
+  },
+  {
+   "file": "raw/sheet.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "names": [
+    {
+     "name": "door",
+     "scale": 0.51
+    },
+    {
+     "name": "cab",
+     "scale": 0.437
+    },
+    {
+     "name": "tall",
+     "scale": 0.437
+    },
+    {
+     "name": "counter",
+     "scale": 0.47
+    },
+    {
+     "name": "till",
+     "scale": 0.32
+    },
+    {
+     "name": "cards",
+     "scale": 0.36
+    },
+    null,
+    {
+     "name": "clock",
+     "scale": 0.36
+    },
+    {
+     "name": "books",
+     "scale": 0.46
+    },
+    {
+     "name": "lamp",
+     "scale": 0.36
+    },
+    {
+     "name": "map",
+     "scale": 0.46
+    },
+    {
+     "name": "rug",
+     "scale": 0.5
+    },
+    {
+     "name": "barrel",
+     "scale": 0.46
+    },
+    {
+     "name": "bin",
+     "scale": 0.46
+    }
+   ]
+  }
+ ]
+}

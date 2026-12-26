@@ -1,0 +1,62 @@
+{
+ "palette": 160,
+ "items": {
+  "room": [
+   440,
+   247
+  ],
+  "booth": [
+   140,
+   91
+  ],
+  "tower": [
+   29,
+   83
+  ],
+  "geode": [
+   34,
+   65
+  ],
+  "table_navy": [
+   100,
+   47
+  ],
+  "table_red": [
+   100,
+   47
+  ],
+  "table_green": [
+   100,
+   47
+  ],
+  "cart": [
+   42,
+   43
+  ],
+  "vitrine": [
+   76,
+   53
+  ],
+  "rope": [
+   48,
+   34
+  ],
+  "quartz": [
+   22,
+   23
+  ],
+  "fluorite": [
+   18,
+   19
+  ],
+  "pyrite": [
+   18,
+   20
+  ],
+  "tourmaline": [
+   18,
+   24
+  ]
+ },
+ "warnings": []
+}

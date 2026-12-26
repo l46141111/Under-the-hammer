@@ -1,0 +1,88 @@
+{
+ "colors": 160,
+ "bg": "#8FB4D0",
+ "sources": [
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 440
+  },
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "lot",
+   "crop": [
+    137,
+    250,
+    560,
+    391
+   ],
+   "w": 267,
+   "h": 89
+  },
+  {
+   "file": "raw/sheet.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "names": [
+    {
+     "name": "tent",
+     "scale": 0.55
+    },
+    {
+     "name": "cactus",
+     "scale": 0.42
+    },
+    {
+     "name": "palm",
+     "scale": 0.58
+    },
+    {
+     "name": "table_blue",
+     "scale": 0.68
+    },
+    {
+     "name": "table_red",
+     "scale": 0.68
+    },
+    {
+     "name": "table_cream",
+     "scale": 0.68
+    },
+    {
+     "name": "pallet",
+     "scale": 0.5
+    },
+    {
+     "name": "geode1",
+     "scale": 0.5
+    },
+    {
+     "name": "geode2",
+     "scale": 0.47
+    },
+    {
+     "name": "crates",
+     "scale": 0.42
+    },
+    {
+     "name": "bush",
+     "scale": 0.36
+    },
+    {
+     "name": "sign",
+     "scale": 0.98
+    },
+    {
+     "name": "flat_crystal",
+     "scale": 0.36
+    },
+    {
+     "name": "flat_copper",
+     "scale": 0.36
+    }
+   ]
+  }
+ ]
+}

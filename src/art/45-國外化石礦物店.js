@@ -6,6 +6,7 @@ const STORE_FIT={
   ma:{beam:null,wain:'#A0502E',out:'desert',plates:false,tile:true}
 };
 function mkBgStore(o,b,f,r,open){
+  const xa=xaGet(xaStoreCfg().k);if(xa){xaStore(o,b,f,r,open,xa);return;}
   const W=o.W,H=o.H,L=STORE_LOOK[mkKey()]||STORE_LOOK[S.region]||STORE_LOOK.us,M=MARKETS[mkKey()],FT=STORE_FIT[S.region]||STORE_FIT.us;
   const ids=M.pool.map(q=>q[0]).filter(id=>SPEC[id]&&!SPEC[id].big),pk=()=>ids[Math.floor(r()*ids.length)];
   const best=ids.slice().sort((a,c)=>(SPEC[c].val||0)-(SPEC[a].val||0));
