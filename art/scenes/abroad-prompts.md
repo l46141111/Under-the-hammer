@@ -54,6 +54,8 @@ window.shw=(x,y)=>{let d=document.getElementById('zz');if(d)d.remove();const a=[
 - `tables`：EIGHT different tables, 4 rows of 2: folding table with coarse cloth; a door laid on sawhorses; a table of stacked wooden crates; a steel tool trolley; a blanket on the ground with low boxes; a weathered outdoor glass case; planks on two oil drums; a plastic folding table with a row of cardboard flats.
 - `props`：TWELVE things, 3 rows of 4: a tall amethyst geode; a wide split geode pair; a pallet of rough rock; plastic buckets next to a rock saw; folding chair with a cool box; a blank wooden sign; potted cactus; a basin of rough turquoise; a big native copper piece; a block of black obsidian; a rack of sun hats; a wheelbarrow of rocks.
 
+全部生完（2026/12/27 凌晨）。Tucson 的桌子和擺設合成一張 `things.png`，帳篷是 `stalls.png`，背景是 `lot2.png`。四間店各有 `room2.png`（空房間）和 `cases.png`（四座櫃子＋七件小東西），完整提示詞在上面表格的對話，以及 https://gemini.google.com/app/b0d3732cf22acfe0 、https://gemini.google.com/app/dc3a6d555becebbb 、https://gemini.google.com/app/49fde4da717b834c 。
+
 ### 四間店（各兩張）
 
 - `room2`（21:9 空店面）：同一間店左中右不一樣（管線、窗、壁龕、裂痕、樑的間距），地板只有水平的木板或磚，不要斜線。

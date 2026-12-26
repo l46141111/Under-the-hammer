@@ -1,12 +1,29 @@
 {
- "colors": 160,
+ "colors": 250,
  "bg": "#C9A870",
  "sources": [
   {
-   "file": "raw/room.png",
+   "file": "raw/room2.png",
    "kind": "plate",
    "name": "room",
-   "w": 440
+   "w": 836,
+   "bands": [
+    [
+     50,
+     122,
+     26
+    ],
+    [
+     122,
+     475,
+     142
+    ],
+    [
+     475,
+     640,
+     80
+    ]
+   ]
   },
   {
    "file": "raw/sheet.png",
@@ -17,17 +34,12 @@
      "name": "door",
      "scale": 0.51
     },
-    {
-     "name": "cab",
-     "scale": 0.437
-    },
-    {
-     "name": "tall",
-     "scale": 0.437
-    },
+    null,
+    null,
     {
      "name": "counter",
-     "scale": 0.47
+     "scale": 0.47,
+     "spill": true
     },
     {
      "name": "till",
@@ -50,21 +62,69 @@
      "name": "lamp",
      "scale": 0.36
     },
-    {
-     "name": "map",
-     "scale": 0.46
-    },
+    null,
     {
      "name": "rug",
      "scale": 0.5
     },
+    null,
+    null
+   ]
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "fringe": 3,
+   "gap": 6,
+   "min": 2000,
+   "names": [
     {
-     "name": "barrel",
-     "scale": 0.46
+     "name": "a",
+     "scale": 0.31
     },
     {
-     "name": "bin",
-     "scale": 0.46
+     "name": "b",
+     "scale": 0.29
+    },
+    {
+     "name": "c",
+     "scale": 0.33
+    },
+    {
+     "name": "d",
+     "scale": 0.28
+    },
+    {
+     "name": "barrel",
+     "scale": 0.23
+    },
+    {
+     "name": "map",
+     "scale": 0.24
+    },
+    {
+     "name": "ladder",
+     "scale": 0.25,
+     "spill": true
+    },
+    {
+     "name": "stove",
+     "scale": 0.27
+    },
+    {
+     "name": "easel",
+     "scale": 0.25,
+     "spill": true
+    },
+    {
+     "name": "gum",
+     "scale": 0.24
+    },
+    {
+     "name": "crates",
+     "scale": 0.23,
+     "spill": true
     }
    ]
   }

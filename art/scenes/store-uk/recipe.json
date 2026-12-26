@@ -1,12 +1,29 @@
 {
- "colors": 160,
+ "colors": 250,
  "bg": "#B4C4C8",
  "sources": [
   {
-   "file": "raw/room.png",
+   "file": "raw/room2.png",
    "kind": "plate",
    "name": "room",
-   "w": 440
+   "w": 836,
+   "bands": [
+    [
+     45,
+     111,
+     26
+    ],
+    [
+     111,
+     518,
+     142
+    ],
+    [
+     518,
+     640,
+     80
+    ]
+   ]
   },
   {
    "file": "raw/sheet.png",
@@ -17,17 +34,12 @@
      "name": "door",
      "scale": 0.56
     },
-    {
-     "name": "cab",
-     "scale": 0.475
-    },
-    {
-     "name": "tall",
-     "scale": 0.475
-    },
+    null,
+    null,
     {
      "name": "counter",
-     "scale": 0.47
+     "scale": 0.47,
+     "spill": true
     },
     {
      "name": "till",
@@ -38,33 +50,76 @@
      "scale": 0.42
     },
     null,
-    {
-     "name": "clock",
-     "scale": 0.32
-    },
-    {
-     "name": "books",
-     "scale": 0.42
-    },
+    null,
+    null,
     {
      "name": "lamp",
      "scale": 0.38
     },
-    {
-     "name": "slab",
-     "scale": 0.52
-    },
+    null,
     {
      "name": "rug",
      "scale": 0.6
     },
+    null,
+    null
+   ]
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "fringe": 3,
+   "gap": 6,
+   "min": 2000,
+   "names": [
     {
-     "name": "basket",
-     "scale": 0.42
+     "name": "a",
+     "scale": 0.245
+    },
+    {
+     "name": "b",
+     "scale": 0.235
+    },
+    {
+     "name": "c",
+     "scale": 0.23
+    },
+    {
+     "name": "d",
+     "scale": 0.22,
+     "spill": true
     },
     {
      "name": "pic",
-     "scale": 0.42
+     "scale": 0.25
+    },
+    {
+     "name": "mirror",
+     "scale": 0.2
+    },
+    {
+     "name": "table",
+     "scale": 0.25,
+     "spill": true
+    },
+    {
+     "name": "umb",
+     "scale": 0.23,
+     "spill": true
+    },
+    {
+     "name": "boots",
+     "scale": 0.22
+    },
+    {
+     "name": "fire",
+     "scale": 0.25
+    },
+    {
+     "name": "pot",
+     "scale": 0.23,
+     "spill": true
     }
    ]
   }

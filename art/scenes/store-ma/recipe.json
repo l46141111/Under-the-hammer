@@ -1,12 +1,29 @@
 {
- "colors": 160,
+ "colors": 250,
  "bg": "#C89A5C",
  "sources": [
   {
-   "file": "raw/room.png",
+   "file": "raw/room2.png",
    "kind": "plate",
    "name": "room",
-   "w": 440
+   "w": 836,
+   "bands": [
+    [
+     30,
+     96,
+     26
+    ],
+    [
+     96,
+     520,
+     142
+    ],
+    [
+     520,
+     640,
+     80
+    ]
+   ]
   },
   {
    "file": "raw/sheet.png",
@@ -17,35 +34,24 @@
      "name": "door",
      "scale": 0.51
     },
-    {
-     "name": "cab",
-     "scale": 0.435
-    },
-    {
-     "name": "tall",
-     "scale": 0.435
-    },
+    null,
+    null,
     {
      "name": "counter",
-     "scale": 0.47
+     "scale": 0.47,
+     "spill": true
     },
     {
      "name": "till",
      "scale": 0.36
     },
-    {
-     "name": "tea",
-     "scale": 0.4
-    },
+    null,
     null,
     {
      "name": "clock",
      "scale": 0.36
     },
-    {
-     "name": "books",
-     "scale": 0.4
-    },
+    null,
     {
      "name": "lamp",
      "scale": 0.38
@@ -58,13 +64,64 @@
      "name": "rug",
      "scale": 0.5
     },
+    null,
+    null
+   ]
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "fringe": 3,
+   "gap": 6,
+   "min": 2000,
+   "names": [
     {
-     "name": "stool",
-     "scale": 0.42
+     "name": "a",
+     "scale": 0.245
     },
     {
-     "name": "basket",
-     "scale": 0.4
+     "name": "b",
+     "scale": 0.24
+    },
+    {
+     "name": "c",
+     "scale": 0.235
+    },
+    {
+     "name": "d",
+     "scale": 0.235
+    },
+    {
+     "name": "lant",
+     "scale": 0.25,
+     "spill": true
+    },
+    {
+     "name": "chest",
+     "scale": 0.23
+    },
+    {
+     "name": "carpets",
+     "scale": 0.22
+    },
+    {
+     "name": "teat",
+     "scale": 0.23
+    },
+    {
+     "name": "jar",
+     "scale": 0.22,
+     "spill": true
+    },
+    {
+     "name": "wheel",
+     "scale": 0.23
+    },
+    {
+     "name": "bask",
+     "scale": 0.23,
+     "spill": true
     }
    ]
   }

@@ -51,6 +51,20 @@ def components(mask, gap):
         out.append((min(xs) * k + xx.min(), min(ys) * k + yy.min(), min(xs) * k + xx.max() + 1, min(ys) * k + yy.max() + 1))
     return out
 
+def own(m, k):
+    """別的部件伸進這個方框時，只留最大的那一塊。"""
+    h, w = m.shape; H, W = -(-h // k), -(-w // k); sm = np.pad(m, ((0, H * k - h), (0, W * k - w))).reshape(H, k, W, k).any((1, 3)); lab = np.zeros((H, W), int); best = (0, 0); n = 0
+    for y, x in zip(*np.nonzero(sm)):
+        if lab[y, x]: continue
+        n += 1; st = [(y, x)]; lab[y, x] = n; c = 0
+        while st:
+            cy, cx = st.pop(); c += 1
+            for ny in range(max(0, cy - 1), min(H, cy + 2)):
+                for nx in range(max(0, cx - 1), min(W, cx + 2)):
+                    if sm[ny, nx] and not lab[ny, nx]: lab[ny, nx] = n; st.append((ny, nx))
+        best = max(best, (c, n))
+    return m & np.repeat(np.repeat(lab == best[1], k, 0), k, 1)[:h, :w]
+
 def reading_order(boxes):
     """由上到下分排（中心落在那一排的高度範圍內就算同一排），排內由左到右。"""
     rows = []
@@ -93,6 +107,8 @@ def main():
             if n is None: continue
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
+            if isinstance(n, dict) and n.get('spill'): sub = defringe(sub, np.ones(sub.shape[:2], bool), 0)   # 葉子、欄杆這種縫很細的：整件都去紫（本來就沒有紫色的才能用）
+            if any(o != b and o[0] < b[2] and b[0] < o[2] and o[1] < b[3] and b[1] < o[3] for o in boxes): m = own(m, s.get('gap', 4))
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
             if isinstance(n, dict) and n.get('glass'):   # 玻璃的部分挖空，遊戲裡再疊透明的反光
