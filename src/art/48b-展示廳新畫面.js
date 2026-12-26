@@ -12,8 +12,10 @@ function haBox(k){
   const back=cvs(w,h),gl=cvs(w,h),b=back.getContext('2d'),g=gl.getContext('2d'),top=Array(w).fill(h),bot=Array(w).fill(-1);
   for(let x=0;x<w;x++)for(let y=0;y<h;y++)if(on(x,y)){if(y<top[x])top[x]=y;bot[x]=y;}
   for(let y=0;y<h;y++){let l=w,r=-1;for(let x=0;x<w;x++)if(on(x,y)){if(x<l)l=x;r=x;}
+    if(r<w*.7||l>w*.3){l=2;r=w-3;}   // 沒有邊框的玻璃罩：只有上蓋和底座，中間整片都是玻璃
+    const edge=x=>x===l+1||x===r-1;
     for(let x=l+1;x<r;x++){if(on(x,y)||y<top[x]||y>bot[x]||y>h*.76)continue;b.fillStyle='rgba(16,30,30,.55)';b.fillRect(x,y,1,1);
-      const s=x+y*.6;g.fillStyle=s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}}
+      const s=x+y*.6;g.fillStyle=edge(x)?'rgba(214,236,238,.4)':s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}}
   let sit=Math.round(h*.45);const cx=w>>1;while(sit<h&&!on(cx,sit))sit++;
   return haBoxC[k]={back:arCv(back),gl:arCv(gl),sit:(h-sit)/2};
 }
