@@ -81,56 +81,7 @@ function stageLoop(){
   stepParts(x);
   x.restore();requestAnimationFrame(stageLoop);
 }
-async function playSplit(r){
-  if(ovBusy)return;ovOpen('剖開岩塊');ovBusy=true;
-  E.ovArt.className='ovart stage3';E.ovArt.innerHTML='';
-  const cv=cvs(ST_W*AR,ST_H*AR);E.ovArt.appendChild(cv);
-  const rock=buildRock(r.rk),rx=Math.round(ST_W/2-rock.W/2),ry=GROUND-rock.H+1;
-  const crackPts=rock.crack.map(([i,j])=>[rx+1+i,ry+1+j]),imp=crackPts[0]||[48,ry+2];
-  A={alive:true,ctx:arCtx(cv),f:0,rock,rx,ry,rk:r.rk,tier:r.tier,offL:{x:0,y:-46},offR:{x:0,y:-46},crackPts,crackN:0,cue:null,glow:0,opened:false,ham:{show:false,th:0},parts:[],shake:0,flash:0,spk:[],sprite:null,spark:null,hand:[74,25]};
-  A.ctx.imageSmoothingEnabled=false;
-  const head=[imp[0]+2,imp[1]-2];A.hL=Math.hypot(head[0]-A.hand[0],head[1]-A.hand[1]);
-  const thI=Math.atan2(head[1]-A.hand[1],head[0]-A.hand[0]),thUp=thI+.95;
-  requestAnimationFrame(stageLoop);
-  E.ovMsg.textContent=r.rich?(r.rich==='m'?`${ROCK[r.rk].name}，表面閃著礦物的光。`:`${ROCK[r.rk].name}，表面看得到化石的紋路。`):ROCK[r.rk].name;
-  await tween(320,t=>{A.offL.y=A.offR.y=-46*(1-t);},easeIn);
-  A.shake=2;dust(48,GROUND-1,8);sfx.thud();
-  await ovWait(220);
-  A.ham.th=thUp+.5;A.ham.show=true;
-  for(let k=0;k<2;k++){
-    await tween(k?200:260,t=>{A.ham.th=(k?thI+.5:thUp+.5)+(thUp-(k?thI+.5:thUp+.5))*t;},easeOut);
-    await ovWait(90);
-    await tween(120,t=>{A.ham.th=thUp+(thI-thUp)*t;},easeIn);
-    impact(imp,k);if(!k)A.crackN=Math.min(6,crackPts.length);
-    await tween(170,t=>{A.ham.th=thI+.5*t;},easeOut);
-  }
-  tween(260,t=>{A.ham.th=thI+.5+.6*t;A.hand=[74+20*t,25-14*t];}).then(()=>{A.ham.show=false;});
-  const cue=pickW(CUE_TBL[r.tier]),hot=cue==='red'||cue==='rainbow';A.cue=cue;
-  E.ovCues.innerHTML=`<span class="cue c-${cue}"></span>`;E.ovMsg.textContent=CUE_MSG[cue];
-  noise(.4,.22,1700);
-  const n0=A.crackN;await tween(Math.max(320,crackPts.length*24),t=>{A.crackN=Math.round(n0+(crackPts.length-n0)*t);});
-  if(hot&&!ovFast)tone(66,1.7,'sine',.09);
-  await tween(hot?1700:700,t=>{A.glow=Math.min(1,t*1.5);splitGap(Math.min(1,t*1.25));});
-  A.opened=true;A.flash=8;sfx.brk();
-  await splitOpen();
-  if(r.hid){
-    const d=SPEC[r.hid],sc=r.tier>=4?['#FFD23D','#4FA3FF','#FF4A3D','#3BD47A']:r.tier>=3?['#FFC24A','#FF6A4A']:r.tier>=2?['#BFF5D4']:['#FFFFFF'];
-    A.sprite={c:specArt(d.g,d.fg,d.hi),y:GROUND-24,settled:false};
-    for(let k=0;k<[0,2,4,7,10][r.tier];k++)A.spk.push({x:27+(Math.random()*42|0),y:3+(Math.random()*40|0),ph:Math.random()*48|0,c:pick(sc)});
-    fanfare(r.tier);
-    E.ovBig.textContent=TNAME[r.tier]+'！';E.ovBig.className='ovbig t'+r.tier;
-    E.ovMsg.textContent=d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
-    await tween(540,t=>{A.sprite.y=(GROUND-24)+(8-(GROUND-24))*t;},easeBack);
-    A.sprite.settled=true;
-  } else {dust(48,GROUND-2,16);sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';}
-  if(r.batch&&r.batch.others.length){E.ovBatch.innerHTML=`<div class="obh">這次剖開 ${r.batch.n} 塊，其他收穫</div><ul>${r.batch.others.map(n=>`<li>${n}</li>`).join('')}</ul>`;E.ovBatch.hidden=false;}
-  await ovWait(300);
-  ovBusy=false;ovFast=false;E.ovSkip.hidden=true;
-  const left=S.grid.filter(it=>it&&it.t==='rock').length;
-  lastFind=r.hid&&r.tier>=3?{id:r.hid,tier:r.tier,src:r.src,day:S.day}:null;
-  E.ovActs.innerHTML=(left?`<button class="btn primary" type="button" data-ov="next">剖開下一塊（還有 ${left} 塊）</button>`:'')+(lastFind?'<button class="btn" type="button" data-ov="share">分享這個發現</button>':'')+'<button class="btn" type="button" data-ov="close">關閉</button>';
-  narrateOnce('cueHint',LINES.cueHint);
-}
+// 剖開岩塊 playSplit()：2026/12/27 整段重做，在 art/54-剖開演出.js
 /* 市集包裹 */
 function buildParcel(){
   const W=36,H=24,P=PX(W,H).poly([[1,4],[4,1],[32,1],[35,4],[35,22],[33,23.5],[3,23.5],[1,21]]);
