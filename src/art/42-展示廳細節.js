@@ -100,6 +100,7 @@ function hallDrawRope(c,T,p){
     hQ(c,T.rope,x,y,.5,1);hQ(c,T.ropeD,x,y+1,.5,.5);if(k%3===0)hQ(c,shade(T.rope,.35),x,y,.5,.5);}
 }
 function hallDrawBench(c,T,b){
+  if(hallArtOn())return haBench(c,T,b);
   const x=b.x,B=156,leg=T.post||'#B08A3A',lth=L2D(T)?'#6A3A2E':'#5A3A2A';
   hQ(c,'rgba(0,0,0,.22)',x,B,30,2);
   [x+2,x+27].forEach(lx=>{hQ(c,leg,lx,B-5,1,5);hQ(c,shade(leg,.3),lx,B-5,.5,5);hQ(c,shade(leg,-.2),lx-.5,B-.5,2,.5);});
@@ -108,6 +109,7 @@ function hallDrawBench(c,T,b){
   hQ(c,shade(lth,-.4),x+29.5,B-9,.5,5);hQ(c,leg,x,B-5,30,1);hQ(c,shade(leg,.3),x,B-5,30,.5);
 }
 function hallDrawPlant(c,T,L){
+  if(hallArtOn())return haPlant(c,T,L);
   const x=L.plant.x,B=117;hQ(c,'rgba(0,0,0,.2)',x-1,B,16,2);const pot=L.T===1?'#A65E3A':T.post;
   hQ(c,pot,x,B-9,14,9);hQ(c,shade(pot,.2),x-1,B-10,16,2);hQ(c,shade(pot,.4),x-1,B-10,16,.5);hQ(c,shade(pot,-.25),x+13.5,B-8,.5,8);hQ(c,shade(pot,.15),x+.5,B-8,.5,7);hQ(c,shade(pot,-.15),x,B-8,14,.5);
   const lv=L.T===1?['#5E8A3A','#7FA862','#46702C']:['#4E7A3A','#6E9A52','#3A5E2A'];

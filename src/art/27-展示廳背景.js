@@ -1,6 +1,7 @@
 /* ---------- 背景（靜態的牆、地板、牆上的展示櫃） ---------- */
 function hallSpec(it){if(!it||it.t!=='spec')return null;const d=SPEC[it.id];return d?specArt(d.g,d.fg,d.hi):null;}
 function hallDrawCase(c,T,x,it,ex){
+  if(hallArtOn())return haCase(c,T,x,it,ex);
   const B=HCASE_B,I=it&&(it.st==='ok'||it.st==='frag')?it:null;
   hR(c,'rgba(0,0,0,.22)',x-1,B,28,2);
   // 底座
@@ -33,6 +34,7 @@ function hallDrawVit(c,T,x,it,ex){ // 地板上的獨立展示櫃
 function hallExOn(){return HALL.room==='main'&&S.ex&&S.ex.st==='on'&&EXH_BY[S.ex.id]?EXH_BY[S.ex.id]:null;}
 function hallInEx(it){const e=hallExOn();return !!(e&&it&&isReal(it)&&(SETS[e.set].ok(it.id)||(e.need||[]).includes(it.id)));}
 function hallBg(L){
+  if(hallArtOn())return haBg(L);
   const W=L.W,T=hallTheme(L),c=arCtx(HALL.bg);c.clearRect(0,0,W,HH);
   // 天花板
   hR(c,T.ceil,0,0,W,12);hR(c,T.ceilD,0,11,W,1);hR(c,T.track,0,8,W,1);

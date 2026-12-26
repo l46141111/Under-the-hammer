@@ -1,0 +1,69 @@
+{
+ "colors": 200,
+ "bg": "#2E4B48",
+ "sources": [
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 422,
+   "crop": [
+    24,
+    3,
+    692,
+    523
+   ]
+  },
+  {
+   "file": "raw/sheet.png",
+   "kind": "sheet",
+   "scale": 0.631,
+   "names": [
+    {
+     "name": "case",
+     "scale": 0.631,
+     "glass": true
+    },
+    {
+     "name": "vitrine",
+     "scale": 0.55,
+     "glass": true
+    },
+    "platform",
+    "door",
+    {
+     "name": "bench",
+     "scale": 0.5
+    },
+    "palm",
+    {
+     "name": "rope",
+     "scale": 0.5
+    },
+    "spot",
+    "walllamp",
+    {
+     "name": "umbrella",
+     "scale": 0.5
+    },
+    {
+     "name": "pic_section",
+     "scale": 0.5
+    },
+    {
+     "name": "pic_crystal",
+     "scale": 0.5
+    },
+    {
+     "name": "pic_map",
+     "scale": 0.5
+    },
+    "arch"
+   ]
+  }
+ ],
+ "pack": {
+  "file": "src/assets/48a-展示廳圖.js",
+  "name": "ART_HALL"
+ }
+}
