@@ -2,15 +2,270 @@
  "colors": 220,
  "bg": "#8A7450",
  "sources": [
-  { "file": "raw/room.png", "kind": "plate", "name": "room", "w": 578, "bands": [[0, 178, 142], [178, 217, 24], [217, 299, 82]] },
-  { "file": "raw/tables.png", "kind": "sheet", "scale": 0.437, "gap": 3, "fringe": 3, "names": ["table1", "table2", "table3", "table4"] },
-  { "file": "raw/props.png", "kind": "sheet", "scale": 0.5, "gap": 3, "fringe": 3, "names": [
-    { "name": "parasol_red", "scale": 0.8 }, { "name": "parasol_green", "scale": 0.8 },
-    { "name": "tarp_blue", "scale": 0.78 }, { "name": "tarp_orange", "scale": 0.78 },
-    { "name": "baskets", "scale": 0.5 }, { "name": "sacks", "scale": 0.45 }, { "name": "stool_red", "scale": 0.45 }, { "name": "stool_blue", "scale": 0.45 },
-    { "name": "grinder", "scale": 0.55 }, { "name": "boulder", "scale": 0.42 }, { "name": "covered", "scale": 0.9 } ] },
-  { "file": "raw/crowd.png", "kind": "sheet", "scale": 0.25, "gap": 2, "fringe": 3, "names": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12"] },
-  { "file": "raw/goods1.png", "kind": "sheet", "scale": 0.27, "gap": 3, "fringe": 3, "min": 900, "names": ["g_yellow", "g_black", "g_red", "g_pile", "g_lav", "g_slices", "g_bangle", "g_cab", "g_packet", "g_bowl", "g_scale", "g_torch", null, "g_ledger", "g_kettle"] }
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 578,
+   "bands": [
+    [
+     0,
+     178,
+     142
+    ],
+    [
+     178,
+     217,
+     24
+    ],
+    [
+     217,
+     299,
+     82
+    ]
+   ]
+  },
+  {
+   "file": "raw/room2.png",
+   "kind": "plate",
+   "name": "room2",
+   "w": 578,
+   "bands": [
+    [
+     0,
+     178,
+     142
+    ],
+    [
+     178,
+     217,
+     24
+    ],
+    [
+     217,
+     299,
+     82
+    ]
+   ]
+  },
+  {
+   "file": "raw/tables2.png",
+   "kind": "sheet",
+   "scale": 0.42,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    "table1",
+    "table2",
+    "table3",
+    "table4",
+    "table5",
+    "table6"
+   ]
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "gap": 3,
+   "fringe": 3,
+   "names": [
+    {
+     "name": "parasol_red",
+     "scale": 0.8
+    },
+    {
+     "name": "parasol_green",
+     "scale": 0.8
+    },
+    {
+     "name": "tarp_blue",
+     "scale": 0.78
+    },
+    {
+     "name": "tarp_orange",
+     "scale": 0.78
+    },
+    {
+     "name": "baskets",
+     "scale": 0.5
+    },
+    {
+     "name": "sacks",
+     "scale": 0.45
+    },
+    {
+     "name": "stool_red",
+     "scale": 0.45
+    },
+    {
+     "name": "stool_blue",
+     "scale": 0.45
+    },
+    {
+     "name": "grinder",
+     "scale": 0.55
+    },
+    {
+     "name": "boulder",
+     "scale": 0.42
+    },
+    {
+     "name": "covered",
+     "scale": 0.9
+    }
+   ]
+  },
+  {
+   "file": "raw/crowd.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "gap": 2,
+   "fringe": 3,
+   "names": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8",
+    "p9",
+    "p10",
+    "p11",
+    "p12"
+   ]
+  },
+  {
+   "file": "raw/goods1.png",
+   "kind": "sheet",
+   "scale": 0.27,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    "g_yellow",
+    "g_black",
+    "g_red",
+    "g_pile",
+    "g_lav",
+    "g_slices",
+    "g_bangle",
+    "g_cab",
+    "g_packet",
+    "g_bowl",
+    "g_scale",
+    "g_torch",
+    null,
+    "g_ledger",
+    "g_kettle"
+   ]
+  },
+  {
+   "file": "raw/side.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    {
+     "name": "sh_patch",
+     "scale": 0.8
+    },
+    {
+     "name": "sh_iron",
+     "scale": 0.8
+    },
+    {
+     "name": "sh_palm",
+     "scale": 0.8
+    },
+    {
+     "name": "sh_blue",
+     "scale": 0.85
+    },
+    {
+     "name": "s_pots",
+     "scale": 0.42
+    },
+    {
+     "name": "s_lathe",
+     "scale": 0.45
+    },
+    {
+     "name": "s_tea",
+     "scale": 0.42
+    },
+    {
+     "name": "s_bike",
+     "scale": 0.42
+    },
+    {
+     "name": "s_tiffin",
+     "scale": 0.3
+    },
+    {
+     "name": "s_rough",
+     "scale": 0.38
+    },
+    {
+     "name": "s_barrow",
+     "scale": 0.4
+    },
+    {
+     "name": "s_mats",
+     "scale": 0.36
+    }
+   ]
+  },
+  {
+   "file": "raw/goods2.png",
+   "kind": "sheet",
+   "scale": 0.21,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    "h_green",
+    "h_white",
+    "h_long",
+    "h_betel",
+    "h_books",
+    "h_spray",
+    "h_tiffin",
+    "h_parcels",
+    "h_blank",
+    null,
+    null,
+    "h_flask",
+    "h_cash",
+    "h_chips",
+    null
+   ]
+  },
+  {
+   "file": "raw/goods2.png",
+   "kind": "sheet",
+   "crop": [
+    555,
+    222,
+    668,
+    302
+   ],
+   "scale": 0.21,
+   "gap": 14,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    "h_discs"
+   ]
+  }
  ],
- "pack": { "file": "src/assets/48c-曼德勒圖.js", "name": "ART_MKMM" }
+ "pack": {
+  "file": "src/assets/48c-曼德勒圖.js",
+  "name": "ART_MKMM"
+ }
 }
