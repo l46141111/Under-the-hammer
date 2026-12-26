@@ -9,7 +9,8 @@
     { "name": "tarp_blue", "scale": 0.78 }, { "name": "tarp_orange", "scale": 0.78 },
     { "name": "baskets", "scale": 0.5 }, { "name": "sacks", "scale": 0.45 }, { "name": "stool_red", "scale": 0.45 }, { "name": "stool_blue", "scale": 0.45 },
     { "name": "grinder", "scale": 0.55 }, { "name": "boulder", "scale": 0.42 }, { "name": "covered", "scale": 0.9 } ] },
-  { "file": "raw/crowd.png", "kind": "sheet", "scale": 0.25, "gap": 2, "fringe": 3, "names": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12"] }
+  { "file": "raw/crowd.png", "kind": "sheet", "scale": 0.25, "gap": 2, "fringe": 3, "names": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10", "p11", "p12"] },
+  { "file": "raw/goods1.png", "kind": "sheet", "scale": 0.27, "gap": 3, "fringe": 3, "min": 900, "names": ["g_yellow", "g_black", "g_red", "g_pile", "g_lav", "g_slices", "g_bangle", "g_cab", "g_packet", "g_bowl", "g_scale", "g_torch", null, "g_ledger", "g_kettle"] }
  ],
  "pack": { "file": "src/assets/48c-曼德勒圖.js", "name": "ART_MKMM" }
 }

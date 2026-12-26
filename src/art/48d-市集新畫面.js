@@ -17,6 +17,27 @@ function maPlate(c,R,W,H){
   for(let k=k0,x=x0+k0*w;x<W;x+=w,k++){if(k%2){c.save();c.translate(x+w,0);c.scale(-1,1);c.drawImage(R,0,0,w,H);c.restore();}else c.drawImage(R,x,0,w,H);}
 }
 const maShadow=(c,cx,y,rx)=>haPool(c,cx,y,rx,2,'14,16,20',.1);
+/* 桌上的貨：一件一件擺，每一攤的貨跟招牌對得上。每一筆是 [部件, 離桌子中間幾格, 第幾排（0 後排、1 前排）]，後排先畫，前排會擋到後排一點點 */
+const MA_SET={
+  tw:{
+    '玉':{v:4,g:[['g_case',-17,0],['g_bust',20,0],['g_amber',-3,1],['g_seal',15,1]]},
+    '翡翠':{v:-12,g:[['g_rack',4,0],['g_slab',19,0],['g_glass',-15,1],['g_bin',9,1]]},
+    '手鐲':{v:6,g:[['g_peg',-22,0],['g_peg',18,0],['g_case',-8,1],['g_tea',17,1]]},
+    '原石':{v:-2,g:[['g_boulder',-19,0],['g_slab',15,0],['g_bin',-9,1],['g_boulder',8,1]]},
+    '玉石':{v:-5,g:[['g_arag',-20,0],['g_rose',11,0],['g_seal',-8,1],['g_amber',14,1]]},
+    '藍玉髓':{v:3,g:[['g_bust',-20,0],['g_tea',18,0],['g_blue',-9,1],['g_blue',9,1]]}
+  },
+  mm:[
+    {v:-1,g:[['g_yellow',-19,0],['g_red',16,0],['g_torch',-10,1],['g_bowl',4,1],['g_pile',20,1]]},
+    {v:5,g:[['g_kettle',-19,0],['g_lav',20,0],['g_cab',-13,1],['g_slices',7,1]]},
+    {v:-8,g:[['g_scale',10,0],['g_bangle',-18,1],['g_ledger',1,1],['g_packet',18,1]]},
+    {v:6,g:[['g_pile',-18,0],['g_black',21,0],['g_slices',-15,1],['g_red',4,1],['g_torch',19,1]]},
+    {v:-10,g:[['g_lav',9,0],['g_bowl',-20,1],['g_yellow',0,1],['g_ledger',18,1]]},
+    {v:2,g:[['g_black',-18,0],['g_kettle',19,0],['g_packet',-11,1],['g_bangle',9,1]]}
+  ]
+};
+// top：桌面後緣離地幾格；兩排貨的底邊各在桌面後緣往下 back、front 格
+function maDress(c,I,set,cx,F,top,back,front){for(let row=0;row<2;row++)set.g.forEach(([k,dx,q])=>{if(q!==row||!I[k])return;const y=F-top+(row?front:back);haPool(c,cx+dx,y,arW(I[k])*.45,1,'10,12,18',.09);maStand(c,I[k],cx+dx,y);});}
 /* ---------- 建國假日玉市 ---------- */
 const MA_SIGN=['玉','翡翠','手鐲','原石','玉石','藍玉髓'];
 const MA_BAN=31;   // 布條上的字，上緣的高度
@@ -40,10 +61,10 @@ function mkTwArt(o,b,f,r,open){
     maHang(b,I.tube,cx,0);const ty=arH(I.tube);
     haCone(b,cx,ty,66,9,26,'240,246,220',.13);haPool(b,cx,F+4,30,6,'240,236,200',.03);
     maStand(b,I.frame,cx,F-3);
-    const t=hallText(MA_SIGN[(i+S.day)%MA_SIGN.length],'#F6DC98',12);b.drawImage(t,Math.round(cx-t.width/2),MA_BAN);
-    maShadow(f,cx,F,29);maStand(f,I['table'+(i%4+1)],cx,F);
+    const sg=MA_SIGN[(i+S.day)%MA_SIGN.length],set=MA_SET.tw[sg],t=hallText(sg,'#F6DC98',12);b.drawImage(t,Math.round(cx-t.width/2),MA_BAN);
+    maShadow(f,cx,F,29);maStand(f,I['table'+(i%4+1)],cx,F);maDress(f,I,set,cx,F,26,5,12);
     if(i%2)maStand(f,I.stool,x-3,F+2);else maStand(f,I.stool2,x+sw+3,F+2);
-    o.lay.stalls.push({x,w:sw,cx,vx:Math.round(cx+[3,0,-13,5][i%4]),vy:66});
+    o.lay.stalls.push({x,w:sw,cx,vx:cx+set.v,vy:66});
   }
 }
 // 平日：停車場。車停在格子裡，颱風天車少；橋墩前面不停車
@@ -64,16 +85,16 @@ function mkMmArt(o,b,f,r,open){
   maPlate(b,I.room,W,H);
   if(open)maCrowd(b,'mm',W,75,.95);
   for(let i=0;i<n;i++){
-    const x=x0+i*(sw+6),cx=Math.round(x+sw/2);
+    const x=x0+i*(sw+6),cx=Math.round(x+sw/2),set=MA_SET.mm[(i+S.day)%6];
     // 遮陽：雙數攤是大陽傘，單數攤是拉起來的帆布；收攤時都收掉
     if(open)maStand(b,i%2?I[['tarp_blue','tarp_orange'][(i>>1)%2]]:I[['parasol_red','parasol_green'][(i/2+S.day)%2]],cx,F-4);
     maShadow(f,cx,F,29);
     if(open){
       maStand(b,i%2?I.sacks:I.baskets,x+(i%2?6:sw-6),F-7);
-      maStand(f,I['table'+(i%4+1)],cx,F);
+      maStand(f,I['table'+(i%4+1)],cx,F);maDress(f,I,set,cx,F,29,6,13);
       maStand(f,I[i%2?'stool_red':'stool_blue'],x-3,F+3);
     }else maStand(f,I.covered,cx,F);
-    o.lay.stalls.push({x,w:sw,cx,vx:Math.round(cx+[-5,8,-8,-2][i%4]),vy:65});
+    o.lay.stalls.push({x,w:sw,cx,vx:cx+set.v,vy:65});
   }
   if(open){const px=x0+sw+3;/* 磨玉機放在畫面左邊的空位 */if(x0>26)maStand(f,I.grinder,x0-14,F+1);else if(W>420)maStand(f,I.boulder,px,F+3);}
   else hR(b,'rgba(30,44,62,.3)',0,0,W,H);

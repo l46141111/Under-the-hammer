@@ -10,7 +10,8 @@
     { "name": "stool", "scale": 0.34 }, { "name": "stool2", "scale": 0.32 }, { "name": "boxes", "scale": 0.34 }, { "name": "scooter", "scale": 0.36 }, { "name": "tarp", "scale": 0.3 }, { "name": "cone", "scale": 0.3 } ] },
   { "file": "raw/far.png", "kind": "sheet", "crop": [0, 60, 697, 145], "scale": 0.8, "gap": 20, "fringe": 3, "names": ["far1"] },
   { "file": "raw/far.png", "kind": "sheet", "crop": [0, 230, 697, 315], "scale": 0.8, "gap": 20, "fringe": 3, "names": ["far2"] },
-  { "file": "raw/far.png", "kind": "sheet", "crop": [0, 370, 697, 520], "scale": 0.21, "gap": 3, "fringe": 3, "names": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10"] }
+  { "file": "raw/far.png", "kind": "sheet", "crop": [0, 370, 697, 520], "scale": 0.21, "gap": 3, "fringe": 3, "names": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9", "p10"] },
+  { "file": "raw/goods1.png", "kind": "sheet", "scale": 0.25, "gap": 3, "fringe": 3, "min": 900, "names": ["g_case", "g_glass", "g_peg", "g_bust", "g_rack", "g_boulder", "g_slab", "g_rose", "g_blue", "g_arag", "g_seal", "g_tea", "g_amber", "g_bin"] }
  ],
  "pack": { "file": "src/assets/48c-建國玉市圖.js", "name": "ART_MKTW" }
 }
