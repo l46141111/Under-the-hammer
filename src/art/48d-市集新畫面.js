@@ -30,6 +30,7 @@ function mkTwArt(o,b,f,r,open){
   if(open){
     // 遠處的攤位和人
     const far=[I.far1,I.far2].filter(Boolean);if(far.length)for(let x=-6,k=0;x<W;k++){const i=far[k%far.length];b.drawImage(i,hq(x),hq(74-arH(i)));x+=arW(i)+3;}
+    for(let x=0;x<W;x+=.5){const y=47+Math.sin((x%36)/36*Math.PI)*3;hQ(b,'rgba(24,32,38,.8)',x,hq(y),.5,.5);if(x%6===3){haPool(b,x,y+1,2.5,2.5,'255,206,120',.1);hQ(b,'#FFE2A0',x-.5,hq(y)+.5,1,1);}}   // 一串小燈泡
     maCrowd(b,'tw',W,77,.9);}
   pil.forEach(x=>{maShadow(b,x,83,11);maStand(b,I.pier,x,83);});
   if(!open){mkTwLotArt(o,b,f,r,pil);return;}
