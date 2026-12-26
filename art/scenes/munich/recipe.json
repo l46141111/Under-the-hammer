@@ -1,22 +1,61 @@
 {
- "colors": 160,
- "bg": "#2C3A48",
+ "colors": 220,
+ "bg": "#5A6A78",
  "sources": [
   {
-   "file": "raw/room.png",
+   "file": "raw/hall.png",
    "kind": "plate",
-   "name": "room",
-   "w": 440
+   "name": "hall",
+   "w": 836,
+   "bands": [
+    [
+     110,
+     455,
+     148
+    ],
+    [
+     455,
+     640,
+     100
+    ]
+   ]
+  },
+  {
+   "file": "raw/walls1.png",
+   "kind": "sheet",
+   "scale": 0.31,
+   "fringe": 4,
+   "gap": 6,
+   "names": [
+    "w_alp",
+    "w_agate",
+    "w_mine",
+    "w_gem"
+   ]
+  },
+  {
+   "file": "raw/counters.png",
+   "kind": "sheet",
+   "scale": 0.26,
+   "fringe": 2,
+   "names": [
+    "c_alp",
+    "c_cloth",
+    "c_glass",
+    "c_barrel",
+    "c_gem",
+    "c_file",
+    "c_flats",
+    "c_rough"
+   ],
+   "min": 600
   },
   {
    "file": "raw/sheet.png",
    "kind": "sheet",
    "scale": 0.5,
    "names": [
-    {
-     "name": "booth",
-     "scale": 0.38
-    },
+    null,
     {
      "name": "tower",
      "scale": 0.42
@@ -25,18 +64,9 @@
      "name": "geode",
      "scale": 0.33
     },
-    {
-     "name": "table_navy",
-     "scale": 0.6
-    },
-    {
-     "name": "table_red",
-     "scale": 0.6
-    },
-    {
-     "name": "table_green",
-     "scale": 0.6
-    },
+    null,
+    null,
+    null,
     {
      "name": "cart",
      "scale": 0.45

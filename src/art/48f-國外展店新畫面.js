@@ -25,50 +25,63 @@ function xaBoard(c,txt,col,cx,y,w,maxW){
   hR(c,shade(col,-.45),x-.5,y-.5,w+1,14);hR(c,col,x,y,w,13);hR(c,shade(col,.25),x,y,w,.5);hR(c,shade(col,-.22),x,y+11.5,w,1.5);
   if(tx.width<=w-2)c.drawImage(tx,Math.round(cx-tx.width/2),y-1);return[x,w];
 }
-/* ---------- 慕尼黑 ---------- */
+/* ---------- 慕尼黑 ----------
+   每個攤商的牆、櫃台、桌上的東西各畫各的，在這裡組起來；同一個畫面不會出現兩個一樣的攤位。
+   w 牆、c 櫃台、t 招牌字、sy 招牌離牆頂多遠、b/k 招牌底色和字色；
+   top 檯面離櫃台頂多遠（單位），put 檯面上固定擺的小東西 [圖, 位置 0–1]，slot 放遊戲標本的位置。 */
+const XA_BOOTH=[
+  {w:'w_alp',c:'c_alp',t:'ALPIN',sy:12.5,b:'#4A3020',k:'#F0DCA8',top:3,put:[['quartz',.13]],slot:[.3,.46]},
+  {w:'w_agate',c:'c_glass',t:'ACHAT',sy:-5,b:'#1E2228',k:'#F2F2EE',top:11.5,put:[],slot:[.14,.31,.48,.65,.82]},
+  {w:'w_mine',c:'c_barrel',t:'BERGBAU',sy:1,b:'#3A2A1C',k:'#E6C46A',top:3.5,put:[['pyrite',.3]],slot:[.5,.68,.86]},
+  {w:'w_gem',c:'c_gem',t:'EDELSTEINE',sy:4,b:'#5A2A22',k:'#F4E6C8',top:3,put:[['tourmaline',.1],['fluorite',.9]],slot:[]},
+  {w:'w_rough',c:'c_rough',t:'BRASIL',sy:-4,b:'#2F5A3E',k:'#F4E6C8',top:2,put:[],slot:[]},
+  {w:'w_oak',c:'c_cloth',t:'FOSSILIEN',sy:-6,b:'#24466E',k:'#F4F1EA',top:6,put:[],slot:[.27,.42,.58,.73]},
+  {w:'w_book',c:'c_file',t:'GEOLOGIE',sy:-6,b:'#2F4A3A',k:'#F0DCA8',top:3,put:[['scope',.2],['mug',.86]],slot:[.42,.6]},
+  {w:'w_bead',c:'c_flats',t:'SCHMUCK',sy:-6,b:'#7A2E3A',k:'#F8ECD8',top:2,put:[],slot:[]}
+];
+// 小招牌：字用半格畫，比整格的字細，不會蓋掉攤位
+function xaPlate(c,txt,bg,col,cx,y){
+  const t=hallText(txt,col,12),w=hq(t.width/2+5),x=hq(cx-w/2);
+  hR(c,shade(bg,-.5),x-.5,y-.5,w+1,9);hR(c,bg,x,y,w,8);hR(c,shade(bg,.3),x,y,w,.5);hR(c,shade(bg,-.25),x,y+7,w,1);
+  c.drawImage(t,hq(cx-t.width/4+.5),y,t.width/2,t.height/2);
+}
 function xaHall(o,b,f,r,open,I){
-  const W=o.W,pk=mkShowPk(r),SG=SHOW_SIGN.munich;
-  xaRoom(b,I.room,W,[[0,90,0,45],[90,36,45,23],[126,26,68,13],[152,86,81,43]]);
-  const pitch=70,n=Math.max(2,Math.floor((W-4)/pitch)),x0=Math.round((W-n*pitch)/2),sp=n>=6?Math.floor(n/2)-1:-1,FB=81;
-  // 屋頂垂下來的布條
-  const nb=Math.max(1,Math.round(W/220));
-  for(let k=0;k<nb;k++){const t=['MINERALIEN','FOSSILIEN','EDELSTEINE'][(k+S.day)%3],cx=Math.round(W*(k+.5)/nb),[x,w]=xaBoard(b,t,'#24466E',cx,15,0);
-    hR(b,'#8A96A6',x+3,4,.5,11);hR(b,'#8A96A6',x+w-3.5,4,.5,11);hR(b,'#C9A24A',x,27.5,w,1);}
-  const board=['#8E3440','#2F6E6A','#9A7A2E','#2F4A7A','#5A3E78'],tabs=[I.table_navy,I.table_red,I.table_green];
-  for(let i=0;i<n;i++){
-    const x=x0+i*pitch,cx=x+pitch/2;
-    if(i===sp){
-      // 特展區：兩個攤位寬的深色島，兩座大玻璃櫃、中間一座晶洞，前面圍紅龍
-      const w=pitch*2,c2=x+pitch,best=MARKETS.munich.pool.map(q=>q[0]).filter(id=>SPEC[id]).sort((a,c)=>SPEC[c].val-SPEC[a].val);
-      hR(b,'#1A2028',x+2,33,w-4,FB-33);hR(b,'#26303C',x+3,34,w-6,FB-36);for(let k=x+22;k<x+w-6;k+=20)hR(b,'#1E2630',k,34,.5,FB-36);
-      const tx=hallText('SONDERSCHAU','#E6C46A',12);b.drawImage(tx,Math.round(c2-tx.width/2),33);hR(b,'#C9A24A',x+8,47,w-16,.5);
-      [c2-42,c2,c2+42].forEach(l=>{haCone(b,l,48,FB-2,4,17,XA_LIT,.13);haPool(b,l,FB+2,22,5,XA_LIT,.09);});
-      xaStand(b,I.geode,c2,FB+1);
-      [c2-42,c2+42].forEach((gx,k)=>{xaStand(b,I.vitrine,gx,FB+1);const id=best[k];if(id)b.drawImage(specArt(SPEC[id].g,SPEC[id].fg,SPEC[id].hi),gx-9,FB-27);hQL(b,'rgba(255,255,255,.4)',gx-14,FB-15,gx-6,FB-25);});
-      [c2-50,c2,c2+50].forEach(q=>xaStand(f,I.rope,q,FB+7));
-      o.lay.stalls.push({x:x+2,w:w-4,cx:c2,vx:c2,vy:66,noVendor:true});i++;continue;
-    }
-    // 攤位的隔板、名牌、隔板上的小玻璃櫃
-    xaStand(b,I.booth,cx,FB);xaBoard(b,SG[(i*3+S.day)%SG.length],board[Math.floor(r()*5)],cx,33,60,66);
-    for(let k=0;k<2;k++)b.drawImage(sprMini(pk()),cx+12+k*6.5,51.5);
-    haPool(b,x+27,FB+4,27,5,XA_LIT,.1);
-    // 展示桌
-    const T=tabs[Math.floor(r()*3)],tw=arW(T),tx=x+2,TY=62.5;xaStand(f,T,tx+tw/2,84);
-    if(open){
-      const deco=[I.quartz,I.fluorite,I.pyrite,I.tourmaline],a=Math.floor(r()*4),d=deco[a];
-      xaAt(f,d,tx+4,TY+.5-arH(d));let q=tx+6+arW(d);const e=deco[(a+1+Math.floor(r()*3))%4],end=tx+tw-5-arW(e);
-      for(;q+8<=end;q+=9)f.drawImage(sprMini(pk()),q,TY-7.5);xaAt(f,e,end+1,TY+.5-arH(e));
-    }
-    // 桌子旁邊：玻璃展示塔，或一人高的晶洞
-    const sx=x+pitch-10;xaShadow(f,sx,84,14);
-    if(i%3===1)xaStand(f,I.geode,sx-1,85);
-    else{const t=I.tower,ty=85-arH(t);xaStand(f,t,sx,85);for(const p of[.235,.4,.565,.73,.9])f.drawImage(sprMini(pk()),hq(sx-4),hq(ty+arH(t)*p-7.5));hQL(f,'rgba(255,255,255,.4)',sx-4,ty+24,sx+3,ty+8);}
-    o.lay.stalls.push({x:tx,w:tw,cx:tx+tw/2,vx:Math.round(tx+tw/2+(i%2?-5:5)),vy:67});
-  }
-  // 走道兩頭：推車、晶洞
-  if(x0>=21){xaShadow(f,x0-11,85,20);xaStand(f,I.cart,x0-11,86);xaShadow(f,W-x0+11,85,18);xaStand(f,I.geode,W-x0+11,86);}
+  const W=o.W,pk=mkShowPk(r),R=I.hall,RW=R.width/2,mini=(c,x,y)=>c.drawImage(sprMini(pk()),hq(x),hq(y));
+  // 遠景：一張到底，不鏡射；畫面窄的時候每天看到的那一段不一樣
+  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*2,0,W*2,R.height,0,0,W,o.H);else b.drawImage(R,0,0,W,o.H);
+  // 今天來的攤商：洗牌，挑幾攤
+  const all=XA_BOOTH.filter(q=>I[q.w]&&I[q.c]);for(let i=all.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
+  const n=Math.max(2,Math.min(all.length,Math.round(W/100))),L=all.slice(0,n),ws=L.map(q=>arW(I[q.w])),free=W-ws.reduce((a,c)=>a+c,0);
+  // 攤位之間留寬窄不一的走道，看得到後面
+  const g=Array.from({length:n+1},(_,i)=>(i===0||i===n?.35:.8)+r()*.5),gs=g.reduce((a,c)=>a+c,0);let x=0;const gaps=[];
+  L.forEach((q,i)=>{
+    const gw=free*g[i]/gs;gaps.push([x,gw]);x+=gw;
+    const w=I[q.w],ww=ws[i],cx=x+ww/2,back=i%2,FB=back?78:81,top=FB-arH(w);
+    haPool(b,cx,FB,ww/2+4,3,'12,16,24',.22);xaAt(b,w,x,top);
+    if(q.w==='w_oak')XA_OAK.forEach(([fx,fy])=>mini(b,x+fx*ww-4,top+fy*arH(w)-7.5));
+    if(q.sy<0)for(const d of[-9,9])hR(b,'#4A525E',hq(cx+d),top+q.sy-5,.5,6);   // 高過牆的招牌從屋頂吊下來
+    xaPlate(b,q.t,q.b,q.k,cx,top+q.sy);
+    haPool(b,cx,FB+5,ww/2,6,XA_LIT,.08);
+    const c=I[q.c],cw=arW(c),k=(ww-cw)/2*(r()<.5?-.6:.6),x0=hq(cx-cw/2+k),CB=FB+4,cy=CB-arH(c);
+    haPool(f,x0+cw/2,CB,cw/2+3,2.5,'12,16,24',.3);
+    if(q.c==='c_glass'){xaAt(f,c,x0,cy);if(open)q.slot.forEach(s=>mini(f,x0+s*cw-4,cy+q.top-7.5));f.fillStyle='rgba(214,236,240,.18)';f.fillRect(hq(x0+2),hq(cy+4),hq(cw-4),8);hQL(f,'rgba(255,255,255,.5)',x0+cw*.3,cy+11,x0+cw*.36,cy+4);}
+    else{xaAt(f,c,x0,cy);if(open){q.slot.forEach(s=>mini(f,x0+s*cw-4,cy+q.top-7.5));q.put.forEach(([p,s])=>{const i2=I[p];if(i2)xaStand(f,i2,x0+s*cw,cy+q.top+.5);});}}
+    o.lay.stalls.push({x:x0,w:cw,cx:x0+cw/2,vx:Math.round(cx+(k>0?-8:8)),vy:back?66:68});
+    x+=ww;
+  });
+  gaps.push([x,W-x]);
+  // 走道：放得下的才放，一樣東西只出現一次
+  const things=XA_AISLE.filter(k=>I[k]);for(let i=things.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[things[i],things[j]]=[things[j],things[i]];}
+  gaps.forEach(([gx,gw],i)=>{const j=things.findIndex(k=>arW(I[k])<=gw+7);if(j<0)return;const k=things.splice(j,1)[0],q=I[k],w=arW(q),cx=Math.max(w/2+1,Math.min(W-w/2-1,gx+gw/2)),y=i%2?86:83;
+    haPool(f,cx,y,w/2+2,2,'12,16,24',.3);xaStand(f,q,cx,y+1);
+    if(k==='tower')for(const p of[.235,.4,.565,.73,.9])mini(f,cx-4,y+1-arH(q)+arH(q)*p-7.5);});
+  // 最前面：靠觀眾這邊的擺設，人從後面走過
+  const fr=XA_FRONT.filter(k=>I[k]);if(fr.length){const c=o.lay.front=cvs(W*AR,o.H*AR);arCtx(c);const x2=c.getContext('2d'),a=fr[Math.floor(r()*fr.length)],l=r()<.5,w=arW(I[a]);
+    haPool(x2,l?w/2+4:W-w/2-4,122,w/2+2,2,'12,16,24',.35);xaStand(x2,I[a],l?w/2+4:W-w/2-4,123);}
   o.outdoor=false;
 }
+const XA_OAK=[];
+const XA_AISLE=['geode','tower','cart','citrine','dome','sluice','info','agate'],XA_FRONT=['olive','bench','rope'];
 /* ---------- Tucson ---------- */
 function xaTent(o,b,f,r,open,I){
   const W=o.W,pk=mkShowPk(r),SG=SHOW_SIGN.tucson,FB=82;
