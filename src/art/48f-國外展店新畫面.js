@@ -106,7 +106,7 @@ const XA_STORE={
     cab:{d:[[.111,.46],[.545,.884]],s:[.256,.424,.588,.739]},tall:{d:[[.12,.46],[.55,.88]],s:[.256,.424,.588,.739]},glass:[.15,.31],win:[[.147,.134,.431,.695],[.56,.134,.85,.695]],pic:'map',floor:['barrel','bin']},
   uk:{k:'store-uk',col:'#2F5E68',trim:'#3E5A6A',rows:[[0,24,0,12],[24,96,12,48],[141,48,60,24],[189,58,84,40]],
     cab:{d:[[.14,.46],[.548,.874]],s:[.233,.379,.534,.667]},tall:{d:[[.2,.76]],s:[.233,.379,.534,.667]},glass:[.14,.39],win:[[.093,.083,.435,.7],[.56,.083,.9,.7]],slab:true,pic:'pic',floor:['basket']},
-  ma:{k:'store-ma',col:'#8A4A2A',trim:'#7A4A2C',rows:[[0,24,0,12],[24,96,12,48],[141,48,60,24],[189,58,84,40]],
+  ma:{k:'store-ma',col:'#8A4A2A',trim:'#7A4A2C',rows:[[0,37,0,18],[37,97,18,42],[135,40,60,20],[186,8,80,4],[194,53,84,40]],
     cab:{d:[[.12,.46],[.55,.88]],s:[.364,.548,.735]},tall:{d:[[.12,.45],[.56,.88]],s:[.356,.53,.707]},glass:[.15,.33],win:[[.13,.11,.87,.985]],pic:'carpet',floor:['stool','tea']}
 };
 const xaStoreCfg=()=>XA_STORE[S.region]||XA_STORE.us;
@@ -139,9 +139,9 @@ function xaStore(o,b,f,r,open,I){
   sQ(b,shade(C.trim,-.45),fx-.5,29.5,23,23);sQ(b,C.trim,fx,30,22,22);sQ(b,shade(C.trim,.25),fx,30,22,.5);sQ(b,shade(C.trim,-.3),fx+2,32,18,18);sQ(b,'#E9E2D0',fx+2.5,32.5,17,17);
   if(best[0]){const d=SPEC[best[0]];b.drawImage(specArt(d.g,d.fg,d.hi),fx+3,33);}
   haPool(b,mid+20,38,12,14,XA_LIT,.07);xaStand(b,I.lamp,mid+20,48);
-  if(mid-34>=cx0-8)xaStand(b,I.books,mid-23,52);
+  let bL=mid-13;if(mid-34>=cx0-8){xaStand(b,I.books,mid-23,52);bL=mid-23-arW(I.books)/2;}
   if(mid+30+arW(I.clock)<=W-1)xaStand(b,I.clock,mid+31+arW(I.clock)/2,50);
-  if(cN>1){if(C.pic&&I[C.pic])xaStand(b,I[C.pic],cx0+16,50);}
+  if(cN>1&&C.pic&&I[C.pic]){const w=arW(I[C.pic]),px=Math.min(cx0+16,bL-2-w/2);if(px-w/2>=cx0-6)xaStand(b,I[C.pic],px,50);}   // 不蓋到書架，放不下就不掛
   // 櫃台：玻璃檯面裡放標本，右邊收銀機、左邊明信片
   const ch=arH(I.counter),cy=87-ch,gT=cy+ch*C.glass[0],gB=cy+ch*C.glass[1];haPool(f,cx0+cN*cw/2,87,cN*cw/2,2,'12,8,4',.14);
   for(let k=0;k<cN;k++)xaAt(f,I.counter,cx0+k*cw,cy);
