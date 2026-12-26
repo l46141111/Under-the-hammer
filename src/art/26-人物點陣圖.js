@@ -135,7 +135,7 @@ function hallText(txt,col,size){
 /* ---------- 版面：展示櫃、大型展台、獨立展示櫃、長椅、盆栽 ---------- */
 function hallLayout(W){
   const SRC=hallSrc(),n=SRC.cases.length,np=SRC.plat.length,T=hallTier(),L={W,T,wall:[],vit:[],plats:[],obs:[],deco:[],hits:[],bench:null,plant:{x:W-20}};
-  const x0=40,x1=W-30,span=x1-x0,nw=Math.max(1,Math.floor(span/30)),nWall=Math.min(n,nw),pitch=Math.min(110,span/Math.max(1,nWall));
+  const x0=35,x1=W-35,span=x1-x0,nw=Math.max(1,Math.floor(span/30)),nWall=Math.min(n,nw),pitch=Math.min(110,span/Math.max(1,nWall));
   const st=x0+(span-pitch*nWall)/2+(pitch-26)/2;
   for(let k=0;k<nWall;k++){const x=Math.round(st+k*pitch);L.wall.push({ci:k,x});L.hits.push({ci:k,x0:x,y0:68,x1:x+26,y1:HCASE_B});}
   // 大型展台：一座放中間，兩座分在左右
@@ -155,8 +155,8 @@ function hallLayout(W){
   // 長椅（三星以上）：找地板前排最大的空位
   if(T>=2){
     const occ=L.obs.map(o=>[o.x0,o.x1]).sort((a,b)=>a[0]-b[0]);let best=null,cur=40;
-    for(const[a,b]of occ.concat([[W-34,W]])){if(a-cur>=40&&(!best||a-cur>best[1]-best[0]))best=[cur,a];cur=Math.max(cur,b);}
-    if(best){const x=Math.round((best[0]+best[1])/2-14);L.bench={x};L.obs.push({x0:x-1,y0:150,x1:x+29,y1:157});}
+    for(const[a,b]of occ.concat([[W-40,W]])){if(a-cur>=40&&(!best||a-cur>best[1]-best[0]))best=[cur,a];cur=Math.max(cur,b);}
+    if(best){const x=Math.round((best[0]+best[1])/2-15);L.bench={x};L.obs.push({x0:x-1,y0:150,x1:x+29,y1:157});}
   }
   L.obs.push({x0:W-24,y0:108,x1:W-6,y1:118});
   return L;

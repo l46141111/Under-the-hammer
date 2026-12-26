@@ -50,7 +50,7 @@ function hallDoorFine(c,T){
 const HSTAR=["....##....","....##....","...####...","##########",".########.","..######..","..######..",".###..###.",".##....##."];
 function hallStars(c,T,sx,sy){
   hQ(c,T.plate,sx+1,sy+1,31,7);hQ(c,shade(T.plate,.2),sx+1,sy+1,31,.5);hQ(c,shade(T.plate,-.2),sx+1,sy+7.5,31,.5);
-  for(let k=0;k<5;k++){const on=k<S.star,x0=sx+1.5+k*6,y0=sy+2.5,base=on?'#C9952E':'#C9C1AE',hi=on?'#F2D06A':'#DDD6C6',lo=on?'#9A6E1E':'#ADA592';
+  for(let k=0;k<5;k++){const on=k<S.star,x0=sx+2+k*6,y0=sy+2.5,base=on?'#C9952E':'#C9C1AE',hi=on?'#F2D06A':'#DDD6C6',lo=on?'#9A6E1E':'#ADA592';
     HSTAR.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='#')return;const up=j===0||HSTAR[j-1][i]!=='#',rt=i===9||r[i+1]!=='#',dn=j===8||HSTAR[j+1][i]!=='#';
       hQ(c,up&&i<6?hi:dn||rt?lo:base,x0+i/2,y0+j/2,.5,.5);}));}
 }

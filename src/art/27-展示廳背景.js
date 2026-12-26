@@ -103,10 +103,10 @@ function hallDeco(c,T,L,t,cx){
     for(let k=0;k<24;k+=2)hR(c,cl,x+k,y+30,1,2);if(L.T>1)hR(c,T.rail,x,y+28,24,1);const h=upiCanvas('hammer');if(h)c.drawImage(h,x+4,y+5);}
 }
 function hallBanner(c,T,e,cx){
-  const tx=hallText(e.name,L2C(T),12),w=Math.max(tx.width+14,60),x=Math.round(cx-w/2),y=14;
+  const tx=hallText(e.name,L2C(T),12),w=Math.max(tx.width+14,60),x=hq(cx-w/2),y=14;
   hR(c,shade(T.rail,-.3),x-2,y,w+4,1);hR(c,'#7A1E1E',x,y+1,w,22);hR(c,'#9E2F2F',x,y+1,w,1);hR(c,'#5A1515',x,y+22,w,1);
   hR(c,T.rail||'#C9A24A',x+2,y+3,w-4,1);hR(c,T.rail||'#C9A24A',x+2,y+20,w-4,1);
-  const sub=hallText('特展',L2C(T),12);c.drawImage(tx,Math.round(cx-tx.width/2),y+5);
+  const sub=hallText('特展',L2C(T),12);c.drawImage(tx,hq(cx-tx.width/2),y+5.5);
   for(let k=0;k<w;k+=3)hR(c,'#7A1E1E',x+k,y+23,2,2);
   hR(c,'#F2C94C',x+3,y+10,2,2);hR(c,'#F2C94C',x+w-5,y+10,2,2);void sub;
 }

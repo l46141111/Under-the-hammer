@@ -3787,7 +3787,7 @@ function hallText(txt,col,size){
 /* ---------- 版面：展示櫃、大型展台、獨立展示櫃、長椅、盆栽 ---------- */
 function hallLayout(W){
   const SRC=hallSrc(),n=SRC.cases.length,np=SRC.plat.length,T=hallTier(),L={W,T,wall:[],vit:[],plats:[],obs:[],deco:[],hits:[],bench:null,plant:{x:W-20}};
-  const x0=40,x1=W-30,span=x1-x0,nw=Math.max(1,Math.floor(span/30)),nWall=Math.min(n,nw),pitch=Math.min(110,span/Math.max(1,nWall));
+  const x0=35,x1=W-35,span=x1-x0,nw=Math.max(1,Math.floor(span/30)),nWall=Math.min(n,nw),pitch=Math.min(110,span/Math.max(1,nWall));
   const st=x0+(span-pitch*nWall)/2+(pitch-26)/2;
   for(let k=0;k<nWall;k++){const x=Math.round(st+k*pitch);L.wall.push({ci:k,x});L.hits.push({ci:k,x0:x,y0:68,x1:x+26,y1:HCASE_B});}
   // 大型展台：一座放中間，兩座分在左右
@@ -3807,8 +3807,8 @@ function hallLayout(W){
   // 長椅（三星以上）：找地板前排最大的空位
   if(T>=2){
     const occ=L.obs.map(o=>[o.x0,o.x1]).sort((a,b)=>a[0]-b[0]);let best=null,cur=40;
-    for(const[a,b]of occ.concat([[W-34,W]])){if(a-cur>=40&&(!best||a-cur>best[1]-best[0]))best=[cur,a];cur=Math.max(cur,b);}
-    if(best){const x=Math.round((best[0]+best[1])/2-14);L.bench={x};L.obs.push({x0:x-1,y0:150,x1:x+29,y1:157});}
+    for(const[a,b]of occ.concat([[W-40,W]])){if(a-cur>=40&&(!best||a-cur>best[1]-best[0]))best=[cur,a];cur=Math.max(cur,b);}
+    if(best){const x=Math.round((best[0]+best[1])/2-15);L.bench={x};L.obs.push({x0:x-1,y0:150,x1:x+29,y1:157});}
   }
   L.obs.push({x0:W-24,y0:108,x1:W-6,y1:118});
   return L;
@@ -3947,10 +3947,10 @@ function hallDeco(c,T,L,t,cx){
     for(let k=0;k<24;k+=2)hR(c,cl,x+k,y+30,1,2);if(L.T>1)hR(c,T.rail,x,y+28,24,1);const h=upiCanvas('hammer');if(h)c.drawImage(h,x+4,y+5);}
 }
 function hallBanner(c,T,e,cx){
-  const tx=hallText(e.name,L2C(T),12),w=Math.max(tx.width+14,60),x=Math.round(cx-w/2),y=14;
+  const tx=hallText(e.name,L2C(T),12),w=Math.max(tx.width+14,60),x=hq(cx-w/2),y=14;
   hR(c,shade(T.rail,-.3),x-2,y,w+4,1);hR(c,'#7A1E1E',x,y+1,w,22);hR(c,'#9E2F2F',x,y+1,w,1);hR(c,'#5A1515',x,y+22,w,1);
   hR(c,T.rail||'#C9A24A',x+2,y+3,w-4,1);hR(c,T.rail||'#C9A24A',x+2,y+20,w-4,1);
-  const sub=hallText('特展',L2C(T),12);c.drawImage(tx,Math.round(cx-tx.width/2),y+5);
+  const sub=hallText('特展',L2C(T),12);c.drawImage(tx,hq(cx-tx.width/2),y+5.5);
   for(let k=0;k<w;k+=3)hR(c,'#7A1E1E',x+k,y+23,2,2);
   hR(c,'#F2C94C',x+3,y+10,2,2);hR(c,'#F2C94C',x+w-5,y+10,2,2);void sub;
 }
@@ -5239,19 +5239,19 @@ function hallGhost(c,x,id){
 // 牆上：展廳名稱的布條、每個計畫一塊小牌子；還沒開放的話，門口擺「整修中」
 function hallWingDeco(c,T,L,src){
   const w=src.wing,col=w.col.ban;
-  const tx=hallText(w.name,'#F6E7B4',12),bw=Math.max(tx.width+16,64),bx=Math.round(L.W/2-bw/2),by=14;
+  const tx=hallText(w.name,'#F6E7B4',12),bw=Math.max(tx.width+16,64),bx=hq(L.W/2-bw/2),by=14;
   hR(c,shade(T.rail,-.3),bx-2,by,bw+4,1);hR(c,col,bx,by+1,bw,20);hR(c,shade(col,.2),bx,by+1,bw,1);hR(c,shade(col,-.3),bx,by+20,bw,1);
-  hR(c,'#C9A24A',bx+2,by+3,bw-4,1);hR(c,'#C9A24A',bx+2,by+18,bw-4,1);c.drawImage(tx,Math.round(L.W/2-tx.width/2),by+4);
+  hR(c,'#C9A24A',bx+2,by+3,bw-4,1);hR(c,'#C9A24A',bx+2,by+18,bw-4,1);c.drawImage(tx,hq(L.W/2-tx.width/2),by+4.5);
   for(let k=0;k<bw;k+=3)hR(c,col,bx+k,by+21,2,2);
   src.groups.forEach(g=>{const a=L.wall.filter(o=>o.ci>=g.start&&o.ci<g.start+g.n);if(!a.length)return;
-    const x0=a[0].x,x1=a[a.length-1].x+26,cx=Math.round((x0+x1)/2),pitch=L.wall.length>1?L.wall[1].x-L.wall[0].x:30,room=x1-x0+Math.max(8,pitch-30);
+    const x0=a[0].x,x1=a[a.length-1].x+26,cx=(x0+x1)/2,pitch=L.wall.length>1?L.wall[1].x-L.wall[0].x:30,room=x1-x0+Math.max(8,pitch-30);
     let t=hallText(g.b.name,'#2B2420',12);if(t.width+6>room&&g.b.pl)t=hallText(g.b.pl,'#2B2420',12);const wd=t.width+6;
     if(!hallArtOn())hR(c,'rgba(0,0,0,.18)',x0,63,x1-x0,1);
-    if(wd<=room){const px=Math.round(cx-wd/2),py=hallArtOn()?43:48;hR(c,'rgba(0,0,0,.25)',px+1,py+1,wd,14);hR(c,collDoneB(g.b)?'#EAD9A6':'#E4DDD0',px,py,wd,14);hR(c,shade(T.rail,-.2),px,py,wd,1);c.drawImage(t,px+3,py);}
+    if(wd<=room){const px=hq(cx-wd/2),py=hallArtOn()?43:48;hR(c,'rgba(0,0,0,.25)',px+1,py+1,wd,14);hR(c,collDoneB(g.b)?'#EAD9A6':'#E4DDD0',px,py,wd,14);hR(c,shade(T.rail,-.2),px,py,wd,1);c.drawImage(t,px+3,py+1);}
   });
   if(!wingOpen(w.id)){
     // 整修中：門口兩支三角錐和一塊牌子
-    const t=hallText('整修中','#2B2420',12),pw=t.width+6,sx=Math.max(0,17-Math.floor(pw/2)),sy=88;
+    const t=hallText('整修中','#2B2420',12),pw=t.width+6,sx=Math.max(0,(hallArtOn()?19:17)-Math.floor(pw/2)),sy=88;
     [sx+3,sx+pw-4].forEach(x=>{hR(c,'#6B4A2E',x,sy+14,1,16);hR(c,'rgba(0,0,0,.2)',x-1,sy+30,3,1);});
     hR(c,'#2B2420',sx,sy,pw,15);hR(c,'#E8C547',sx+1,sy+1,pw-2,13);c.drawImage(t,sx+3,sy);
     for(let x=sx;x<sx+pw;x+=4){hR(c,'#2B2420',x,sy+15,2,2);hR(c,'#E8C547',x+2,sy+15,2,2);}
@@ -6660,7 +6660,7 @@ function hallDoorFine(c,T){
 const HSTAR=["....##....","....##....","...####...","##########",".########.","..######..","..######..",".###..###.",".##....##."];
 function hallStars(c,T,sx,sy){
   hQ(c,T.plate,sx+1,sy+1,31,7);hQ(c,shade(T.plate,.2),sx+1,sy+1,31,.5);hQ(c,shade(T.plate,-.2),sx+1,sy+7.5,31,.5);
-  for(let k=0;k<5;k++){const on=k<S.star,x0=sx+1.5+k*6,y0=sy+2.5,base=on?'#C9952E':'#C9C1AE',hi=on?'#F2D06A':'#DDD6C6',lo=on?'#9A6E1E':'#ADA592';
+  for(let k=0;k<5;k++){const on=k<S.star,x0=sx+2+k*6,y0=sy+2.5,base=on?'#C9952E':'#C9C1AE',hi=on?'#F2D06A':'#DDD6C6',lo=on?'#9A6E1E':'#ADA592';
     HSTAR.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='#')return;const up=j===0||HSTAR[j-1][i]!=='#',rt=i===9||r[i+1]!=='#',dn=j===8||HSTAR[j+1][i]!=='#';
       hQ(c,up&&i<6?hi:dn||rt?lo:base,x0+i/2,y0+j/2,.5,.5);}));}
 }
@@ -7452,6 +7452,13 @@ for(const t in HKIT){const K=HKIT[t],ks=Object.keys(K.src),A=HART[t]={im:{},ok:f
   for(const k of ks){const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);A.im[k]=arCv(c);if(++n===ks.length){A.ok=true;hallDirty();}};i.src=K.src[k];}}
 const hallArtOn=()=>HART[hallTier()].ok;
 const haIm=k=>HART[hallTier()].im[k],haK=()=>HKIT[hallTier()];
+// 量圖真正有畫的範圍：中心和底邊。標本、骨架的畫布四周留白不一樣，用畫布的寬度去置中會歪
+const haMidC=new WeakMap();
+function haMid(i){
+  if(haMidC.has(i))return haMidC.get(i);const w=i.width,h=i.height,u=i.__u||1,d=i.getContext('2d').getImageData(0,0,w,h).data;let a=w,z=-1,b=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>20){if(x<a)a=x;if(x>z)z=x;b=y+1;}
+  const o={x:(z<0?w:a+z+1)/2/u,b:(z<0?h:b)/u};haMidC.set(i,o);return o;
+}
 // 櫃子的玻璃是挖空的：算出玻璃的範圍，後面墊暗底、前面疊反光；標本放在櫃子裡墊子的高度（每個櫃子不一樣）
 function haBox(k){
   const C=HART[hallTier()].box;if(C[k])return C[k];const im=haIm(k),w=im.width,h=im.height,d=im.getContext('2d').getImageData(0,0,w,h).data,on=(x,y)=>d[(y*w+x)*4+3]>0;
@@ -7463,11 +7470,12 @@ function haBox(k){
     for(let x=l+1;x<r;x++){if(on(x,y)||y<top[x]||y>bot[x]||y>h*.76)continue;b.fillStyle=haK().back||'rgba(16,30,30,.55)';b.fillRect(x,y,1,1);
       const s=x+y*.6;g.fillStyle=edge(x)?'rgba(214,236,238,.4)':s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}}
   let sit=Math.round(h*.45);const cx=w>>1;while(sit<h&&!on(cx,sit))sit++;
-  return C[k]={back:arCv(back),gl:arCv(gl),sit:(h-sit)/2};
+  let l=cx,r=cx;const cy=Math.min(h-1,sit+2);while(l>0&&on(l-1,cy))l--;while(r<w-1&&on(r+1,cy))r++;   // 墊子的左右邊，標本要對準墊子中間
+  return C[k]={mx:(r-l<w*.8?(l+r+1)/2:w/2)/2,back:arCv(back),gl:arCv(gl),sit:(h-sit)/2};
 }
 function haShow(c,k,cx,b,I){   // 一個櫃子：暗底 → 光 → 櫃子 → 標本 → 玻璃
   const o=haBox(k),im=haIm(k),x=cx-arW(im)/2,y=b-arH(im);haPut2(c,o.back,x,y);haPool(c,cx,b-o.sit-7,8,10,'255,226,170',.1);haPut2(c,im,x,y);
-  const sp=hallSpec(I);if(sp){c.save();if(I.st==='frag')c.globalAlpha=.75;c.drawImage(sp,cx-8,hq(b-o.sit-15));c.restore();if(I.st==='frag')hL(c,'#2B2420',cx-1,Math.round(b-o.sit-14),cx+1,Math.round(b-o.sit-4));}
+  const sp=hallSpec(I);if(sp){c.save();if(I.st==='frag')c.globalAlpha=.75;const m=haMid(sp);c.drawImage(sp,hq(x+o.mx-m.x),hq(b-o.sit+1-m.b));c.restore();if(I.st==='frag')hL(c,'#2B2420',cx-1,Math.round(b-o.sit-14),cx+1,Math.round(b-o.sit-4));}
   haPut2(c,o.gl,x,y);return o;
 }
 const haPut2=(c,i,x,y)=>c.drawImage(i,hq(x),hq(y));
@@ -7494,18 +7502,18 @@ function haBg(L){
   const ax=W-20,AW=arW(haIm('arch'));if(K.green){hR(c,'#141B26',ax-13,66,26,46);hR(c,'#2A2018',ax-13,102,26,10);}haStand(c,'arch',ax,112);
   haPool(c,ax,114,12,2,K.green?'150,170,210':'255,214,150',.05);
   // 門、星級牌
-  haStand(c,'door',19,112);
-  if(yrCny()){c.save();c.translate(0,108-arH(haIm('door'))-46);hallCny(c);c.restore();}   // 春聯對齊這扇門的高度
-  hallKeepsakes(c,T);hallStars(c,T,33,hallSrc().wing?31:40);
+  const dh=arH(haIm('door'));haStand(c,'door',19,112);
+  if(yrCny()){c.save();c.translate(1.5,108-dh-46);hallCny(c);c.restore();}   // 春聯對齊這扇門的高度
+  c.save();c.translate(-30,112-dh-14-(yrCny()?4:0)-14.5-56);hallKeepsakes(c,T);c.restore();hallStars(c,T,2.5,112-dh-(yrCny()?17:13));   // 星級牌和紀念品掛在門的正上方，跟門對齊
   // 牆上掛的東西：展示櫃上面的牆，位置照原本的規則；水平中線對齊
   const spots=[];for(let k=0;k<L.wall.length;k+=2){const a=L.wall[k],b=L.wall[k+1];spots.push(Math.round(b?(a.x+b.x+26)/2:a.x+13));}
   const ex=hallExOn(),SRC0=hallSrc(),hung=[];
-  if(!SRC0.wing)spots.forEach((x,k)=>{if(ex&&Math.abs(x-W/2)<50||x>ax-AW)return;const p=K.pics[k%K.pics.length],i=haIm(p),w=arW(i),h=arH(i);x=Math.max(x,70+w/2);const y=K.green?30:Math.max(29,43-h/2);
+  if(!SRC0.wing)spots.forEach((x,k)=>{if(ex&&Math.abs(x-W/2)<50||x>ax-AW)return;const p=K.pics[k%K.pics.length],i=haIm(p),w=arW(i),h=arH(i);const y=K.green?30:Math.max(29,43-h/2);
     if(p==='hat'){haPut(c,p,x-w/2,y);}else{hR(c,`rgba(20,12,8,${K.green||K.sconce?.3:.14})`,x-w/2+1,y+1,w,h);haPut(c,p,x-w/2,y);}hung.push([x-w/2,x+w/2]);
     if(p==='win'){c.save();c.globalCompositeOperation='lighter';for(let q=0;q<26;q+=.5){c.fillStyle=`rgba(255,236,190,${(.1*(1-q/40)).toFixed(3)})`;c.fillRect(hq(x-w/2+6+q*.5),116+q,w,.5);}c.restore();}});
   const banner=()=>{if(SRC0.wing)hallWingDeco(c,T,L,SRC0);if(ex)hallBanner(c,T,ex,Math.round(W/2));};if(K.green)banner();   // 另外兩種裝潢的燈比較低，布條要蓋在燈前面
   // 水晶吊燈：掛在離中間最近、兩邊都沒有畫的地方
-  if(haIm('chandelier')&&!ex&&!SRC0.wing){const w=arW(haIm('chandelier'))/2+2;let bx=null;for(let q=0;q<W/2-70&&bx===null;q+=2)for(const x of[W/2+q,W/2-q])if(bx===null&&x-w>70&&x+w<ax-AW/2&&hung.every(([a,b])=>x+w<a||x-w>b))bx=x;
+  if(haIm('chandelier')&&!ex&&!SRC0.wing){const w=arW(haIm('chandelier'))/2+2;let bx=null;for(let q=0;q<W/2-70&&bx===null;q+=2)for(const x of[W/2+q,W/2-q])if(bx===null&&x-w>40&&x+w<ax-AW/2&&hung.every(([a,b])=>x+w<a||x-w>b))bx=x;
     if(bx!==null){haPool(c,bx,34,30,22,LIT,.05);haPut(c,'chandelier',bx-w+2,12);}}
   // 展示櫃之間：空位夠大就靠牆放一件家具，不夠就一盞壁燈
   const gaps=[];for(let k=0;k+1<L.wall.length;k++)gaps.push([L.wall[k].x+26,L.wall[k+1].x]);
@@ -7540,7 +7548,7 @@ function haVit(c,T,x,it,ex){const I=it&&(it.st==='ok'||it.st==='frag')?it:null,B
 function haPlat(c,T,p){
   const it=hallSrc().plat[p.pi],x=p.x,B=HPLAT_B,im=haIm('platform'),top=B-arH(im)+haK().plat;
   haPool(c,x+PW/2,B,PW/2+5,3,'14,8,4',.12);haStand(c,'platform',x+PW/2,B);
-  if(it&&BIGART[it.id]){const a=bigArtCanvas(it.id);hR(c,'rgba(20,6,6,.3)',x+PW/2-arW(a)/2+4,top-.5,arW(a)-8,1);c.drawImage(a,x+Math.round((PW-arW(a))/2),top-arH(a));}
+  if(it&&BIGART[it.id]){const a=bigArtCanvas(it.id);hR(c,'rgba(20,6,6,.3)',x+PW/2-arW(a)/2+4,top-.5,arW(a)-8,1);c.drawImage(a,hq(x+PW/2-haMid(a).x),top-haMid(a).b);}
   const sx=x+PW+4;hR(c,'#3A2E26',sx,B-10,1,10);hR(c,T.plate,sx-3,B-15,8,6);hQ(c,shade(T.plate,.25),sx-3,B-15,8,.5);[5,6,4].forEach((w,k)=>hQ(c,shade(T.plate,-.35),sx-2,B-13.5+k,w,.5));
 }
 function haRope(c,T,p){

@@ -12,6 +12,13 @@ for(const t in HKIT){const K=HKIT[t],ks=Object.keys(K.src),A=HART[t]={im:{},ok:f
   for(const k of ks){const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);A.im[k]=arCv(c);if(++n===ks.length){A.ok=true;hallDirty();}};i.src=K.src[k];}}
 const hallArtOn=()=>HART[hallTier()].ok;
 const haIm=k=>HART[hallTier()].im[k],haK=()=>HKIT[hallTier()];
+// 量圖真正有畫的範圍：中心和底邊。標本、骨架的畫布四周留白不一樣，用畫布的寬度去置中會歪
+const haMidC=new WeakMap();
+function haMid(i){
+  if(haMidC.has(i))return haMidC.get(i);const w=i.width,h=i.height,u=i.__u||1,d=i.getContext('2d').getImageData(0,0,w,h).data;let a=w,z=-1,b=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>20){if(x<a)a=x;if(x>z)z=x;b=y+1;}
+  const o={x:(z<0?w:a+z+1)/2/u,b:(z<0?h:b)/u};haMidC.set(i,o);return o;
+}
 // 櫃子的玻璃是挖空的：算出玻璃的範圍，後面墊暗底、前面疊反光；標本放在櫃子裡墊子的高度（每個櫃子不一樣）
 function haBox(k){
   const C=HART[hallTier()].box;if(C[k])return C[k];const im=haIm(k),w=im.width,h=im.height,d=im.getContext('2d').getImageData(0,0,w,h).data,on=(x,y)=>d[(y*w+x)*4+3]>0;
@@ -23,11 +30,12 @@ function haBox(k){
     for(let x=l+1;x<r;x++){if(on(x,y)||y<top[x]||y>bot[x]||y>h*.76)continue;b.fillStyle=haK().back||'rgba(16,30,30,.55)';b.fillRect(x,y,1,1);
       const s=x+y*.6;g.fillStyle=edge(x)?'rgba(214,236,238,.4)':s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}}
   let sit=Math.round(h*.45);const cx=w>>1;while(sit<h&&!on(cx,sit))sit++;
-  return C[k]={back:arCv(back),gl:arCv(gl),sit:(h-sit)/2};
+  let l=cx,r=cx;const cy=Math.min(h-1,sit+2);while(l>0&&on(l-1,cy))l--;while(r<w-1&&on(r+1,cy))r++;   // 墊子的左右邊，標本要對準墊子中間
+  return C[k]={mx:(r-l<w*.8?(l+r+1)/2:w/2)/2,back:arCv(back),gl:arCv(gl),sit:(h-sit)/2};
 }
 function haShow(c,k,cx,b,I){   // 一個櫃子：暗底 → 光 → 櫃子 → 標本 → 玻璃
   const o=haBox(k),im=haIm(k),x=cx-arW(im)/2,y=b-arH(im);haPut2(c,o.back,x,y);haPool(c,cx,b-o.sit-7,8,10,'255,226,170',.1);haPut2(c,im,x,y);
-  const sp=hallSpec(I);if(sp){c.save();if(I.st==='frag')c.globalAlpha=.75;c.drawImage(sp,cx-8,hq(b-o.sit-15));c.restore();if(I.st==='frag')hL(c,'#2B2420',cx-1,Math.round(b-o.sit-14),cx+1,Math.round(b-o.sit-4));}
+  const sp=hallSpec(I);if(sp){c.save();if(I.st==='frag')c.globalAlpha=.75;const m=haMid(sp);c.drawImage(sp,hq(x+o.mx-m.x),hq(b-o.sit+1-m.b));c.restore();if(I.st==='frag')hL(c,'#2B2420',cx-1,Math.round(b-o.sit-14),cx+1,Math.round(b-o.sit-4));}
   haPut2(c,o.gl,x,y);return o;
 }
 const haPut2=(c,i,x,y)=>c.drawImage(i,hq(x),hq(y));
@@ -54,18 +62,18 @@ function haBg(L){
   const ax=W-20,AW=arW(haIm('arch'));if(K.green){hR(c,'#141B26',ax-13,66,26,46);hR(c,'#2A2018',ax-13,102,26,10);}haStand(c,'arch',ax,112);
   haPool(c,ax,114,12,2,K.green?'150,170,210':'255,214,150',.05);
   // 門、星級牌
-  haStand(c,'door',19,112);
-  if(yrCny()){c.save();c.translate(0,108-arH(haIm('door'))-46);hallCny(c);c.restore();}   // 春聯對齊這扇門的高度
-  hallKeepsakes(c,T);hallStars(c,T,33,hallSrc().wing?31:40);
+  const dh=arH(haIm('door'));haStand(c,'door',19,112);
+  if(yrCny()){c.save();c.translate(1.5,108-dh-46);hallCny(c);c.restore();}   // 春聯對齊這扇門的高度
+  c.save();c.translate(-30,112-dh-14-(yrCny()?4:0)-14.5-56);hallKeepsakes(c,T);c.restore();hallStars(c,T,2.5,112-dh-(yrCny()?17:13));   // 星級牌和紀念品掛在門的正上方，跟門對齊
   // 牆上掛的東西：展示櫃上面的牆，位置照原本的規則；水平中線對齊
   const spots=[];for(let k=0;k<L.wall.length;k+=2){const a=L.wall[k],b=L.wall[k+1];spots.push(Math.round(b?(a.x+b.x+26)/2:a.x+13));}
   const ex=hallExOn(),SRC0=hallSrc(),hung=[];
-  if(!SRC0.wing)spots.forEach((x,k)=>{if(ex&&Math.abs(x-W/2)<50||x>ax-AW)return;const p=K.pics[k%K.pics.length],i=haIm(p),w=arW(i),h=arH(i);x=Math.max(x,70+w/2);const y=K.green?30:Math.max(29,43-h/2);
+  if(!SRC0.wing)spots.forEach((x,k)=>{if(ex&&Math.abs(x-W/2)<50||x>ax-AW)return;const p=K.pics[k%K.pics.length],i=haIm(p),w=arW(i),h=arH(i);const y=K.green?30:Math.max(29,43-h/2);
     if(p==='hat'){haPut(c,p,x-w/2,y);}else{hR(c,`rgba(20,12,8,${K.green||K.sconce?.3:.14})`,x-w/2+1,y+1,w,h);haPut(c,p,x-w/2,y);}hung.push([x-w/2,x+w/2]);
     if(p==='win'){c.save();c.globalCompositeOperation='lighter';for(let q=0;q<26;q+=.5){c.fillStyle=`rgba(255,236,190,${(.1*(1-q/40)).toFixed(3)})`;c.fillRect(hq(x-w/2+6+q*.5),116+q,w,.5);}c.restore();}});
   const banner=()=>{if(SRC0.wing)hallWingDeco(c,T,L,SRC0);if(ex)hallBanner(c,T,ex,Math.round(W/2));};if(K.green)banner();   // 另外兩種裝潢的燈比較低，布條要蓋在燈前面
   // 水晶吊燈：掛在離中間最近、兩邊都沒有畫的地方
-  if(haIm('chandelier')&&!ex&&!SRC0.wing){const w=arW(haIm('chandelier'))/2+2;let bx=null;for(let q=0;q<W/2-70&&bx===null;q+=2)for(const x of[W/2+q,W/2-q])if(bx===null&&x-w>70&&x+w<ax-AW/2&&hung.every(([a,b])=>x+w<a||x-w>b))bx=x;
+  if(haIm('chandelier')&&!ex&&!SRC0.wing){const w=arW(haIm('chandelier'))/2+2;let bx=null;for(let q=0;q<W/2-70&&bx===null;q+=2)for(const x of[W/2+q,W/2-q])if(bx===null&&x-w>40&&x+w<ax-AW/2&&hung.every(([a,b])=>x+w<a||x-w>b))bx=x;
     if(bx!==null){haPool(c,bx,34,30,22,LIT,.05);haPut(c,'chandelier',bx-w+2,12);}}
   // 展示櫃之間：空位夠大就靠牆放一件家具，不夠就一盞壁燈
   const gaps=[];for(let k=0;k+1<L.wall.length;k++)gaps.push([L.wall[k].x+26,L.wall[k+1].x]);
@@ -100,7 +108,7 @@ function haVit(c,T,x,it,ex){const I=it&&(it.st==='ok'||it.st==='frag')?it:null,B
 function haPlat(c,T,p){
   const it=hallSrc().plat[p.pi],x=p.x,B=HPLAT_B,im=haIm('platform'),top=B-arH(im)+haK().plat;
   haPool(c,x+PW/2,B,PW/2+5,3,'14,8,4',.12);haStand(c,'platform',x+PW/2,B);
-  if(it&&BIGART[it.id]){const a=bigArtCanvas(it.id);hR(c,'rgba(20,6,6,.3)',x+PW/2-arW(a)/2+4,top-.5,arW(a)-8,1);c.drawImage(a,x+Math.round((PW-arW(a))/2),top-arH(a));}
+  if(it&&BIGART[it.id]){const a=bigArtCanvas(it.id);hR(c,'rgba(20,6,6,.3)',x+PW/2-arW(a)/2+4,top-.5,arW(a)-8,1);c.drawImage(a,hq(x+PW/2-haMid(a).x),top-haMid(a).b);}
   const sx=x+PW+4;hR(c,'#3A2E26',sx,B-10,1,10);hR(c,T.plate,sx-3,B-15,8,6);hQ(c,shade(T.plate,.25),sx-3,B-15,8,.5);[5,6,4].forEach((w,k)=>hQ(c,shade(T.plate,-.35),sx-2,B-13.5+k,w,.5));
 }
 function haRope(c,T,p){
