@@ -73,10 +73,11 @@ function shopCourier(o){
 function shopDraw2(o,g){
   const L=o.lay;if(!L)return;
   // 架上的標本
+  const art=shopArtOn(),row=(k,n,y)=>art?Math.floor(k/n)*16.5+y+4:Math.floor(k/n)*18+y;   // 新的層架矮一點，層距 16.5 格
   const sh=o.shelf;if(sh)sh.sl.forEach((e,k)=>{if(!e)return;const d=SPEC[e.l.it.id];if(!d)return;
-    if(sh.big)g.drawImage(specArt(d.g,d.fg,d.hi),L.sx+4+(k%3)*19,23+Math.floor(k/3)*18);else g.drawImage(sprMini(e.l.it.id),L.sx+5+(k%6)*9,31+Math.floor(k/6)*18);});
+    if(sh.big)g.drawImage(specArt(d.g,d.fg,d.hi),L.sx+4+(k%3)*19,row(k,3,23));else g.drawImage(sprMini(e.l.it.id),L.sx+5+(k%6)*9,row(k,6,31));});
   // 螢幕：平常是網頁、有訂單就閃
-  const art=shopArtOn(),mx=L.tx+4,my=art?50:57;if(L.flash>0&&Math.floor(L.flash*4)%2===0){hR(g,'#F4F1EA',mx,my,20,12);hQ(g,'#4F86C6',mx,my,20,1.5);mkE(g,mx+10,my+6.5,4,4,'#E0505A');hQ(g,'#FFFFFF',mx+9.5,my+4,1,3);hQ(g,'#FFFFFF',mx+9.5,my+7.5,1,1);}
+  const mx=L.tx+4,my=57;if(art)shopScreen2(o,g);else if(L.flash>0&&Math.floor(L.flash*4)%2===0){hR(g,'#F4F1EA',mx,my,20,12);hQ(g,'#4F86C6',mx,my,20,1.5);mkE(g,mx+10,my+6.5,4,4,'#E0505A');hQ(g,'#FFFFFF',mx+9.5,my+4,1,3);hQ(g,'#FFFFFF',mx+9.5,my+7.5,1,1);}
   else{hR(g,'#EEF2F6',mx,my,20,12);hQ(g,'#4F86C6',mx,my,20,1.5);hQ(g,'#FFFFFF',mx+1,my+.5,3,.5);hQ(g,'#9FC4EE',mx+15,my+.5,4,.5);
     const sh2=o.shelf,its=sh2?sh2.sl.filter(Boolean):[];
     for(let k=0;k<8;k++){const cx=mx+1+(k%4)*4.5,cy=my+2.5+Math.floor(k/4)*4.5,e=its[k];hQ(g,'#DCE2E8',cx,cy,4,3);

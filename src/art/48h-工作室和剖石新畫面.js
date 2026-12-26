@@ -68,42 +68,43 @@ function shopWall(b,o){const R=GART.shop.im.room,w=R.width/2;for(let x=0,k=0;x<o
 function shopBg2(o,b,f,P){
   const W=o.W,{cmp,tx,dR,dx,sw,sx,px,pR}=P,im=GART.shop.im;o.shP=P;o.sky=shopSky();const day=o.sky==='sky_sun'||o.sky==='sky_cloud';
   shopWall(b,o);
-  // 窗和窗外
-  const ww=arW(im.window),wh=arH(im.window),wx=cmp?tx+22:8,wy=11,sk=im[o.sky];
+  /* 大小以人為準（人高約 30 格＝165 公分，1 格約 5.5 公分）；標本和包裹為了看得清楚才放大。
+     左：寫字的角落，書桌靠窗採光，剪報板在書桌正上方，書櫃在伸手拿得到的地方。
+     中：打包的地方，吊燈正對打包桌，地圖在桌子正上方。
+     右：庫存和出貨，標本櫃、層架，衣帽架和包裹靠門。 */
+  // 窗和窗外：窗台離地約 110 公分
+  const ww=arW(im.window),wh=arH(im.window),wx=cmp?tx+22:9,wy=25,sk=im[o.sky];
   b.save();b.beginPath();b.rect(wx+1,wy+1,ww-2,wh-2);b.clip();b.drawImage(sk,hq(wx+(ww-arW(sk))/2),hq(wy+(wh-arH(sk))/2));b.restore();
-  gaPut('shop',b,'window',wx,wy);if(!cmp)gaPut('shop',b,'curtain',wx+ww-3,wy-4);
-  // 牆上的東西：照空位放，寬的畫面才放得下的在後面
-  stu(b,'map',px+17,41);if(!cmp){stu(b,'cork',tx+37,36);stu(b,'calendar',wx+ww+17,33);}
-  stu(b,'clock',(sx+sw+dx)/2-1,20);
-  // 靠牆的家具：矮的壓在高的前面
-  shStand(b,'door',dx+11,78);
-  const bk=(dR+px)/2+1;shStand(b,'bookcase',bk,78);
-  const cb=(pR+sx)/2+1;shStand(b,'cabinet',cb,78);stu(b,'microscope',cb-5,78-arH(im.cabinet)+.5);stu(b,'notebooks',cb+8,78-arH(im.cabinet)+.5);
-  stu(b,'wallshelf',cb+3,34);
-  if(cb-pR>48){shStand(b,'plant',pR+16,79);stu(b,'photo1',pR+12,28);stu(b,'photo2',pR+23,33);stu(b,'photo3',pR+34,27);}
-  stu(b,'trays',bk,78-arH(im.bookcase)+1);
-  shStand(b,'rack',sx+sw/2,78);
-  if(dx-sx-sw>=26)shStand(b,'coat',(sx+sw+dx)/2-1,79);
-  if(!cmp){shStand(b,'dehumid',12,80);shStand(b,'fan',33,82);}
-  if(px-dR>60)shStand(b,'flatbox',dR+12,79);
-  if(sx-pR>70)shStand(b,'bubble',pR+12,80);
-  mkText(b,'上架中','#F0DDB0','#5A3E26',sx+sw/2-17,5,12);
-  // 地毯在書桌下面
-  const lit=day?'255,240,200':'150,170,220';
-  haCone(b,wx+ww/2+6,wy+wh,112,ww/2-3,ww/2+8,lit,o.sky==='sky_sun'?.07:.03);
-  // 書桌和上面的東西
-  const DT=70,PT=76;
-  shShadow(f,tx+23,86,46);stu(f,'desk',tx+23,86);
-  gaPut('shop',f,'monitor',tx+3,48.5);stu(f,'keyboard',tx+33,DT+.5);stu(f,'mug',tx+44,DT-.5);stu(f,'lamp',tx-1,DT-.5);
-  // 打包桌
-  shShadow(f,px+15,89,32);stu(f,'bench',px+15,89);stu(f,'scale',px+4,PT);stu(f,'tape',px+27,PT+.5);
-  if(!cmp)shStand(f,'basket',dR+5,88);
-  // 吊燈和光
-  if(!cmp){gaPut('shop',b,'pendant',px+15-arW(im.pendant)/2,0);haCone(b,px+15,arH(im.pendant)-1,PT,5,19,'255,214,140',day?.08:.15);}
-  haPool(f,tx+10,DT+1,16,3,'255,214,140',day?.05:.1);
-  // 最前面：沒有人會走到的角落
-  o.front=[];if(!cmp){o.front.push(['crate',20,110]);if(W>420)o.front.push(['parcel_tall',W*.5,111],['parcel_flat',W*.5+14,111]);}
-  if(!o.fxFront){o.fxFront=true;o.fx.push({t:1,d:g=>{if(shopArtOn())(o.front||[]).forEach(q=>shStand(g,q[0],q[1],q[2]));}});}
+  gaPut('shop',b,'window',wx,wy);if(!cmp)gaPut('shop',b,'curtain',wx+ww-3,wy-3);
+  const dk=tx+23,bn=px+15,bk=(dR+px-1)/2,rk=sx+sw/2,cb=(pR+1.5+sx)/2,dm=(sx+sw+dx+11-arW(im.door)/2)/2;   // 書桌、打包桌、書櫃、層架、標本櫃、層架和門之間的中心線
+  // 牆上的東西：都對齊底下那件家具的中心
+  if(!cmp)stu(b,'cork',dk,44);stu(b,'map',bn,46);stu(b,'wallshelf',cb,40);stu(b,'clock',dm,28);
+  // 靠牆的家具
+  shStand(b,'door',dx+11,78);shStand(b,'bookcase',bk,78);stu(b,'trays',bk,78-arH(im.bookcase)+.5);
+  shStand(b,'cabinet',cb,78);const ct=78-arH(im.cabinet)+.5;stu(b,'microscope',cb-4.5,ct);stu(b,'notebooks',cb+5,ct);
+  if(cb-pR>48){const m=(pR+cb-10)/2;shStand(b,'plant',m,79);stu(b,'photo2',m,38);stu(b,'photo1',m-11,38);stu(b,'photo3',m+11,38);}
+  shStand(b,'rack',rk,78);
+  if(dx-sx-sw>=26)shStand(b,'coat',dm+2,79);   // 柱子不在圖的正中間，補 2 格，柱子才在中心線上
+  {const t=hallText('上架中','#F0DDB0',12),p=t.getContext('2d').getImageData(0,0,t.width,t.height).data;let l=t.width,r=0,u=t.height,d=0;   // 照字真正的筆畫置中，不是照字框
+    for(let y=0;y<t.height;y++)for(let x=0;x<t.width;x++)if(p[(y*t.width+x)*4+3]){l=Math.min(l,x);r=Math.max(r,x+1);u=Math.min(u,y);d=Math.max(d,y+1);}
+    const w=r-l,h=d-u,X=rk-w/2,Y=8;for(const q of[X,X+w-1])sQ(b,'#4A3A2C',q,5,1,3);sQ(b,'#3E2817',X-4,Y,w+8,h+5);sQ(b,'#5A3E26',X-3.5,Y+.5,w+7,h+4);sQ(b,'#7A5636',X-3.5,Y+.5,w+7,.5);b.drawImage(t,hq(X-l),Y+2.5-u);}
+  // 書桌和上面的東西：東西放在桌面的中間，不壓在桌緣上
+  shShadow(f,dk,86,46);stu(f,'desk',dk,86);gaPut('shop',f,'monitor',tx+7,SHM_Y);stu(f,'lamp',tx+3,71);stu(f,'keyboard',tx+33,71.5);stu(f,'mug',tx+42,71);
+  // 打包桌：秤在左、膠帶在右，中間留給正在包的東西
+  shShadow(f,bn,89,32);stu(f,'bench',bn,89);stu(f,'scale',bn-11,76.5);stu(f,'tape',bn+12,76.5);
+  // 光：窗的日光往屋裡斜，吊燈正對打包桌
+  if(!cmp){haPool(b,wx+ww/2+8,92,ww/2+4,7,day?'255,240,200':'150,170,220',o.sky==='sky_sun'?.05:.02);}
+  gaPut('shop',b,'pendant',bn-arW(im.pendant)/2,0);haCone(b,bn,arH(im.pendant)-1,76,5,18,'255,214,140',day?.06:.13);
+  haPool(f,dk-14,72,12,2,'255,214,140',day?.05:.12);
+  o.front=[];
+}
+// 螢幕：網頁跟原本一樣是上架的東西，有訂單就閃；內容在螢幕正中間
+const SHM_Y=57;
+function shopScreen2(o,g){
+  const L=o.lay,x=L.tx+7.5,y=SHM_Y+.5,W=16.5,H=10;
+  if(L.flash>0&&Math.floor(L.flash*4)%2===0){hQ(g,'#F4F1EA',x,y,W,H);hQ(g,'#4F86C6',x,y,W,1.5);mkE(g,x+W/2,y+5.5,3,3,'#E0505A');hQ(g,'#FFFFFF',x+W/2-.5,y+3.5,1,2.5);hQ(g,'#FFFFFF',x+W/2-.5,y+6.5,1,1);return;}
+  hQ(g,'#EEF2F6',x,y,W,H);hQ(g,'#4F86C6',x,y,W,1.5);const its=o.shelf?o.shelf.sl.filter(Boolean):[];
+  for(let k=0;k<6;k++){const cx=x+1.25+(k%3)*5,cy=y+2.25+Math.floor(k/3)*4,e=its[k],d=e&&SPEC[e.l.it.id];hQ(g,d?d.bg||'#C8BCA8':'#DCE2E8',cx,cy,4,3);if(d)mkE(g,cx+2,cy+1.5,1.2,1,d.fg);}
 }
 // 天氣或時間變了：只重畫背景，不影響正在走的人
 function shopSkyTick(o){if(!o.shP||o.sky===shopSky())return;const b=o.bg.getContext('2d'),f=o.fg.getContext('2d');b.clearRect(0,0,o.W,o.H);f.clearRect(0,0,o.W,o.H);shopBg2(o,b,f,o.shP);}

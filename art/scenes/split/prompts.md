@@ -28,3 +28,5 @@ Three items in one row: (1) a small bulky parcel wrapped in old yellowed newspap
 - 已生：`wall`；岩塊 `rocks-coarse1`、`rocks-coarse`（https://gemini.google.com/app/9581d8c6517f4b97）。造型和岩性都對，但每塊只有約 45 個像素寬，放進遊戲比旁邊的東西粗一倍，要重生。
 - 岩塊重生：一張 4 塊，寫明「each rock is drawn about 90 pixels wide and 62 pixels tall, small pixel blocks」，石板寫 92×44。旁邊不要有掉落的碎屑。
 - 還沒生：第 2 段工作間的東西（送出後遇到額度用完）、第 5 段包裹和舊紙箱。
+
+2026/12/27 更新：剖開的演出由動畫那一串整段重寫（`src/art/54-剖開演出.js`，畫布 96×72，1 像素＝1 格）。粗顆粒的岩塊反而合用，不用重生。這裡只出背景牆、工作台和岩石外皮。`spwall-96x72.png` 是牆的試作，桌面上緣在 y=60。

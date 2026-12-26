@@ -131,6 +131,13 @@ def main():
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
             if k > 1: warn.append(f'{name}：原圖太小，放大了 {k:.2f} 倍')
             items.append((name, rgb, al))
+    # 粗顆粒：recipe 的 "px": {"名稱": 2} 會讓那一張每 2×2 個像素變成同一格，背景和大東西用
+    px = R.get('px', {})
+    for i, (name, rgb, al) in enumerate(items):
+        k = px.get(name, 1)
+        if k > 1:
+            w, h = max(1, round(rgb.shape[1] / k)), max(1, round(rgb.shape[0] / k)); c, m = shrink(rgb, al.astype(np.float32), w, h); up = lambda q: np.repeat(np.repeat(q, k, 0), k, 1)
+            items[i] = (name, up(c), up(m))
     # 共用配色
     pal_file = root / R.get('palette', 'palette.png')
     if pal_file.exists(): pal = np.asarray(Image.open(pal_file).convert('RGB')).reshape(-1, 3)
