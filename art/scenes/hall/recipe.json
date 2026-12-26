@@ -6,15 +6,15 @@
    "file": "raw/room.png",
    "kind": "plate",
    "name": "room",
-   "w": 422,
    "wide": {
-    "w": 1280,
+    "w": 1440,
+    "even": true,
     "bands": [
      0,
-     50,
-     182,
-     228,
-     329
+     48,
+     192,
+     222,
+     336
     ]
    },
    "crop": [
@@ -22,6 +22,98 @@
     3,
     692,
     523
+   ],
+   "w": 633,
+   "bands": [
+    [
+     0,
+     79,
+     48
+    ],
+    [
+     136,
+     288,
+     144
+    ],
+    [
+     288,
+     361,
+     30
+    ],
+    [
+     361,
+     481,
+     114
+    ]
+   ],
+   "px": 3,
+   "px_colors": [
+    7,
+    4,
+    6,
+    7
+   ],
+   "px_bands": [
+    0,
+    48,
+    192,
+    222,
+    336
+   ],
+   "sharp": 0.9,
+   "tile": [
+    {
+     "band": 0,
+     "pal": {
+      "p": "#94806a",
+      "q": "#7a6853",
+      "l": "#b3a184",
+      "k": "#22282a",
+      "g": "#9a7638",
+      "s": "#22382f",
+      "r": "#64543f"
+     },
+     "grid": [
+      "pppp",
+      "pppp",
+      "qqqq",
+      "kkkk",
+      "rrrr",
+      "pppp",
+      "llll",
+      "qqqq",
+      "llqq",
+      "llqq",
+      "rrrr",
+      "llll",
+      "pppp",
+      "ssss",
+      "gggg",
+      "ssss"
+     ]
+    },
+    {
+     "band": 2,
+     "pal": {
+      "a": "#6f3f2a",
+      "b": "#5c3222",
+      "c": "#4c281b",
+      "d": "#371c14",
+      "h": "#87502f"
+     },
+     "grid": [
+      "hhhhhhhhhhhhhhhh",
+      "cccccccccccccccc",
+      "bbbbbbbbbbbbbbbb",
+      "bddddddddddddddb",
+      "bdcbbbbbbbbbbahb",
+      "bdcbbbbbbbbbbahb",
+      "bdcbbbbbbbbbbahb",
+      "bdhhhhhhhhhhhhhb",
+      "aaaaaaaaaaaaaaaa",
+      "dddddddddddddddd"
+     ]
+    }
    ]
   },
   {
@@ -32,25 +124,46 @@
     {
      "name": "case",
      "scale": 0.631,
-     "glass": true
+     "glass": true,
+     "px": 2,
+     "cut": [
+      30,
+      46
+     ]
     },
     null,
     null,
-    "door",
+    {
+     "name": "door",
+     "scale": 0.48,
+     "px": 2
+    },
     {
      "name": "bench",
-     "scale": 0.5
+     "scale": 0.4,
+     "px": 2
     },
-    "palm",
+    {
+     "name": "palm",
+     "scale": 0.52,
+     "px": 2,
+     "green": true
+    },
     {
      "name": "rope",
+     "scale": 0.33
+    },
+    {
+     "name": "spot",
+     "scale": 0.45
+    },
+    {
+     "name": "walllamp",
      "scale": 0.5
     },
-    "spot",
-    "walllamp",
     {
      "name": "umbrella",
-     "scale": 0.5
+     "scale": 0.34
     },
     {
      "name": "pic_section",
@@ -58,14 +171,19 @@
     },
     {
      "name": "pic_crystal",
-     "scale": 0.5
+     "scale": 0.42
     },
     {
      "name": "pic_map",
-     "scale": 0.5
+     "scale": 0.45
     },
-    "arch"
-   ]
+    {
+     "name": "arch",
+     "scale": 0.56,
+     "px": 2
+    }
+   ],
+   "fringe": 3
   },
   {
    "file": "raw/cases.png",
@@ -78,15 +196,18 @@
     null,
     {
      "name": "vitrine",
-     "scale": 0.4,
-     "glass": true
+     "scale": 0.36,
+     "glass": true,
+     "px": 2
     },
     {
      "name": "platform",
      "scale": 0.515,
-     "h": 30
+     "h": 20,
+     "px": 2
     }
-   ]
+   ],
+   "fringe": 3
   }
  ],
  "pack": {

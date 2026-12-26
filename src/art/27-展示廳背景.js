@@ -306,6 +306,7 @@ function hallDraw(){
   HALL.ppl.forEach(p=>items.push({y:p.y+.5,d:()=>hallDrawP(g,p)}));
   items.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   HALL.flash.forEach(f=>{const r=f.t>.1?3:2;g.fillStyle=`rgba(255,255,255,${Math.min(1,f.t*6)})`;g.fillRect(f.x-r,f.y,r*2+1,1);g.fillRect(f.x,f.y-r,1,r*2+1);g.fillRect(f.x-1,f.y-1,3,3);});
+  if(hallArtOn())haFront(g,L);
   hallCerDraw(g);
   // 傍晚的光線偏暖
   const pr=S?dayProg():0;if(pr>.75){g.fillStyle=`rgba(255,150,70,${Math.min(.12,(pr-.75)*.5)})`;g.fillRect(0,0,HALL.W,HH);}
