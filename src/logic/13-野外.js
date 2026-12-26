@@ -58,11 +58,11 @@ function strike(i){
   if(S.box.length>=boxCap()){sfx.deny();toast('標本箱滿了，先去標本工坊取出來。');return;}
   S.stam-=toolNow()==='chisel'?2:1;cell.hp--;const fv=S.fever>0;
   const L=SITES[oc.site].rows[cell.r];
-  chips(rockEl(i),ROCK[L.rk].color);
+  chips(rockEl(i),ROCK[L.rk].color,{brk:cell.hp<=0,rich:cell.rich,tool:toolNow()});
   if(cell.hp>0){sfx.hit();renderField();const el=rockEl(i);if(el)el.classList.add('shake');}
   else{
     sfx.brk();breakCell(i,false);
-    if(cell.joint){const nb=neighbors(i).filter(j=>!oc.cells[j].broken);if(nb.length){const j=pick(nb);chips(rockEl(j),ROCK[SITES[oc.site].rows[oc.cells[j].r].rk].color);breakCell(j,true);}}
+    if(cell.joint){const nb=neighbors(i).filter(j=>!oc.cells[j].broken);if(nb.length){const j=pick(nb);chips(rockEl(j),ROCK[SITES[oc.site].rows[oc.cells[j].r].rk].color,{brk:true,rich:oc.cells[j].rich,noTool:true});breakCell(j,true);}}
     renderField();
     pend.forEach((p,k)=>{const el=rockEl(p.i);setTimeout(()=>floatAt(el,p.t,p.c),k*110);});pend=[];
   }

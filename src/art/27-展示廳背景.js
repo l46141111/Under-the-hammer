@@ -278,9 +278,8 @@ function hallSay(p,t){
 /* ---------- 畫人 ---------- */
 function hallDrawP(c,p){
   if(p.delay>0)return;
-  const P=p.P,x=Math.round(p.x),y=Math.round(p.y),walk=p.st==='walk';
-  const fi=walk?[0,1,2,1][Math.floor(p.anim/.14)%4]:1,im=p.st==='look'?P.back:P.fr[walk?p.dir:(p.staff?p.dir:0)][fi];
-  const iw=arW(im),ih=arH(im),bob=walk&&fi!==1?1:0,top=y-ih+1-bob,left=x-Math.floor(iw/2);
+  const P=p.P,x=Math.round(p.x),y=Math.round(p.y),{im,dy}=pplPose(p);
+  const iw=arW(im),ih=arH(im),top=y-ih+1-dy,left=x-Math.floor(iw/2);
   c.fillStyle='rgba(0,0,0,.22)';c.fillRect(left+2,y,iw-4,1);c.fillRect(left+3,y+1,iw-6,1);
   c.drawImage(im,left,top);
   const hand=top+(P.kid?13:17),rx=left+iw-2,lx=left+1;

@@ -4,7 +4,7 @@
    配件（眼鏡、墨鏡、相機、背包、金項鍊、警徽、夾板）直接用兩倍的格子重畫。
    畫出來的畫布是 2 倍大（__u=2），在場景裡用「單位」畫，位置和大小都和原本一樣。 */
 const pplFeat=ch=>ch==='E'||ch==='b'||ch==='w'||ch==='M';
-function pplSprite(rows,pal,acc){
+function pplSprite(rows,pal,acc,opt){   // opt：動作用的（52-人物動作.js），mod 改手腳的格子、blink 閉眼
   const h=rows.length,w=rows[0].length,Wd=w+2,Hd=h+2;
   const g=Array.from({length:Hd},()=>Array(Wd).fill('.'));
   rows.forEach((r,y)=>[...r].forEach((ch,x)=>{g[y+1][x+1]=ch;}));
@@ -14,7 +14,9 @@ function pplSprite(rows,pal,acc){
   for(let y=0;y<Hd;y++)for(let x=0;x<Wd;x++){const P=G(x,y),A=G(x,y-1),B=G(x+1,y),C=G(x-1,y),D=G(x,y+1);let e0=P,e1=P,e2=P,e3=P;
     if(C!==B&&A!==D&&!pplFeat(P)){if(C===A&&!pplFeat(A))e0=A;if(A===B&&!pplFeat(B))e1=B;if(C===D&&!pplFeat(C))e2=C;if(D===B&&!pplFeat(D))e3=D;}
     q[y*2][x*2]=e0;q[y*2][x*2+1]=e1;q[y*2+1][x*2]=e2;q[y*2+1][x*2+1]=e3;}
+  if(opt&&opt.mod)opt.mod(q);
   const Q=(x,y)=>(q[y]&&q[y][x])||'.';
+  if(opt)pal=Object.assign({},pal,{k:a32Tone(pal.p||'#444444',-.22),n:a32Tone(pal.s,-.2),j:a32Tone(pal.f,-.15)});
   const c=cvs(W2,H2),X=c.getContext('2d'),col=Array.from({length:H2},()=>Array(W2).fill(null));
   const cloth='HtTpCKABFJVLDXQ',hat='HCKABFG';
   for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){const ch=q[y][x];if(ch==='.')continue;let cc=pal[ch]||'#f0f';
@@ -37,13 +39,14 @@ function pplSprite(rows,pal,acc){
   const eyes=[];g.forEach((r,y)=>r.forEach((ch,x)=>{if(ch==='E'&&G(x,y-1)!=='E')eyes.push([x,y,G(x,y+1)==='E'?2:1]);}));
   const blush=[];g.forEach((r,y)=>r.forEach((ch,x)=>{if(ch==='b')blush.push([x,y]);}));
   const eyeC=pal.E||'#2B2420';
-  eyes.forEach(([x,y,n])=>{const x0=x*2,y0=y*2;for(let j=0;j<n*2;j++)for(let i=0;i<2;i++)col[y0+j][x0+i]=eyeC;});
+  eyes.forEach(([x,y,n])=>{const x0=x*2,y0=y*2;for(let j=0;j<n*2;j++)for(let i=0;i<2;i++)col[y0+j][x0+i]=opt&&opt.blink?(j===n*2-1?mix(pal.s,eyeC,.75):pal.s):eyeC;});
   blush.forEach(([x,y])=>{for(let i=0;i<2;i++){col[y*2][x*2+i]=pal.s;col[y*2+1][x*2+i]=mix(pal.s,pal.b||'#EFA08A',.75);}});
   // 描邊：用旁邊那塊的顏色壓暗（不是一律黑線），看起來比較柔和
   const ol=[];for(let y=0;y<H2;y++)for(let x=0;x<W2;x++){if(q[y][x]!=='.')continue;for(const[dx,dy]of[[0,1],[1,0],[-1,0],[0,-1]]){const yy=y+dy,xx=x+dx;if(q[yy]&&q[yy][xx]&&q[yy][xx]!=='.'){ol.push([x,y,mix(col[yy][xx],PPL_OUT,.8)]);break;}}}
   ol.forEach(([x,y,cc])=>{col[y][x]=cc;});
   for(let y=0;y<H2;y++)for(let x=0;x<W2;x++)if(col[y][x]){X.fillStyle=col[y][x];X.fillRect(x,y,1,1);}
   if(acc)acc(X,Wd,Hd);
+  if(!opt)c.__src={rows,pal,acc};
   return arCv(c);
 }
 const arW=c=>c.width/(c.__u||1),arH=c=>c.height/(c.__u||1);

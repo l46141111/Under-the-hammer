@@ -105,7 +105,7 @@ function advanceLog(){if(typeTimer){clearInterval(typeTimer);typeTimer=null;E.lo
 /* ================= 回饋效果 ================= */
 function toast(html){const t=document.createElement('div');t.className='toast';t.innerHTML=html;E.toasts.appendChild(t);while(E.toasts.children.length>3)E.toasts.firstChild.remove();setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320);},2800);}
 function floatAt(el,text,cls){if(!el)return;const r=el.getBoundingClientRect();if(!r.width)return;const s=document.createElement('span');s.className='float '+(cls||'');s.textContent=text;s.style.left=(r.left+r.width/2)+'px';s.style.top=r.top+'px';E.fx.appendChild(s);setTimeout(()=>s.remove(),1150);}
-function chips(el,color){if(RM||!el)return;const r=el.getBoundingClientRect();for(let k=0;k<7;k++){const c=document.createElement('i');c.className='chip';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';c.style.background=color;c.style.setProperty('--dx',(rnd()*80-40)+'px');c.style.setProperty('--dy',(-15-rnd()*50)+'px');c.style.setProperty('--rot',(rnd()*360)+'deg');E.fx.appendChild(c);setTimeout(()=>c.remove(),650);}}
+// 敲石頭的碎屑、火花、鎚子：art/53-敲擊特效.js 的 chips()
 
 /* ================= 方塊 ================= */
 function tileHTML(it){
