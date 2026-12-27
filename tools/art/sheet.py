@@ -102,7 +102,7 @@ def main():
             if isinstance(n, dict) and n.get('cut'):   # cut：[從, 到, 斜度]，照斜的岩層切一段（寬度的比例；斜度＝每往上一個像素往右幾個像素）
                 c0, c1, lean = n['cut']; H, W = m.shape; X = np.arange(W)[None] - lean * (H - 1 - np.arange(H))[:, None]; m = m & (X >= c0 * W) & (X < c1 * W)
                 xs = np.nonzero(m.any(0))[0]; ys = np.nonzero(m.any(1))[0]; sub, m = sub[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
-            if isinstance(n, dict) and n.get('gain'): sub = np.clip(sub * float(n['gain']), 0, 255).astype(np.uint8)   # 調亮或調暗
+            if isinstance(n, dict) and n.get('gain'): sub = np.clip(sub * np.asarray(n['gain'], float), 0, 255).astype(np.uint8)   # 調亮或調暗
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             if isinstance(n, dict) and n.get('h'): h = n['h']   # 只壓高度：整條的地面邊緣用
             rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
@@ -118,6 +118,14 @@ def main():
                         if d and ok[y, x]: continue
                         v = (x + (y * 5 + x * 3) % 5 - 2) % W; g = np.nonzero(ok[y + 1:, v])[0]   # 左右錯開取色，才不會拉出直條
                         if len(g): rgb[y, x] = src[y + 1 + g[0], v]
+            if isinstance(n, dict) and n.get('seam'):   # 底邊沿著石頭之間最暗的縫切，變成一顆顆石頭的邊，不是一條直線
+                q = n['seam']; lum = rgb[-q:].astype(int).sum(-1); cost = lum.astype(float); W = lum.shape[1]
+                for x in range(1, W):
+                    pv = np.pad(cost[:, x - 1], 1, constant_values=1e9); cost[:, x] += np.minimum(np.minimum(pv[:-2] + 20, pv[1:-1]), pv[2:] + 20)
+                y = int(cost[:, -1].argmin()); al = al.copy()
+                for x in range(W - 1, -1, -1):
+                    al[al.shape[0] - q + y + 1:, x] = False
+                    if x: ys = [v for v in (y - 1, y, y + 1) if 0 <= v < q]; y = min(ys, key=lambda v: cost[v, x - 1] + (20 if v != y else 0))
             if k > 1: warn.append(f'{name}：原圖太小，放大了 {k:.2f} 倍')
             items.append((name, rgb, al))
     # 共用配色

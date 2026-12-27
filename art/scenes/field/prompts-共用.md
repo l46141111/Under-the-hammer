@@ -6,6 +6,8 @@
 
 Generate one image, aspect ratio 4:3. High-end 2D pixel art for a mobile geology game, in the quality of a premium modern pixel art indie game. Strict chunky pixel grid, as if drawn at 288x216 pixels and enlarged exactly four times with nearest neighbour: every pixel block the same size, crisp edges, no blur, no anti-aliasing, no smooth gradients. Limited palette, about 48 colours, colour ramps shifting hue (cool blue-green shadows, warm sunlight from the upper left), outlines one pixel wide in a darker tone of the same hue, never pure black. Big readable shapes first, small details only where the light hits. SPRITE SHEET on a completely flat pure magenta #FF00FF background: every numbered item is separate, generous magenta around each, nothing touching or cropped, no cast shadows. Wide strips are nearly the full width of the picture; their left and right halves must be different. Natural and irregular, nothing repeated or mirrored. No people, no animals unless listed, no fossils, no shells, no bones, no text. The items, from top to bottom and left to right:
 
+第 1 張（遠景和中景）照抄。第 2 張（地面和近景）和岩面的像素比較細，把 288x216、four times 改成 384x288、three times。縮小時再照部件表的「像素」欄分三層。
+
 物件多的那一張（每個產地的第 2 張）分成幾列：寬的地面一列，大東西一列，小東西和草一列。放不下就分成兩張，不要縮小。
 
 ## 岩面，一張四條，共 9 張（raw 放 `rocks/`）
