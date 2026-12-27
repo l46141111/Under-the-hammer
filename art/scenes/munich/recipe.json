@@ -18,6 +18,16 @@
      640,
      100
     ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    148,
+    248
+   ],
+   "px_colors": [
+    18,
+    8
    ]
   },
   {
@@ -29,20 +39,24 @@
    "names": [
     {
      "name": "w_alp",
-     "scale": 0.2768
+     "scale": 0.2768,
+     "px": 2
     },
     {
      "name": "w_agate",
      "spill": true,
-     "scale": 0.2796
+     "scale": 0.2796,
+     "px": 2
     },
     {
      "name": "w_mine",
-     "scale": 0.2847
+     "scale": 0.2847,
+     "px": 2
     },
     {
      "name": "w_gem",
-     "scale": 0.2665
+     "scale": 0.2665,
+     "px": 2
     }
    ]
   },
@@ -55,36 +69,44 @@
     {
      "name": "c_alp",
      "spill": true,
-     "scale": 0.1964
+     "scale": 0.1964,
+     "px": 2
     },
     {
      "name": "c_cloth",
-     "scale": 0.1991
+     "scale": 0.1991,
+     "px": 2
     },
     {
      "name": "c_glass",
-     "scale": 0.2145
+     "scale": 0.2145,
+     "px": 2
     },
     {
      "name": "c_barrel",
      "spill": true,
-     "scale": 0.2067
+     "scale": 0.2067,
+     "px": 2
     },
     {
      "name": "c_gem",
-     "scale": 0.2009
+     "scale": 0.2009,
+     "px": 2
     },
     {
      "name": "c_file",
-     "scale": 0.2009
+     "scale": 0.2009,
+     "px": 2
     },
     {
      "name": "c_flats",
-     "scale": 0.2043
+     "scale": 0.2043,
+     "px": 2
     },
     {
      "name": "c_rough",
-     "scale": 0.1649
+     "scale": 0.1649,
+     "px": 2
     }
    ],
    "min": 600
@@ -99,19 +121,23 @@
    "names": [
     {
      "name": "w_rough",
-     "scale": 0.2569
+     "scale": 0.2569,
+     "px": 2
     },
     {
      "name": "w_oak",
-     "scale": 0.264
+     "scale": 0.264,
+     "px": 2
     },
     {
      "name": "w_book",
-     "scale": 0.2524
+     "scale": 0.2524,
+     "px": 2
     },
     {
      "name": "w_bead",
-     "scale": 0.2632
+     "scale": 0.2632,
+     "px": 2
     }
    ]
   },
@@ -125,7 +151,8 @@
    "names": [
     {
      "name": "geode",
-     "scale": 0.2333
+     "scale": 0.2333,
+     "px": 2
     },
     {
      "name": "citrine",
@@ -133,7 +160,8 @@
     },
     {
      "name": "tower",
-     "scale": 0.282
+     "scale": 0.282,
+     "px": 2
     },
     {
      "name": "dome",
@@ -146,7 +174,8 @@
     },
     {
      "name": "pretzel",
-     "scale": 0.3013
+     "scale": 0.3013,
+     "px": 2
     },
     {
      "name": "cart",
@@ -156,17 +185,20 @@
     {
      "name": "info",
      "scale": 0.2583,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "olive",
      "scale": 0.2712,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "bench",
      "scale": 0.1963,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "rope",

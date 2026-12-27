@@ -10,8 +10,14 @@ function xaGet(k){
   ks.forEach(p=>{const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);t.im[p]=arCv(c);if(++n===ks.length){t.ok=true;if(SC.market)SC.market.bgKey='';}};i.src=src[p];});
   return null;
 }
-const xaStand=(c,i,cx,b)=>c.drawImage(i,hq(cx-arW(i)/2),hq(b-arH(i)));   // 底邊中間對齊
-const xaAt=(c,i,x,y)=>c.drawImage(i,hq(x),hq(y));                        // 左上角
+// 大東西和背景是粗像素（1 單位一塊，跟人物一樣），要對齊整數單位；小東西是半單位一塊
+const XCO=new WeakMap();
+function xaCo(i){let q=XCO.get(i);if(q!==undefined)return q;const w=i.width,h=i.height;q=!(w%2||h%2);
+  if(q){const d=new Uint32Array(i.getContext('2d').getImageData(0,0,w,h).data.buffer);for(let y=0;q&&y<h;y+=2)for(let x=0;x<w;x+=2){const p=y*w+x,v=d[p];if(d[p+1]!==v||d[p+w]!==v||d[p+w+1]!==v){q=false;break;}}}
+  XCO.set(i,q);return q;}
+const xaQ=(i,v)=>xaCo(i)?Math.round(v):hq(v);
+const xaStand=(c,i,cx,b)=>c.drawImage(i,xaQ(i,cx-arW(i)/2),xaQ(i,b-arH(i)));   // 底邊中間對齊
+const xaAt=(c,i,x,y)=>c.drawImage(i,xaQ(i,x),xaQ(i,y));                        // 左上角
 const xaShadow=(c,cx,b,w)=>haPool(c,cx,b,w/2+2,2,'12,10,16',.12);
 const XA_LIT='255,214,140';
 // 大小照大人（22 單位）來定：門 48、櫃子 40–46、攤位 45 左右、櫃台和桌子到腰（16–20）、地上的東西照實物。改大小要改 recipe.json 重新縮圖，不要在這裡縮放。
@@ -154,7 +160,7 @@ function xaStore(o,b,f,r,open,I){
   const row=pick2.sort((a,c)=>a[0]-c[0]).map(q=>q[1]),pair=row.filter((q,i)=>i&&q===row[i-1]).length,gap=4+(left-4+pair*3)/Math.max(1,row.length+1-pair);let x=A0-2,tallR=A0;const ups=[];
   const frame=(c,y)=>{const fx=hq(c-11),d=SPEC[best[0]];sQ(b,shade(C.trim,-.45),fx-.5,y-11.5,23,23);sQ(b,C.trim,fx,y-11,22,22);sQ(b,shade(C.trim,.25),fx,y-11,22,.5);sQ(b,shade(C.trim,-.3),fx+2,y-9,18,18);sQ(b,'#E9E2D0',fx+2.5,y-8.5,17,17);xaMid(b,specArt(d.g,d.fg,d.hi),fx+11,y);};
   const sx=(A0+A1)/2,sw=xaInk(hallText(L.sign,'#F4F1EA',12)).w/2+8;
-  row.forEach((q,i)=>{const im=I[q],w=arW(im),h=arH(im),y=h>=34?FB:FB+2;x+=i&&q===row[i-1]?1:gap;const X=hq(x),Y=hq(y-h),c=X+w/2;
+  row.forEach((q,i)=>{const im=I[q],w=arW(im),h=arH(im),y=h>=34?FB:FB+2;x+=i&&q===row[i-1]?1:gap;const X=xaQ(im,x),Y=xaQ(im,y-h),c=X+w/2;
     if(C.pipe===q){const px=hq(c-1.5);hR(b,'#2E2E34',px,11,3,Y-10);hR(b,'#4A4A52',px+.5,11,.5,Y-10);}
     const up=C.above[q];if(up){const uh=arH(I[up]),uy=Math.max(Math.abs(c-sx)<sw+12?28+uh/2:0,Math.min(44,Y-4-uh/2));if(uy+uh/2<Y)ups.push([I[up],c,uy]);}
     pool(b,c,y,w);xaAt(b,im,X,Y);

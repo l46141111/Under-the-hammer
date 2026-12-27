@@ -61,3 +61,38 @@ window.shw=(x,y)=>{let d=document.getElementById('zz');if(d)d.remove();const a=[
 - `room2`（21:9 空店面）：同一間店左中右不一樣（管線、窗、壁龕、裂痕、樑的間距），地板只有水平的木板或磚，不要斜線。
 - `cases`：SIX different pieces of shop furniture, all empty inside，每件的高矮、門數、材質、線板都不同，最後一件是一張長櫃台（約 5:1）。
   - 美國：牧場風木櫃、鐵網門櫃、舊郵局格櫃；英國：漆成藍綠的維多利亞櫃、船木櫃、圓頂玻璃罩桌；德國：農家彩繪櫃、藥局抽屜櫃、石灰岩板架；摩洛哥：雪松雕花櫃、馬賽克壁龕、銅釘箱、鐵花架。
+
+## 第三版：背景改粗像素（2026/12/27 寫好，還沒生）
+
+現在遊戲裡的粗背景是把第二版的細圖縮過來的。大色塊沒問題，細線（格窗、磁磚、鋼架）會碎，所以用下面的提示詞重生。輪到國外這一組時才用 Gemini。
+
+一張圖 21:9，畫成 **420 × 180 個像素塊**，遊戲只取中間 418 × 124 塊。六張都從第 20 塊左右開始往下切，位置在每張提示詞裡用百分比寫好。生完先數一次：一塊大約 3.5 像素寬，比這個細就重生。
+
+### 共用開頭（背景）
+
+> Generate one image, aspect ratio 21:9. Coarse retro 2D pixel art BACKGROUND for a pixel art museum game. The whole picture is drawn as only 420 pixel blocks wide by 180 pixel blocks tall: big, clearly visible square blocks, all exactly the same size, on a strict grid. No finer detail than one block, no blur, no anti-aliasing, no dithering, no gradients. Flat colour clusters: each wall material uses at most 5 colours, the floor at most 7. Every line (window bars, plank gaps, joints) is exactly 1 or 2 blocks thick, and there are few of them. Low contrast, slightly dark, because furniture and people will stand in front. Straight front view, horizontal floor line, no vanishing point to the left or right. Left, middle and right are clearly different, nothing is mirrored or repeated. EMPTY: no furniture, no people, no animals, no fossils, no bones, no shells, no text, no letters, no lamps, no light rays.
+
+### 慕尼黑 `hall`
+
+> A big trade fair hall. 0-17%: dark roof, will be cropped. 17-58%: steel roof trusses drawn as thick simple beams, 3 blocks thick, with a few skylights; below them one long window band; far away and very pale: an upper walkway with a railing and blurred rows of tiny exhibition stands as simple light shapes. Left: a tall glass entrance. Middle: a staircase to the walkway. Right: a roller shutter door, half open. Three plain hanging cloth banners in blue and ochre, no writing. 58-100%: grey-blue carpet tiles, each tile at least 14 blocks wide, with one straight dark red carpet running from left to right between 70% and 77%.
+
+### Tucson `lot`
+
+> A motel parking lot in the desert at early morning. 0-58%: pale blue to cream sky in 4 flat bands with a few thin clouds; two layers of jagged mountains with uneven heights, the far one lilac, the near one dusty orange; a pale middle distance: left a low adobe motel with a balcony, centre small white tents and parked campers as simple shapes, right two saguaro cacti, a palo verde tree and power poles. 58-100%: sun-bleached asphalt in 5 warm greys, few big cracks 1 block thick, faded parking lines 3 blocks thick, one oil stain, one patch of sand.
+
+### 四間店 `room`（共用這一段，再接各店的牆）
+
+> The inside of an old shop, empty. 0-20%: dark ceiling, will be cropped. 20-27%: ceiling beams, 5 blocks thick, uneven spacing. 27-67%: the back wall in three different materials, left, middle and right. In the right third one big window, 60 blocks wide by 32 blocks tall, its lower edge at 50%, with bars 2 blocks thick. The left quarter is plain wall, because a door will be placed there. 67-100%: the floor.
+
+- 美國 `store-us`：Left: worn red-brown brick with some missing plaster. Middle: horizontal barn planks, each 5 blocks tall. Right: cracked cream plaster. A wainscot of vertical planks 14 blocks tall. Window: four panes with pale red desert rocks outside. Floor: wide horizontal wooden planks, each 7 blocks tall.
+- 英國 `store-uk`：Left: grey-blue rough stone blocks, each at least 10 blocks wide. Middle: sea-green painted plaster with a small empty arched niche. Right: pale grey plaster. A dark blue panelled wainscot 18 blocks tall, panels 16 blocks wide. Window: one half with large diamond panes, at least 6 blocks each, the other half plain glass with a pale harbour wall and sea outside. Floor: grey-brown horizontal planks, each 7 blocks tall.
+- 德國 `store-de`：Left: honey-coloured limestone blocks, each at least 12 blocks wide. Middle: white plaster with dark timber framing 5 blocks thick, uneven diagonals. Right: cream plaster with a wide timber window frame. A plain oak wainscot 16 blocks tall. Window: a row of round bottle-glass panes on top, plain glass below with pale rolling hills outside. Floor: big pale limestone slabs, each at least 30 blocks wide.
+- 摩洛哥 `store-ma`：Left: mud brick, bricks 9 by 4 blocks. Middle: ochre plaster with one empty pointed arch niche. Right: dusty rose plaster. A tile wainscot 16 blocks tall in blue and white, made of simple squares of 4 by 4 blocks, no finer pattern. Window: carved wooden lattice with holes of at least 3 by 3 blocks, warm light outside. Floor: terracotta tiles, each at least 24 blocks wide.
+
+### 線條太多、縮小後會碎的大物件
+
+一張 4:3 部件表，用「共用開頭（部件表）」，再加一句：Every item is drawn with the same big square pixel blocks, no finer detail than one block. 每件寫明總共幾塊：
+
+> FOUR items, 2 rows of 2: (1) a metal shelf rack of rough green, blue and purple stones in wooden crates with a red woven blanket hanging over one side and a big leaf plant on top, 46 blocks wide by 50 blocks tall; (2) a crowded geology bookcase, spines 2 blocks wide, with a globe on top and rolled maps in a basket, 46 blocks wide by 50 blocks tall; (3) a small faded pink and beige rug seen from above, one simple diamond in the middle, 30 blocks wide by 22 blocks tall; (4) a black wrought iron shelf with purple, blue and orange raw crystals, each crystal at least 3 blocks wide, 20 blocks wide by 38 blocks tall.
+
+(1) `w_rough`、(2) `w_book`（慕尼黑），(3) 英國的 `rug`，(4) 摩洛哥放礦物的鐵架。攤位、門、櫃子、櫃台縮過來還清楚，不用重生。

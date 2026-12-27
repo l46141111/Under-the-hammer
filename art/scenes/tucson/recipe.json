@@ -18,6 +18,16 @@
      640,
      98
     ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    150,
+    248
+   ],
+   "px_colors": [
+    14,
+    8
    ]
   },
   {
@@ -31,21 +41,25 @@
     {
      "name": "s_canopy",
      "scale": 0.2546,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "s_van",
      "scale": 0.2654,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "s_truck",
      "scale": 0.2536,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "s_canvas",
-     "scale": 0.2579
+     "scale": 0.2579,
+     "px": 2
     }
    ]
   },
@@ -59,35 +73,42 @@
    "names": [
     {
      "name": "t_cloth",
-     "scale": 0.1945
+     "scale": 0.1945,
+     "px": 2
     },
     {
      "name": "t_door",
      "scale": 0.2053,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "t_crate",
      "scale": 0.2024,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "t_drum",
      "scale": 0.193,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "t_glass",
      "scale": 0.2359,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "t_rug",
-     "scale": 0.21
+     "scale": 0.21,
+     "px": 2
     },
     {
      "name": "geode",
-     "scale": 0.3072
+     "scale": 0.3072,
+     "px": 2
     },
     {
      "name": "split",
@@ -110,13 +131,15 @@
     },
     {
      "name": "sign",
-     "scale": 0.3192,
-     "spill": true
+     "scale": 0.4104,
+     "spill": true,
+     "px": 2
     },
     {
      "name": "cactus",
      "scale": 0.2511,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "copper",

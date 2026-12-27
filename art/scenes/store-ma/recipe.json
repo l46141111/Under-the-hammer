@@ -23,6 +23,18 @@
      640,
      80
     ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    26,
+    168,
+    248
+   ],
+   "px_colors": [
+    6,
+    14,
+    7
    ]
   },
   {
@@ -32,14 +44,16 @@
    "names": [
     {
      "name": "door",
-     "scale": 0.3917
+     "scale": 0.3917,
+     "px": 2
     },
     null,
     null,
     {
      "name": "counter",
      "scale": 0.3547,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "till",
@@ -58,11 +72,13 @@
     },
     {
      "name": "carpet",
-     "scale": 0.48
+     "scale": 0.48,
+     "px": 2
     },
     {
      "name": "rug",
-     "scale": 0.5
+     "scale": 0.5,
+     "px": 2
     },
     null,
     null
@@ -78,19 +94,23 @@
    "names": [
     {
      "name": "a",
-     "scale": 0.1977
+     "scale": 0.1977,
+     "px": 2
     },
     {
      "name": "b",
-     "scale": 0.1867
+     "scale": 0.1867,
+     "px": 2
     },
     {
      "name": "c",
-     "scale": 0.1751
+     "scale": 0.1751,
+     "px": 2
     },
     {
      "name": "d",
-     "scale": 0.1762
+     "scale": 0.1762,
+     "px": 2
     },
     {
      "name": "lant",

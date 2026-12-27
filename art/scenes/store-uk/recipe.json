@@ -23,6 +23,18 @@
      640,
      80
     ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    26,
+    168,
+    248
+   ],
+   "px_colors": [
+    6,
+    14,
+    7
    ]
   },
   {
@@ -32,14 +44,16 @@
    "names": [
     {
      "name": "door",
-     "scale": 0.4407
+     "scale": 0.4407,
+     "px": 2
     },
     null,
     null,
     {
      "name": "counter",
      "scale": 0.3721,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "till",
@@ -59,7 +73,8 @@
     null,
     {
      "name": "rug",
-     "scale": 0.6
+     "scale": 0.6,
+     "px": 2
     },
     null,
     null
@@ -75,20 +90,24 @@
    "names": [
     {
      "name": "a",
-     "scale": 0.1934
+     "scale": 0.1934,
+     "px": 2
     },
     {
      "name": "b",
-     "scale": 0.1713
+     "scale": 0.1713,
+     "px": 2
     },
     {
      "name": "c",
-     "scale": 0.1516
+     "scale": 0.1516,
+     "px": 2
     },
     {
      "name": "d",
      "scale": 0.176,
-     "spill": true
+     "spill": true,
+     "px": 2
     },
     {
      "name": "pic",
@@ -114,7 +133,8 @@
     },
     {
      "name": "fire",
-     "scale": 0.2321
+     "scale": 0.2321,
+     "px": 2
     },
     {
      "name": "pot",
