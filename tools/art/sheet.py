@@ -8,7 +8,7 @@ recipe.json 寫每一張原圖怎麼處理（欄位說明見 art/scenes/README.m
 import base64, io, json, sys
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 def key_mask(a):
     """洋紅底 → True。用色相判斷，JPEG 或縮放造成的雜色也抓得到。"""
@@ -131,6 +131,17 @@ def persp_floor(a, F, W, k):
     big = a[np.clip(ys.astype(int), 0, a.shape[0] - 1)[:, None], sx].astype(np.float32)
     return big.reshape(h, q, W, q, 3).mean((1, 3)).astype(np.uint8)
 
+def slab_lines(rgb, F, k, n):
+    """格子地板的銅條：縮成粗像素後會斷掉，照同一個透視重畫。line 顏色、rows 原圖裡橫線的列。"""
+    h, W = F['h'], rgb.shape[1]; top = len(rgb) - h; col = [int(F['line'][i:i + 2], 16) for i in (1, 3, 5)]
+    for y in range(0, h, n):
+        o = 1 + (F['out'] - 1) * (y + n / 2) / h; g = F['slab'] * k * o; m = int(W / 2 / g) + 1
+        for q in range(-m, m + 1):
+            x = int((W / 2 + q * g) // n) * n
+            if 0 <= x < W: rgb[top + y:top + y + n, x:x + n] = col
+    for r in F['rows']:
+        y = int((r - F['from']) / (F['to'] - F['from']) * h // n) * n; rgb[top + y:top + y + n] = col
+
 def main():
     rp = Path(sys.argv[1]).resolve(); root = rp.parent; R = json.loads(rp.read_text('utf8')); out = root / 'out'; out.mkdir(exist_ok=True)
     items, warn = [], []
@@ -150,6 +161,8 @@ def main():
                 al = np.ones(rgb.shape[:2], bool)
             if s.get('px', 1) > 1:   # 每一段（天花板、牆、護牆板、地板）各自只用幾個顏色，色塊才乾淨
                 bs = s.get('px_bands') or [0, len(rgb)]; cs = s.get('px_colors') or [0] * (len(bs) - 1)
+                for (y0, y1), g in zip(zip(bs, bs[1:]), s.get('px_soft', [])):   # 磨石子這種滿是碎點的面：先把碎點的對比壓低，縮成粗像素才不會變雜訊
+                    if g < 1: f = rgb[y0:y1].astype(np.float32); b = np.asarray(Image.fromarray(rgb[y0:y1]).filter(ImageFilter.GaussianBlur(8)), np.float32); rgb[y0:y1] = np.clip(b + (f - b) * g, 0, 255).astype(np.uint8)
                 rgb = np.vstack([chunky(rgb[y0:y1], al[y0:y1], s['px'], c, s.get('sharp', .7))[0] for y0, y1, c in zip(bs, bs[1:], cs)]); al = np.ones(rgb.shape[:2], bool)
                 for t in s.get('tile', []):   # 線腳、護牆板這種一模一樣重複的建築：只取一格，縮到整數個粗像素再排開，每一格才會一樣清楚
                     if t.get('grid'):   # 直接照格子畫：線腳、護牆板只有幾個粗像素高，一格一格指定顏色最乾淨（顏色取自生成的圖）
@@ -158,6 +171,7 @@ def main():
                     y0, y1 = bs[t['band']], bs[t['band'] + 1]; n = s['px']; cell = im.crop((0, t['from'], im.width, t['to'])).resize((t['cells'], (y1 - y0) // n), Image.BOX, (t['x0'], 0, t['x0'] + t['period'], t['to'] - t['from']))
                     g = np.asarray(cell, np.float32); m = g.mean((0, 1)); cell = Image.fromarray(np.clip(m + (g - m) * t.get('gain', 1.0) + t.get('lift', 0), 0, 255).astype(np.uint8))   # 縮這麼小明暗會變平，拉開一點
                     f = np.asarray(cell.quantize(t.get('colors', 6), Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE).convert('RGB')); f = np.repeat(np.repeat(f, n, 0), n, 1); rgb[y0:y1] = np.tile(f, (1, rgb.shape[1] // f.shape[1] + 1, 1))[:, :rgb.shape[1]]
+                if (s.get('floor') or {}).get('line'): slab_lines(rgb, s['floor'], w / a.shape[1], s['px'])
             items.append((s['name'], rgb, al)); continue
         # 單張圖外圍的框線不要：四邊各去掉 trim 像素
         t = s.get('trim', 2); a = a[t:-t, t:-t] if t else a

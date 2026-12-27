@@ -114,7 +114,7 @@ function xaTent(o,b,f,r,open,I){
   L.forEach(q=>{
     x+=gap;const c=I[q.c],cw=arW(c),cy=CB-arH(c);let x0,ww;
     if(q.w){const w=I[q.w];ww=arW(w);const cx=x+ww*(q.m||.5),top=FB-arH(w);x0=hq(cx-cw/2);haPool(b,x+ww/2,FB,ww/2+5,3.5,sun,.3);xaAt(b,w,x,top);xaPlate(b,q.t,q.b,q.k,cx,top+q.sy);}
-    else{const g=I.sign,sw=arW(g);ww=cw+sw+1;x0=hq(x+sw+1);haPool(b,x+sw/2,FB,5,1.5,sun,.28);xaStand(b,g,x+sw/2,FB);xaMid(b,hallText(q.t,'#3A2616',12),x+sw/2,FB-arH(g)+6.5,.5);}
+    else{const g=I.sign,sw=arW(g);ww=cw+sw+1;x0=hq(x+sw+1);haPool(b,x+sw/2,FB,5,1.5,sun,.28);xaStand(b,g,x+sw/2,FB);xaMid(b,hallText(q.t,'#3A2616',12),x+sw/2,FB-arH(g)+12,.5);}
     haPool(f,x0+cw/2,CB,cw/2+3,2.5,sun,.32);xaAt(f,c,x0,cy);
     if(open)q.slot.forEach(s=>xaMini(f,pk(),x0+s*cw,cy+q.top+.5));
     if(q.c==='t_glass'){f.fillStyle='rgba(226,240,240,.16)';f.fillRect(hq(x0+2),hq(cy+3),hq(cw-4),5);hQL(f,'rgba(255,255,255,.5)',x0+cw*.3,cy+8,x0+cw*.37,cy+3);}
