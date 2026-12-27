@@ -110,7 +110,8 @@ def main():
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8))
             if s.get('sharp'): rgb = np.asarray(Image.fromarray(np.where(al[..., None], rgb, rgb[al].mean(0).astype(np.uint8))).filter(ImageFilter.UnsharpMask(1, s['sharp'], 0)))   # 粗像素：縮小後會糊，把明暗拉開
             if s.get('edge'):   # 山和樹的上緣混到底色而偏紅的，換成底下附近的綠
-                rgb = rgb.copy(); src = rgb.astype(int); ok = al & (src[..., 1] >= src[..., 0] + 3); W = al.shape[1]
+                far = rgb.astype(int); pink = np.maximum(np.minimum(far[..., 0], far[..., 2]) - far[..., 1], 0)   # 山稜和樹縫裡剩下的一點點粉紅
+                far[..., 0] -= pink; far[..., 2] -= pink; rgb = far.astype(np.uint8); src = far; ok = al & (src[..., 1] >= src[..., 0] + 3); W = al.shape[1]
                 for x in range(W):
                     ys = np.nonzero(al[:, x])[0]
                     for d, y in enumerate(ys[:7]):

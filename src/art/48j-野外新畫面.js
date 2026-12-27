@@ -1,8 +1,8 @@
 /* ================= 野外：岩壁上面的風景和岩面（Gemini 重繪的圖） =================
    圖在 assets/48i，一個產地一份；設計和提示詞在 art/scenes/field/。沒有圖的產地、圖還沒載入時，都用原本的草皮和 48 的岩性花紋。
-   風景寬 400、高 138 個圖的像素：手機 1 個像素＝1 點，寬螢幕放大兩倍，兩邊多的裁掉。最下面是土層的剖面，直接接到第一排岩塊。
+   風景的座標寬 400、高 138：手機 1 格＝1 點，寬螢幕放大兩倍，兩邊多的裁掉。最下面是地面，直接接到第一排岩塊。
    由遠到近：天空（照天氣換色）→ 雲 → at 清單照順序疊 → 會動的。只換畫面，敲石頭的規則不變。 */
-const FA_W=400,FA_H=138;
+const FA_W=400,FA_H=138,FA_FINE=2,FA_BIG=3;   // 畫布是座標的兩倍大：小東西一格畫 2（＝1 點），背景一格畫 3（＝1.5 點）
 /* at：[部件, 左邊 x, 底邊 y]。water：水面的範圍 [x0,x1,y0,y1]，只在這裡閃亮點。
    anim：[格子清單, x, 底邊 y, 每格停幾拍]，一拍 1/6 秒。off：那一格往左右挪幾個像素，腳才會站在同一點。 */
 const FA_SITES={
@@ -18,8 +18,9 @@ const FA_SITES={
     off:{egret3:-2,egret4:0,sway3:-2}}
 };
 const FA={im:{},st:{},rock:{},cv:null,site:null,bg:null,key:'',t:0};
-// 背景的像素是小東西的兩倍粗：fine 裡的照原尺寸，其他放大兩倍（座標用偶數，格子才對得齊）
-const faPut=(x,F,im,n,a,b)=>{const i=im[n];if(!i)return;const k=F.fine.includes(n)?1:2;x.imageSmoothingEnabled=false;x.drawImage(i,a,b-i.height*k,i.width*k,i.height*k);};
+// 背景的像素是小東西的 1.5 倍粗（Wei 2026/12/28 選的，在 1 倍和 2 倍中間）。背景的位置對齊同一套格子，才不會錯開半格。ox：整個場景往右挪多少（畫布的像素）
+const faBig=v=>Math.round(v*2/FA_BIG)*FA_BIG;
+const faPut=(x,F,im,n,a,b,ox=0)=>{const i=im[n];if(!i)return;const f=F.fine.includes(n),k=f?FA_FINE:FA_BIG;x.imageSmoothingEnabled=false;x.drawImage(i,ox+(f?a*2:faBig(a)),(f?b*2:faBig(b))-i.height*k,i.width*k,i.height*k);};
 const faNow=()=>S&&S.site&&FA_SITES[S.site]&&FA.st[S.site]===2?FA_SITES[S.site]:null;
 // 第一次走到那個產地才解開圖檔
 function faLoad(id){
@@ -46,7 +47,7 @@ function faAlign(){
   const s=faScale(),rows=SITES[S.site].rows,x0=(E.outcrop.querySelector('.rock')||{}).offsetLeft||0;
   E.outcrop.querySelectorAll('.rock').forEach(el=>{
     const r=Math.floor(+el.dataset.i/6),rk=rows[r].rk;let again=rows.slice(0,r).filter(q=>q.rk===rk).length,R=faRock(rk);const R2=again%2?faRock(rk+'2'):null;if(R2){R=R2;again>>=1;}if(!R)return;
-    el.style.backgroundImage=R.u;el.style.backgroundSize=`${R.w*s*2}px ${R.h*s*2}px`;el.style.backgroundPosition=`${-(el.offsetLeft-x0)-again*Math.round(R.w/2)*s*2}px 0px`;
+    el.style.backgroundImage=R.u;el.style.backgroundSize=`${R.w*s*1.5}px ${R.h*s*1.5}px`;el.style.backgroundPosition=`${-(el.offsetLeft-x0)-again*Math.round(R.w/2)*s*1.5}px 0px`;
   });
 }
 // 天空：由上到下一階一階的色塊
@@ -55,38 +56,38 @@ const FA_SKY={sun:['#5FA3CF','#7BB6D8','#9AC9DF','#BADBE4','#D8E9E4'],hot:['#6BA
 const faSkyKey=()=>{const w=S.wx,pm=dayProg()>=.5;return w==='storm'?(pm?'rain':'sun'):['typhoon','monsoon','plum','rain','gale'].includes(w)?'rain':w==='cold'?'cloud':FA_SKY[w]?w:'sun';};
 function faBuild(){
   const F=faNow(),im=FA.im[S.site],k=faSkyKey(),key=S.site+k;if(FA.key===key)return;FA.key=key;
-  const g=cvs(FA_W,FA_H),x=g.getContext('2d');
+  const g=cvs(FA_W*2,FA_H*2),x=g.getContext('2d');
   // shade：貼著地面的影子 [中心 x, y, 寬]，水裡的（y 不到 100）在 water 之後畫，岸上的在 cobbles 之後
-  F.at.forEach(([n,a,b])=>{faPut(x,F,im,n,a,b);if(n==='water'||n==='cobbles')F.shade.forEach(([c,d,w])=>{if((d<100)!==(n==='water'))return;x.fillStyle='rgba(38,42,48,.42)';x.fillRect(c-w/2,d,w,2);x.fillRect(c-w/2+4,d+2,w-6,2);});});
+  F.at.forEach(([n,a,b])=>{faPut(x,F,im,n,a,b);if(n==='water'||n==='cobbles')F.shade.forEach(([c,d,w])=>{if((d<100)!==(n==='water'))return;x.fillStyle='rgba(38,42,48,.42)';const X=faBig(c-w/2),Y=faBig(d),L=faBig(w);x.fillRect(X,Y,L,3);x.fillRect(X+6,Y+3,L-9,3);});});
   // 陰雨、沙塵：整片風景蓋一層同色的薄霧，愈遠愈淡已經畫在圖裡
   const veil={rain:'rgba(70,86,98,.34)',cloud:'rgba(120,136,146,.14)',dust:'rgba(176,138,85,.42)',snow:'rgba(214,222,228,.4)'}[k];
-  if(veil){x.globalCompositeOperation='source-atop';x.fillStyle=veil;x.fillRect(0,0,FA_W,FA_H);}
+  if(veil){x.globalCompositeOperation='source-atop';x.fillStyle=veil;x.fillRect(0,0,FA_W*2,FA_H*2);}
   FA.bg=g;
 }
 function faDraw(){
-  const F=faNow(),cv=FA.cv;if(!F||!cv||!cv.width)return;const x=cv.getContext('2d'),im=FA.im[S.site],k=faSkyKey(),W=cv.width,ox=Math.round((W-FA_W)/2),t=FA.t;faBuild();
-  x.clearRect(0,0,W,FA_H);
-  const sk=FA_SKY[k];sk.forEach((c,i)=>{x.fillStyle=c;x.fillRect(0,i*10,W,i===4?FA_H-40:10);});
-  if(k==='sun'||k==='cloud'||k==='hot'){const n=k==='cloud'?6:k==='hot'?2:4;for(let i=0;i<n;i++){const c=im['cloud'+(i%6+1)];if(!c)continue;const L=W+c.width*2+20,p=((i*97+t*(.05+i*.012))%L+L)%L;x.imageSmoothingEnabled=false;x.drawImage(c,Math.round((p-c.width*2)/2)*2+ox%2,2+(i*8)%16*2-(i%2)*8,c.width*2,c.height*2);}}
+  const F=faNow(),cv=FA.cv;if(!F||!cv||!cv.width)return;const x=cv.getContext('2d'),im=FA.im[S.site],k=faSkyKey(),W=cv.width,ox=Math.round((W-FA_W*2)/2),t=FA.t;faBuild();
+  x.clearRect(0,0,W,FA_H*2);
+  const sk=FA_SKY[k];sk.forEach((c,i)=>{x.fillStyle=c;x.fillRect(0,i*21,W,i===4?FA_H*2-84:21);});
+  if(k==='sun'||k==='cloud'||k==='hot'){const n=k==='cloud'?6:k==='hot'?2:4;for(let i=0;i<n;i++){const c=im['cloud'+(i%6+1)];if(!c)continue;const w=c.width*FA_BIG,L=W+w+40,p=((i*194+t*(.1+i*.024))%L+L)%L;x.imageSmoothingEnabled=false;x.drawImage(c,Math.round((p-w-ox)/FA_BIG)*FA_BIG+ox,faBig(2+(i*8)%16*2-(i%2)*8),w,c.height*FA_BIG);}}
   x.drawImage(FA.bg,ox,0);
-  if(F.water&&k!=='dust'){const[a,b,c,d]=F.water,r=seedRng('w'+(t>>2));x.fillStyle='rgba(232,244,236,.55)';for(let i=0;i<7;i++){const px=a+r()*(b-a)|0,py=c+r()*(d-c)|0;if(faOnWater(px,py))x.fillRect(ox+(px>>1)*2,(py>>1)*2,2+(r()*3|0)*2,2);}}
-  F.anim.forEach(([fr,a,b,n])=>{const f=fr[Math.floor(t/n)%fr.length];faPut(x,F,im,f,ox+a+((F.off||{})[f]||0),b);});
+  if(F.water&&k!=='dust'){const[a,b,c,d]=F.water,r=seedRng('w'+(t>>2));x.fillStyle='rgba(232,244,236,.55)';for(let i=0;i<7;i++){const px=a+r()*(b-a)|0,py=c+r()*(d-c)|0;if(faOnWater(px,py))x.fillRect(ox+faBig(px),faBig(py),(1+(r()*3|0))*FA_BIG,FA_BIG);}}
+  F.anim.forEach(([fr,a,b,n])=>{const f=fr[Math.floor(t/n)%fr.length];faPut(x,F,im,f,a+((F.off||{})[f]||0),b,ox);});
 }
 // 亮點只畫在露出來的水面：遮住水面的部件先記成一張遮罩
 let faMask=null,faMaskOf='';
 function faOnWater(px,py){
   if(faMaskOf!==S.site){
-    faMaskOf=S.site;const F=faNow(),im=FA.im[S.site],g=cvs(FA_W,FA_H),x=g.getContext('2d',{willReadFrequently:true});let on=false;
+    faMaskOf=S.site;const F=faNow(),im=FA.im[S.site],g=cvs(FA_W*2,FA_H*2),x=g.getContext('2d',{willReadFrequently:true});let on=false;
     F.at.forEach(([n,a,b])=>{if(n==='water')on=true;else if(on)faPut(x,F,im,n,a,b);});
-    faMask=x.getImageData(0,0,FA_W,FA_H).data;
+    faMask=x.getImageData(0,0,FA_W*2,FA_H*2).data;
   }
-  return !faMask[(py*FA_W+px)*4+3];
+  return !faMask[(py*2*FA_W*2+px*2)*4+3];
 }
 // 每次畫岩壁之後叫一次：放好畫布、量大小
 function faMount(){
   faLoad(S.site);const F=faNow();
   if(!F){if(FA.cv)FA.cv.hidden=true;E.outcrop.classList.remove('fa');return;}
-  if(!FA.cv){FA.cv=cvs(1,FA_H);FA.cv.className='fascene';FA.cv.setAttribute('aria-hidden','true');E.ofwrap.insertBefore(FA.cv,E.outcrop);setInterval(()=>{if(RM||document.hidden||S.view!=='field'||!faNow()||S.pausedAt)return;FA.t++;faDraw();},166);}
-  FA.cv.hidden=false;const s=faScale(),w=Math.min(FA_W,Math.ceil(E.ofwrap.clientWidth/s));if(w>0&&FA.cv.width!==w)FA.cv.width=w;FA.cv.style.height=FA_H*s+'px';
+  if(!FA.cv){FA.cv=cvs(1,FA_H*2);FA.cv.className='fascene';FA.cv.setAttribute('aria-hidden','true');E.ofwrap.insertBefore(FA.cv,E.outcrop);setInterval(()=>{if(RM||document.hidden||S.view!=='field'||!faNow()||S.pausedAt)return;FA.t++;faDraw();},166);}
+  FA.cv.hidden=false;const s=faScale(),w=Math.min(FA_W,Math.ceil(E.ofwrap.clientWidth/s))*2;if(w>0&&FA.cv.width!==w)FA.cv.width=w;FA.cv.style.height=FA_H*s+'px';
   faDraw();
 }
