@@ -108,10 +108,11 @@ function floatAt(el,text,cls){if(!el)return;const r=el.getBoundingClientRect();i
 function chips(el,color){if(RM||!el)return;const r=el.getBoundingClientRect();for(let k=0;k<7;k++){const c=document.createElement('i');c.className='chip';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';c.style.background=color;c.style.setProperty('--dx',(rnd()*80-40)+'px');c.style.setProperty('--dy',(-15-rnd()*50)+'px');c.style.setProperty('--rot',(rnd()*360)+'deg');E.fx.appendChild(c);setTimeout(()=>c.remove(),650);}}
 
 /* ================= 方塊 ================= */
+const tileName=it=>it.t==='rock'?(ROCK[it.rk]?shortOf(it):'？'):SPEC[it.id]?shortOf(it):'？';   // 格子下面的名字
 function tileHTML(it){
-  if(!it||(it.t==='rock'?!ROCK[it.rk]:!SPEC[it.id]))return '<div class="tile" style="--c:#777"><span class="nm">？</span></div>';
-  if(it.id==='mbox'){const d=SPEC.mbox;return `<div class="tile dk" style="--c:${d.bg};--p:${texURI('velvet',d.bg)}">${glyph(d.g,d.fg,d.hi)}<span class="chipb">封箱</span><span class="nm">舊紙箱</span></div>`;}
-  if(it.t==='rock'){const r=ROCK[it.rk],dk=isDark(r.color);return `<div class="tile lith${dk?' dk':''}" style="--c:${r.color};--p:${litURI(it.rk)}">${it.rich?`<span class="chipb o">${it.rich==='m'?'晶光':'化石紋'}</span>`:'<span class="chipb">?</span>'}<span class="nm">${r.sn||r.name}</span></div>`;}
+  if(!it||(it.t==='rock'?!ROCK[it.rk]:!SPEC[it.id]))return '<div class="tile" style="--c:#777"><span class="unk">？</span></div>';
+  if(it.id==='mbox'){const d=SPEC.mbox;return `<div class="tile dk" style="--c:${d.bg};--p:${texURI('velvet',d.bg)}">${glyph(d.g,d.fg,d.hi)}<span class="chipb">封箱</span></div>`;}
+  if(it.t==='rock'){const r=ROCK[it.rk],dk=isDark(r.color);return `<div class="tile lith${dk?' dk':''}" style="--c:${r.color};--p:${litURI(it.rk)}">${it.rich?`<span class="chipb o">${it.rich==='m'?'晶光':'化石紋'}</span>`:'<span class="chipb">?</span>'}</div>`;}
   const d=SPEC[it.id], dk=isDark(d.bg);
   let cls='tile'+(dk?' dk':'')+(it.st==='raw'?' raw':'')+(it.st==='frag'?' frag':'');
   let over='', chip='', q='';
@@ -126,6 +127,6 @@ function tileHTML(it){
     const n=clamp(Math.round(it.q/20),1,5);
     q=`<span class="qd" aria-hidden="true">${Array.from({length:5},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</span>`;
   }
-  return `<div class="${cls}" style="--c:${d.bg};--p:${texURI(isDark(d.bg)&&!d.mp?'velvet':(d.mp||'sandstone'),d.bg)}">${glyph(d.g,d.fg,d.hi)}${over}${chip}${q}<span class="nm">${shortOf(it)}</span></div>`;
+  return `<div class="${cls}" style="--c:${d.bg};--p:${texURI(isDark(d.bg)&&!d.mp?'velvet':(d.mp||'sandstone'),d.bg)}">${glyph(d.g,d.fg,d.hi)}${over}${chip}${q}</div>`;
 }
 
