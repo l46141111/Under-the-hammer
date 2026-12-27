@@ -1,5 +1,6 @@
 /* ---------- 背景（靜態的牆、地板、牆上的展示櫃） ---------- */
-function hallSpec(it){if(!it||it.t!=='spec')return null;const d=SPEC[it.id];return d?specArt(d.g,d.fg,d.hi):null;}
+const hallSpecC={};   // 櫃子裡的標本：底部貼齊展示台
+function hallSpec(it){if(!it||it.t!=='spec')return null;const d=SPEC[it.id];if(!d)return null;const k=d.g+d.fg+d.hi;return hallSpecC[k]||(hallSpecC[k]=artPlace(specArt(d.g,d.fg,d.hi),false));}
 function hallDrawCase(c,T,x,it,ex){
   if(hallArtOn())return haCase(c,T,x,it,ex);
   const B=HCASE_B,I=it&&(it.st==='ok'||it.st==='frag')?it:null;
