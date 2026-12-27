@@ -14,7 +14,7 @@ const maQ=(i,v)=>i.co?Math.round(v):hq(v);
 const maStand=(c,i,cx,b)=>c.drawImage(i,maQ(i,cx-arW(i)/2),maQ(i,b-arH(i)));   // 底邊中間對齊
 const maHang=(c,i,cx,y)=>c.drawImage(i,maQ(i,cx-arW(i)/2),maQ(i,y));             // 上邊中間對齊
 // 空場地：兩張不同的底圖輪流接，接縫藏在柱子上（cut：第一張最右邊、第二張最左邊的柱子中心，離圖左邊幾格）；從第一張的正中央往兩邊鋪
-const MA_CUT={tw:[268,22],mm:[260,29]};
+const MA_CUT={tw:[268,21],mm:[260,29]};
 function maPlate(c,key,W,H){
   const I=MKART[key].im,[r,l]=MA_CUT[key],seg=r-l,w=arW(I.room),x0=Math.round((W-(r+l))/2),k0=-Math.ceil((x0+l)/seg);
   for(let k=k0,x=x0+k0*seg;x+l<W;x+=seg,k++){
@@ -88,9 +88,9 @@ function mkTwArt(o,b,f,r,open){
     if(T.fr==='grid'){const top=F-3-arH(I.fr_grid),gx=Math.round(cx-18),gy=Math.round(top+13),gh=F-9-gy;
       hQ(b,'rgba(24,30,36,.8)',gx,gy,36,gh);for(let u=0;u<36;u+=4)hQ(b,'#48525A',gx+u,gy,1,gh);for(let v=0;v<gh;v+=4)hQ(b,'#48525A',gx,gy+v,36,1);
       maStand(b,I.fr_grid,cx,F-3);plaque(top+7.25,37,['#E8B64A','#F6D27A','#8A5A22']);maText(b,hallText(T.sg,'#7A2A1E',12),cx,top+7.25);
-    }else if(T.fr==='frame'){const i2=I.frame,l=maQ(i2,cx-arW(i2)/2);maStand(b,i2,cx,F-9);b.drawImage(i2,0,i2.height-14,i2.width,14,l,F-10,arW(i2),7);plaque(F-arH(i2),46,['#A83230','#D0564A','#5E1A1E']);maText(b,hallText(T.sg,'#F6DC98',12),cx,F-arH(i2));
+    }else if(T.fr==='frame'){const top=F-3-arH(I.fr_steel);maStand(b,I.fr_steel,cx,F-3);maText(b,hallText(T.sg,'#F6DC98',12),cx,top+10);   // 字直接寫在紅布條上
     }else{const t=hallText(T.sg,'#F6DC98',12),w=maInk(t).w+9;
-      if(T.fr==='wood'){const top=F-3-arH(I.fr_wood);maStand(b,I.fr_wood,cx,F-3);plaque(top+10,w,['#6B4430','#8A5C3E','#3A241A']);maText(b,t,cx,top+10);}
+      if(T.fr==='wood'){const top=F-3-arH(I.fr_wood);maStand(b,I.fr_wood,cx,F-3);plaque(top+11,w,['#6B4430','#8A5C3E','#3A241A']);maText(b,t,cx,top+11);}
       else{const cl=Math.round(cx-w/2)+3,cr=Math.round(cx+w/2)-4;hR(b,'#5E686F',cl,ty,1,8);hR(b,'#5E686F',cr,ty,1,8);plaque(ty+13.5,w,T.col);maText(b,t,cx,ty+13.5);}}
     const tk='table'+(q*5%6+1),tb=I[tk],up=tk==='table3';
     maShadow(f,cx,F,24);maStand(f,tb,cx,F);maDress(f,I,set,cx,F,tb,up?5:4,up?13:9);

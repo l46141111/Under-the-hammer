@@ -10,16 +10,16 @@
    "bands": [
     [
      0,
-     178,
-     142
+     200,
+     146
     ],
     [
-     178,
-     217,
-     24
+     200,
+     228,
+     20
     ],
     [
-     217,
+     228,
      299,
      82
     ]
@@ -27,14 +27,14 @@
    "px": 2,
    "px_bands": [
     0,
-    72,
-    142,
+    76,
+    152,
     248
    ],
    "px_colors": [
-    14,
-    30,
-    10
+    24,
+    40,
+    12
    ]
   },
   {
@@ -45,16 +45,16 @@
    "bands": [
     [
      0,
-     178,
-     142
+     200,
+     146
     ],
     [
-     178,
-     217,
-     24
+     200,
+     228,
+     20
     ],
     [
-     217,
+     228,
      299,
      82
     ]
@@ -62,20 +62,20 @@
    "px": 2,
    "px_bands": [
     0,
-    72,
-    142,
+    76,
+    152,
     248
    ],
    "px_colors": [
-    14,
-    30,
-    10
+    24,
+    40,
+    12
    ]
   },
   {
-   "file": "raw/tables2.png",
+   "file": "raw/tables3.png",
    "kind": "sheet",
-   "scale": 0.335,
+   "scale": 0.393,
    "gap": 3,
    "fringe": 3,
    "min": 900,
@@ -90,28 +90,42 @@
    "px": 2
   },
   {
+   "file": "raw/shades.png",
+   "kind": "sheet",
+   "scale": 0.52,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    {
+     "name": "parasol_red",
+     "scale": 0.553
+    },
+    {
+     "name": "parasol_green",
+     "scale": 0.553
+    },
+    {
+     "name": "sh_blue",
+     "scale": 0.553
+    },
+    "tarp_blue",
+    "tarp_orange",
+    "sh_patch"
+   ],
+   "px": 2
+  },
+  {
    "file": "raw/props.png",
    "kind": "sheet",
    "scale": 0.5,
    "gap": 3,
    "fringe": 3,
    "names": [
-    {
-     "name": "parasol_red",
-     "scale": 0.66
-    },
-    {
-     "name": "parasol_green",
-     "scale": 0.66
-    },
-    {
-     "name": "tarp_blue",
-     "scale": 0.62
-    },
-    {
-     "name": "tarp_orange",
-     "scale": 0.62
-    },
+    null,
+    null,
+    null,
+    null,
     {
      "name": "baskets",
      "scale": 0.4,
@@ -204,16 +218,10 @@
    "fringe": 8,
    "min": 900,
    "names": [
-    {
-     "name": "sh_patch",
-     "scale": 0.64
-    },
     null,
     null,
-    {
-     "name": "sh_blue",
-     "scale": 0.68
-    },
+    null,
+    null,
     {
      "name": "s_pots",
      "scale": 0.36,

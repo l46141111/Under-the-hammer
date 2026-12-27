@@ -11,14 +11,31 @@
    "px": 2,
    "px_bands": [
     0,
-    86,
-    150,
+    76,
+    164,
     248
    ],
    "px_colors": [
-    9,
-    14,
+    12,
+    30,
     9
+   ],
+   "bands": [
+    [
+     0,
+     181,
+     146
+    ],
+    [
+     181,
+     206,
+     20
+    ],
+    [
+     206,
+     299,
+     82
+    ]
    ]
   },
   {
@@ -30,20 +47,37 @@
    "px": 2,
    "px_bands": [
     0,
-    86,
-    150,
+    76,
+    164,
     248
    ],
    "px_colors": [
-    9,
-    14,
+    12,
+    30,
     9
+   ],
+   "bands": [
+    [
+     0,
+     181,
+     146
+    ],
+    [
+     181,
+     206,
+     20
+    ],
+    [
+     206,
+     299,
+     82
+    ]
    ]
   },
   {
-   "file": "raw/tables2.png",
+   "file": "raw/tables3.png",
    "kind": "sheet",
-   "scale": 0.312,
+   "scale": 0.393,
    "gap": 3,
    "fringe": 3,
    "min": 900,
@@ -58,30 +92,52 @@
    "px": 2
   },
   {
+   "file": "raw/props2.png",
+   "kind": "sheet",
+   "scale": 0.536,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    {
+     "name": "pier",
+     "scale": 0.55
+    },
+    {
+     "name": "fr_steel",
+     "scale": 0.54
+    },
+    {
+     "name": "fr_wood",
+     "scale": 0.51
+    },
+    "car_white",
+    "car_silver",
+    "car_navy",
+    "car_red",
+    "truck"
+   ],
+   "px": 2
+  },
+  {
    "file": "raw/props.png",
    "kind": "sheet",
    "scale": 0.54,
    "gap": 3,
    "fringe": 3,
    "names": [
-    {
-     "name": "frame",
-     "scale": 0.51
-    },
-    {
-     "name": "pier",
-     "scale": 0.69
-    },
+    null,
+    null,
     {
      "name": "tube",
      "scale": 0.4,
      "px": 1
     },
-    "car_white",
-    "car_silver",
-    "car_navy",
-    "car_red",
-    "truck",
+    null,
+    null,
+    null,
+    null,
+    null,
     {
      "name": "stool",
      "scale": 0.26,
@@ -210,10 +266,7 @@
      "scale": 0.6,
      "px": 1
     },
-    {
-     "name": "fr_wood",
-     "scale": 0.6
-    },
+    null,
     {
      "name": "s_shelf",
      "scale": 0.35,
