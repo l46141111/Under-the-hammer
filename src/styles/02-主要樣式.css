@@ -193,16 +193,19 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 
 .tile{position:absolute;inset:4px;border-radius:4px;background-color:var(--c);background-image:var(--p);color:#1F1A14;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:3px 2px 5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.25),0 1px 2px rgba(0,0,0,.25);font-family:var(--f-display);font-weight:700;font-size:clamp(10.5px,2.8vw,14px);line-height:1.15;overflow:hidden}
 .tile.dk{color:#FBFAF6}
-.tile .g{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);z-index:1;background-size:100% 100%;image-rendering:pixelated}
+.tile .g{position:absolute;left:50%;top:calc(50% + 3px);width:48px;height:48px;transform:translate(-50%,-50%);z-index:1;background-size:100% 100%;image-rendering:pixelated}
 .tile.raw .g{filter:saturate(.35) brightness(.85)}
 .tile.frag .g{clip-path:polygon(0 0,60% 0,44% 100%,0 100%)}
 .matrix{position:absolute;inset:0;z-index:2;background-color:var(--c);opacity:.68}
 .prog{position:absolute;inset:0;z-index:2;background:conic-gradient(transparent calc(var(--k,0) * 1turn),rgba(10,10,10,.5) 0)}
 .ct{position:absolute;z-index:4;bottom:5px;left:0;right:0;text-align:center;font-family:var(--f-mono);font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 2px #000}
-.chipb{position:absolute;z-index:4;top:3px;right:3px;font:700 9px/1.6 var(--f-body);padding:0 4px;border-radius:2px;background:rgba(0,0,0,.55);color:#fff;letter-spacing:.02em}
+.chipb{position:absolute;z-index:4;top:0;right:0;font:700 9px/1.6 var(--f-body);padding:0 4px;border-radius:0 4px 0 2px;background:rgba(0,0,0,.55);color:#fff;letter-spacing:.02em}
 .chipb.w{background:#B23A2E}
 .chipb.u{background:#2456A0}
-.qd{position:absolute;z-index:4;top:5px;left:5px;display:flex;flex-direction:column;gap:2px}
+/* 品相：一排五格放在最上面的中間；右上角有標籤時靠左。石頭因此往下 3px，不會被蓋到 */
+.qd{position:absolute;z-index:4;top:6px;left:0;right:0;display:flex;justify-content:center;gap:2px}
+.chipb~.qd{left:4px;right:auto;gap:1px}
+.chipb~.qd i{width:3px}
 .qd i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.25}
 .qd i.on{opacity:.9}
 
@@ -296,6 +299,7 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .dx{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px;border:1px solid var(--rule);border-radius:4px;background:var(--case)}
 .dx .sw{width:52px;height:52px}
 .dx .tile .qd,.dx .tile .chipb{display:none}
+.dx .tile .g,.bslot .tile .g{top:50%}
 .unk{position:absolute;inset:0;border:1px dashed var(--ink-soft);border-radius:4px;display:grid;place-items:center;font-family:var(--f-display);color:var(--ink-soft);font-size:20px}
 .dx h4{margin:0;font-family:var(--f-display);font-size:16px}
 .dx p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
