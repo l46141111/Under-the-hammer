@@ -56,13 +56,17 @@ Generate one image, aspect ratio 21:9: continue the empty car park under the ele
 
 2026/12/28 Wei 認可背景的像素跟人物一樣粗（一塊＝1 格）。先用原本的圖縮成粗像素（recipe 的 `"px": 2`），下面是重生用的，等總部通知輪到市集再生。排好的先後就是重要的順序。
 
-## 11 粗像素的橋下空場地（待生成，兩張）
+## 11 粗像素的橋下空場地（2026/12/28 生成）
+
+High-end chunky pixel art 的長版提示詞見下；第一張用它，第二張接著同一個對話送：Generate one image, aspect ratio 21:9: the same car park continued further to the right, exactly the same pixel block size, palette, beam heights, horizon, asphalt line, and the four piers at exactly the same positions; different details: a pink flowering tree, a bus shelter, a palm tree, old apartments with balconies, tyre marks.
 
 High-end 2D pixel art background, chunky pixel blocks: the WHOLE image is only 289 pixel blocks wide and 124 pixel blocks tall, every block the same square size and clearly visible, hard edges, no anti-aliasing, no blur, no dithering, no fine texture. Limited palette, about 40 colours in total, clean flat clusters of 3 or more blocks, shapes simplified so they read at this size. Straight-on flat front view, aspect ratio 21:9. No people, no text, no foreground objects. Do not mirror or repeat anything from left to right. Subject: an EMPTY car park under a Taipei elevated road, daytime. Top 35 percent: dark blue-grey concrete beams seen from below, a few pipes, drawn as big simple planes with 4 shades. Middle, 35 to 60 percent: a bright strip with a second elevated road, two or three round green trees, pale apartment blocks, low contrast. Bottom 40 percent: dark asphalt, almost flat, only a few cracks and one drain cover. Four slim concrete piers at 7, 34, 66 and 93 percent of the width, feet at 62 percent of the height.
 
 第二張：同一段，把中段換成 a pink flowering tree, a bus shelter, a palm tree and old apartments with balconies；地上換成 tyre marks。柱子的位置一定要一樣，兩張才接得起來。
 
-## 12 粗像素的桌子和攤架（待生成）
+## 12 粗像素的桌子和攤架（2026/12/28 生成）
+
+實際做法：在背景的同一個對話接著送，畫風和粗細會自己對上。第一張六張桌子（47 × 21 格，照下面的清單）；第二張一次放八樣：橋墩、鋼管架加空白紅布條、木牌樓加兩個小燈籠、白灰藍紅四台車和藍色小貨車（車寬 30 格）。掛項鍊的鐵網架沿用原本的圖。
 
 2D pixel art sprite sheet, chunky pixel blocks, every block the same square size and clearly visible, hard edges, no anti-aliasing, no blur, no dithering. Aspect ratio 4:3, flat pure magenta #FF00FF background, wide gaps, nothing touching or cropped, no shadows, no people, no text. Six EMPTY vendor tables, 2 columns and 3 rows, each exactly 47 pixel blocks wide and about 21 blocks tall, front view seen slightly from above, table top clearly visible: burgundy cloth; white folding table with a short green cloth; navy cloth with a two-step riser; wooden counter with four drawers; grey folding table with a cream cloth and red runner; crates carrying a plank with a brown cloth.
 

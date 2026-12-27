@@ -52,13 +52,17 @@ Generate one image, aspect ratio 21:9: continue the empty Mandalay market ground
 
 2026/12/28 Wei 認可背景的像素跟人物一樣粗（一塊＝1 格）。先用原本的圖縮成粗像素（recipe 的 `"px": 2`），下面是重生用的，等總部通知輪到市集再生。排好的先後就是重要的順序。
 
-## 11 粗像素的空場地（待生成，兩張）
+## 11 粗像素的空場地（2026/12/28 生成）
+
+第一次的第二張跟第一張太像（同樣的攤子只多了樹和塔）退掉。改成把每間房子逐一寫出來就好了：a low white wall with a green gate; a yellow two-storey shophouse with a balcony; the golden pagoda spire behind palm trees; a tea shop with a red and white striped awning; a green shophouse with closed shutters; the banyan tree; a brick storehouse with oil drums. No vanishing road in the middle.
 
 High-end 2D pixel art background, chunky pixel blocks: the WHOLE image is only 289 pixel blocks wide and 124 pixel blocks tall, every block the same square size and clearly visible, hard edges, no anti-aliasing, no blur, no dithering, no fine texture. Limited palette, about 40 colours in total, clean flat clusters of 3 or more blocks, shapes simplified so they read at this size. Straight-on flat front view, aspect ratio 21:9. No people, no text, no foreground objects. Do not mirror or repeat anything from left to right. Subject: the EMPTY Mandalay jade market ground, hot dusty daytime, seen from inside a big open shed. Top 29 percent: underside of a corrugated iron roof, the corrugation drawn as wide stripes at least 3 blocks each, dark timber beams, three translucent panels letting in light, one simple steel truss along the lower edge with large triangles at least 8 blocks wide. Middle, 29 to 58 percent: hazy lane with low shophouses, half-open shutters, one palm tree, pale and low contrast, pale blue sky. Bottom 42 percent: ochre earth, almost flat, a few pebbles and soft sun patches, one puddle. Four slim dark posts at 10, 36, 64 and 90 percent of the width, feet at 67 percent of the height.
 
 第二張：同一段，中段換成 a golden pagoda spire, a tea shop with a striped awning, a big banyan tree, other shop fronts；地上不要水窪。柱子的位置一定要一樣。
 
-## 12 粗像素的桌子和遮陽（待生成）
+## 12 粗像素的桌子和遮陽（2026/12/28 生成）
+
+實際做法：在背景的同一個對話接著送。桌子改成：柚木桌鋪米色棉布、褪色藍木桌、深綠布矮櫃、兩個油桶架木板、竹桌編織面、柚木桌鋪黃紅條紋布。遮陽：紅白、綠、靛藍三把傘，藍、橘帆布和拼布三種，拼布和帆布都用竹竿。
 
 2D pixel art sprite sheet, chunky pixel blocks, every block the same square size and clearly visible, hard edges, no anti-aliasing, no blur, no dithering. Aspect ratio 4:3, flat pure magenta #FF00FF background, wide gaps, nothing touching or cropped, no shadows, no people, no text. Six EMPTY market tables, 2 columns and 3 rows, each exactly 47 pixel blocks wide and about 21 blocks tall, front view seen slightly from above: teak table with a creased white cloth; plank on three wooden crates with a thin cloth; low bamboo platform with a woven top; old green steel table with a faded floral cloth; blue wooden table with two drawers; two oil drums carrying a board with a grey blanket.
 
