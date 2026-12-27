@@ -167,7 +167,7 @@
     },
     {
      "name": "rope",
-     "scale": 0.33
+     "scale": 0.4
     },
     {
      "name": "spot",
@@ -219,8 +219,7 @@
     {
      "name": "platform",
      "scale": 0.515,
-     "h": 20,
-     "px": 2
+     "h": 30
     }
    ],
    "fringe": 3

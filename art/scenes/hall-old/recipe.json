@@ -49,8 +49,49 @@
     "s": 2.05,
     "slab": 76.3,
     "period": 4,
-    "out": 1.25
-   }
+    "out": 1.25,
+    "line": "#8a7a50",
+    "rows": [
+     399,
+     454
+    ]
+   },
+   "px": 2,
+   "px_bands": [
+    0,
+    54,
+    170,
+    210,
+    220,
+    336
+   ],
+   "px_colors": [
+    8,
+    7,
+    6,
+    5,
+    7
+   ],
+   "sharp": 0.8,
+   "px_soft": [
+    1,
+    1,
+    1,
+    1,
+    0.45
+   ],
+   "tile": [
+    {
+     "band": 0,
+     "from": 20,
+     "to": 113,
+     "x0": 193,
+     "period": 102,
+     "cells": 31,
+     "colors": 8,
+     "gain": 1.25
+    }
+   ]
   },
   {
    "file": "raw/props.png",
@@ -59,15 +100,18 @@
    "names": [
     {
      "name": "door",
-     "scale": 0.53
+     "scale": 0.42,
+     "px": 2
     },
     {
      "name": "arch",
-     "scale": 0.53
+     "scale": 0.46,
+     "px": 2
     },
     {
      "name": "win",
-     "scale": 0.37
+     "scale": 0.37,
+     "px": 2
     },
     {
      "name": "clock",
@@ -83,23 +127,27 @@
     },
     {
      "name": "desk",
-     "scale": 0.36
+     "scale": 0.3,
+     "px": 2
     },
     {
      "name": "chair",
-     "scale": 0.38
+     "scale": 0.29,
+     "px": 2
     },
     {
      "name": "palm",
-     "scale": 0.44
+     "scale": 0.38,
+     "px": 2
     },
     {
      "name": "stool",
-     "scale": 0.36
+     "scale": 0.27,
+     "px": 2
     },
     {
      "name": "umbrella",
-     "scale": 0.34
+     "scale": 0.28
     },
     {
      "name": "calendar",
@@ -107,15 +155,16 @@
     },
     {
      "name": "bench",
-     "scale": 0.29
+     "scale": 0.29,
+     "px": 2
     },
     {
      "name": "spot",
-     "scale": 0.42
+     "scale": 0.38
     },
     {
      "name": "hat",
-     "scale": 0.4
+     "scale": 0.34
     },
     null,
     null
@@ -130,15 +179,17 @@
     null,
     {
      "name": "case_teak",
-     "scale": 0.4,
-     "glass": true
+     "scale": 0.36,
+     "glass": true,
+     "px": 2
     },
     null,
     null,
     {
      "name": "vitrine",
-     "scale": 0.4,
-     "glass": true
+     "scale": 0.37,
+     "glass": true,
+     "px": 2
     },
     {
      "name": "platform",

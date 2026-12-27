@@ -5,7 +5,7 @@
 // 每種裝潢：pics 牆上的東西（輪流掛）、box 牆櫃（同一間展廳只用一種，Wei 2026/12/27 問「為甚麼每一個櫃子都長得不一樣」）、lamp 櫃子上面的燈和高度、sconce 櫃子之間的壁燈、fill 櫃子之間空位夠大時靠牆放的家具、lit 光的顏色、cone 光的濃度、wall 壁紙的範圍（圖的第幾列）、plat 骨架站在展台圖上緣往下幾格、rope 圖裡一根柱子的寬、cord 繩子的顏色、star 星級牌的高度
 const HKIT={
   1:{src:ART_HALL_OLD,pics:['pic_column','win','pic_photo','hat','clock','calendar'],box:'case_teak',lamp:18,sconce:null,fill:['desk','chair','stool'],back:'rgba(46,34,24,.72)',lit:'255,226,160',cone:.09,wall:[54,170],plat:4},
-  2:{src:ART_HALL,pics:['pic_section','pic_crystal','pic_map'],box:'case',lamp:17,sconce:'walllamp',fill:[],lit:'255,214,140',cone:.17,wall:[48,192],green:true,plat:1.5,rope:9,cord:['#C4504A','#9E2F2F','#5E1A1E']},
+  2:{src:ART_HALL,pics:['pic_section','pic_crystal','pic_map'],box:'case',lamp:17,sconce:'walllamp',fill:[],lit:'255,214,140',cone:.17,wall:[48,192],green:true,plat:1.5,rope:7,cord:['#C4504A','#9E2F2F','#5E1A1E']},
   3:{src:ART_HALL_GRAND,pics:['pic_map','pic_crystal','pic_coast','barometer','pic_badlands'],box:'case_marble',lamp:23,sconce:'sconce',fill:['vase','vase'],lit:'255,222,160',cone:.15,wall:[56,170],plat:5,rope:9,cord:['#B8485A','#8A2438','#4E1220']}};
 const HART={};
 for(const t in HKIT){const K=HKIT[t],ks=Object.keys(K.src),A=HART[t]={im:{},ok:false,box:{},room:{}};let n=0;
@@ -78,7 +78,7 @@ function haBg(L){
   if(haIm('chandelier')&&!ex&&!SRC0.wing){const w=arW(haIm('chandelier'))/2+2;let bx=null;for(let q=0;q<=4&&bx===null;q+=2)for(const x of[W/2+q,W/2-q])if(bx===null&&x-w>40&&x+w<ax-AW/2&&hung.every(([a,b])=>x+w<a||x-w>b))bx=x;
     if(bx!==null){haPool(c,bx,34,30,22,LIT,.05);haPut(c,'chandelier',bx-w+2,12);}}
   // 展示櫃之間：空位夠大就靠牆放一件家具，不夠就一盞壁燈
-  const gaps=[];for(let k=0;k+1<L.wall.length;k++)gaps.push([L.wall[k].x+26,L.wall[k+1].x]);
+  const gaps=[];for(let k=0;k+1<L.wall.length;k++){const a=L.wall[k].x+26,b=L.wall[k+1].x;if(!L.plats.some(p=>p.x<b&&p.x+PW>a))gaps.push([a,b]);}   // 大型骨架後面不放家具和壁燈，會糊在一起
   const put1={},left=[...K.fill],m=Math.min(left.length,gaps.length);   // 每件家具只放一次，平均分散
   for(let q=0;q<m;q++){const g=Math.floor((q+.5)*gaps.length/m),f=left.findIndex(t=>arW(haIm(t))+5<=gaps[g][1]-gaps[g][0]);if(f>=0)put1[g]=left.splice(f,1)[0];}
   gaps.forEach(([a,b],k)=>{const x=(a+b)/2,f=put1[k];if(f){haPool(c,x,113,arW(haIm(f))/2+2,2,'14,8,4',.12);haStand(c,f,x,113.5);}

@@ -50,7 +50,111 @@
     "slab": 49.7,
     "period": 7,
     "out": 1.25
-   }
+   },
+   "px": 2,
+   "px_bands": [
+    0,
+    24,
+    56,
+    170,
+    220,
+    336
+   ],
+   "px_colors": [
+    8,
+    8,
+    6,
+    7,
+    8
+   ],
+   "sharp": 0.8,
+   "tile": [
+    {
+     "band": 0,
+     "from": 3,
+     "to": 62,
+     "x0": 285,
+     "period": 126,
+     "cells": 38,
+     "colors": 8,
+     "gain": 1.2
+    },
+    {
+     "band": 1,
+     "pal": {
+      "l": "#c9b08e",
+      "w": "#dcc6a2",
+      "m": "#ab9072",
+      "d": "#866a50",
+      "k": "#5c4434"
+     },
+     "grid": [
+      "llllll",
+      "mmmmmm",
+      "dddddd",
+      "llllll",
+      "kwwwdk",
+      "kwlldk",
+      "klllmk",
+      "kddddk",
+      "mmmmmm",
+      "llllll",
+      "mllmdm",
+      "ldmllm",
+      "lmdldm",
+      "mllmmm",
+      "wwwwww",
+      "dddddd"
+     ]
+    },
+    {
+     "band": 2,
+     "from": 118,
+     "to": 259,
+     "x0": 304,
+     "period": 44.3,
+     "cells": 18,
+     "colors": 5,
+     "gain": 1.35
+    },
+    {
+     "band": 3,
+     "pal": {
+      "h": "#7a4a32",
+      "a": "#643826",
+      "b": "#542e20",
+      "c": "#442418",
+      "d": "#341a12"
+     },
+     "grid": [
+      "hhhhhhhhhhhhhhhhhhhhhh",
+      "aaaaaaaaaaaaaaaaaaaaaa",
+      "hdhdhdhdhdhdhdhdhdhdhd",
+      "dddddddddddddddddddddd",
+      "cccccccccccccccccccccc",
+      "bbbbbbbbbbbbbbbbbbbbbb",
+      "bbddddddddddddddddddbb",
+      "bbdhhhhhhhhhhhhhhhhdbb",
+      "bbdhddddddddddddddhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdhhhhhhhhhhhhhhdbb",
+      "bbdhhhhhhhhhhhhhhhhdbb",
+      "bbhhhhhhhhhhhhhhhhhhbb",
+      "bbbbbbbbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbbbbbbbb",
+      "hhhhhhhhhhhhhhhhhhhhhh",
+      "cccccccccccccccccccccc",
+      "dddddddddddddddddddddd"
+     ]
+    }
+   ]
   },
   {
    "file": "raw/props.png",
@@ -64,11 +168,13 @@
     },
     {
      "name": "door",
-     "scale": 0.45
+     "scale": 0.41,
+     "px": 2
     },
     {
      "name": "arch",
-     "scale": 0.46
+     "scale": 0.43,
+     "px": 2
     },
     {
      "name": "pic_map",
@@ -84,20 +190,23 @@
     },
     {
      "name": "bench",
-     "scale": 0.42
+     "scale": 0.36,
+     "px": 2
     },
     {
      "name": "vase",
-     "scale": 0.4
+     "scale": 0.34,
+     "px": 2
     },
     {
      "name": "palm",
-     "scale": 0.44
+     "scale": 0.4,
+     "px": 2
     },
     null,
     {
      "name": "umbrella",
-     "scale": 0.38
+     "scale": 0.3
     },
     {
      "name": "barometer",
@@ -130,16 +239,18 @@
    "names": [
     {
      "name": "case_marble",
-     "scale": 0.4,
-     "glass": true
+     "scale": 0.38,
+     "glass": true,
+     "px": 2
     },
     null,
     null,
     null,
     {
      "name": "vitrine",
-     "scale": 0.4,
-     "glass": true
+     "scale": 0.37,
+     "glass": true,
+     "px": 2
     },
     {
      "name": "platform",
