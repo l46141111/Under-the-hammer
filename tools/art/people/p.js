@@ -173,4 +173,4 @@ const BODY_T=[
 "....CQaAAAFFCCQ.....",
 "....CQFFFFFFCCQ.....",
 "....QQQPPPPQQQQ....."];
-module.exports={HEAD_T,BODY_T,arm,LG:0,BODY_B,sideWalk,Fig,ramp,CX,GY,HEAD_F,HEAD_S,HEAD_B,BODY_F,mix};
+module.exports={BODY_S,PACK_S,HEAD_T,BODY_T,arm,LG:0,BODY_B,sideWalk,Fig,ramp,CX,GY,HEAD_F,HEAD_S,HEAD_B,BODY_F,mix};
