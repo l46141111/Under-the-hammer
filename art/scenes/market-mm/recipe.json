@@ -23,6 +23,18 @@
      299,
      82
     ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    72,
+    142,
+    248
+   ],
+   "px_colors": [
+    14,
+    30,
+    10
    ]
   },
   {
@@ -46,6 +58,18 @@
      299,
      82
     ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    72,
+    142,
+    248
+   ],
+   "px_colors": [
+    14,
+    30,
+    10
    ]
   },
   {
@@ -62,7 +86,8 @@
     "table4",
     "table5",
     "table6"
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/props.png",
@@ -89,33 +114,40 @@
     },
     {
      "name": "baskets",
-     "scale": 0.4
+     "scale": 0.4,
+     "px": 1
     },
     {
      "name": "sacks",
-     "scale": 0.36
+     "scale": 0.36,
+     "px": 1
     },
     {
      "name": "stool_red",
-     "scale": 0.32
+     "scale": 0.32,
+     "px": 1
     },
     {
      "name": "stool_blue",
-     "scale": 0.32
+     "scale": 0.32,
+     "px": 1
     },
     {
      "name": "grinder",
-     "scale": 0.46
+     "scale": 0.46,
+     "px": 1
     },
     {
      "name": "boulder",
-     "scale": 0.36
+     "scale": 0.36,
+     "px": 1
     },
     {
      "name": "covered",
      "scale": 0.72
     }
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/crowd.png",
@@ -136,7 +168,8 @@
     "p10",
     "p11",
     "p12"
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/goods1.png",
@@ -183,34 +216,42 @@
     },
     {
      "name": "s_pots",
-     "scale": 0.36
+     "scale": 0.36,
+     "px": 1
     },
     {
      "name": "s_lathe",
-     "scale": 0.38
+     "scale": 0.38,
+     "px": 1
     },
     {
      "name": "s_tea",
-     "scale": 0.4
+     "scale": 0.4,
+     "px": 1
     },
     {
      "name": "s_bike",
-     "scale": 0.38
+     "scale": 0.38,
+     "px": 1
     },
     null,
     {
      "name": "s_rough",
-     "scale": 0.3
+     "scale": 0.3,
+     "px": 1
     },
     {
      "name": "s_barrow",
-     "scale": 0.36
+     "scale": 0.36,
+     "px": 1
     },
     {
      "name": "s_mats",
-     "scale": 0.28
+     "scale": 0.28,
+     "px": 1
     }
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/goods2.png",
@@ -278,7 +319,8 @@
      "scale": 0.66
     },
     null
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/side.png",
@@ -303,7 +345,8 @@
     },
     null,
     null
-   ]
+   ],
+   "px": 2
   }
  ],
  "pack": {

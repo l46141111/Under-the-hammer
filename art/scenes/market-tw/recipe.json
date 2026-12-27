@@ -7,14 +7,38 @@
    "kind": "plate",
    "name": "room",
    "w": 578,
-   "h": 248
+   "h": 248,
+   "px": 2,
+   "px_bands": [
+    0,
+    86,
+    150,
+    248
+   ],
+   "px_colors": [
+    9,
+    14,
+    9
+   ]
   },
   {
    "file": "raw/room2.png",
    "kind": "plate",
    "name": "room2",
    "w": 578,
-   "h": 248
+   "h": 248,
+   "px": 2,
+   "px_bands": [
+    0,
+    86,
+    150,
+    248
+   ],
+   "px_colors": [
+    9,
+    14,
+    9
+   ]
   },
   {
    "file": "raw/tables2.png",
@@ -30,7 +54,8 @@
     "table4",
     "table5",
     "table6"
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/props.png",
@@ -49,7 +74,8 @@
     },
     {
      "name": "tube",
-     "scale": 0.4
+     "scale": 0.4,
+     "px": 1
     },
     "car_white",
     "car_silver",
@@ -58,26 +84,32 @@
     "truck",
     {
      "name": "stool",
-     "scale": 0.26
+     "scale": 0.26,
+     "px": 1
     },
     {
      "name": "stool2",
-     "scale": 0.25
+     "scale": 0.25,
+     "px": 1
     },
     {
      "name": "boxes",
-     "scale": 0.3
+     "scale": 0.3,
+     "px": 1
     },
     {
      "name": "scooter",
-     "scale": 0.36
+     "scale": 0.36,
+     "px": 1
     },
     null,
     {
      "name": "cone",
-     "scale": 0.26
+     "scale": 0.26,
+     "px": 1
     }
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/far.png",
@@ -93,7 +125,8 @@
    "fringe": 3,
    "names": [
     "far1"
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/far.png",
@@ -109,7 +142,8 @@
    "fringe": 3,
    "names": [
     "far2"
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/far.png",
@@ -134,7 +168,8 @@
     "p8",
     "p9",
     "p10"
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/goods1.png",
@@ -172,7 +207,8 @@
     null,
     {
      "name": "fr_grid",
-     "scale": 0.6
+     "scale": 0.6,
+     "px": 1
     },
     {
      "name": "fr_wood",
@@ -180,28 +216,34 @@
     },
     {
      "name": "s_shelf",
-     "scale": 0.35
+     "scale": 0.35,
+     "px": 1
     },
     {
      "name": "s_cart",
-     "scale": 0.28
+     "scale": 0.28,
+     "px": 1
     },
     {
      "name": "s_tubs",
-     "scale": 0.25
+     "scale": 0.25,
+     "px": 1
     },
     {
      "name": "s_chair",
-     "scale": 0.28
+     "scale": 0.28,
+     "px": 1
     },
     null,
     {
      "name": "s_cooler",
-     "scale": 0.24
+     "scale": 0.24,
+     "px": 1
     },
     null,
     null
-   ]
+   ],
+   "px": 2
   },
   {
    "file": "raw/goods2.png",
@@ -271,8 +313,13 @@
    "fringe": 60,
    "min": 900,
    "names": [
-    "s_fan"
-   ]
+    {
+     "name": "s_fan",
+     "scale": 0.27,
+     "px": 1
+    }
+   ],
+   "px": 2
   },
   {
    "file": "raw/props.png",
@@ -301,7 +348,8 @@
     },
     null,
     null
-   ]
+   ],
+   "px": 2
   }
  ],
  "pack": {
