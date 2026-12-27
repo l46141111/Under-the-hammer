@@ -25,7 +25,7 @@ Wei 的話：先想清楚每個東西的擺放位置、大小、整個畫面的�
 - **先寫每樣東西為什麼在那裡，說不出來就拿掉。** 每樣都要有實際尺寸。
 - **同一把尺**：人站在岸邊，眼睛高 1.6 公尺，水平線在 y 69。東西底邊在 y 時，1 公尺＝（y − 69）÷ 1.6 個像素（y 88 約 12、y 106 約 23、y 130 約 38）。愈遠愈小、底邊愈高。
 - **同一個地方的岩層往同一個方向斜**，由近到遠排成一線，不要一塊一個方向。
-- **粗細分兩級**：山、樹、水、地面、岩石、岩面、雲，一格＝1.5 點（Wei 2026/12/28 看過 1 點和 2 點，選中間）；背包、鎚子、漂流木、鳥，一格＝1 點（`fine` 清單）。大家共用的像素規格定了以後，以那份為準。
+- **粗細分兩級**：山、樹、水、地面、岩石、岩面、雲，一格＝1.5 點（Wei 2026/12/28 看過 1 點和 2 點選中間，展示廳樣張也點頭了，算定案）；背包、鎚子、漂流木、鳥，一格＝1 點（`fine` 清單）。
 - 影子都貼著地，方向一樣。小東西放在乾的地上，中間留空，不要擺滿。
 - 岩壁上面不畫一條土層的剖面：礫石灘直接接到第一排「河床礫石」。
 
@@ -45,26 +45,28 @@ Wei 的話：先想清楚每個東西的擺放位置、大小、整個畫面的�
 
 ## 產地
 
-狀態「有照片」＝看過 Wikimedia Commons 上那個地方的照片；「照片待補」＝只有文字資料，**畫之前要先找到照片**，不能憑印象畫。
+12 個產地都看過真實照片了（Wikimedia Commons、Google 圖片，2026/12/28 補齊）。每個產地的部件大小、位置、理由和提示詞在各自的資料夾。
 
-| 產地 | 遠景 | 中景 | 近景：只有那裡才有的 | 前景 | 狀態和來源 |
-| --- | --- | --- | --- | --- | --- |
-| 大溪 大漢溪 | 淡藍的低山、對岸平坦的台地 | 長滿樹的河岸陡坡、綠灰色的河水 | 一排排斜插出水面的砂岩層、大片灰褐色礫石灘、河水從岩層缺口流過的小急流、河床上的薄泥 | 芒草、圓礫石 | 有照片（搜尋「大漢溪 大溪」）；[大溪內柵採集記](https://smart.businessweekly.com.tw/Reading/IndepArticle.aspx?id=6013525)：灰色岩石蓋著薄泥，化石在結核和卵石裡 |
-| 瑞芳 水湳洞 | 海平線、像茶壺山那樣的尖山 | 山坡上一層一層的選礦廠遺址、聚落 | 近岸黃褐、外海藍綠的陰陽海、浪花、海蝕平台 | 海邊的草 | 有照片（搜尋「水湳洞」）；海蝕平台的樣子還要補照片 |
-| 左鎮 菜寮溪 | 灰白色的裸露山丘 | 密密的紋溝和蝕溝、竹林 | 窄而混濁的溪、泥灘、兩岸的矮灌木 | 竹葉、草 | 照片待補；[龍崎惡地說明書](https://atlas.geo.ntnu.edu.tw/product/guide/Longci_guide.pdf)：灰白山丘、泥岩暗灰色、竹林最多（寫的是隔壁的龍崎） |
-| 花蓮 三棧溪 | 陡而高的深綠山、山腰的雲 | 溪谷口、鐵路橋 | 清澈的藍綠色溪水、灰白的大石頭、寬的灰礫石灘 | 小卵石 | 有一張照片（鐵路橋和礫石灘）；溪水「湖水綠、清澈見底」見[這篇](https://travel.yam.com/article/115091) |
-| 台東 都蘭山 | 都蘭山連續起伏的稜線 | 山腳的樹林 | 火山角礫岩的溪谷、大小不一的角礫 | 蕨類 | 山的外形有照片（搜尋「都蘭山」）；溪谷照片待補 |
-| 猶他 Delta | House Range：上半是淺色的橫條石灰岩崖，下半是深色碎石坡 | 乾燥的淺黃谷地 | 開挖出來的頁岩階面、一堆劈開的薄片、挖土機、水桶 | 矮的乾草、灌木 | 山有照片（搜尋「House Range Utah」）；挖土機和水桶見[採集記](https://www.fossilera.com/blog/trip-report-u-dig-trilobite-quarry-march-2014)、[這篇](https://kerkphil.blogspot.com/2016/10/trilobites-and-house-range.html) |
-| 懷俄明 Kemmerer | 平頂的 butte | 上段淺黃褐的岩階，下段紅、褐、灰的緩坡 | 成片的灰綠色山艾、撬開的石板堆 | 山艾 | 有照片；[美國國家公園局](https://www.nps.gov/fobu/learn/nature/geology.htm) |
-| 阿肯色 Mount Ida | 一層層的矮山，松樹和闊葉樹混生 | 樹林邊 | 紅褐色的挖土堆、土裡露出的白色石英塊、沾著紅土的石英 | 紅土塊、草 | 山和石英有照片；礦場照片待補 |
-| 加州 Sharktooth Hill | 內華達山脈的山麓丘陵 | 山坡上的採集溝 | 薄薄一層骨層（記號用程式畫） | 乾草 | 照片待補；[fossilguy](https://www.fossilguy.com/sites/sharktooth-hill/index.htm)：在山坡上沿著一層挖 |
-| 蒙大拿 Hell Creek | 平的草原，遠處的水面 | 灰、淺褐、深色一條條的惡地山丘 | 布滿沖蝕溝的灰白砂岩坡、紅褐色的帶狀層、單獨的杜松 | 草和灌木 | 有照片（搜尋「Hell Creek badlands Montana」） |
-| 英國 Charmouth | 海、遠處的岬角 | Black Ven：深灰的崖，上面有黃褐色的砂和綠色的崩積坡 | 海灘上又圓又大的灰色礫石、淺色的石灰岩塊、漂流木、濕的沙地 | 礫石 | 有照片（搜尋「Black Ven Charmouth」）；[ukfossils](https://ukfossils.co.uk/charmouth-black-ven/)：下段深灰泥岩，頂部黃褐色的砂 |
-| 德國 Blumenberg | 天邊一排深色的樹 | 淺黃的採石場階面和廢石堆 | 一層層的薄板石灰岩壁、碎石板堆、採石場的工寮拖車、敲石頭的人（用小人影） | 乾草、碎石板 | 有照片（搜尋「Blumenberg Eichstätt Steinbruch」） |
+| 產地 | 畫面 | 部件 | 檔案 |
+| --- | --- | --- | --- |
+| 大溪 大漢溪 | 站在礫石灘上看河，斜的砂岩層從右邊排向對岸（照片搜尋「大漢溪 大溪」；[大溪內柵採集記](https://smart.businessweekly.com.tw/Reading/IndepArticle.aspx?id=6013525)） | 見上面的表 | [dahan/prompts.md](dahan/prompts.md) |
+| 瑞芳 水湳洞 | 站在海邊的砂岩坪上往海看，左邊是綠色的尖山和岬角，右邊是開闊的海。 | far1、hill、sea、wave1..3、stack、stack2、bench、pool、grass | [shuinan/prompts.md](shuinan/prompts.md) |
+| 左鎮 菜寮溪 | 站在溪邊的泥灘上往上游看，溪水從右邊彎到左邊，灰色的泥岩河岸在右邊。 | hills、bamboo1、bamboo2、water、bank、mud、clods、reed、tray | [cailiao/prompts.md](cailiao/prompts.md) |
+| 花蓮 三棧溪 | 站在寬的灰白礫石灘上往山裡看，兩邊的高山夾出一個 V 形的谷口。 | peak、left、right、mist、water、marble1、marble2、schist、dark、gravel | [sanzhan/prompts.md](sanzhan/prompts.md) |
+| 台東 都蘭山 | 站在山腳的淺溪裡往都蘭山看，山是一整條長長的稜線，不是尖的。 | ridge、foot、water、volc1、volc2、volc3、bed、fern | [dulan/prompts.md](dulan/prompts.md) |
+| 猶他州 Delta | 站在採集場的頁岩階面上往外看，整片乾燥的谷地，後面是 House Range 的石灰岩崖。 | range、valley、step1、digger、spoil、floor、stack、bucket、shrub | [udig/prompts.md](udig/prompts.md) |
+| 懷俄明州 Kemmerer | 站在高原上的採石場裡，前面是一階淺色的薄層石灰岩，後面是平頂的山丘。 | mesa1、butte、sage、face、slabs1、slabs2、floor、sagef | [kemmerer/prompts.md](kemmerer/prompts.md) |
+| 阿肯色州 Mount Ida | 站在露天礦坑裡，四周是橘紅色的土，後面是一層層長滿樹的矮山。 | ridge1、ridge2、trees、cut、puddle、heap1、q1、q2、soil、shovel | [mtida/prompts.md](mtida/prompts.md) |
+| 加州 Sharktooth Hill | 站在山坡上的採集溝旁，溝沿著骨層往遠處延伸，四周是圓圓的枯草丘陵。 | sierra、hills1、hills2、slope、trench、conc1、conc2、floor、sieve、grass | [sth/prompts.md](sth/prompts.md) |
+| 蒙大拿州 Hell Creek | 站在惡地的谷底往外看，兩邊是一條條顏色的土丘，中間看得到遠處平的草原。 | prairie、bad1、bad2、bad3、flat、juniper、sand、floor、plaster、grass | [hellcreek/prompts.md](hellcreek/prompts.md) |
+| 英國 Charmouth 海灘 | 站在海灘上往 Black Ven 看，左邊是海，右邊是深灰色的崖，一路往遠處變小。 | cape、cliff、sand、sea、wave1..3、slip、lime、drift、shingle、gull1..4 | [charmouth/prompts.md](charmouth/prompts.md) |
+| 德國 Eichstätt Blumenberg | 站在採石場底，前面是一階階淺黃色的薄板石灰岩，天邊一排深色的樹。 | trees、terrace、dump、wall、pile1、stack、floor、chisel、grass | [blumenberg/prompts.md](blumenberg/prompts.md) |
+
+疊的順序：遠 → 中 → 地面 → 近 → 小東西 → 前面的草。地面要往上蓋到中景的底邊，不能露出天空。
 
 ## 順序和用量
 
-1. 大溪 2026/12/27 第一版 Wei 說要重想擺放、大小和像素粗細；已經照上面的規則重排，還沒合併。等共用的像素規格定案、她點頭，才生新圖和做其他的。
+1. 大溪第三版（像素 1.5 倍）在等 Wei 看。她點頭、額度排到，才生其他產地的圖。順序照遊戲解鎖：水湳洞、菜寮溪、三棧溪、都蘭山，再來是國外。
    - 提示詞只寫「砂岩有圓形結核」會畫成一顆顆的球，要寫 flat lens-shaped nodules flush with the rock, no round balls。水平紋太直的砂岩看起來像木板。礫石不寫左中右各不同，就會左右重複。
-2. 一個產地約 4 到 5 張（遠景、水和地面、物件、前景），岩石 27 種約 9 張，雲 1 張。全部大約 65 張。
+2. 其他 11 個產地共 23 張，岩面 9 張，合計約 32 張（原本估 58 張；背包、鎚子、雲共用，遠景和中景合成一張）。重畫的不算在內。
 3. 每張都單獨檢查：照片上沒有的東西、多出來的字、化石、重複的石頭，有一樣就重做。
