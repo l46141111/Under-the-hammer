@@ -73,12 +73,18 @@ function shopBg2(o,b,f,P){
      中：打包的地方，吊燈正對打包桌，地圖在桌子正上方。
      右：庫存和出貨，標本櫃、層架，衣帽架和包裹靠門。 */
   // 窗和窗外：窗台離地約 110 公分
-  const ww=arW(im.window),wh=arH(im.window),wx=cmp?tx+22:9,wy=25,sk=im[o.sky];
-  b.save();b.beginPath();b.rect(wx+1,wy+1,ww-2,wh-2);b.clip();b.drawImage(sk,hq(wx+(ww-arW(sk))/2),hq(wy+(wh-arH(sk))/2));b.restore();
+  const ww=arW(im.window),wh=arH(im.window),wx=cmp?tx+11:9,wy=25,sk=im[o.sky];
+  b.save();b.beginPath();b.rect(wx+1,wy+1,ww-2,wh-2);b.clip();b.drawImage(sk,hq(wx+(ww-arW(sk))/2),hq(wy+(wh-arH(sk))/2));
+  // 鐵窗花：直的鐵條加一道山形，跟窗框一樣粗（一格一個像素塊）
+  for(const h of[wx+4,wx+ww/2+2])for(let k=0;k<13;k++){if(k%4===2)sQ(b,'#6E7873',h+k,wy+3,1,wh-7);sQ(b,'#56615C',h+k,wy+wh-9-Math.round(6-Math.abs(k-6)),1,1);}
+  b.restore();
   gaPut('shop',b,'window',wx,wy);if(!cmp)gaPut('shop',b,'curtain',wx+ww-3,wy-3);
   const dk=tx+23,bn=px+15,bk=(dR+px-1)/2,rk=sx+sw/2,cb=(pR+1.5+sx)/2,dm=(sx+sw+dx+11-arW(im.door)/2)/2;   // 書桌、打包桌、書櫃、層架、標本櫃、層架和門之間的中心線
   // 牆上的東西：都對齊底下那件家具的中心
   if(!cmp)stu(b,'cork',dk,44);stu(b,'map',bn,46);stu(b,'wallshelf',cb,40);stu(b,'clock',dm,28);
+  // 窗下靠牆：攤平的紙箱和氣泡紙，打包時順手拿得到；書桌下的地毯
+  if(!cmp){shStand(b,'cartons',wx+9,79);shStand(b,'bubble',wx+26,79);}
+  b.globalAlpha=.8;gaPut('shop',b,'rug',dk-arW(im.rug)/2,82);b.globalAlpha=1;
   // 靠牆的家具
   shStand(b,'door',dx+11,78);shStand(b,'bookcase',bk,78);stu(b,'trays',bk,78-arH(im.bookcase)+.5);
   shStand(b,'cabinet',cb,78);const ct=78-arH(im.cabinet)+.5;stu(b,'microscope',cb-4.5,ct);stu(b,'notebooks',cb+5,ct);
@@ -89,14 +95,17 @@ function shopBg2(o,b,f,P){
     for(let y=0;y<t.height;y++)for(let x=0;x<t.width;x++)if(p[(y*t.width+x)*4+3]){l=Math.min(l,x);r=Math.max(r,x+1);u=Math.min(u,y);d=Math.max(d,y+1);}
     const w=r-l,h=d-u,X=rk-w/2,Y=8;for(const q of[X,X+w-1])sQ(b,'#4A3A2C',q,5,1,3);sQ(b,'#3E2817',X-4,Y,w+8,h+5);sQ(b,'#5A3E26',X-3.5,Y+.5,w+7,h+4);sQ(b,'#7A5636',X-3.5,Y+.5,w+7,.5);b.drawImage(t,hq(X-l),Y+2.5-u);}
   // 書桌和上面的東西：東西放在桌面的中間，不壓在桌緣上
-  shShadow(f,dk,86,46);stu(f,'desk',dk,86);gaPut('shop',f,'monitor',tx+7,SHM_Y);stu(f,'lamp',tx+3,71);stu(f,'keyboard',tx+33,71.5);stu(f,'mug',tx+42,71);
+  shShadow(f,dk,86,46);stu(f,'desk',dk,86);for(const y of[74,78,81])sQ(f,'#C9A052',dk+13,y,2,1);   // 抽屜的銅把手
+  gaPut('shop',f,'monitor',tx+7,SHM_Y);stu(f,'lamp',tx+3,71);stu(f,'keyboard',tx+33,71.5);stu(f,'mug',tx+42,71);
   // 打包桌：秤在左、膠帶在右，中間留給正在包的東西
   shShadow(f,bn,89,32);stu(f,'bench',bn,89);stu(f,'scale',bn-11,76.5);stu(f,'tape',bn+12,76.5);
   // 光：窗的日光往屋裡斜，吊燈正對打包桌
   if(!cmp){haPool(b,wx+ww/2+8,92,ww/2+4,7,day?'255,240,200':'150,170,220',o.sky==='sky_sun'?.05:.02);}
   gaPut('shop',b,'pendant',bn-arW(im.pendant)/2,0);haCone(b,bn,arH(im.pendant)-1,76,5,18,'255,214,140',day?.06:.13);
   haPool(f,dk-14,72,12,2,'255,214,140',day?.05:.12);
-  o.front=[];
+  // 最前面的兩個角落：電風扇吹向書桌，野外的工具箱靠門；人只走到 y 94，不會撞到
+  if(!cmp){shStand(f,'fan',15,107);shStand(f,'basket',dk-31,89);}
+  shStand(f,'crate',W-20,109);
 }
 // 螢幕：網頁跟原本一樣是上架的東西，有訂單就閃；內容在螢幕正中間
 const SHM_Y=57;
@@ -108,9 +117,9 @@ function shopScreen2(o,g){
 }
 // 天氣或時間變了：只重畫背景，不影響正在走的人
 function shopSkyTick(o){if(!o.shP||o.sky===shopSky())return;const b=o.bg.getContext('2d'),f=o.fg.getContext('2d');b.clearRect(0,0,o.W,o.H);f.clearRect(0,0,o.W,o.H);shopBg2(o,b,f,o.shP);}
-const SHPAR=['parcel_sq','parcel_flat','parcel_tall','parcel_sq'];
-// 門邊的包裹：三種不同的箱子疊在一起
-function shopParcels(o,g){const n=Math.min(o.parcels||0,6),L=o.lay;for(let k=0;k<n;k++){const i=GART.shop.im[SHPAR[(k*2+(k>>1))%4]];if(!i)continue;gaStand('shop',g,SHPAR[(k*2+(k>>1))%4],L.pile-6+(k%2)*11,84-Math.floor(k/2)*6.5+(k%2));}}
+// 門邊的包裹：三種不同的箱子疊成兩疊，上面的箱子放在下面那個的頂面上
+const SHPAR=[['parcel_flat','parcel_sq','parcel_tall'],['parcel_sq','parcel_tall','parcel_flat']];
+function shopParcels(o,g){const n=Math.min(o.parcels||0,6),L=o.lay,y=[84,85];for(let k=0;k<n;k++){const c=k%2,q=SHPAR[c][k>>1],i=GART.shop.im[q];if(!i)continue;gaStand('shop',g,q,L.pile-7+c*11,y[c]);y[c]-=arH(i)*.78;}}
 function shopPack2(o,g){const P=o.pack,t=P.t,L=o.lay;if(t<2.3){g.drawImage(P.it,L.px+5,68);if(t>.8){hR(g,'rgba(214,236,246,.55)',L.px+4,67,10,9);for(let k=0;k<6;k++)hQ(g,'rgba(255,255,255,.9)',L.px+5+(k%3)*3,68.5+Math.floor(k/3)*3.5,1,1);}}
   if(t>=1.5)stu(g,t<2.9?'box_open':'parcel_sq',L.px+18,76.5);}
 

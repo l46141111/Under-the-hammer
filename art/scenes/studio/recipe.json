@@ -3,53 +3,10 @@
  "bg": "#6E7F78",
  "sources": [
   {
-   "file": "raw/room.png",
+   "file": "raw/room-grid.png",
    "kind": "plate",
    "name": "room",
-   "w": 627,
-   "bands": [
-    [
-     0,
-     46,
-     10
-    ],
-    [
-     46,
-     325,
-     92
-    ],
-    [
-     325,
-     340,
-     5
-    ],
-    [
-     340,
-     463,
-     36
-    ],
-    [
-     463,
-     497,
-     13
-    ],
-    [
-     497,
-     640,
-     68
-    ]
-   ],
-   "wide": {
-    "w": 1290,
-    "bands": [
-     0,
-     10,
-     107,
-     143,
-     156,
-     224
-    ]
-   }
+   "w": 1290
   },
   {
    "file": "raw/sky.png",
@@ -69,81 +26,50 @@
     {
      "name": "sky_dusk"
     }
-   ]
+   ],
+   "px": 2
   },
   {
-   "file": "raw/furn1.png",
+   "file": "raw/furnA.png",
    "kind": "sheet",
-   "fringe": 3,
-   "scale": 0.27,
+   "scale": 0.3,
+   "px": 2,
    "names": [
-    {
-     "name": "desk",
-     "w": 94,
-     "cut": [
-      [
-       0.27,
-       5
-      ],
-      [
-       0.35,
-       4
-      ],
-      [
-       1,
-       25
-      ]
-     ]
-    },
-    {
-     "name": "bench",
-     "w": 66,
-     "cut": [
-      [
-       0.28,
-       6
-      ],
-      [
-       0.36,
-       3
-      ],
-      [
-       1,
-       21
-      ]
-     ]
-    },
     {
      "name": "rack",
      "w": 124,
-     "cut": [
+     "squash": [
       [
-       0.105,
+       0.05,
        4
       ],
       [
-       0.135,
-       3
-      ],
-      [
-       0.385,
-       27
-      ],
-      [
-       0.425,
+       0.125,
        4
+      ],
+      [
+       0.318,
+       26
+      ],
+      [
+       0.39,
+       6
+      ],
+      [
+       0.585,
+       26
       ],
       [
        0.655,
-       29
+       6
       ],
       [
-       0.69,
-       4
+       0.86,
+       26
       ],
       [
-       0.925,
-       29
+       0.92,
+       2
       ],
       [
        1,
@@ -153,33 +79,103 @@
     },
     {
      "name": "bookcase",
-     "scale": 0.212
+     "w": 48
+    },
+    {
+     "name": "desk",
+     "w": 94,
+     "squash": [
+      [
+       0.17,
+       4
+      ],
+      [
+       0.215,
+       2
+      ],
+      [
+       1,
+       28
+      ]
+     ]
+    },
+    {
+     "name": "bench",
+     "w": 66,
+     "squash": [
+      [
+       0.16,
+       4
+      ],
+      [
+       0.25,
+       2
+      ],
+      [
+       1,
+       24
+      ]
+     ]
     }
    ]
   },
   {
-   "file": "raw/furn2.png",
+   "file": "raw/furnB.png",
    "kind": "sheet",
-   "fringe": 3,
-   "scale": 0.226,
+   "scale": 0.2,
+   "px": 2,
    "names": [
     {
-     "name": "cabinet",
-     "scale": 0.16
-    },
-    {
      "name": "door",
-     "scale": 0.19
+     "w": 48,
+     "h": 88
     },
     {
      "name": "door_open",
-     "scale": 0.19
+     "w": 48,
+     "h": 88
     },
     {
      "name": "coat",
-     "scale": 0.165
-    }
+     "w": 40
+    },
+    {
+     "name": "cabinet",
+     "w": 46
+    },
+    null,
+    null,
+    null
    ]
+  },
+  {
+   "file": "raw/furnB.png",
+   "kind": "sheet",
+   "scale": 0.2,
+   "px": 2,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "window",
+     "w": 72,
+     "h": 60,
+     "thin": 3
+    },
+    {
+     "name": "curtain",
+     "w": 32,
+     "h": 62
+    },
+    {
+     "name": "rug",
+     "w": 112,
+     "h": 16
+    }
+   ],
+   "fringe": 5
   },
   {
    "file": "raw/wall.png",
@@ -188,15 +184,8 @@
    "gap": 3,
    "scale": 0.24,
    "names": [
-    {
-     "name": "window",
-     "scale": 0.21,
-     "thin": 1
-    },
-    {
-     "name": "curtain",
-     "scale": 0.23
-    },
+    null,
+    null,
     {
      "name": "map",
      "scale": 0.19
@@ -213,10 +202,7 @@
      "name": "clock",
      "scale": 0.11
     },
-    {
-     "name": "calendar",
-     "scale": 0.12
-    },
+    null,
     {
      "name": "pendant",
      "scale": 0.19
@@ -290,11 +276,55 @@
      "scale": 0.08
     }
    ]
+  },
+  {
+   "file": "raw/floor.png",
+   "kind": "sheet",
+   "scale": 0.2,
+   "fringe": 2,
+   "names": [
+    {
+     "name": "fan",
+     "w": 24
+    },
+    {
+     "name": "bubble",
+     "w": 17
+    },
+    {
+     "name": "cartons",
+     "w": 32,
+     "h": 34
+    },
+    {
+     "name": "crate",
+     "w": 32
+    },
+    {
+     "name": "basket",
+     "w": 18
+    },
+    {
+     "name": "parcel_sq",
+     "w": 19
+    },
+    {
+     "name": "parcel_flat",
+     "w": 26
+    },
+    {
+     "name": "parcel_tall",
+     "w": 15
+    },
+    {
+     "name": "box_open",
+     "w": 30
+    }
+   ]
   }
  ],
  "pack": {
   "file": "src/assets/48g-工作室圖.js",
   "name": "ART_STUDIO"
- },
- "px": {}
+ }
 }

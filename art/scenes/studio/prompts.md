@@ -50,3 +50,12 @@ Four separate pictures arranged two by two with a wide magenta gap, each the SAM
 - 已生：`furn1`、`furn2`、`wall`、`desk`（https://gemini.google.com/app/ec95fd64ef46c182）；`room`、`sky`、剖石的 `wall`（https://gemini.google.com/app/8322071c8033766d）
 - 還沒生：第 7 段「地上的東西」（加一塊從正面看的扁長編織地毯，會用來墊在書桌下）
 - 要重生：`room`。地板木板的接縫畫成斜的，不真實；淺色方塊的邊緣有網點。提示詞加上「plank ends meet in straight vertical joints, no slanted joints, no dithering, no pale rectangles」
+
+## 進度（2026/12/28）
+
+照粗像素重生，全部接好。原圖在專案檔案 `scenes-raw/studio/coarse/`。
+
+- `room2`（https://gemini.google.com/app/506732a9ea37b5d6）：共同畫風加「the whole picture is drawn on a grid only 260 pixel blocks wide and 112 pixel blocks tall and enlarged with nearest neighbour」。地板的斜接縫請它改過一次還是斜的，改由 `room.py` 取顏色和木板重排，接縫自己排直。
+- `furnA`（層架、書櫃、書桌、打包桌）、`furnB`（門、開著的門、衣帽架、標本櫃、窗、窗簾、地毯）、`floor`（地上的東西和包裹）：https://gemini.google.com/app/eece5e11a26e3212 ，寫「grid only 192 blocks wide and 144 tall」，每件再寫明幾塊寬、幾塊高。實際畫出來會比寫的細一些，縮到成品大小剛好。
+- 鐵窗花太細，縮小會不見，改用程式畫。
+- 重做順序：`room.py` → 刪 `palette.png` → `sheet.py`。
