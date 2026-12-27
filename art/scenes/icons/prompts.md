@@ -28,7 +28,7 @@
 | ruby 紅寶石 | 切磨好的橢圓刻面，深紅 | 遊戲裡的狀態是切磨後；切工是推測 |
 | spinel 尖晶石 | 切磨好的八角形刻面，亮粉紅。跟紅寶石的形狀要分得開 | 顏色 [GIA](https://gia.edu/gems-gemology/spring-2014-pardieu-jedi-spinels-in-mogok)；切工是推測 |
 | uv 紫外線燈 | 礦物用的手持式：長條黑色燈身、正面一塊長方形濾光窗透出藍紫光、握把和電線。要跟手電筒分得開 | [Geology.com 的紫外線燈](https://geology.com/articles/fluorescent-minerals/)照片 |
-| quake 防震固定座 | 土木的隔震做法（Wei 2026/12/28 指定）：上下鋼板夾兩個積層橡膠隔震墊，斜拉一支油壓阻尼器，標本放在上層鋼板的木座上 | [橡膠和鋼板一層一層疊；阻尼器像汽車避震器](https://www.sciencelearn.org.nz/resources/1022-base-isolation-and-seismic-dampers)；[展示櫃用的隔震平台是真的有的東西](https://patents.google.com/patent/US6092780)（那一款用的是滑軌） |
+| quake 防震固定座 | 土木的隔震做法（Wei 2026/12/28 指定）：上下鋼板夾兩個積層橡膠隔震墊，中間橫放一支油壓阻尼器，標本放在上層鋼板的木座上 | [橡膠和鋼板一層一層疊；阻尼器像汽車避震器](https://www.sciencelearn.org.nz/resources/1022-base-isolation-and-seismic-dampers)；[展示櫃用的隔震平台是真的有的東西](https://patents.google.com/patent/US6092780)（那一款用的是滑軌） |
 | dendrite 樹枝石 | 米黃色石灰岩板，黑褐色分枝從一條裂縫往外長，不重疊 | [Wooster Geologists](https://woostergeologists.scotblogs.wooster.edu/?p=7424) |
 
 ## 1 礦物和玉石（一）
@@ -71,7 +71,7 @@ Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral i
 
 ## 8、9 重畫（Wei 2026/12/27 退的）
 
-退回原因：玉要畫原石，不要畫加工好的成品（市集賣的除外）；玉髓、琥珀不像真的；紫外線燈、防震座不對。技師改用遊戲人物的畫法，程式在 `src/art/48l-圖示新畫面.js`，不用生圖。
+退回原因：玉要畫原石，不要畫加工好的成品（市集賣的除外）；玉髓、琥珀不像真的；紫外線燈、防震座不對。
 
 8：Same premium pixel art style, big square pixel blocks, flat pure magenta #FF00FF background, light from the upper left. A new sprite sheet of three NATURAL ROUGH MINERAL SPECIMENS in one row, wide empty space between them, every object at most 30 pixel blocks wide and 30 pixel blocks tall. All three are raw stones as a collector finds them: not polished, not carved, no holes, no jewellery, no crystals, no facets, no bubbles, no insects. (1) Rough Baltic amber: a chunky irregular lump, wider than tall. The left and lower side keep the natural crust: dull, matte, reddish-brown to tan with small pits. The upper right side is freshly broken with two or three curved shell-shaped fracture planes, transparent honey yellow to deep orange-red, darkest in the thick middle and glowing bright yellow along the thin edge. (2) Raw Taiwan nephrite jade: an angular slab-like block of rock, taller on the right, with broken wedge edges and clear parallel streaky layers running diagonally; pale grey-white rough weathered skin on the top and left, fresh broken front face in deep dark green to grey-green with a few black specks and short black streaks, only a soft greasy shine. (3) Raw white chalcedony nodule: a rounded lumpy potato-shaped stone, crusty beige and grey-green weathered skin around it, worn through on the front into two uneven patches of smooth waxy translucent milky white to pale lilac-grey, soft light inside. Not a grape cluster.
 
@@ -83,4 +83,4 @@ Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral i
 
 - 琥珀：Gemini 畫一塊沒有蟲的透明琥珀（`amber.png`，一格 18 像素），蟲用 `tools/art/icon_hand.py` 逐格加上去。送的提示詞重點：hard transparent golden orange fossil resin, irregular nugget, clearly asymmetrical outline, light gathers as a glowing yellow patch at the lower right inside, thicker parts deeper red-orange, two thin resin flow lines, one crisp white reflection with a stepped edge, no crust, no facets, no bubbles, EMPTY inside.
 - 防震固定座：Gemini 畫的太大（`quake-ref1.png`、`quake-ref2.png` 只當參考），改在 `icon_hand.py` 手畫。
-- 技師改由人物那一串重畫，這裡先保留第二版。
+- 技師改由人物那一串重畫，遊戲裡先用原本的圖。
