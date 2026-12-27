@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """置中檢查：真的打開遊戲，量每個圖示「有畫東西的範圍」是不是在它那一格的正中間。需要 playwright。
 用法：python tools/art/center.py [index.html]
-工坊的標本格算名字以上那一塊；其他（升級、工具列、圖鑑、標題的鎚子）算整個框。偏超過 1 格像素就列出來，並以 1 結束。"""
+標本算整個正方形的格子，升級、工具列、圖鑑、標題的鎚子算整個框；工坊格子下面的名字要完整。偏超過 1 格像素或名字被切掉就列出來，並以 1 結束。"""
 import os, sys, tempfile
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -16,9 +16,9 @@ MEASURE = """async()=>{const out=[],seen={};const n={};
     let l=w,t=h,r=0,b=0;for(let y=0;y<h;y++)for(let q=0;q<w;q++)if(d[(y*w+q)*4+3]>40){l=Math.min(l,q);r=Math.max(r,q+1);t=Math.min(t,y);b=Math.max(b,y+1);}return seen[u]=[(l+r)/2-w/2,(t+b)/2-h/2,w];};
   for(const e of document.querySelectorAll('.tile .g,.upi,.tico,.logo')){const R=e.getBoundingClientRect();if(!R.width||!e.offsetParent&&getComputedStyle(e).position!=='fixed')continue;
     const cs=getComputedStyle(e),m=/url\\("(data:[^"]+)"\\)/.exec(cs.backgroundImage);if(!m)continue;const[dx,dy,w]=await box(m[1]);
-    const sz=parseFloat(cs.backgroundSize),bw=cs.backgroundSize.includes('%')?R.width*sz/100:(sz||w),k=bw/w,tile=e.closest('.tile'),P=(tile||e).getBoundingClientRect(),nm=tile&&tile.querySelector('.nm');
-    const bottom=nm&&nm.offsetHeight?nm.getBoundingClientRect().top:P.bottom;
-    const ox=R.left+R.width/2+dx*k-(P.left+P.right)/2,oy=R.top+R.height/2+dy*k-(P.top+bottom)/2,c=e.classList[0];n[c]=(n[c]||0)+1;
+    const sz=parseFloat(cs.backgroundSize),bw=cs.backgroundSize.includes('%')?R.width*sz/100:(sz||w),k=bw/w,tile=e.closest('.tile'),P=(tile||e).getBoundingClientRect(),slot=e.closest('.slot');
+    const nm=slot&&slot.querySelector('.snm');if(nm&&nm.textContent){n['名字']=(n['名字']||0)+1;if(nm.scrollWidth>nm.clientWidth+1||nm.scrollHeight>nm.clientHeight+1)out.push('名字被切掉：'+nm.textContent);}
+    const ox=R.left+R.width/2+dx*k-(P.left+P.right)/2,oy=R.top+R.height/2+dy*k-(P.top+P.bottom)/2,c=e.classList[0];n[c]=(n[c]||0)+1;
     if(Math.max(Math.abs(ox),Math.abs(oy))>Math.max(1.6,k*1.01))out.push((e.className+' '+((nm&&nm.textContent)||(e.parentElement.textContent||'').trim().slice(0,8)))+'：左右 '+ox.toFixed(1)+'、上下 '+oy.toFixed(1)+' px');}
   return[n,[...new Set(out)]];}"""
 

@@ -23,12 +23,12 @@
 | wenshi 澎湖文石 | 黃褐色系、一圈一圈的同心圓和「眼」 | [Penghu Wenstone](https://en.wikipedia.org/wiki/Penghu_Wenstone)；褐色底是推測 |
 | jadeite 翡翠 | 手鐲，綠色濃淡不均、有白底（照原本的圖） | 遊戲原本的設定；手鐲在市集賣，所以是成品 |
 | jade_rough 賭石 | 圓圓的礫石、土黃色砂狀的皮，磨開一個小窗露出綠色 | [Minerals 2022, 12, 797](https://mdpi.com/2075-163X/12/7/797) |
-| amber 琥珀 | 原石：外皮紅褐到土色、霧面有小凹坑；敲開的貝殼狀斷口透明，蜂蜜黃到橙紅，薄的邊緣最亮。沒有氣泡、沒有蟲 | [GIA](https://www.gia.edu/articles/historical-reading-baltic-amber)和波羅的海琥珀原石的照片 |
+| amber 琥珀 | **有光澤、橘色透明，裡面有一隻小蟲**（Wei 2026/12/28 指定），沒有粗皮。蟲是蚊蚋一類的雙翅目，手畫 | Wei；[GIA](https://www.gia.edu/articles/historical-reading-baltic-amber)。雙翅目最常見是一般知識，沒有另外找來源 |
 | amethyst 紫水晶晶洞 | 外面是暗色火山岩，往內一圈玉髓、白色石英，中間是紫色尖晶 | [SciELO：玉髓、細石英、粗石英、紫水晶的順序，外圍有綠鱗石](https://www.scielo.br/j/aabc/a/qrz8dpnD8s6Tc8XqgdYhjYk/?lang=en)；由外往內的方向是推測 |
 | ruby 紅寶石 | 切磨好的橢圓刻面，深紅 | 遊戲裡的狀態是切磨後；切工是推測 |
 | spinel 尖晶石 | 切磨好的八角形刻面，亮粉紅。跟紅寶石的形狀要分得開 | 顏色 [GIA](https://gia.edu/gems-gemology/spring-2014-pardieu-jedi-spinels-in-mogok)；切工是推測 |
 | uv 紫外線燈 | 礦物用的手持式：長條黑色燈身、正面一塊長方形濾光窗透出藍紫光、握把和電線。要跟手電筒分得開 | [Geology.com 的紫外線燈](https://geology.com/articles/fluorescent-minerals/)照片 |
-| quake 防震固定座 | 平的底座，幾支彎成標本形狀的細金屬爪，爪尖有軟墊，把標本扣住。沒有彈簧 | [Getty 的博物館防震固定](https://getty.edu/projects/seismic-mountmaking)（只看到固定座的照片，沒有細讀內文） |
+| quake 防震固定座 | 土木的隔震做法（Wei 2026/12/28 指定）：上下鋼板夾兩個積層橡膠隔震墊，斜拉一支油壓阻尼器，標本放在上層鋼板的木座上 | [橡膠和鋼板一層一層疊；阻尼器像汽車避震器](https://www.sciencelearn.org.nz/resources/1022-base-isolation-and-seismic-dampers)；[展示櫃用的隔震平台是真的有的東西](https://patents.google.com/patent/US6092780)（那一款用的是滑軌） |
 | dendrite 樹枝石 | 米黃色石灰岩板，黑褐色分枝從一條裂縫往外長，不重疊 | [Wooster Geologists](https://woostergeologists.scotblogs.wooster.edu/?p=7424) |
 
 ## 1 礦物和玉石（一）
@@ -78,3 +78,9 @@ Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral i
 9：Same premium pixel art style, same small pixel size as the tools sheet, flat pure magenta #FF00FF background, light from the upper left. A sprite sheet of two objects side by side, wide empty space between them, each at most 50 pixel blocks wide and 50 pixel blocks tall. (1) A handheld ultraviolet mineral lamp for finding fluorescent rocks, NOT a flashlight and NOT a barcode scanner: one long slim straight rectangular black metal housing lying diagonally from lower left to upper right; its front face has one long rectangular dark glass filter window with rounded ends, through which a thin straight tube glows blue-violet, brightest along the tube; ribbed grip section with one small red switch at the lower left end, and a short black power cord curling out of that end. (2) A museum specimen mount that holds a mineral safely in an earthquake: a flat low square black steel base plate with bevelled edge; from it rise four thin bent brass rods that follow the outline of the stone and hook over it like claws, each tip covered with a small pale felt pad; held firmly between them an upright natural smoky quartz crystal with a six-sided pointed tip. No springs, no machine parts, no pedestal.
 
 已生（2026/12/27 07:23）：8 是 `stones4.png`。9 第一次像素太細（一件 100 格），用「同樣構圖、像素塊大一倍、和 8 一樣大」再生一次，就是 `tools2.png`（一格 9 像素）；細的那張留作 `tools2-fine.png`，沒有用。
+
+## 第三版（Wei 2026/12/28）
+
+- 琥珀：Gemini 畫一塊沒有蟲的透明琥珀（`amber.png`，一格 18 像素），蟲用 `tools/art/icon_hand.py` 逐格加上去。送的提示詞重點：hard transparent golden orange fossil resin, irregular nugget, clearly asymmetrical outline, light gathers as a glowing yellow patch at the lower right inside, thicker parts deeper red-orange, two thin resin flow lines, one crisp white reflection with a stepped edge, no crust, no facets, no bubbles, EMPTY inside.
+- 防震固定座：Gemini 畫的太大（`quake-ref1.png`、`quake-ref2.png` 只當參考），改在 `icon_hand.py` 手畫。
+- 技師改由人物那一串重畫，這裡先保留第二版。

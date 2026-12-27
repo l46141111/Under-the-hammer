@@ -19,6 +19,7 @@ CH = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 def snap(a, pitch):
     """Gemini 的圖是放大的像素：每一格取正中間的顏色，還原成一格一像素。"""
+    if pitch == 1: return a   # 手畫的，本來就是一格一像素
     h, w = round(a.shape[0] / pitch), round(a.shape[1] / pitch)
     ys, xs = ((np.arange(n) + .5) * pitch for n in (h, w))
     f = [a[np.clip(ys + dy, 0, a.shape[0] - 1).astype(int)][:, np.clip(xs + dx, 0, a.shape[1] - 1).astype(int)] for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
