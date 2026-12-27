@@ -123,11 +123,11 @@ function haCord(c,x0,x1,B){
   const n=4;for(let k=0;k<n;k++){const a=x0+(x1-x0)*k/n,b=x0+(x1-x0)*(k+1)/n;for(let t=0;t<=(b-a)*2;t++){const y=B-9+Math.sin(t/((b-a)*2)*Math.PI)*2.5;hQ(c,t%3?'#C9B088':'#8E7650',a+t/2,y,.5,.5);hQ(c,'#7A6442',a+t/2,y+.5,.5,.5);}}
   for(let k=0;k<=n;k++){const x=hq(x0+(x1-x0)*k/n);haPool(c,x,B,3,1,'14,8,4',.12);hQ(c,'#6B4A2E',x-1,B-11,2,11);hQ(c,'#8E6640',x-1,B-11,.5,11);hQ(c,'#4A3220',x+.5,B-11,.5,11);hQ(c,'#A87C50',x-1,B-11.5,2,.5);hQ(c,'#C9B088',x-1,B-9.5,2,1);}
 }
-// 前景：畫面最前面兩個角落探進來的葉子，壓暗、放大，跟後面拉開距離。只佔角落，不擋走道和展示櫃
+// 前景：畫面最前面兩個角落探進來的葉子，壓暗，跟後面拉開距離。只佔角落，不擋走道和展示櫃
 let haFrontC=null;
 function haFront(c,L){
   if(hallTier()!==2)return;
   if(!haFrontC){const p=haIm('palm'),w=p.width,h=Math.round(p.height*.6),q=cvs(w,h),x=q.getContext('2d');x.drawImage(p,0,0,w,h,0,0,w,h);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(10,20,20,.62)';x.fillRect(0,0,w,h);haFrontC=q;}
-  const q=haFrontC,w=q.width*.75,h=q.height*.75;
+  const q=haFrontC,w=q.width*.5,h=q.height*.5;
   c.drawImage(q,hq(-w*.55),HH-h*.72,w,h);c.save();c.translate(L.W,0);c.scale(-1,1);c.drawImage(q,hq(-w*.62),HH-h*.6,w,h);c.restore();
 }
