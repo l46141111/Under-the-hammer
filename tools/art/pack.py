@@ -10,8 +10,8 @@ top = Path(__file__).resolve().parents[2]
 out, name, scenes = sys.argv[1], sys.argv[2], sys.argv[3:]
 js = []
 for s in scenes:
-    d = top / 'art/scenes' / s; parts = []
-    for k in json.loads((d / 'report.json').read_text('utf8'))['items']:
+    d = top / 'art/scenes' / s; rep = json.loads((d / 'report.json').read_text('utf8')); parts = [f"    $px:{json.dumps(rep.get('px', {}), separators=(',', ':'))}"]   # 哪些圖是一塊存成一個像素、要放大幾倍
+    for k in rep['items']:
         im = Image.open(d / 'out' / f'{k}.png').convert('RGBA'); buf = io.BytesIO()
         if im.getextrema()[3][0] == 255: im = im.convert('RGB').quantize(256, Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
         else: im = im.quantize(256, Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)

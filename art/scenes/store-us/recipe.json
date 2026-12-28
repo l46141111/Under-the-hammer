@@ -24,7 +24,7 @@
      80
     ]
    ],
-   "px": 2,
+   "px": 1.5,
    "px_bands": [
     0,
     26,
@@ -50,7 +50,7 @@
     {
      "name": "door",
      "scale": 0.4013,
-     "px": 2
+     "px": 1.25
     },
     null,
     null,
@@ -58,7 +58,7 @@
      "name": "counter",
      "scale": 0.3615,
      "spill": true,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "till",
@@ -85,7 +85,7 @@
     {
      "name": "rug",
      "scale": 0.5,
-     "px": 2
+     "px": 1.25
     },
     null,
     null
@@ -102,22 +102,22 @@
     {
      "name": "a",
      "scale": 0.2414,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "b",
      "scale": 0.2189,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "c",
      "scale": 0.2509,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "d",
      "scale": 0.2114,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "barrel",
@@ -131,12 +131,12 @@
      "name": "ladder",
      "scale": 0.2338,
      "spill": true,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "stove",
      "scale": 0.2002,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "easel",

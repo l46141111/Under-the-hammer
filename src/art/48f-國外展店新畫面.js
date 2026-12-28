@@ -1,23 +1,25 @@
 /* ================= 國外的展和店：Gemini 重繪的圖 =================
    慕尼黑、Tucson、四種化石礦物店（圖在 assets/48e，原始流程在 art/scenes/）。
    mkBgHall、mkBgTent、mkBgStore 開頭用 xaGet() 切換；圖還沒載入時先畫舊的，載入後自動重畫。
-   架上和桌上的標本都是遊戲原本的畫法，圖裡只有空的家具；招牌的字由遊戲寫。圖的一個像素＝半格。 */
+   架上和桌上的標本都是遊戲原本的畫法，圖裡只有空的家具；招牌的字由遊戲寫。 */
 const XART={};
 function xaGet(k){
   const s=XART[k];if(s)return s.ok?s.im:null;
   const src=ART_ABROAD[k];if(!src)return null;
-  const t=XART[k]={im:{},ok:false},ks=Object.keys(src);let n=0;
-  ks.forEach(p=>{const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);t.im[p]=arCv(c);if(++n===ks.length){t.ok=true;if(SC.market)SC.market.bgKey='';}};i.src=src[p];});
+  const t=XART[k]={im:{},ok:false},{$px:px={},...pic}=src,ks=Object.keys(pic);let n=0;
+  ks.forEach(p=>{const i=new Image();i.onload=()=>{t.im[p]=xaBig(i,px[p]||1);if(++n===ks.length){t.ok=true;if(SC.market)SC.market.bgKey='';}};i.src=pic[p];});
   return null;
 }
-// 大東西和背景是粗像素（1 單位一塊，跟人物一樣），要對齊整數單位；小東西是半單位一塊
-const XCO=new WeakMap();
-function xaCo(i){let q=XCO.get(i);if(q!==undefined)return q;const w=i.width,h=i.height;q=!(w%2||h%2);
-  if(q){const d=new Uint32Array(i.getContext('2d').getImageData(0,0,w,h).data.buffer);for(let y=0;q&&y<h;y+=2)for(let x=0;x<w;x+=2){const p=y*w+x,v=d[p];if(d[p+1]!==v||d[p+w]!==v||d[p+w+1]!==v){q=false;break;}}}
-  XCO.set(i,q);return q;}
-const xaQ=(i,v)=>xaCo(i)?Math.round(v):hq(v);
-const xaStand=(c,i,cx,b)=>c.drawImage(i,xaQ(i,cx-arW(i)/2),xaQ(i,b-arH(i)));   // 底邊中間對齊
-const xaAt=(c,i,x,y)=>c.drawImage(i,xaQ(i,x),xaQ(i,y));                        // 左上角
+// 像素分三層（Wei 2026/12/28）：最後面的背景 1.5 倍、中間的攤位和櫃子 1.25 倍、前面的小東西 1 倍（半單位）。
+// 背景和中間的圖一塊只存一個像素，載入時放大到一單位 4 像素的畫布上；1.25 倍除不盡，先放大兩倍再縮回來，每一塊看起來才會一樣大。
+const XAR=4;
+function xaBig(i,px){
+  const k=px*XAR/2,q=k%1?2:1,n=(w,h)=>{const c=cvs(Math.ceil(w),Math.ceil(h)),x=c.getContext('2d');x.imageSmoothingEnabled=false;return[c,x];};
+  const[c,x]=n(i.width*k*q,i.height*k*q);x.drawImage(i,0,0,i.width*k*q,i.height*k*q);if(q===1)return arCv(c,XAR);
+  const[d,y]=n(c.width/q,c.height/q);y.imageSmoothingEnabled=true;y.drawImage(c,0,0,c.width/q,c.height/q);return arCv(d,XAR);
+}
+const xaStand=(c,i,cx,b)=>c.drawImage(i,hq(cx-arW(i)/2),hq(b-arH(i)));   // 底邊中間對齊
+const xaAt=(c,i,x,y)=>c.drawImage(i,hq(x),hq(y));                        // 左上角
 const xaShadow=(c,cx,b,w)=>haPool(c,cx,b,w/2+2,2,'12,10,16',.12);
 const XA_LIT='255,214,140';
 // 大小照大人（22 單位）來定：門 48、櫃子 40–46、攤位 45 左右、櫃台和桌子到腰（16–20）、地上的東西照實物。改大小要改 recipe.json 重新縮圖，不要在這裡縮放。
@@ -58,9 +60,9 @@ function xaPlate(c,txt,bg,col,cx,y){
   xaMid(c,t,x+w/2,y+4,.5);
 }
 function xaHall(o,b,f,r,open,I){
-  const W=o.W,pk=mkShowPk(r),R=I.hall,RW=R.width/2;
+  const W=o.W,pk=mkShowPk(r),R=I.hall,RW=arW(R);
   // 遠景：一張到底，不鏡射；畫面窄的時候每天看到的那一段不一樣
-  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*2,0,W*2,R.height,0,0,W,o.H);else b.drawImage(R,0,0,W,o.H);
+  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*XAR,0,W*XAR,o.H*XAR,0,0,W,o.H);else b.drawImage(R,0,0,R.width,o.H*XAR,0,0,W,o.H);
   // 今天來的攤商：洗牌，挑幾攤
   const all=XA_BOOTH.filter(q=>I[q.w]&&I[q.c]);for(let i=all.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
   const n=Math.max(2,Math.min(all.length,Math.round(W/100))),L=all.slice(0,n),used=new Set(),info=I.info;
@@ -88,7 +90,7 @@ function xaHall(o,b,f,r,open,I){
     if(p){const im=I[p],w2=arW(im);haPool(f,x+2+w2/2,CB+1,w2/2+2,2,'12,16,24',.3);xaStand(f,im,x+2+w2/2,CB+2);x+=w2+2;}
   });
   // 最前面：靠觀眾這邊的休息區，橄欖樹旁邊一張長椅
-  if(I.bench&&I.olive){const c=o.lay.front=cvs(W*AR,o.H*AR);arCtx(c);const x2=c.getContext('2d'),w=arW(I.olive),bw=arW(I.bench),tx=W-w/2-2,bx=W-w-bw/2+1;
+  if(I.bench&&I.olive){const c=o.lay.front=cvs(W*XAR,o.H*XAR);arCtx(c,XAR);const x2=c.getContext('2d'),w=arW(I.olive),bw=arW(I.bench),tx=W-w/2-2,bx=W-w-bw/2+1;
     haPool(x2,tx,122,w/2,2,'12,16,24',.35);haPool(x2,bx,122,bw/2+1,2,'12,16,24',.35);xaStand(x2,I.olive,tx,122.5);xaStand(x2,I.bench,bx,123);}
   o.outdoor=false;
 }
@@ -104,8 +106,8 @@ const XA_LOT=[
   {w:null,c:'t_rug',by:'saw',t:'AGATE',top:0,slot:[]}
 ];
 function xaTent(o,b,f,r,open,I){
-  const W=o.W,pk=mkShowPk(r),R=I.lot,RW=R.width/2,sun='40,26,40';
-  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*2,0,W*2,R.height,0,0,W,o.H);else b.drawImage(R,0,0,W,o.H);
+  const W=o.W,pk=mkShowPk(r),R=I.lot,RW=arW(R),sun='40,26,40';
+  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*XAR,0,W*XAR,o.H*XAR,0,0,W,o.H);else b.drawImage(R,0,0,R.width,o.H*XAR,0,0,W,o.H);
   const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   // 有棚子的攤位，中間夾一攤露天的；每一攤帶一件自己的東西（賣晶洞的放晶洞、切瑪瑙的放切石機、貨卡旁邊是剛卸下來的原石）
   const big=mix(XA_LOT.filter(q=>q.w)),small=mix(XA_LOT.filter(q=>!q.w)),wOf=q=>(q.w?arW(I[q.w]):arW(I[q.c])+arW(I.sign)+1)+arW(I[q.by])+2,L=[];let sum=0;
@@ -122,7 +124,7 @@ function xaTent(o,b,f,r,open,I){
     x+=ww;const p=I[q.by],pw=arW(p);haPool(f,x+2+pw/2,CB+1,pw/2+2,2,sun,.32);xaStand(f,p,x+2+pw/2,CB+2);x+=pw+2;
   });
   // 最前面：停車場邊的仙人掌盆
-  {const c=o.lay.front=cvs(W*AR,o.H*AR);arCtx(c);const x2=c.getContext('2d'),q=I.cactus,w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,sun,.35);xaStand(x2,q,W-w/2-4,123);}
+  {const c=o.lay.front=cvs(W*XAR,o.H*XAR);arCtx(c,XAR);const x2=c.getContext('2d'),q=I.cactus,w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,sun,.35);xaStand(x2,q,W-w/2-4,123);}
   o.outdoor=true;
 }
 /* ---------- 四種店 ----------
@@ -148,8 +150,8 @@ function xaStore(o,b,f,r,open,I){
   const pool=(c,cx,y,w)=>haPool(c,cx,y,w/2+2,2,'12,8,4',.26);
   const cu=arW(I.counter),cN=Math.max(1,Math.min(3,Math.round(W*.27/cu))),cw=cu*cN-(cN-1),cx0=hq(W-5-cw),dw=arW(I.door),dc=3+dw/2;
   // 背景一張到底，不鏡射；移到窗戶剛好在櫃台上面的位置
-  const RW=I.room.width/2,k=Math.max(1,W/RW),sc=(C.sight[0]+C.sight[1])/2,off=Math.max(0,Math.min(RW-W/k,Math.round(sc-(W-5-cw/2)/k)));
-  b.drawImage(I.room,off*2,0,W/k*2,I.room.height,0,0,W,H);
+  const RW=arW(I.room),k=Math.max(1,W/RW),sc=(C.sight[0]+C.sight[1])/2,off=Math.max(0,Math.min(RW-W/k,Math.round(sc-(W-5-cw/2)/k)));
+  b.drawImage(I.room,off*XAR,0,W/k*XAR,H*XAR,0,0,W,H);
   const wl=(C.sight[0]-off)*k,wr=(C.sight[1]-off)*k;
   haPool(b,W*.5,40,W*.6,46,'40,32,28',.1);   // 牆往後退一點，櫃子才站得出來
   // 門
@@ -160,7 +162,7 @@ function xaStore(o,b,f,r,open,I){
   const row=pick2.sort((a,c)=>a[0]-c[0]).map(q=>q[1]),pair=row.filter((q,i)=>i&&q===row[i-1]).length,gap=4+(left-4+pair*3)/Math.max(1,row.length+1-pair);let x=A0-2,tallR=A0;const ups=[];
   const frame=(c,y)=>{const fx=hq(c-11),d=SPEC[best[0]];sQ(b,shade(C.trim,-.45),fx-.5,y-11.5,23,23);sQ(b,C.trim,fx,y-11,22,22);sQ(b,shade(C.trim,.25),fx,y-11,22,.5);sQ(b,shade(C.trim,-.3),fx+2,y-9,18,18);sQ(b,'#E9E2D0',fx+2.5,y-8.5,17,17);xaMid(b,specArt(d.g,d.fg,d.hi),fx+11,y);};
   const sx=(A0+A1)/2,sw=xaInk(hallText(L.sign,'#F4F1EA',12)).w/2+8;
-  row.forEach((q,i)=>{const im=I[q],w=arW(im),h=arH(im),y=h>=34?FB:FB+2;x+=i&&q===row[i-1]?1:gap;const X=xaQ(im,x),Y=xaQ(im,y-h),c=X+w/2;
+  row.forEach((q,i)=>{const im=I[q],w=arW(im),h=arH(im),y=h>=34?FB:FB+2;x+=i&&q===row[i-1]?1:gap;const X=hq(x),Y=hq(y-h),c=X+w/2;
     if(C.pipe===q){const px=hq(c-1.5);hR(b,'#2E2E34',px,11,3,Y-10);hR(b,'#4A4A52',px+.5,11,.5,Y-10);}
     const up=C.above[q];if(up){const uh=arH(I[up]),uy=Math.max(Math.abs(c-sx)<sw+12?28+uh/2:0,Math.min(44,Y-4-uh/2));if(uy+uh/2<Y)ups.push([I[up],c,uy]);}
     pool(b,c,y,w);xaAt(b,im,X,Y);
@@ -181,7 +183,7 @@ function xaStore(o,b,f,r,open,I){
   const tx=cx0+cw-4-arW(I.till)/2;xaStand(f,I.till,tx,cy+3);if(mat){pool(b,cx0-2-arW(mat)/2,87,arW(mat));xaStand(b,mat,cx0-2-arW(mat)/2,87);}else if(I.cards)xaStand(f,I.cards,cx0+3+arW(I.cards)/2,cy+2.5);
   // 地毯；最前面靠觀眾這邊的擺設
   const rg=I.rug,rx=sx;hR(b,'rgba(12,8,4,.2)',rx-arW(rg)/2,97+arH(rg)-.5,arW(rg),1);xaAt(b,rg,rx-arW(rg)/2,97);
-  if(C.front&&I[C.front]&&open){const c=o.lay.front=cvs(W*AR,H*AR);arCtx(c);const x2=c.getContext('2d'),q=I[C.front],w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,'12,8,4',.3);xaStand(x2,q,W-w/2-4,123);}
+  if(C.front&&I[C.front]&&open){const c=o.lay.front=cvs(W*XAR,H*XAR);arCtx(c,XAR);const x2=c.getContext('2d'),q=I[C.front],w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,'12,8,4',.3);xaStand(x2,q,W-w/2-4,123);}
   o.lay.stalls.push({x:cx0,w:cw,cx:cx0+cw/2,vx:Math.round(cx0+cw/2),vy:Math.round(cy+6)});
   o.lay.shelf={x0:A0+4,x1:cx0-10};o.lay.door=dc;
   if(!open){

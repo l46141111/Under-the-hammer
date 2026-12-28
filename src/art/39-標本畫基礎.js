@@ -90,7 +90,7 @@ function artPlace(c,mid){
   const o=cvs(w,h);o.getContext('2d').drawImage(c,dx,dy,w,h);if(c.__u)o.__u=c.__u;return o;
 }
 // 兩倍畫布的 context：之後一律用「單位」座標畫
-function arCtx(c){const x=c.getContext('2d');x.setTransform(AR,0,0,AR,0,0);x.imageSmoothingEnabled=false;return x;}
+function arCtx(c,k=AR){const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.imageSmoothingEnabled=false;return x;}
 // 低解析度的螢幕（devicePixelRatio < 2）上，每一格單位要是偶數個裝置像素，細緻圖的像素才會一樣大
 function arFixS(s,dpr){return dpr<2&&s>=2&&s%2?s-1:s;}
 

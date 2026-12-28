@@ -24,7 +24,7 @@
      80
     ]
    ],
-   "px": 2,
+   "px": 1.5,
    "px_bands": [
     0,
     26,
@@ -59,25 +59,31 @@
       "g": "#8D978F"
      },
      "grid": [
-      "DDDDDDDD",
-      "LLLLLLLL",
-      "BBBgWWWg",
-      "BWBgWTWg",
-      "BBBgWWWg",
-      "gggggggg",
-      "WWWgBBBg",
-      "WTWgBWBg",
-      "WWWgBBBg",
-      "gggggggg",
-      "BBBgWWWg",
-      "BWBgWTWg",
-      "BBBgWWWg",
-      "gggggggg",
-      "WWWgBBBg",
-      "WTWgBWBg",
-      "WWWgBBBg",
-      "gggggggg",
-      "DDDDDDDD"
+      "DDDDDDDDDDDD",
+      "BBBBBgWWWWWg",
+      "BTTTBgWBBBWg",
+      "BTWTBgWBTBWg",
+      "BTTTBgWBBBWg",
+      "BBBBBgWWWWWg",
+      "gggggggggggg",
+      "WWWWWgBBBBBg",
+      "WBBBWgBTTTBg",
+      "WBTBWgBTWTBg",
+      "WBBBWgBTTTBg",
+      "WWWWWgBBBBBg",
+      "gggggggggggg",
+      "BBBBBgWWWWWg",
+      "BTTTBgWBBBWg",
+      "BTWTBgWBTBWg",
+      "BTTTBgWBBBWg",
+      "BBBBBgWWWWWg",
+      "gggggggggggg",
+      "WWWWWgBBBBBg",
+      "WBBBWgBTTTBg",
+      "WBTBWgBTWTBg",
+      "WBBBWgBTTTBg",
+      "WWWWWgBBBBBg",
+      "gggggggggggg"
      ]
     }
    ]
@@ -90,7 +96,7 @@
     {
      "name": "door",
      "scale": 0.3917,
-     "px": 2
+     "px": 1.25
     },
     null,
     null,
@@ -98,7 +104,7 @@
      "name": "counter",
      "scale": 0.3547,
      "spill": true,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "till",
@@ -118,12 +124,12 @@
     {
      "name": "carpet",
      "scale": 0.48,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "rug",
      "scale": 0.5,
-     "px": 2
+     "px": 1.25
     },
     null,
     null
@@ -140,22 +146,22 @@
     {
      "name": "a",
      "scale": 0.1977,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "b",
      "scale": 0.1867,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "c",
      "scale": 0.1751,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "d",
      "scale": 0.1762,
-     "px": 2
+     "px": 1.25
     },
     {
      "name": "lant",
