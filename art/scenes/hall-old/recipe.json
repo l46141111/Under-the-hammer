@@ -91,7 +91,8 @@
      "colors": 8,
      "gain": 1.25
     }
-   ]
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/props.png",
@@ -101,70 +102,86 @@
     {
      "name": "door",
      "scale": 0.42,
-     "px": 2
+     "layer": "back"
     },
     {
      "name": "arch",
      "scale": 0.46,
-     "px": 2
+     "layer": "back"
     },
     {
      "name": "win",
      "scale": 0.37,
-     "px": 2
+     "layer": "back"
     },
     {
      "name": "clock",
-     "scale": 0.42
+     "scale": 0.42,
+     "layer": "mid",
+     "plain": true
     },
     {
      "name": "pic_column",
-     "scale": 0.42
+     "scale": 0.42,
+     "layer": "mid",
+     "more": [
+      {
+       "name": "pic_big",
+       "scale": 0.63,
+       "layer": "mid"
+      }
+     ]
     },
     {
      "name": "pic_photo",
-     "scale": 0.42
+     "scale": 0.42,
+     "layer": "mid"
     },
     {
      "name": "desk",
      "scale": 0.3,
-     "px": 2
+     "layer": "mid"
     },
     {
      "name": "chair",
      "scale": 0.29,
-     "px": 2
+     "layer": "mid"
     },
     {
      "name": "palm",
      "scale": 0.38,
-     "px": 2
+     "layer": "mid"
     },
     {
      "name": "stool",
      "scale": 0.27,
-     "px": 2
+     "layer": "mid"
     },
     {
      "name": "umbrella",
-     "scale": 0.28
+     "scale": 0.28,
+     "layer": "mid"
     },
     {
      "name": "calendar",
-     "scale": 0.42
+     "scale": 0.42,
+     "layer": "mid"
     },
     {
      "name": "bench",
      "scale": 0.29,
-     "px": 2
+     "layer": "front"
     },
     {
      "name": "spot",
-     "scale": 0.38
+     "scale": 0.38,
+     "layer": "mid",
+     "plain": true
     },
     {
      "name": "hat",
-     "scale": 0.34
+     "scale": 0.34,
+     "layer": "mid"
     },
     null,
     null
@@ -181,7 +198,7 @@
      "name": "case_teak",
      "scale": 0.36,
      "glass": true,
-     "px": 2
+     "layer": "mid"
     },
     null,
     null,
@@ -189,12 +206,13 @@
      "name": "vitrine",
      "scale": 0.37,
      "glass": true,
-     "px": 2
+     "layer": "front"
     },
     {
      "name": "platform",
      "scale": 0.615,
-     "h": 38
+     "h": 38,
+     "layer": "front"
     }
    ]
   }

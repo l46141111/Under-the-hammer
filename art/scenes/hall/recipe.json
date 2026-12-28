@@ -130,7 +130,8 @@
       "dddddddddddddddddddddddd"
      ]
     }
-   ]
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/sheet.png",
@@ -141,62 +142,87 @@
      "name": "case",
      "scale": 0.631,
      "glass": true,
-     "px": 2,
      "cut": [
       30,
       46
-     ]
+     ],
+     "layer": "mid"
     },
     null,
     null,
     {
      "name": "door",
      "scale": 0.48,
-     "px": 2
+     "layer": "back"
     },
     {
      "name": "bench",
      "scale": 0.4,
-     "px": 2
+     "layer": "front"
     },
     {
      "name": "palm",
      "scale": 0.52,
-     "px": 2,
-     "green": true
+     "green": true,
+     "layer": "mid",
+     "more": [
+      {
+       "name": "leaf",
+       "scale": 0.676,
+       "layer": "front",
+       "green": true
+      }
+     ]
     },
     {
      "name": "rope",
-     "scale": 0.4
+     "scale": 0.4,
+     "layer": "front",
+     "plain": true
     },
     {
      "name": "spot",
-     "scale": 0.45
+     "scale": 0.45,
+     "layer": "mid",
+     "plain": true
     },
     {
      "name": "walllamp",
-     "scale": 0.5
+     "scale": 0.5,
+     "layer": "mid",
+     "plain": true
     },
     {
      "name": "umbrella",
-     "scale": 0.34
+     "scale": 0.34,
+     "layer": "mid"
     },
     {
      "name": "pic_section",
-     "scale": 0.5
+     "scale": 0.5,
+     "layer": "mid",
+     "more": [
+      {
+       "name": "pic_big",
+       "scale": 0.75,
+       "layer": "mid"
+      }
+     ]
     },
     {
      "name": "pic_crystal",
-     "scale": 0.42
+     "scale": 0.42,
+     "layer": "mid"
     },
     {
      "name": "pic_map",
-     "scale": 0.45
+     "scale": 0.45,
+     "layer": "mid"
     },
     {
      "name": "arch",
      "scale": 0.56,
-     "px": 2
+     "layer": "back"
     }
    ],
    "fringe": 3
@@ -214,12 +240,13 @@
      "name": "vitrine",
      "scale": 0.36,
      "glass": true,
-     "px": 2
+     "layer": "front"
     },
     {
      "name": "platform",
      "scale": 0.515,
-     "h": 30
+     "h": 30,
+     "layer": "front"
     }
    ],
    "fringe": 3

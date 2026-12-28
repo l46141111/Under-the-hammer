@@ -154,7 +154,8 @@
       "dddddddddddddddddddddd"
      ]
     }
-   ]
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/props.png",
@@ -164,70 +165,91 @@
     {
      "name": "chandelier",
      "scale": 0.42,
-     "warm": true
+     "warm": true,
+     "layer": "mid"
     },
     {
      "name": "door",
      "scale": 0.41,
-     "px": 2
+     "layer": "back"
     },
     {
      "name": "arch",
      "scale": 0.43,
-     "px": 2
+     "layer": "back"
     },
     {
      "name": "pic_map",
-     "scale": 0.36
+     "scale": 0.36,
+     "layer": "mid",
+     "more": [
+      {
+       "name": "pic_big",
+       "scale": 0.54,
+       "layer": "mid"
+      }
+     ]
     },
     {
      "name": "pic_crystal",
-     "scale": 0.4
+     "scale": 0.4,
+     "layer": "mid"
     },
     {
      "name": "pic_badlands",
-     "scale": 0.36
+     "scale": 0.36,
+     "layer": "mid"
     },
     {
      "name": "bench",
      "scale": 0.36,
-     "px": 2
+     "layer": "front"
     },
     {
      "name": "vase",
      "scale": 0.34,
-     "px": 2
+     "layer": "mid"
     },
     {
      "name": "palm",
      "scale": 0.4,
-     "px": 2
+     "layer": "mid"
     },
     null,
     {
      "name": "umbrella",
-     "scale": 0.3
+     "scale": 0.3,
+     "layer": "mid"
     },
     {
      "name": "barometer",
-     "scale": 0.32
+     "scale": 0.32,
+     "layer": "mid",
+     "plain": true
     },
     {
      "name": "rope",
-     "scale": 0.4
+     "scale": 0.4,
+     "layer": "front",
+     "plain": true
     },
     {
      "name": "sconce",
      "scale": 0.36,
-     "warm": true
+     "warm": true,
+     "layer": "mid",
+     "plain": true
     },
     {
      "name": "spot",
-     "scale": 0.42
+     "scale": 0.42,
+     "layer": "mid",
+     "plain": true
     },
     {
      "name": "pic_coast",
-     "scale": 0.36
+     "scale": 0.36,
+     "layer": "mid"
     }
    ],
    "fringe": 4
@@ -241,7 +263,7 @@
      "name": "case_marble",
      "scale": 0.38,
      "glass": true,
-     "px": 2
+     "layer": "mid"
     },
     null,
     null,
@@ -250,12 +272,13 @@
      "name": "vitrine",
      "scale": 0.37,
      "glass": true,
-     "px": 2
+     "layer": "front"
     },
     {
      "name": "platform",
      "scale": 0.435,
-     "h": 36
+     "h": 36,
+     "layer": "front"
     }
    ]
   }

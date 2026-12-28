@@ -1,15 +1,15 @@
 /* ================= 展示廳：Gemini 重繪的圖 =================
    三種裝潢各一套點陣圖：一、二星老房子（48a2）、三、四星綠色展廳（48a）、五星大理石廳（48a3）。原始流程在 art/scenes/ 的 hall、hall-old、hall-grand。
-   由 hallBg、hallDrawCase、hallDrawVit、hallDrawPlat、hallDrawRope、hallDrawBench、hallDrawPlant 開頭的 hallArtOn() 切換。位置、走道、展示櫃的座標都不變，只換畫面；標本也是原本的畫法。圖的一個像素＝半格。
+   由 hallBg、hallDrawCase、hallDrawVit、hallDrawPlat、hallDrawRope、hallDrawBench、hallDrawPlant 開頭的 hallArtOn() 切換。位置、走道、展示櫃的座標都不變，只換畫面；標本也是原本的畫法。畫面分三層粗細（Wei 2026/12/28）：背景（牆、地板、門、窗、門洞）一格 1 個像素塊、中景（靠牆的櫃子、家具、掛畫、燈）1.2 個、前景（展台、紅龍、獨立櫃、長椅、最前面的葉子）1.5 個，手機上約 1.5、1.25、1 點。
    分層由遠到近：第二個房間（拱門、廚房門裡）→ 牆面 → 牆上的畫、窗、燈 → 靠牆的家具和展示櫃 → 人、長椅、盆栽 → 光。 */
 // 每種裝潢：pics 牆上的東西（輪流掛）、box 牆櫃（同一間展廳只用一種，Wei 2026/12/27 問「為甚麼每一個櫃子都長得不一樣」）、lamp 櫃子上面的燈和高度、sconce 櫃子之間的壁燈、fill 櫃子之間空位夠大時靠牆放的家具、lit 光的顏色、cone 光的濃度、wall 壁紙的範圍（圖的第幾列）、plat 骨架站在展台圖上緣往下幾格、rope 圖裡一根柱子的寬、cord 繩子的顏色、star 星級牌的高度
 const HKIT={
-  1:{src:ART_HALL_OLD,pics:['pic_column','win','pic_photo','hat','clock','calendar'],box:'case_teak',lamp:18,sconce:null,fill:['desk','chair','stool'],back:'rgba(46,34,24,.72)',lit:'255,226,160',cone:.09,wall:[54,170],plat:4},
-  2:{src:ART_HALL,pics:['pic_section','pic_crystal','pic_map'],box:'case',lamp:17,sconce:'walllamp',fill:[],lit:'255,214,140',cone:.17,wall:[48,192],green:true,plat:1.5,rope:7,cord:['#C4504A','#9E2F2F','#5E1A1E']},
-  3:{src:ART_HALL_GRAND,pics:['pic_map','pic_crystal','pic_coast','barometer','pic_badlands'],box:'case_marble',lamp:23,sconce:'sconce',fill:['vase','vase'],lit:'255,222,160',cone:.15,wall:[56,170],plat:5,rope:9,cord:['#B8485A','#8A2438','#4E1220']}};
+  1:{src:ART_HALL_OLD,pics:['pic_column','win','pic_photo','hat','clock','calendar'],box:'case_teak',lamp:18,sconce:null,fill:['desk','chair','stool'],back:'rgba(46,34,24,.72)',lit:'255,226,160',cone:.09,wall:[27,85],plat:4},
+  2:{src:ART_HALL,pics:['pic_section','pic_crystal','pic_map'],box:'case',lamp:17,sconce:'walllamp',fill:[],lit:'255,214,140',cone:.17,wall:[24,96],green:true,plat:1.5,rope:3.5,cord:['#C4504A','#9E2F2F','#5E1A1E']},
+  3:{src:ART_HALL_GRAND,pics:['pic_map','pic_crystal','pic_coast','barometer','pic_badlands'],box:'case_marble',lamp:23,sconce:'sconce',fill:['vase','vase'],lit:'255,222,160',cone:.15,wall:[28,85],plat:5,rope:3.5,cord:['#B8485A','#8A2438','#4E1220']}};
 const HART={};
-for(const t in HKIT){const K=HKIT[t],ks=Object.keys(K.src),A=HART[t]={im:{},ok:false,box:{},room:{}};let n=0;
-  for(const k of ks){const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);A.im[k]=arCv(c);if(++n===ks.length){A.ok=true;hallDirty();}};i.src=K.src[k];}}
+for(const t in HKIT){const K=HKIT[t],ks=Object.keys(K.src).filter(k=>k!=='_u'),A=HART[t]={im:{},ok:false,box:{},room:{}};let n=0;
+  for(const k of ks){const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);A.im[k]=arCv(c,K.src._u[k]);if(++n===ks.length){A.ok=true;hallDirty();}};i.src=K.src[k];}}
 const hallArtOn=()=>HART[hallTier()].ok;
 const haIm=k=>HART[hallTier()].im[k],haK=()=>HKIT[hallTier()];
 // 量圖真正有畫的範圍：中心和底邊。標本、骨架的畫布四周留白不一樣，用畫布的寬度去置中會歪
@@ -20,18 +20,18 @@ function haMid(i){
   const o={x:(z<0?w:a+z+1)/2/u,b:(z<0?h:b)/u};haMidC.set(i,o);return o;
 }
 // 櫃子的玻璃是挖空的：算出玻璃的範圍，後面墊暗底、前面疊反光；標本放在櫃子裡墊子的高度（每個櫃子不一樣）
-function haBox(k){
-  const C=HART[hallTier()].box;if(C[k])return C[k];const im=haIm(k),w=im.width,h=im.height,d=im.getContext('2d').getImageData(0,0,w,h).data,on=(x,y)=>d[(y*w+x)*4+3]>0;
+function haBox(k){   // 圖一格放 u 個像素
+  const C=HART[hallTier()].box;if(C[k])return C[k];const im=haIm(k),u=im.__u,w=im.width,h=im.height,d=im.getContext('2d').getImageData(0,0,w,h).data,on=(x,y)=>d[(y*w+x)*4+3]>0;
   const back=cvs(w,h),gl=cvs(w,h),b=back.getContext('2d'),g=gl.getContext('2d'),top=Array(w).fill(h),bot=Array(w).fill(-1);
   for(let x=0;x<w;x++)for(let y=0;y<h;y++)if(on(x,y)){if(y<top[x])top[x]=y;bot[x]=y;}
   for(let y=0;y<h;y++){let l=w,r=-1;for(let x=0;x<w;x++)if(on(x,y)){if(x<l)l=x;r=x;}
     if(r<w*.7||l>w*.3){l=2;r=w-3;}   // 沒有邊框的玻璃罩：只有上蓋和底座，中間整片都是玻璃
     const edge=x=>x===l+1||x===r-1;
     for(let x=l+1;x<r;x++){if(on(x,y)||y<top[x]||y>bot[x]||y>h*.76)continue;b.fillStyle=haK().back||'rgba(16,30,30,.55)';b.fillRect(x,y,1,1);
-      const s=x+y*.6;g.fillStyle=edge(x)?'rgba(214,236,238,.4)':s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}}
+      const s=(x+y*.6)*2/u;g.fillStyle=edge(x)?'rgba(214,236,238,.4)':s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}}
   let sit=Math.round(h*.45);const cx=w>>1;while(sit<h&&!on(cx,sit))sit++;
   let l=cx,r=cx;const cy=Math.min(h-1,sit+2);while(l>0&&on(l-1,cy))l--;while(r<w-1&&on(r+1,cy))r++;   // 墊子的左右邊，標本要對準墊子中間
-  return C[k]={mx:(r-l<w*.8?(l+r+1)/2:w/2)/2,back:arCv(back),gl:arCv(gl),sit:(h-sit)/2};
+  return C[k]={mx:(r-l<w*.8?(l+r+1)/2:w/2)/u,back:arCv(back,u),gl:arCv(gl,u),sit:(h-sit)/u};
 }
 function haShow(c,k,cx,b,I){   // 一個櫃子：暗底 → 光 → 櫃子 → 標本 → 玻璃
   const o=haBox(k),im=haIm(k),x=cx-arW(im)/2,y=b-arH(im);haPut2(c,o.back,x,y);haPool(c,cx,b-o.sit-7,8,10,'255,226,170',.1);haPut2(c,im,x,y);
@@ -46,7 +46,7 @@ function haRoom(){
   const wall=K.green?i=>d[i+1]>d[i]+6&&d[i+1]>d[i+2]:()=>true,a=K.wall[0]*R.width*4,z=K.wall[1]*R.width*4;let s=0,n=0;
   for(let i=a;i<z;i+=4)if(wall(i)){s+=lum(i);n++;}
   s/=n||1;for(let i=a;i<z;i+=4){if(!wall(i))continue;const m=.25+lum(i)/s*.75;d[i]=Math.min(255,r*m);d[i+1]=Math.min(255,g*m);d[i+2]=Math.min(255,b*m);}
-  x.putImageData(im,0,0);return C[k]=arCv(c);
+  x.putImageData(im,0,0);return C[k]=arCv(c,R.__u);
 }
 const haPut=(c,k,x,y)=>{const i=haIm(k);c.drawImage(i,hq(x),hq(y));};                 // 左上角
 const haStand=(c,k,cx,b)=>{const i=haIm(k);haPut(c,k,cx-arW(i)/2,b-arH(i));};          // 底邊中間對齊
@@ -54,10 +54,9 @@ const haStand=(c,k,cx,b)=>{const i=haIm(k);haPut(c,k,cx-arW(i)/2,b-arH(i));};   
 function haPool(c,cx,cy,rx,ry,col,a){for(let k=0;k<4;k++){const t=1-k*.22;for(let y=-ry*t;y<=ry*t;y+=.5){const w=Math.sqrt(Math.max(0,1-(y/(ry*t))**2))*rx*t;c.fillStyle=`rgba(${col},${a})`;c.fillRect(hq(cx-w),hq(cy+y),hq(w*2),.5);}}}
 function haCone(c,cx,y0,y1,w0,w1,col,a){for(let k=0;k<3;k++){const t=1-k*.28;for(let y=y0;y<y1;y+=.5){const p=(y-y0)/(y1-y0),w=(w0+(w1-w0)*p)*t;c.fillStyle=`rgba(${col},${(a*(1-p*.65)).toFixed(3)})`;c.fillRect(hq(cx-w),y,hq(w*2),.5);}}}
 function haBg(L){
-  const W=L.W,T=hallTheme(L),K=haK(),c=arCtx(HALL.bg),R=haRoom(),LIT=K.lit;c.clearRect(0,0,W,HH);
+  const W=L.W,T=hallTheme(L),K=haK(),c=arCtx(HALL.bg,AR3),R=haRoom(),LIT=K.lit;c.clearRect(0,0,W,HH);
   // 房間：天花板、牆、護牆板照原尺寸。圖已經接到最寬（640 格），不重複也不鏡射；有透視的地板要對準中間
-  const ox=K.green?0:Math.round(R.width/2-W),put=(sy,sh,dy,dh)=>c.drawImage(R,ox,sy,W*2,sh,0,dy,W,dh);
-  put(0,HH*2,0,HH);
+  c.drawImage(R,K.green?0:Math.round((R.width-W)/2),0,W,HH,0,0,W,HH);
   // 遠景：右邊門洞後面的第二個房間
   const ax=W-20,AW=arW(haIm('arch'));if(K.green){hR(c,'#141B26',ax-12,74,24,38);hR(c,'#2A2018',ax-12,102,24,10);}haStand(c,'arch',ax,112);
   haPool(c,ax,114,12,2,K.green?'150,170,210':'255,214,150',.05);
@@ -69,7 +68,7 @@ function haBg(L){
   const spots=[];for(let k=0;k<L.wall.length;k+=2){const a=L.wall[k],b=L.wall[k+1];spots.push(Math.round(b?(a.x+b.x+26)/2:a.x+13));}
   const ex=hallExOn(),SRC0=hallSrc(),hung=[];
   const backs=L.wallGap||[],pool=backs.length?K.pics.slice(1):K.pics;
-  if(!SRC0.wing)backs.forEach(x=>{if(ex)return;const i=haIm(K.pics[0]),w=arW(i)*1.5,h=arH(i)*1.5;hR(c,'rgba(20,12,8,.3)',hq(x-w/2+1),33,w,h);c.drawImage(i,hq(x-w/2),32,w,h);hung.push([x-w/2,x+w/2]);});
+  if(!SRC0.wing)backs.forEach(x=>{if(ex)return;const i=haIm('pic_big'),w=arW(i),h=arH(i);hR(c,'rgba(20,12,8,.3)',hq(x-w/2+1),33,w,h);c.drawImage(i,hq(x-w/2),32);hung.push([x-w/2,x+w/2]);});
   if(!SRC0.wing)spots.forEach((x,k)=>{if(backs.some(q=>Math.abs(q-x)<PW/2))return;if(ex&&Math.abs(x-W/2)<50||x>ax-AW)return;const p=pool[k%pool.length],i=haIm(p),w=arW(i),h=arH(i);const y=Math.max(K.green?26:29,(K.green?42:43)-h/2);
     if(p==='hat'){haPut(c,p,x-w/2,y);}else{hR(c,`rgba(20,12,8,${K.green||K.sconce?.3:.14})`,x-w/2+1,y+1,w,h);haPut(c,p,x-w/2,y);}hung.push([x-w/2,x+w/2]);
     if(p==='win'){c.save();c.globalCompositeOperation='lighter';for(let q=0;q<26;q+=.5){c.fillStyle=`rgba(255,236,190,${(.1*(1-q/40)).toFixed(3)})`;c.fillRect(hq(x-w/2+6+q*.5),116+q,w,.5);}c.restore();}});
@@ -115,8 +114,9 @@ function haPlat(c,T,p){
 }
 function haRope(c,T,p){
   const x0=p.x-6,x1=p.x+PW+6,B=HROPE_B,n=3,im=haIm('rope'),PWX=haK().rope,cd=haK().cord;if(!im)return haCord(c,x0,x1,B);   // 圖的左邊 9 像素是一根柱子
-  for(let k=0;k<n;k++){const a=x0+(x1-x0)*k/n,b=x0+(x1-x0)*(k+1)/n;for(let t=0;t<=(b-a)*2;t++){const u=t/((b-a)*2),y=B-14+Math.sin(u*Math.PI)*5;hQ(c,cd[0],a+t/2,y,.5,.5);hQ(c,cd[1],a+t/2,y+.5,.5,1);hQ(c,cd[2],a+t/2,y+1.5,.5,.5);}}
-  for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n;haPool(c,x,B,4,1,'14,8,4',.12);c.drawImage(im,0,0,PWX,im.height,hq(x-PWX/4),B-im.height/2,PWX/2,im.height/2);}
+  const q=2/3,r=v=>Math.round(v/q)*q,w=Math.round(PWX*im.__u);   // 繩子跟前景一樣粗
+  for(let k=0;k<n;k++){const a=x0+(x1-x0)*k/n,b=x0+(x1-x0)*(k+1)/n;for(let t=0;t<=(b-a)/q;t++){const y=r(B-14+Math.sin(t*q/(b-a)*Math.PI)*5);cd.forEach((l,i)=>{c.fillStyle=l;c.fillRect(r(a)+t*q,y+i*q,q,q);});}}
+  for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n;haPool(c,x,B,4,1,'14,8,4',.12);c.drawImage(im,0,0,w,im.height,hq(x-w/im.__u/2),B-arH(im),w/im.__u,arH(im));}
 }
 // 老房子沒有紅龍：木樁拉一條麻繩
 function haCord(c,x0,x1,B){
@@ -127,7 +127,7 @@ function haCord(c,x0,x1,B){
 let haFrontC=null;
 function haFront(c,L){
   if(hallTier()!==2)return;
-  if(!haFrontC){const p=haIm('palm'),w=p.width,h=Math.round(p.height*.6),q=cvs(w,h),x=q.getContext('2d');x.drawImage(p,0,0,w,h,0,0,w,h);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(10,20,20,.62)';x.fillRect(0,0,w,h);haFrontC=q;}
-  const q=haFrontC,w=q.width*.5,h=q.height*.5;
+  if(!haFrontC){const p=haIm('leaf'),w=p.width,h=Math.round(p.height*.6),q=cvs(w,h),x=q.getContext('2d');x.drawImage(p,0,0,w,h,0,0,w,h);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(10,20,20,.62)';x.fillRect(0,0,w,h);haFrontC=arCv(q,p.__u);}
+  const q=haFrontC,w=arW(q),h=arH(q);
   c.drawImage(q,hq(-w*.55),HH-h*.72,w,h);c.save();c.translate(L.W,0);c.scale(-1,1);c.drawImage(q,hq(-w*.62),HH-h*.6,w,h);c.restore();
 }

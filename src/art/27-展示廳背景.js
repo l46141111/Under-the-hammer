@@ -36,7 +36,7 @@ function hallExOn(){return HALL.room==='main'&&S.ex&&S.ex.st==='on'&&EXH_BY[S.ex
 function hallInEx(it){const e=hallExOn();return !!(e&&it&&isReal(it)&&(SETS[e.set].ok(it.id)||(e.need||[]).includes(it.id)));}
 function hallBg(L){
   if(hallArtOn())return haBg(L);
-  const W=L.W,T=hallTheme(L),c=arCtx(HALL.bg);c.clearRect(0,0,W,HH);
+  const W=L.W,T=hallTheme(L),c=arCtx(HALL.bg,AR3);c.clearRect(0,0,W,HH);
   // 天花板
   hR(c,T.ceil,0,0,W,12);hR(c,T.ceilD,0,11,W,1);hR(c,T.track,0,8,W,1);
   if(T.crown){hR(c,T.crown,0,12,W,3);hR(c,shade(T.crown,-.25),0,14,W,1);hR(c,'rgba(0,0,0,.25)',0,15,W,1);}
@@ -138,7 +138,7 @@ function hallFit(){
   if(W<need){const s2=arFixS(Math.floor(dev/need),dpr);if(s2>=1){s=s2;W=Math.floor(dev/s);}else{W=need;s=1;fill=true;}}
   if(W!==HALL.W||s!==HALL.s||fill!==HALL.fill){HALL.W=W;HALL.s=s;HALL.fill=fill;HALL.cv.width=W*s;HALL.cv.height=HH*s;
     if(fill){HALL.cv.style.width='100%';HALL.cv.style.height='auto';HALL.cv.style.imageRendering='auto';}else{HALL.cv.style.width=(W*s/dpr)+'px';HALL.cv.style.height=(HH*s/dpr)+'px';HALL.cv.style.imageRendering='';}
-    HALL.off.width=W*AR;HALL.off.height=HH*AR;HALL.bg.width=W*AR;HALL.bg.height=HH*AR;HALL.g=arCtx(HALL.off);HALL.key='';HALL.cx.imageSmoothingEnabled=s<AR;}
+    HALL.off.width=W*AR3;HALL.off.height=HH*AR3;HALL.bg.width=W*AR3;HALL.bg.height=HH*AR3;HALL.g=arCtx(HALL.off,AR3);HALL.key='';HALL.cx.imageSmoothingEnabled=s%AR3>0;HALL.cx.imageSmoothingQuality='medium';}
   return true;
 }
 function hallKey(){return [HALL.room,hallRoomKey(),HALL.W,S.star,hallWet(),S.cases.map(c=>c?c.id+c.st+c.cert:'-').join(','),(S.plat||[]).map(p=>p?p.id:'-').join(','),S.ex&&S.ex.st==='on'?S.ex.id:'',document.fonts&&document.fonts.status].join('|');}
@@ -295,7 +295,7 @@ function hallDrawP(c,p){
   if(p.bub&&p.bub!=='done'){const k=hallBubble(p.bub),pop=p.bt<.12?1:0;c.drawImage(k,x-2,top-11+pop);}
 }
 function hallDraw(){
-  const L=HALL.lay,g=HALL.g,T=hallTheme(L),SC2=hallSrc();g.setTransform(AR,0,0,AR,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,HALL.W,HH);g.drawImage(HALL.bg,0,0,HALL.W,HH);
+  const L=HALL.lay,g=HALL.g,T=hallTheme(L),SC2=hallSrc();g.setTransform(AR3,0,0,AR3,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,HALL.W,HH);g.drawImage(HALL.bg,0,0,HALL.W,HH);
   HALL.motes.forEach(m=>{g.fillStyle=`rgba(255,246,222,${.3+.25*Math.sin(m.ph)})`;g.fillRect(Math.round(m.x),Math.round(m.y),1,1);});
   const tw=HALL.tw;if(tw&&tw.t>0){hR(g,'#FFFFFF',tw.x,tw.y,1,1);if(tw.t>.2){hR(g,'#FFFFFF',tw.x-1,tw.y,3,1);hR(g,'#FFFFFF',tw.x,tw.y-1,1,3);}}
   const items=[];
