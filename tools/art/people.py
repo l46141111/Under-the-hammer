@@ -17,3 +17,14 @@ def rest(f,x0,x1,p):
     c=o.astype(int);mg=np.clip(np.minimum(c[...,0],c[...,2])-c[...,1]-6,0,255)*(c[...,3]>0);c[...,0]-=mg;c[...,2]-=mg;o[...,:3]=np.clip(c[...,:3],0,255)
     # 合併相近的顏色，去掉雜色
     q=np.array(Image.fromarray(o[...,:3]).quantize(48,method=Image.Quantize.MAXCOVERAGE,dither=Image.Dither.NONE).convert('RGB'));o[...,:3]=q;yy,xx=np.where(o[...,3].any(1))[0],np.where(o[...,3].any(0))[0];return Image.fromarray(o[yy[0]:yy[-1]+1,xx[0]:xx[-1]+1])
+# 加一格深色邊框。a 是 RGBA 陣列；legs 以下，兩腿中間不描
+def outline(a,legs=40):
+    p=np.pad(a,((1,1),(1,1),(0,0)));o=p.copy();H,W=p.shape[:2]
+    for y in range(H):
+        for x in range(W):
+            if p[y,x,3]:continue
+            if y>legs and p[y,:x,3].any() and p[y,x+1:,3].any():continue   # 兩腿中間留空
+            n=[p[v,u] for u,v in((x,y+1),(x,y-1),(x+1,y),(x-1,y)) if 0<=u<W and 0<=v<H and p[v,u,3]]
+            if n:
+                o[y,x,:3]=(38,24,26);o[y,x,3]=255
+    return Image.fromarray(o)
