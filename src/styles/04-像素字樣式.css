@@ -23,7 +23,7 @@ h1{font-size:24px;letter-spacing:.08em}
 .meter.day i{background:repeating-linear-gradient(90deg,var(--ink-soft) 0 4px,transparent 4px 6px)}
 .slot{border:2px dashed var(--rule)}
 .tile{box-shadow:inset -3px -3px 0 rgba(0,0,0,.22),inset 3px 3px 0 rgba(255,255,255,.2),2px 2px 0 rgba(0,0,0,.2);font-size:12px}
-.chipb{font:12px/1.4 var(--f-body);padding:0 3px}
+.chipb{font:12px/14px var(--f-body);padding:0 2px}
 .glass{background:var(--case);box-shadow:inset 4px 4px 0 var(--glass),inset 0 -10px 0 var(--tray)}
 .label b{font-size:16px}
 .label{font-size:12px}
@@ -45,3 +45,6 @@ h1{font-size:24px;letter-spacing:.08em}
 .badge{border:2px solid var(--ink);line-height:14px;font-size:12px}
 .fbanner{font-size:48px}
 @media (max-width:520px){.tile .g{width:32px;height:32px}.tray{grid-template-columns:repeat(4,minmax(0,1fr))}.tray .tile .g,.glass .tile .g{width:48px;height:48px}.tile,.rock,.matrix{background-size:24px 24px}.stat .v{font-size:16px}.tab{font-size:14px}.ovbig{font-size:30px}}
+/* 小手機：格子之間靠近一點，標籤和品相才放得下、不蓋到石頭 */
+@media (max-width:380px){.tray{gap:4px 3px}.tray .slot .tile{inset:3px 3px auto}.chipb{padding:0 1px;letter-spacing:0}.chipb~.qd{left:3px}}
+@media (max-width:365px){.tray .tile .g{width:42.667px;height:42.667px}}
