@@ -15,7 +15,7 @@ const SITES={
     {name:'含化石砂岩',rk:'sand',hp:2,take:.9,con:[['crab',.18],['sanddollar',.15],['oyster',.1]]},
     {name:'泥質砂岩',rk:'mud',hp:2,take:.85,con:[['crab',.12],['sharktooth',.05],['snail',.12]]},
     {name:'貝殼碎屑層',rk:'shell',hp:2,take:.9,con:[['oyster',.35],['sharktooth',.04]]}]},
-  shuinan:{region:'tw',name:'新北 瑞芳 水湳洞',short:'瑞芳 水湳洞',strat:'南港層',age:'中新世中期，約 1500 萬年前',fare:400,rows:[
+  shuinan:{region:'tw',name:'新北 瑞芳 水湳洞',short:'瑞芳 水湳洞',strat:'南港層',age:'中新世中期，約 1500 萬年前',fare:400,warn:'這裡現在是地質公園。真的去玩時，化石看看就好，不要敲、也不要帶走。',rows:[
     {name:'頭帕海膽層',rk:'sand',hp:2,take:.85,con:[['cid_spine',.28],['cidaroid',.025]]},
     {name:'砂頁岩互層',rk:'shale',hp:1,take:.8,con:[['snail',.1],['trace',.08]]},
     {name:'心形海膽層',rk:'sand',hp:2,take:.85,con:[['heart_urchin',.25],['shell',.12]]},
