@@ -15,8 +15,8 @@
 | rosestone 玫瑰石 | 粉紅薔薇輝石，石中有黑色錳氧化物的紋路，外緣留一段黑色氧化皮 | [花蓮縣教育處的報告](https://student.hlc.edu.tw/hualien/action/file/214/20150909123445592.pdf) |
 | garnet 石榴子石 | 暗紅、菱形面的十二面體，嵌在有雲母的片岩裡 | [Almandine](https://galleries.com/minerals/silicate/almandin/almandin.htm)；[瑞穗片岩的石榴子石是鐵鋁—錳鋁](https://etd.lib.ncu.edu.tw/detail/72fec978a5515bd3dc365b6f8804eb48) |
 | quartz_tw 石英 | 六角柱、尖頂是六個面、柱面有橫紋；短胖、底部乳白，連著一點母岩（母岩是推測） | [Quartz](https://galleries.com/minerals/silicate/quartz/quartz.htm) |
-| ark_quartz 阿肯色石英 | 細長、透明、玻璃光澤的單晶；橫紋、六面尖頂 | [阿肯色州地質調查所](https://www.geology.arkansas.gov/docs/pdf/education/arkansas-quartz-crystals.pdf) |
-| ark_cluster 石英晶簇 | 很多根長短不一、方向不同的透明晶體，底部乳白 | 同上；底部乳白是推測 |
+| ark_quartz 阿肯色石英 | 透明單晶，**兩端都是六面尖頂**（Wei 2026/12/28 指定），六角柱、柱面橫紋 | [USGS：晶面亮、尖端常是透明無色](https://apps.usgs.gov/minerals-information-archives/gemstones/sp14-95/quartz.html)；[蒙哥馬利郡產的雙尖水晶實物](https://arkansasminerals.com/products/dt-quartz-crystal-point-w-quartz-included-montgomery-county-arkansas-ooak)；角度照石英的晶形算 |
+| ark_cluster 石英晶簇 | 最高的一根在正中間，兩邊長短不一、方向不同，底部是乳白的塊狀石英 | 同上；底部乳白是推測 |
 | bluechal 台灣藍寶 | 半透明的藍色蛋面，邊緣帶一點黃綠 | [花蓮縣教育處的報告](https://student.hlc.edu.tw/hualien/action/file/214/20150909123445592.pdf)；[GIA：都蘭山的藍玉髓](https://www.gia.edu/articles/summer-2015-gemnews-blue-chalcedony-partially-filled-epoxy-resin) |
 | chalcedony 玉髓 | 不規則的圓鈍原石，白到灰紫、蠟質半透明，外面裹一層米黃灰綠的粗皮（不是葡萄狀） | 都蘭「包漿白玉髓」原石的照片（2026/12/27 用 Google 圖片看的）；光澤 [Quartz](https://galleries.com/minerals/silicate/quartz/quartz.htm) |
 | jade_tw 台灣閃玉 | **原石，不是玉牌**：有稜角的板塊狀，片理明顯，外皮灰白粗糙，新鮮斷口深綠，夾黑色鉻鐵礦斑點和條紋 | 科博館[文章](https://libknowledge.nmns.edu.tw/nmns/upload/lib/000005856/209000c/2.pdf)和「臺灣閃玉之美」的原石照片 |
@@ -84,3 +84,4 @@ Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral i
 - 琥珀：Gemini 畫一塊沒有蟲的透明琥珀（`amber.png`，一格 18 像素），蟲用 `tools/art/icon_hand.py` 逐格加上去。送的提示詞重點：hard transparent golden orange fossil resin, irregular nugget, clearly asymmetrical outline, light gathers as a glowing yellow patch at the lower right inside, thicker parts deeper red-orange, two thin resin flow lines, one crisp white reflection with a stepped edge, no crust, no facets, no bubbles, EMPTY inside.
 - 防震固定座：Gemini 畫的太大（`quake-ref1.png`、`quake-ref2.png` 只當參考），改在 `icon_hand.py` 手畫。
 - 技師改由人物那一串重畫，遊戲裡先用原本的圖。
+- 阿肯色石英和晶簇（2026/12/28）改用 `tools/art/icon_quartz.py` 照晶形的角度算出來，不用 Gemini：一般的單晶兩端都要看得到六面錐，晶簇以前左右不平均，看起來偏左。
