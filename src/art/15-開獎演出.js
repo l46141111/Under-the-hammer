@@ -1,5 +1,5 @@
 /* ================= 開獎演出 ================= */
-const TIER4=['cidaroid','rhino','eleph','mioplosus','megalodon','trex','big_trike','big_whale','mesolim'],TIER3=['asaphiscus','deer','whale','bluechal','gr_insect','ark_cluster','diplomystus','cera','aulo_tooth','pentac','ichthyo'],TIER1=['oyster','snail','shell','cid_spine','trace','quartz_tw','garnet','chalcedony','planus','gar','turtle','belem','promicro','saccoc','dendrite','orth'];
+const TIER4=['cidaroid','rhino','eleph','mioplosus','megalodon','trex','big_trike','big_whale','mesolim','pagrus','big_hcwhale'],TIER3=['asaphiscus','deer','whale','bluechal','gr_insect','ark_cluster','diplomystus','cera','aulo_tooth','pentac','ichthyo','hcdeer'],TIER1=['oyster','snail','shell','cid_spine','trace','quartz_tw','garnet','chalcedony','planus','gar','turtle','belem','promicro','saccoc','dendrite','orth','tegil'];
 const tierOf=id=>!id?0:TIER4.includes(id)?4:TIER3.includes(id)?3:TIER1.includes(id)?1:2;
 const TNAME=['','普通','少見','稀有','超稀有'];
 const CUE_TBL=[[['gray',.82],['blue',.15],['green',.03]],[['gray',.25],['blue',.55],['green',.17],['red',.03]],[['blue',.25],['green',.5],['red',.22],['rainbow',.03]],[['green',.25],['red',.6],['rainbow',.15]],[['red',.45],['rainbow',.55]]];
