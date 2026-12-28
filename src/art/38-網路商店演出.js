@@ -73,7 +73,7 @@ function shopCourier(o){
 function shopDraw2(o,g){
   const L=o.lay;if(!L)return;
   // 架上的標本
-  const art=shopArtOn(),row=(k,n,y)=>art?Math.floor(k/n)*16+y+4:Math.floor(k/n)*18+y;   // 新的層架矮一點，層距 16 格
+  const art=shopArtOn(),row=(k,n,y)=>art?Math.floor(k/n)*95/6+y+4:Math.floor(k/n)*18+y;   // 新的層架矮一點，層距 19 個中景像素塊
   const sh=o.shelf;if(sh)sh.sl.forEach((e,k)=>{if(!e)return;const d=SPEC[e.l.it.id];if(!d)return;
     if(sh.big)g.drawImage(specArt(d.g,d.fg,d.hi),L.sx+4+(k%3)*19,row(k,3,23));else g.drawImage(sprMini(e.l.it.id),L.sx+(art?4:5)+(k%6)*9,row(k,6,31));});
   // 螢幕：平常是網頁、有訂單就閃

@@ -50,7 +50,7 @@ function hallDoorFine(c,T){
 const HSTAR=["....##....","....##....","...####...","##########",".########.","..######..","..######..",".###..###.",".##....##."];
 function hallStars(c,T,sx,sy){
   hQ(c,T.plate,sx+1,sy+1,31,7);hQ(c,shade(T.plate,.2),sx+1,sy+1,31,.5);hQ(c,shade(T.plate,-.2),sx+1,sy+7.5,31,.5);
-  for(let k=0;k<5;k++){const on=k<S.star,x0=sx+1.5+k*6,y0=sy+2.5,base=on?'#C9952E':'#C9C1AE',hi=on?'#F2D06A':'#DDD6C6',lo=on?'#9A6E1E':'#ADA592';
+  for(let k=0;k<5;k++){const on=k<S.star,x0=sx+2+k*6,y0=sy+2.5,base=on?'#C9952E':'#C9C1AE',hi=on?'#F2D06A':'#DDD6C6',lo=on?'#9A6E1E':'#ADA592';
     HSTAR.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='#')return;const up=j===0||HSTAR[j-1][i]!=='#',rt=i===9||r[i+1]!=='#',dn=j===8||HSTAR[j+1][i]!=='#';
       hQ(c,up&&i<6?hi:dn||rt?lo:base,x0+i/2,y0+j/2,.5,.5);}));}
 }
@@ -92,6 +92,7 @@ function hallDecoFine(c,T,L,t,cx){
 }
 // 紅龍：柱子有亮邊和圓頭，繩子半格粗、有一節一節的光
 function hallDrawRope(c,T,p){
+  if(hallArtOn())return haRope(c,T,p);
   const x0=p.x-6,x1=p.x+PW+5,B=HROPE_B;
   [x0,x1].forEach(x=>{hQ(c,'rgba(0,0,0,.22)',x-1.5,B,5,1);hQ(c,shade(T.post,-.3),x-1,B-1,4,1);hQ(c,shade(T.post,.15),x-1,B-1,4,.5);
     hQ(c,T.post,x,B-10,2,9);hQ(c,T.postH,x,B-10,.5,9);hQ(c,shade(T.post,-.3),x+1.5,B-10,.5,9);

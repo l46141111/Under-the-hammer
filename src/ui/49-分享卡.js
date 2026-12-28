@@ -6,7 +6,7 @@ function shareCardCanvas(){
   if(!HALL.lay||!HALL.off){const sv=HALL.on;HALL.on=true;if(hallFit()){hallRebuild();hallDraw();}HALL.on=sv;}
   const src=HALL.off,sw=HALL.W,sh=HH,k=Math.max(1,Math.min(Math.floor(W/sw),Math.floor(470/sh)));
   const dw=sw*k,dh=sh*k,dx=Math.round((W-dw)/2),dy=24;
-  x.fillStyle='#17110D';x.fillRect(0,dy-4,W,dh+8);x.drawImage(src,0,0,sw*AR,sh*AR,dx,dy,dw,dh);
+  x.fillStyle='#17110D';x.fillRect(0,dy-4,W,dh+8);x.drawImage(src,0,0,sw*AR3,sh*AR3,dx,dy,dw,dh);
   const f=(sz)=>`${sz}px PixelTC, "Noto Sans TC", sans-serif`;
   x.fillStyle='#F2BE62';x.font=f(40);x.textBaseline='top';x.fillText('我的地質博物館',40,dy+dh+22);const tw=x.measureText('我的地質博物館').width;
   const st='★'.repeat(S.star)+'☆'.repeat(5-S.star);x.fillStyle='#F2C94C';x.font=f(34);x.fillText(st,40+tw+24,dy+dh+26);

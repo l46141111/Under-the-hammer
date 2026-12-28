@@ -45,9 +45,9 @@ function drawCrackNew(x){
 }
 
 /* ================= Gemini 重繪的圖：載入 =================
-   圖檔在 assets/48g（ART_STUDIO 工作室、ART_SPLIT 剖石舞台），圖還沒做好或還沒載入時一律用舊畫面。圖的一個像素＝半格。 */
+   圖檔在 assets/48g（ART_STUDIO 工作室、ART_SPLIT 剖石舞台），圖還沒做好或還沒載入時一律用舊畫面。圖存成一個像素塊一個像素，_u 寫一格放幾塊（背景 1、中景 1.2、前景 1.5），沒寫的是半格。 */
 const GART={shop:{im:{},ok:false},split:{im:{},ok:false}};
-function gaLoad(k,src,done){const o=GART[k],ks=Object.keys(src);let n=0;ks.forEach(q=>{const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);o.im[q]=arCv(c);if(++n===ks.length){o.ok=true;done();}};i.src=src[q];});}
+function gaLoad(k,src,done){const o=GART[k],ks=Object.keys(src).filter(q=>q!=='_u'),U=src._u||{};let n=0;ks.forEach(q=>{const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);o.im[q]=arCv(c,U[q]);if(++n===ks.length){o.ok=true;done();}};i.src=src[q];});}
 if(typeof ART_STUDIO!=='undefined')gaLoad('shop',ART_STUDIO,()=>{if(SC.shop)SC.shop.bgKey='';});
 if(typeof ART_SPLIT!=='undefined')gaLoad('split',ART_SPLIT,()=>{});
 const gaHas=(s,k)=>!!GART[s].im[k];
@@ -64,7 +64,7 @@ function shopSky(){const w=S.wxHome,p=dayProg();if(['rain','plum','typhoon','mon
 function shShadow(c,cx,y,w){haPool(c,cx,y,w/2+2,1.8,'20,14,8',.13);}
 function shStand(c,k,cx,b){const i=GART.shop.im[k];if(!i)return;shShadow(c,cx,b,arW(i));stu(c,k,cx,b);}
 // 牆：左右接的時候翻面，超過一張寬的地方用不同的起點，看不出重複
-function shopWall(b,o){const R=GART.shop.im.room,w=R.width/2;for(let x=0,k=0;x<o.W;x+=w,k++){if(k%2){b.save();b.translate(x+w,0);b.scale(-1,1);b.drawImage(R,0,0);b.restore();}else b.drawImage(R,x,0);}}
+function shopWall(b,o){const R=GART.shop.im.room,w=arW(R);for(let x=0,k=0;x<o.W;x+=w,k++){if(k%2){b.save();b.translate(x+w,0);b.scale(-1,1);b.drawImage(R,0,0);b.restore();}else b.drawImage(R,x,0);}}
 function shopBg2(o,b,f,P){
   const W=o.W,{cmp,tx,dR,dx,sw,sx,px,pR}=P,im=GART.shop.im;o.shP=P;o.sky=shopSky();const day=o.sky==='sky_sun'||o.sky==='sky_cloud';
   shopWall(b,o);
@@ -73,7 +73,7 @@ function shopBg2(o,b,f,P){
      中：打包的地方，吊燈正對打包桌，地圖在桌子正上方。
      右：庫存和出貨，標本櫃、層架，衣帽架和包裹靠門。 */
   // 窗和窗外：窗台離地約 110 公分
-  const ww=arW(im.window),wh=arH(im.window),wx=cmp?tx+11:9,wy=25,sk=im[o.sky];
+  const ww=arW(im.window),wh=arH(im.window),wx=cmp?tx+9:9,wy=25,sk=im[o.sky];
   b.save();b.beginPath();b.rect(wx+1,wy+1,ww-2,wh-2);b.clip();b.drawImage(sk,hq(wx+(ww-arW(sk))/2),hq(wy+(wh-arH(sk))/2));
   // 鐵窗花：直的鐵條加一道山形，跟窗框一樣粗（一格一個像素塊）
   for(const h of[wx+4,wx+ww/2+2])for(let k=0;k<13;k++){if(k%4===2)sQ(b,'#6E7873',h+k,wy+3,1,wh-7);sQ(b,'#56615C',h+k,wy+wh-9-Math.round(6-Math.abs(k-6)),1,1);}

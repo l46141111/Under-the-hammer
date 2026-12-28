@@ -19,7 +19,7 @@ base = np.median(a[60:280, 500:900].reshape(-1, 3), 0); out[5:51] = base; out[5]
 def crack(sx, sy, w, h, x, y, flip=False):
     c = box(sx, sy, sx + w * 4.67, sy + h * 4.67, w, h); d = base.sum() - c.sum(-1); c = c[:, ::-1] if flip else c; d = d[:, ::-1] if flip else d
     out[y:y + h, x:x + w] = np.where(d[..., None] > 60, c, out[y:y + h, x:x + w])
-crack(1004, 48, 14, 17, 176, 7); crack(243, 192, 18, 23, 335, 28); crack(1004, 48, 14, 17, 560, 7, True)
+crack(1004, 48, 14, 17, 64, 7); crack(243, 192, 18, 23, 335, 28); crack(1004, 48, 14, 17, 560, 7, True)
 # 護牆板：原圖每片約 41.5 像素，逐片縮成 7 格
 g = a[330:420].mean((0, 2)); cuts = [79, 121, 159, 201, 243, 285, 327, 369, 411, 453, 495, 537, 579, 621, 663, 705, 743, 784, 826, 868, 910, 952, 994, 1036, 1078, 1115, 1157, 1199, 1241, 1283, 1325, 1367, 1409, 1451]
 boards = [box(x0 + 2, 322, x1 + 2, 424, 7, 18) for x0, x1 in zip(cuts, cuts[1:])]; last = -1

@@ -6,7 +6,10 @@
    "file": "raw/room-grid.png",
    "kind": "plate",
    "name": "room",
-   "w": 1290
+   "w": 1290,
+   "px": 2,
+   "sharp": 0,
+   "layer": "back"
   },
   {
    "file": "raw/sky.png",
@@ -15,25 +18,27 @@
    "trim": 6,
    "names": [
     {
-     "name": "sky_sun"
+     "name": "sky_sun",
+     "layer": "back"
     },
     {
-     "name": "sky_cloud"
+     "name": "sky_cloud",
+     "layer": "back"
     },
     {
-     "name": "sky_rain"
+     "name": "sky_rain",
+     "layer": "back"
     },
     {
-     "name": "sky_dusk"
+     "name": "sky_dusk",
+     "layer": "back"
     }
-   ],
-   "px": 2
+   ]
   },
   {
    "file": "raw/furnA.png",
    "kind": "sheet",
    "scale": 0.3,
-   "px": 2,
    "names": [
     {
      "name": "rack",
@@ -41,45 +46,47 @@
      "squash": [
       [
        0.05,
-       4
+       3
       ],
       [
        0.125,
-       4
-      ],
-      [
-       0.318,
-       26
-      ],
-      [
-       0.39,
-       6
-      ],
-      [
-       0.585,
-       26
-      ],
-      [
-       0.655,
-       6
-      ],
-      [
-       0.86,
-       26
-      ],
-      [
-       0.92,
        2
       ],
       [
+       0.318,
+       16
+      ],
+      [
+       0.39,
+       3
+      ],
+      [
+       0.585,
+       16
+      ],
+      [
+       0.655,
+       3
+      ],
+      [
+       0.86,
+       16
+      ],
+      [
+       0.92,
+       1
+      ],
+      [
        1,
-       4
+       3
       ]
-     ]
+     ],
+     "layer": "mid"
     },
     {
      "name": "bookcase",
-     "w": 48
+     "w": 48,
+     "layer": "mid"
     },
     {
      "name": "desk",
@@ -87,17 +94,18 @@
      "squash": [
       [
        0.17,
-       4
-      ],
-      [
-       0.215,
        2
       ],
       [
+       0.215,
+       1
+      ],
+      [
        1,
-       28
+       17
       ]
-     ]
+     ],
+     "layer": "mid"
     },
     {
      "name": "bench",
@@ -105,17 +113,18 @@
      "squash": [
       [
        0.16,
-       4
-      ],
-      [
-       0.25,
        2
       ],
       [
+       0.25,
+       1
+      ],
+      [
        1,
-       24
+       15
       ]
-     ]
+     ],
+     "layer": "mid"
     }
    ]
   },
@@ -123,25 +132,28 @@
    "file": "raw/furnB.png",
    "kind": "sheet",
    "scale": 0.2,
-   "px": 2,
    "names": [
     {
      "name": "door",
      "w": 48,
-     "h": 88
+     "h": 88,
+     "layer": "back"
     },
     {
      "name": "door_open",
      "w": 48,
-     "h": 88
+     "h": 88,
+     "layer": "back"
     },
     {
      "name": "coat",
-     "w": 40
+     "w": 40,
+     "layer": "mid"
     },
     {
      "name": "cabinet",
-     "w": 46
+     "w": 46,
+     "layer": "mid"
     },
     null,
     null,
@@ -152,7 +164,6 @@
    "file": "raw/furnB.png",
    "kind": "sheet",
    "scale": 0.2,
-   "px": 2,
    "names": [
     null,
     null,
@@ -162,17 +173,22 @@
      "name": "window",
      "w": 72,
      "h": 60,
-     "thin": 3
+     "thin": 3,
+     "layer": "back",
+     "plain": true
     },
     {
      "name": "curtain",
      "w": 32,
-     "h": 62
+     "h": 62,
+     "layer": "mid"
     },
     {
      "name": "rug",
      "w": 112,
-     "h": 16
+     "h": 16,
+     "layer": "mid",
+     "plain": true
     }
    ],
    "fringe": 5
@@ -188,11 +204,13 @@
     null,
     {
      "name": "map",
-     "scale": 0.19
+     "scale": 0.19,
+     "layer": "mid"
     },
     {
      "name": "cork",
-     "scale": 0.165
+     "scale": 0.165,
+     "layer": "mid"
     },
     {
      "name": "wallshelf",
@@ -205,7 +223,8 @@
     null,
     {
      "name": "pendant",
-     "scale": 0.19
+     "scale": 0.19,
+     "layer": "mid"
     },
     {
      "name": "photo1",
@@ -269,7 +288,8 @@
     },
     {
      "name": "plant",
-     "scale": 0.13
+     "scale": 0.13,
+     "layer": "mid"
     },
     {
      "name": "trays",
@@ -285,24 +305,30 @@
    "names": [
     {
      "name": "fan",
-     "w": 24
+     "w": 24,
+     "layer": "front"
     },
     {
      "name": "bubble",
-     "w": 17
+     "w": 17,
+     "layer": "mid"
     },
     {
      "name": "cartons",
      "w": 32,
-     "h": 34
+     "h": 34,
+     "layer": "mid",
+     "plain": true
     },
     {
      "name": "crate",
-     "w": 32
+     "w": 32,
+     "layer": "front"
     },
     {
      "name": "basket",
-     "w": 18
+     "w": 18,
+     "layer": "mid"
     },
     {
      "name": "parcel_sq",
