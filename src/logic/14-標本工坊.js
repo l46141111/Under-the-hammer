@@ -3,7 +3,7 @@ const slotEl=i=>E.tray.querySelector(`[data-i="${i}"]`);
 function renderGrid(hold){
   if(!hold&&!(inTick&&S.view==='lab'))resort();
   const need=v80Book()?S.grid.map(it=>!!collFor(it)):[];
-  E.tray.innerHTML=S.grid.map((it,i)=>`<div class="slot${sel===i?' sel':''}${popSet.has(i)?' pop':''}${bulk&&it?(bulkOK(it)?(bulk.has(it)?' bon':' bk'):' bno'):''}${need[i]?' need':''}" data-i="${i}" role="button" tabindex="0" aria-label="${it?nameOf(it)+(need[i]?'，館藏計畫需要':''):'空格'}">${it?tileHTML(it):''}</div>`).join('');
+  E.tray.innerHTML=S.grid.map((it,i)=>`<div class="slot${sel===i?' sel':''}${popSet.has(i)?' pop':''}${bulk&&it?(bulkOK(it)?(bulk.has(it)?' bon':' bk'):' bno'):''}${need[i]?' need':''}" data-i="${i}" role="button" tabindex="0" aria-label="${it?nameOf(it)+(need[i]?'，館藏計畫需要':''):'空格'}">${it?tileHTML(it):''}<span class="snm">${it?tileName(it):''}</span></div>`).join('');
   popSet.clear();updateBusy(now());if(S.view==='shop')renderShopPick();
   if(E.benchCount)E.benchCount.textContent=`${S.grid.filter(Boolean).length}/${S.grid.length} 格`;
   E.splitAll.disabled=!S.grid.some(it=>it&&it.t==='rock');
