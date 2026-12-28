@@ -35,7 +35,8 @@
     24,
     40,
     12
-   ]
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/room2.png",
@@ -70,7 +71,8 @@
     24,
     40,
     12
-   ]
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/tables3.png",
@@ -80,14 +82,31 @@
    "fringe": 3,
    "min": 900,
    "names": [
-    "table1",
-    "table2",
-    "table3",
-    "table4",
-    "table5",
-    "table6"
-   ],
-   "px": 2
+    {
+     "name": "table1",
+     "layer": "mid"
+    },
+    {
+     "name": "table2",
+     "layer": "mid"
+    },
+    {
+     "name": "table3",
+     "layer": "mid"
+    },
+    {
+     "name": "table4",
+     "layer": "mid"
+    },
+    {
+     "name": "table5",
+     "layer": "mid"
+    },
+    {
+     "name": "table6",
+     "layer": "mid"
+    }
+   ]
   },
   {
    "file": "raw/shades.png",
@@ -99,21 +118,32 @@
    "names": [
     {
      "name": "parasol_red",
-     "scale": 0.553
+     "scale": 0.553,
+     "layer": "mid"
     },
     {
      "name": "parasol_green",
-     "scale": 0.553
+     "scale": 0.553,
+     "layer": "mid"
     },
     {
      "name": "sh_blue",
-     "scale": 0.553
+     "scale": 0.553,
+     "layer": "mid"
     },
-    "tarp_blue",
-    "tarp_orange",
-    "sh_patch"
-   ],
-   "px": 2
+    {
+     "name": "tarp_blue",
+     "layer": "mid"
+    },
+    {
+     "name": "tarp_orange",
+     "layer": "mid"
+    },
+    {
+     "name": "sh_patch",
+     "layer": "mid"
+    }
+   ]
   },
   {
    "file": "raw/props.png",
@@ -129,39 +159,39 @@
     {
      "name": "baskets",
      "scale": 0.4,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "sacks",
      "scale": 0.36,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "stool_red",
      "scale": 0.32,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "stool_blue",
      "scale": 0.32,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "grinder",
      "scale": 0.46,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "boulder",
      "scale": 0.36,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "covered",
-     "scale": 0.72
+     "scale": 0.72,
+     "layer": "mid"
     }
-   ],
-   "px": 2
+   ]
   },
   {
    "file": "raw/crowd.png",
@@ -170,20 +200,55 @@
    "gap": 2,
    "fringe": 3,
    "names": [
-    "p1",
-    "p2",
-    "p3",
-    "p4",
-    "p5",
-    "p6",
-    "p7",
-    "p8",
-    "p9",
-    "p10",
-    "p11",
-    "p12"
-   ],
-   "px": 2
+    {
+     "name": "p1",
+     "layer": "back"
+    },
+    {
+     "name": "p2",
+     "layer": "back"
+    },
+    {
+     "name": "p3",
+     "layer": "back"
+    },
+    {
+     "name": "p4",
+     "layer": "back"
+    },
+    {
+     "name": "p5",
+     "layer": "back"
+    },
+    {
+     "name": "p6",
+     "layer": "back"
+    },
+    {
+     "name": "p7",
+     "layer": "back"
+    },
+    {
+     "name": "p8",
+     "layer": "back"
+    },
+    {
+     "name": "p9",
+     "layer": "back"
+    },
+    {
+     "name": "p10",
+     "layer": "back"
+    },
+    {
+     "name": "p11",
+     "layer": "back"
+    },
+    {
+     "name": "p12",
+     "layer": "back"
+    }
+   ]
   },
   {
    "file": "raw/goods1.png",
@@ -225,41 +290,40 @@
     {
      "name": "s_pots",
      "scale": 0.36,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "s_lathe",
      "scale": 0.38,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "s_tea",
      "scale": 0.4,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "s_bike",
      "scale": 0.38,
-     "px": 1
+     "layer": "front"
     },
     null,
     {
      "name": "s_rough",
      "scale": 0.3,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "s_barrow",
      "scale": 0.36,
-     "px": 1
+     "layer": "front"
     },
     {
      "name": "s_mats",
      "scale": 0.28,
-     "px": 1
+     "layer": "front"
     }
-   ],
-   "px": 2
+   ]
   },
   {
    "file": "raw/goods2.png",
@@ -317,18 +381,19 @@
     null,
     {
      "name": "n_sacks",
-     "scale": 0.72
+     "scale": 0.72,
+     "layer": "front"
     },
     null,
     null,
     null,
     {
      "name": "n_boulder",
-     "scale": 0.66
+     "scale": 0.66,
+     "layer": "front"
     },
     null
-   ],
-   "px": 2
+   ]
   },
   {
    "file": "raw/side.png",
@@ -349,12 +414,12 @@
     null,
     {
      "name": "n_rough",
-     "scale": 0.62
+     "scale": 0.62,
+     "layer": "front"
     },
     null,
     null
-   ],
-   "px": 2
+   ]
   }
  ],
  "pack": {

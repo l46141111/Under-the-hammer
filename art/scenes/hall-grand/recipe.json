@@ -1,0 +1,290 @@
+{
+ "colors": 200,
+ "bg": "#3A2230",
+ "sources": [
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 422,
+   "bands": [
+    [
+     20,
+     62,
+     24
+    ],
+    [
+     62,
+     114,
+     32
+    ],
+    [
+     114,
+     318,
+     114
+    ],
+    [
+     318,
+     402,
+     50
+    ]
+   ],
+   "wide": {
+    "w": 1280,
+    "even": true,
+    "bands": [
+     0,
+     24,
+     56,
+     170,
+     220
+    ]
+   },
+   "floor": {
+    "from": 402,
+    "to": 494,
+    "h": 116,
+    "cx": 349,
+    "y0": 418,
+    "s": 1.54,
+    "slab": 49.7,
+    "period": 7,
+    "out": 1.25
+   },
+   "px": 2,
+   "px_bands": [
+    0,
+    24,
+    56,
+    170,
+    220,
+    336
+   ],
+   "px_colors": [
+    8,
+    8,
+    6,
+    7,
+    8
+   ],
+   "sharp": 0.8,
+   "tile": [
+    {
+     "band": 0,
+     "from": 3,
+     "to": 62,
+     "x0": 285,
+     "period": 126,
+     "cells": 38,
+     "colors": 8,
+     "gain": 1.2
+    },
+    {
+     "band": 1,
+     "pal": {
+      "l": "#c9b08e",
+      "w": "#dcc6a2",
+      "m": "#ab9072",
+      "d": "#866a50",
+      "k": "#5c4434"
+     },
+     "grid": [
+      "llllll",
+      "mmmmmm",
+      "dddddd",
+      "llllll",
+      "kwwwdk",
+      "kwlldk",
+      "klllmk",
+      "kddddk",
+      "mmmmmm",
+      "llllll",
+      "mllmdm",
+      "ldmllm",
+      "lmdldm",
+      "mllmmm",
+      "wwwwww",
+      "dddddd"
+     ]
+    },
+    {
+     "band": 2,
+     "from": 118,
+     "to": 259,
+     "x0": 304,
+     "period": 44.3,
+     "cells": 18,
+     "colors": 5,
+     "gain": 1.35
+    },
+    {
+     "band": 3,
+     "pal": {
+      "h": "#7a4a32",
+      "a": "#643826",
+      "b": "#542e20",
+      "c": "#442418",
+      "d": "#341a12"
+     },
+     "grid": [
+      "hhhhhhhhhhhhhhhhhhhhhh",
+      "aaaaaaaaaaaaaaaaaaaaaa",
+      "hdhdhdhdhdhdhdhdhdhdhd",
+      "dddddddddddddddddddddd",
+      "cccccccccccccccccccccc",
+      "bbbbbbbbbbbbbbbbbbbbbb",
+      "bbddddddddddddddddddbb",
+      "bbdhhhhhhhhhhhhhhhhdbb",
+      "bbdhddddddddddddddhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdbbbbbbbbbbbbhhdbb",
+      "bbdhdhhhhhhhhhhhhhhdbb",
+      "bbdhhhhhhhhhhhhhhhhdbb",
+      "bbhhhhhhhhhhhhhhhhhhbb",
+      "bbbbbbbbbbbbbbbbbbbbbb",
+      "bbbbbbbbbbbbbbbbbbbbbb",
+      "hhhhhhhhhhhhhhhhhhhhhh",
+      "cccccccccccccccccccccc",
+      "dddddddddddddddddddddd"
+     ]
+    }
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "names": [
+    {
+     "name": "chandelier",
+     "scale": 0.42,
+     "warm": true,
+     "layer": "mid"
+    },
+    {
+     "name": "door",
+     "scale": 0.41,
+     "layer": "back"
+    },
+    {
+     "name": "arch",
+     "scale": 0.43,
+     "layer": "back"
+    },
+    {
+     "name": "pic_map",
+     "scale": 0.36,
+     "layer": "mid",
+     "more": [
+      {
+       "name": "pic_big",
+       "scale": 0.54,
+       "layer": "mid"
+      }
+     ]
+    },
+    {
+     "name": "pic_crystal",
+     "scale": 0.4,
+     "layer": "mid"
+    },
+    {
+     "name": "pic_badlands",
+     "scale": 0.36,
+     "layer": "mid"
+    },
+    {
+     "name": "bench",
+     "scale": 0.36,
+     "layer": "front"
+    },
+    {
+     "name": "vase",
+     "scale": 0.34,
+     "layer": "mid"
+    },
+    {
+     "name": "palm",
+     "scale": 0.4,
+     "layer": "mid"
+    },
+    null,
+    {
+     "name": "umbrella",
+     "scale": 0.3,
+     "layer": "mid"
+    },
+    {
+     "name": "barometer",
+     "scale": 0.32,
+     "layer": "mid",
+     "plain": true
+    },
+    {
+     "name": "rope",
+     "scale": 0.4,
+     "layer": "front",
+     "plain": true
+    },
+    {
+     "name": "sconce",
+     "scale": 0.36,
+     "warm": true,
+     "layer": "mid",
+     "plain": true
+    },
+    {
+     "name": "spot",
+     "scale": 0.42,
+     "layer": "mid",
+     "plain": true
+    },
+    {
+     "name": "pic_coast",
+     "scale": 0.36,
+     "layer": "mid"
+    }
+   ],
+   "fringe": 4
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "names": [
+    {
+     "name": "case_marble",
+     "scale": 0.38,
+     "glass": true,
+     "layer": "mid"
+    },
+    null,
+    null,
+    null,
+    {
+     "name": "vitrine",
+     "scale": 0.37,
+     "glass": true,
+     "layer": "front"
+    },
+    {
+     "name": "platform",
+     "scale": 0.435,
+     "h": 36,
+     "layer": "front"
+    }
+   ]
+  }
+ ],
+ "pack": {
+  "file": "src/assets/48a3-展示廳五星圖.js",
+  "name": "ART_HALL_GRAND"
+ }
+}

@@ -21,6 +21,7 @@ function hallDrawCase(c,T,x,it,ex){
   hallCaseFine(c,T,x,I);
 }
 function hallDrawVit(c,T,x,it,ex){ // 地板上的獨立展示櫃
+  if(hallArtOn())return haVit(c,T,x,it,ex);
   const B=HVIT_B,I=it&&(it.st==='ok'||it.st==='frag')?it:null;
   c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.ellipse(x+11,B,13,2,0,0,6.283);c.fill();
   hR(c,T.plinth,x+2,B-15,18,15);hR(c,T.plinthH,x+2,B-15,18,1);hR(c,T.plinthH,x+2,B-14,1,14);hR(c,T.plinthD,x+19,B-14,1,14);if(T.trim){hR(c,T.trim,x+2,B-15,18,1);hR(c,T.trim,x+2,B-2,18,1);}
@@ -35,7 +36,7 @@ function hallExOn(){return HALL.room==='main'&&S.ex&&S.ex.st==='on'&&EXH_BY[S.ex
 function hallInEx(it){const e=hallExOn();return !!(e&&it&&isReal(it)&&(SETS[e.set].ok(it.id)||(e.need||[]).includes(it.id)));}
 function hallBg(L){
   if(hallArtOn())return haBg(L);
-  const W=L.W,T=hallTheme(L),c=arCtx(HALL.bg);c.clearRect(0,0,W,HH);
+  const W=L.W,T=hallTheme(L),c=arCtx(HALL.bg,AR3);c.clearRect(0,0,W,HH);
   // 天花板
   hR(c,T.ceil,0,0,W,12);hR(c,T.ceilD,0,11,W,1);hR(c,T.track,0,8,W,1);
   if(T.crown){hR(c,T.crown,0,12,W,3);hR(c,shade(T.crown,-.25),0,14,W,1);hR(c,'rgba(0,0,0,.25)',0,15,W,1);}
@@ -102,10 +103,10 @@ function hallDeco(c,T,L,t,cx){
     for(let k=0;k<24;k+=2)hR(c,cl,x+k,y+30,1,2);if(L.T>1)hR(c,T.rail,x,y+28,24,1);const h=upiCanvas('hammer');if(h)c.drawImage(h,x+4,y+5);}
 }
 function hallBanner(c,T,e,cx){
-  const tx=hallText(e.name,L2C(T),12),w=Math.max(tx.width+14,60),x=Math.round(cx-w/2),y=14;
+  const tx=hallText(e.name,L2C(T),12),w=Math.max(tx.width+14,60),x=hq(cx-w/2),y=14;
   hR(c,shade(T.rail,-.3),x-2,y,w+4,1);hR(c,'#7A1E1E',x,y+1,w,22);hR(c,'#9E2F2F',x,y+1,w,1);hR(c,'#5A1515',x,y+22,w,1);
   hR(c,T.rail||'#C9A24A',x+2,y+3,w-4,1);hR(c,T.rail||'#C9A24A',x+2,y+20,w-4,1);
-  const sub=hallText('特展',L2C(T),12);c.drawImage(tx,Math.round(cx-tx.width/2),y+5);
+  const sub=hallText('特展',L2C(T),12);c.drawImage(tx,hq(cx-tx.width/2),y+5.5);
   for(let k=0;k<w;k+=3)hR(c,'#7A1E1E',x+k,y+23,2,2);
   hR(c,'#F2C94C',x+3,y+10,2,2);hR(c,'#F2C94C',x+w-5,y+10,2,2);void sub;
 }
@@ -114,6 +115,7 @@ function hallGlow(c,cx,cy,rx,ry){[[1,'rgba(255,226,170,.14)'],[.75,'rgba(255,226
 
 /* ---------- 會動的東西：大型展台、紅龍、獨立展示櫃、長椅、盆栽、人 ---------- */
 function hallDrawPlat(c,T,p){
+  if(hallArtOn())return haPlat(c,T,p);
   const it=hallSrc().plat[p.pi],x=p.x,B=HPLAT_B;
   c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(x+PW/2,B,PW/2+4,3,0,0,6.283);c.fill();
   hR(c,T.dais,x,B-7,PW,7);hR(c,T.daisH,x,B-7,PW,1);hR(c,T.daisD,x,B-1,PW,1);hR(c,shade(T.dais,-.12),x,B-5,PW,4);if(T.trim)hR(c,T.trim,x,B-6,PW,1);
@@ -136,7 +138,7 @@ function hallFit(){
   if(W<need){const s2=arFixS(Math.floor(dev/need),dpr);if(s2>=1){s=s2;W=Math.floor(dev/s);}else{W=need;s=1;fill=true;}}
   if(W!==HALL.W||s!==HALL.s||fill!==HALL.fill){HALL.W=W;HALL.s=s;HALL.fill=fill;HALL.cv.width=W*s;HALL.cv.height=HH*s;
     if(fill){HALL.cv.style.width='100%';HALL.cv.style.height='auto';HALL.cv.style.imageRendering='auto';}else{HALL.cv.style.width=(W*s/dpr)+'px';HALL.cv.style.height=(HH*s/dpr)+'px';HALL.cv.style.imageRendering='';}
-    HALL.off.width=W*AR;HALL.off.height=HH*AR;HALL.bg.width=W*AR;HALL.bg.height=HH*AR;HALL.g=arCtx(HALL.off);HALL.key='';HALL.cx.imageSmoothingEnabled=s<AR;}
+    HALL.off.width=W*AR3;HALL.off.height=HH*AR3;HALL.bg.width=W*AR3;HALL.bg.height=HH*AR3;HALL.g=arCtx(HALL.off,AR3);HALL.key='';HALL.cx.imageSmoothingEnabled=s%AR3>0;HALL.cx.imageSmoothingQuality='medium';}
   return true;
 }
 function hallKey(){return [HALL.room,hallRoomKey(),HALL.W,S.star,hallWet(),S.cases.map(c=>c?c.id+c.st+c.cert:'-').join(','),(S.plat||[]).map(p=>p?p.id:'-').join(','),S.ex&&S.ex.st==='on'?S.ex.id:'',document.fonts&&document.fonts.status].join('|');}
@@ -293,7 +295,7 @@ function hallDrawP(c,p){
   if(p.bub&&p.bub!=='done'){const k=hallBubble(p.bub),pop=p.bt<.12?1:0;c.drawImage(k,x-2,top-11+pop);}
 }
 function hallDraw(){
-  const L=HALL.lay,g=HALL.g,T=hallTheme(L),SC2=hallSrc();g.setTransform(AR,0,0,AR,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,HALL.W,HH);g.drawImage(HALL.bg,0,0,HALL.W,HH);
+  const L=HALL.lay,g=HALL.g,T=hallTheme(L),SC2=hallSrc();g.setTransform(AR3,0,0,AR3,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,HALL.W,HH);g.drawImage(HALL.bg,0,0,HALL.W,HH);
   HALL.motes.forEach(m=>{g.fillStyle=`rgba(255,246,222,${.3+.25*Math.sin(m.ph)})`;g.fillRect(Math.round(m.x),Math.round(m.y),1,1);});
   const tw=HALL.tw;if(tw&&tw.t>0){hR(g,'#FFFFFF',tw.x,tw.y,1,1);if(tw.t>.2){hR(g,'#FFFFFF',tw.x-1,tw.y,3,1);hR(g,'#FFFFFF',tw.x,tw.y-1,1,3);}}
   const items=[];
@@ -304,6 +306,7 @@ function hallDraw(){
   HALL.ppl.forEach(p=>items.push({y:p.y+.5,d:()=>hallDrawP(g,p)}));
   items.sort((a,b)=>a.y-b.y).forEach(o=>o.d());
   HALL.flash.forEach(f=>{const r=f.t>.1?3:2;g.fillStyle=`rgba(255,255,255,${Math.min(1,f.t*6)})`;g.fillRect(f.x-r,f.y,r*2+1,1);g.fillRect(f.x,f.y-r,1,r*2+1);g.fillRect(f.x-1,f.y-1,3,3);});
+  if(hallArtOn())haFront(g,L);
   hallCerDraw(g);
   // 傍晚的光線偏暖
   const pr=S?dayProg():0;if(pr>.75){g.fillStyle=`rgba(255,150,70,${Math.min(.12,(pr-.75)*.5)})`;g.fillRect(0,0,HALL.W,HH);}

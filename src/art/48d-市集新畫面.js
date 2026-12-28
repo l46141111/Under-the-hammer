@@ -1,25 +1,26 @@
 /* ================= 市集：Gemini 重繪的圖 =================
    建國假日玉市和曼德勒玉石市場換成點陣圖（圖在 assets/48c，原始流程在 art/scenes/market-tw、market-mm）。
-   由 mkBgTw、mkBgMm 開頭的 mkArtOn() 切換；圖還沒載入時用原本的畫法。圖的一個像素＝半格。
+   由 mkBgTw、mkBgMm 開頭的 mkArtOn() 切換；圖還沒載入時用原本的畫法。
    分層由遠到近：空場地（含遠景）→ 遠處的攤子和人 → 橋墩 → 攤架、遮陽、攤位旁的東西 → 攤販 → 桌子和貨 → 凳子 → 客人 → 最前面角落的東西（o.near）。 */
 const MKART={};
 function mkArtLoad(key,src){
-  const A=MKART[key]={im:{},ok:false},ks=Object.keys(src);let n=0;
-  ks.forEach(k=>{const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);A.im[k]=arCv(c);A.im[k].co=/^(room|table|pier|fr(?!_grid)|car_|truck|far|p\d|parasol|tarp|sh_|covered|n_)/.test(k);if(++n===ks.length){A.ok=true;if(SC.market)SC.market.bgKey='';}};i.src=src[k];});
+  const A=MKART[key]={im:{},ok:false},ks=Object.keys(src).filter(k=>k!=='_u');let n=0;
+  ks.forEach(k=>{const i=new Image();i.onload=()=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);A.im[k]=arCv(c,src._u[k]);if(++n===ks.length){A.ok=true;if(SC.market)SC.market.bgKey='';}};i.src=src[k];});
 }
 mkArtLoad('tw',ART_MKTW);mkArtLoad('mm',ART_MKMM);
 const mkArtOn=k=>MKART[k].ok;
-/* 像素大小：背景、桌子、攤架、車子這些大的東西一塊＝1 格，跟人物一樣粗，所以位置要落在整數格（co，跟 recipe 的 px: 2 是同一批）；貨品、凳子、攤位旁的小東西維持半格 */
-const maQ=(i,v)=>i.co?Math.round(v):hq(v);
-const maStand=(c,i,cx,b)=>c.drawImage(i,maQ(i,cx-arW(i)/2),maQ(i,b-arH(i)));   // 底邊中間對齊
-const maHang=(c,i,cx,y)=>c.drawImage(i,maQ(i,cx-arW(i)/2),maQ(i,y));             // 上邊中間對齊
+/* 像素分三層粗細（art/scenes/README.md「像素大小」，recipe 的 layer）：背景＝場地、遠處的攤位和人；中景＝橋墩、攤架、遮陽、桌子、車；前景＝凳子、攤位旁的東西、最前面角落的東西；貨品維持半格。
+   畫布一格是 6 個像素，位置對齊到畫布的像素，每一塊才會一樣大 */
+const maQ=v=>Math.round(v*AR3)/AR3;
+const maStand=(c,i,cx,b)=>c.drawImage(i,maQ(cx-arW(i)/2),maQ(b-arH(i)));   // 底邊中間對齊
+const maHang=(c,i,cx,y)=>c.drawImage(i,maQ(cx-arW(i)/2),maQ(y));             // 上邊中間對齊
 // 空場地：兩張不同的底圖輪流接，接縫藏在柱子上（cut：第一張最右邊、第二張最左邊的柱子中心，離圖左邊幾格）；從第一張的正中央往兩邊鋪
 const MA_CUT={tw:[268,21],mm:[260,29]};
 function maPlate(c,key,W,H){
-  const I=MKART[key].im,[r,l]=MA_CUT[key],seg=r-l,w=arW(I.room),x0=Math.round((W-(r+l))/2),k0=-Math.ceil((x0+l)/seg);
+  const I=MKART[key].im,[r,l]=MA_CUT[key],seg=r-l,x0=Math.round((W-(r+l))/2),k0=-Math.ceil((x0+l)/seg);
   for(let k=k0,x=x0+k0*seg;x+l<W;x+=seg,k++){
-    const i=k%2?I.room2:I.room,p=k%2?I.room:I.room2;c.drawImage(i,l*2,0,seg*2,H*2,x+l,0,seg,H);
-    for(let y=88;y<H;y++){const n=Math.round(hHash(Math.floor(y/2),k+71)*10+hHash(y,k+72)*3);if(n)c.drawImage(p,r*2,y*2,n*2,2,x+l,y,n,1);}   // 地面的接縫錯開，看不出一條直線
+    const i=k%2?I.room2:I.room,p=k%2?I.room:I.room2;c.drawImage(i,l,0,seg,H,x+l,0,seg,H);
+    for(let y=88;y<H;y++){const n=Math.round(hHash(Math.floor(y/2),k+71)*10+hHash(y,k+72)*3);if(n)c.drawImage(p,r,y,n,1,x+l,y,n,1);}   // 地面的接縫錯開，看不出一條直線
   }
 }
 const maShadow=(c,cx,y,rx)=>haPool(c,cx,y,rx,2,'14,16,20',.1);
@@ -28,7 +29,7 @@ const maInkC=new Map();
 function maInk(t){let k=maInkC.get(t);if(k)return k;const w=t.width,h=t.height,d=t.getContext('2d').getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1);}
   k={x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0};maInkC.set(t,k);return k;}
-const maText=(c,t,cx,cy)=>{const k=maInk(t);c.drawImage(t,hq(cx-k.x),hq(cy-k.y));};
+const maText=(c,t,cx,cy)=>{const k=maInk(t);c.drawImage(t,maQ(cx-k.x),maQ(cy-k.y));};
 /* 桌上的貨：每一攤的貨跟招牌對得上。l、r＝後排左右兩邊（中間留給攤販），f＝前排，由左到右。位置由 maDress 算：左右對稱、間隔一樣寬，整排置中 */
 const MA_SET={
   tw:{
@@ -65,7 +66,7 @@ const MA_TW=[
 const MA_MM=[{sh:'parasol_red',sd:'s_rough'},{sd:'s_lathe'},{sh:'tarp_orange',sd:'s_tea'},{sh:'parasol_green',sd:'s_barrow'},{sd:'s_pots'},{sh:'sh_patch',sd:'s_bike'},{sh:'sh_blue',sd:'sacks'},{sh:'tarp_blue',sd:'baskets'}];
 const maRow=(W,sw,gap)=>{const n=Math.max(2,Math.floor((W+gap-8)/(sw+gap)));return {n,x0:Math.round((W-n*sw-(n-1)*gap)/2)};};
 // 最前面的東西：畫在走道和客人前面，只露上半截，放在左右兩個角落當前景
-function maNear(o,L){const c=cvs(o.W*2,o.H*2),x=c.getContext('2d');x.scale(2,2);x.imageSmoothingEnabled=false;L.forEach(([i,cx,y])=>maStand(x,i,cx,y));o.near=c;}
+function maNear(o,L){const c=cvs(o.W*AR3,o.H*AR3),x=arCtx(c,AR3);L.forEach(([i,cx,y])=>maStand(x,i,cx,y));o.near=c;}
 // 遠處的人：很小、比較淡，兩排錯開站在攤位後面；後排先畫
 function maCrowd(c,key,W,y,al){const I=MKART[key].im,g=Object.keys(I).filter(k=>/^p\d/.test(k)).map(k=>I[k]);if(!g.length)return;
   for(let row=0;row<2;row++){c.save();c.globalAlpha=al-(1-row)*.2;for(let x=2-row*5,k=row*31;x<W;k++){const i=g[Math.floor(hHash(k,53+S.day)*g.length)];maStand(c,i,x+arW(i)/2,y-3+row*3+hHash(k,57));x+=arW(i)+1+(hHash(k,54)<.45?24:3)*hHash(k,58);}c.restore();}}
@@ -81,7 +82,7 @@ function mkTwArt(o,b,f,r,open){
   pil.forEach(x=>{maShadow(b,x,81,11);maStand(b,I.pier,x,81);});
   for(let i=0;i<n;i++){
     const x=x0+i*st,cx=x+sw/2,q=i+S.day,T=MA_TW[q%6],set=MA_SET.tw[T.sg];
-    const plaque=(cy,w,[c0,hi,lo])=>{const l=Math.round(cx-w/2),y=Math.round(cy-7);w=Math.round(cx+w/2)-l;hR(b,lo,l,y,w,14);hR(b,c0,l+1,y+1,w-2,12);hR(b,hi,l+1,y+1,w-2,1);};
+    const plaque=(cy,w,[c0,hi,lo])=>{w=Math.round(w);const l=maQ(cx-w/2),y=maQ(cy-7);hR(b,lo,l,y,w,14);hR(b,c0,l+1,y+1,w-2,12);hR(b,hi,l+1,y+1,w-2,1);};
     maHang(b,I.tube,cx+.75,0);const ty=arH(I.tube);
     haCone(b,cx,ty,60,9,22,'240,246,220',.13);haPool(b,cx,F+4,26,6,'240,236,200',.03);
     if(i<n-1){const s=I[T.sd];maShadow(b,x+sw+gap/2,F-2,arW(s)*.5);maStand(b,s,x+sw+gap/2,F-2);}
