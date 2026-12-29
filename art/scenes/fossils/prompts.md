@@ -15,10 +15,10 @@ Wei 2026/12/28：「你可以去監督 Gemini 畫化石了，一定要仔細符�
 | star_urchin 高雅孔盾海膽 | 整個殼，反口面（有花瓣那面） | 1 圓盤，寬略大於長，邊緣薄。2 五個長卵形透孔，對著五片花瓣的尖端。3 透孔離花瓣近、離邊緣遠，前方一對較短。4 花瓣末端閉合，正前方那片最長、較窄。5 中央頂系有 4 個小孔（32 格畫不下就省略） | [科博館標本 F034464](https://catalog.digitalarchives.tw/item/00/14/34/61.html) |
 | crab 顆粒靜蟹 | 剖開的橢圓形結核，露出背甲 | 1 背甲略呈四方形，前後很隆起。2 表面布滿顆粒。3 前側緣有 3 個齒。4 兩隻螯不一樣大，粗壯，收在身體前面（姿勢是推測）。5 外面是橢圓結核 | 這個種的原始描述沒找到，用同屬的：[靜蟹屬](https://crabs-japan.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=33071)、[雙刺靜蟹](https://crabs-japan.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=34122)；顆粒看種名 |
 | sharktooth 真鯊牙齒 | 一顆上排牙齒，舌側（看得到牙頸和營養溝那面） | 1 寬三角形，稍微往一邊斜。2 斜的那一邊靠近底部有個淺凹。3 邊緣有鋸齒。4 牙冠和牙根之間一道 V 形牙頸。5 牙根拱起、分兩葉，中間一道淺溝 | [台灣南部早更新世軟骨魚](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9588305/)，照數量最多的 *C. leucas* 畫 |
-| deer 四不像鹿角 | 一支角，側面 | 1 主幹離開角座一段距離才分成前後兩支。2 前支再分兩叉。3 後支又長又直，往後伸。4 靠近角座沒有小的眉枝。5 表面有小瘤突 | [數位典藏：四不像鹿](https://catalog.digitalarchives.tw/item/00/6d/d8/e4.html)、[科博館](https://www.nmns.edu.tw/ch/research/specimen/featured/Collection-000293/)、[Tetrapod Zoology](https://www.scientificamerican.com/blog/tetrapod-zoology/the-seemingly-endless-weirdosity-of-the-milu/)。說的是四不像鹿屬或現生種，台灣種的差別沒找到 |
+| deer 四不像鹿角 | 一支角，側面 | 1 主幹離開角座一段距離才分成前後兩支。2 前支往上，頂端再分兩叉，下面有一個小叉。3 後支又長又直，幾乎平著往後伸，不再分。4 靠近角座沒有小的眉枝。5 表面有小瘤突 | [數位典藏：四不像鹿](https://catalog.digitalarchives.tw/item/00/6d/d8/e4.html)、[科博館](https://www.nmns.edu.tw/ch/research/specimen/featured/Collection-000293/)、[Tetrapod Zoology](https://www.scientificamerican.com/blog/tetrapod-zoology/the-seemingly-endless-weirdosity-of-the-milu/)。說的是四不像鹿屬或現生種，台灣種的差別沒找到 |
 | eleph 古菱齒象臼齒 | 一顆臼齒，咀嚼面，斜上方看得到一點側面 | 1 長而窄。2 十幾片橫的琺瑯質環，一片接一片。3 每一環的中間鼓成菱形。4 環裡是齒質，環和環之間是白堊質，三種顏色分得開（推測：象臼齒的一般構造） | [科博館淮河古菱齒象](https://www.nmns.edu.tw/en/our-research/featured/Collection-E00300/)（菱形）；[年齡與成長研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC8052959/)（第三臼齒最多 22 片）；[Palaeoloxodon](https://en.wikipedia.org/wiki/Palaeoloxodon)（齒冠窄） |
 | diplomystus 魚化石 | 整條魚的骨骼，側面，壓在米黃色石灰岩板上 | 1 嘴巴朝上。2 肚子深。3 臀鰭很長，38 到 40 根鰭條，幾乎到尾巴。4 尾鰭深叉，下葉略長。5 背鰭小，在背中間，腹鰭在它稍前方。6 腹緣一排稜鱗 | [NPS Fossil Butte](https://www.nps.gov/fobu/learn/nature/fossil-fish.htm)（嘴、肚子）；[Grande 的修訂](https://www.archive.org/download/revisionfossilg2728gran/revisionfossilg2728gran.pdf)（鰭、稜鱗）。「幾乎到尾巴」是推測 |
-| mesolim 鱟 | 整隻背面，頭朝上，壓在米黃色石灰岩板上 | 1 頭胸甲半圓形。2 頰刺往後，只到後體約五分之一的地方。3 兩道眼脊，中間一個錐形的心葉。4 後體梯形，兩側缺刻裡有長的活動刺（6 對，推測：現生鱟的數目）。5 尾劍長、中間有稜 | [Fossil Forum 引用的 Russell 等 2021 修訂特徵](https://www.thefossilforum.com/collections-database/arthropods/other-arthropods/mesolimulus-walchi-desmarest-1822-r2226/) |
+| mesolim 鱟 | 整隻背面，頭朝上，壓在米黃色石灰岩板上 | 1 頭胸甲半圓形。2 頰刺往後，照片標本伸到後體約一半（引用的描述寫五分之一，兩邊不一樣，照照片畫）。3 兩道眼脊，中間一個錐形的心葉。4 後體梯形，兩側缺刻裡有短的活動刺，每邊 5 根（[Lamsdell 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720731/)；之前寫 6 是拿現生鱟推測，錯了）。5 尾劍長、中間有稜 | [Fossil Forum 引用的 Russell 等 2021 修訂特徵](https://www.thefossilforum.com/collections-database/arthropods/other-arthropods/mesolimulus-walchi-desmarest-1822-r2226/) |
 
 ## 遊戲現在的圖哪裡不對
 
@@ -49,16 +49,19 @@ Exactly the same style, pixel size, lighting, magenta background and layout rule
 
 上面的提示詞是第一版，實際送的有改：加了「CHUNKY LOW RESOLUTION, very big square pixel blocks」，一張只放 2～4 件。看還原後的 48×48（不是 32：13 節胸節最少要 26 列，32 格放不下；工坊的格子在電腦和手機上大多是 48px，剛好一格一像素）。後製和手改在 `tools/art/fossil_hand.py`，跑完看 `contact.png`。
 
-Wei 12/29 問「你自己有確認過特徵是不是真的符合嗎」：第一次核對只對了文字描述，沒看標本照片，7 種全寫「有」是錯的。12/30 找真標本照片重對，每一種都有要改的。**以後先看照片再寫提示詞，核對也要對照片。** 照片是在搜尋預覽和網頁上看的，不是原尺寸。
+**核對的規矩**（Wei 12/29 問「你自己有確認過特徵是不是真的符合嗎」，12/30 又說「所有東西都要確保來源正確、細節正確」）：
+- 第一次只對文字，錯；第二次只看搜尋預覽的小圖，又把鯊魚牙和鹿角改錯。
+- 先找論文圖版或博物館標本的原圖，放大看，量比例、數數目，再寫提示詞；畫完並排再對一次。
+- 斷掉的標本不能拿來當整支的形狀；一張照片不夠時要看文字描述有沒有衝突。
 
-| 代號 | 跟照片比，上一版哪裡不符 | 現在的做法 | 還沒做到或沒確認的 | 看的照片 |
+| 代號 | 照原圖定下的 | 現在的做法 | 還沒做到或不確定的 | 看的原圖 |
 | --- | --- | --- | --- | --- |
-| elrathia | 胸部兩側平行、頰刺被切平 | sheet1 的圖，手補成 13 節，胸部往後收窄，頰刺補尖 | | [Wikipedia](https://en.wikipedia.org/wiki/Elrathia) |
-| star_urchin | 透孔畫成小圓圈，真的是細長裂縫 | sheet1 的圖，透孔重畫，裡面填暗色 | 照片是現生的曼氏孔盾海膽，和只寫「五孔星盾海膽」「水湳洞」的台灣化石；沒找到標明 *A. elegans* 的照片，細節只有科博館的文字描述 | [科博館 博學多文「海龍王的銀幣」](https://www.google.com/search?udm=2&q=Astriclypeus+elegans+Taiwan+Miocene+sand+dollar+孔盾海膽)、[我們的島](https://ourisland.pts.org.tw/content/10865) |
-| mesolim | 後體太長、側刺和尾劍太短 | 頭胸甲用 sheet1，其他手畫 | 側刺 6 對是推測；尾劍約身體的七成，照片更長，48 格放不下 | [Wikipedia](https://en.wikipedia.org/wiki/Mesolimulus) |
-| sharktooth | 太高太尖、牙根太薄、鋸齒太大，像巨齒鯊 | sheet5 重畫，抽掉幾列變寬矮 | 照公牛鯊（*C. leucas*）畫；鋸齒真的更細 | [Google 圖片：C. leucas 化石](https://www.google.com/search?udm=2&q=Carcharhinus+leucas+fossil+tooth+upper) |
-| deer | 枝太細、尖端完整；台灣的標本都是斷的粗枝 | sheet4 重畫成兩枝粗的 Y、鈍斷口 | 前支再分叉的部分已斷掉，不畫 | [科博館](https://www.nmns.edu.tw/ch/research/specimen/featured/Collection-000293/) |
-| eleph | 齒板像串珠、外形太對稱 | sheet5 重畫，波浪狀、一頭較窄 | 只有約 9 片，真的十幾片，48 格放不下 | [Google 圖片：科博館 上顎雙臼齒](https://www.google.com/search?udm=2&q=古菱齒象上顎雙臼齒+國立自然科學博物館) |
-| diplomystus | 身體太高太短、骨頭太淡 | Gemini 五次都嘴朝前、臀鰭太短，照它的顏色和照片的比例手畫 | 臀鰭 14 根，真的 38～40 根；稜鱗縮小看不到，沒畫 | [Wikipedia](https://en.wikipedia.org/wiki/Diplomystus) |
+| sharktooth | 寬三角、稍微斜、鋸齒粗，牙根厚而拱起。台灣標本圖版多半寬比高多一到三成 | sheet2-fine 的圖，高度縮成 41 格，鋸齒手補 | 標本的 V 形牙頸更深 | [台灣牛埔的真鯊牙，圖 9](https://pmc.ncbi.nlm.nih.gov/articles/PMC9588305/)（公牛鯊） |
+| deer | 沒有眉枝；主幹一段後分前後；後枝長直往後；前枝往上再分兩枝，有一個小叉 | sheet6 新畫 | 模型照現生種做的；台灣種完整的角沒找到照片，台灣的化石多半是斷的 | [科博館：帶鋸痕的四不像角化石](https://epub.nmns.edu.tw/j365-1/)（文字和右角模型） |
+| mesolim | 活動刺每邊 5 根，短、往後斜、貼著邊；後體前寬後窄 | 頭胸甲用 sheet1，其他手畫 | 尾劍比真的短，48 格放不下 | [Lamsdell 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720731/)、[索倫霍芬標本](https://en.wikipedia.org/wiki/Mesolimulus) |
+| star_urchin | 花瓣到半徑四成多；透孔長卵形，約在半徑五成半到七成五，外面有完整的殼 | sheet1 的外形，花瓣和透孔手畫 | 科博館那張只拍到中間，外圈比例量自水湳洞化石，那張沒寫種名 | [科博館 F034464](https://catalog.digitalarchives.tw/item/00/14/34/61.html)、[我們的島：水湳洞](https://ourisland.pts.org.tw/content/10865) |
+| eleph | 十幾片細密平行、彎曲的橫脊，不是一顆顆大菱形 | 手畫 11 片 | 中間的菱形 48 格看不出來 | [科博館「古菱齒象上顎雙臼齒」](https://www.google.com/search?udm=2&q=63.+古菱齒象上顎雙臼齒+nmns.edu.tw) |
+| elrathia | 頰刺貼著胸部往後，到第四節旁；胸部往後收窄 | sheet1 的圖手改，13 節 | | [Wikipedia 標本](https://en.wikipedia.org/wiki/Elrathia) |
+| diplomystus | 下頜陡、背鰭在中間、臀鰭往尾巴越來越短、尾鰭下葉較長 | 手畫 | 臀鰭 14 根，真的 38～40 根；稜鱗沒畫 | [Wikipedia 標本](https://en.wikipedia.org/wiki/Diplomystus) |
 
-對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/3e4882001a4cebb1 （sheet4：鹿角）、https://gemini.google.com/app/3d3d00e1cd0a0dec （sheet5：牙、臼齒）。鯊魚牙的提示詞要寫明「單一三角形、沒有側齒尖」，不然會畫成別種鯊魚。還沒接進遊戲，等 Wei 看過對照圖。
+對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/9d3e46e4b9552985 （sheet2-fine）、https://gemini.google.com/app/3ccadc632b4be902 （sheet6：鹿角）。還沒接進遊戲，等 Wei 看過對照圖。

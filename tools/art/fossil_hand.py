@@ -25,27 +25,29 @@ def trilobite(a):
     a = np.concatenate([a[:24], a[18:24], a[24:]]); m = ~key_mask(a); h, w = m.shape; o = np.full((h, w, 3), MAG, np.uint8)
     for y in range(h):
         if y < 16: o[y] = a[y]; continue
-        x = np.nonzero(m[y])[0]; x = x[(x > 2) & (x < w - 3)]; x0, x1 = x[0], x[-1]; n = 2 * round(np.interp(y, (16, 22, 30, 38, 42, h - 1), (14.4, 14.4, 12.8, 10, 8, 4.4)))
+        x = np.nonzero(m[y])[0]; x = x[(x > 2) & (x < w - 3)]; x0, x1 = x[0], x[-1]; n = 2 * round(np.interp(y, (16, 22, 30, 34, 40, 43, h - 1), (14.4, 14.4, 13.6, 12.6, 9.4, 7.2, 4.4)))
         src = np.rint(np.linspace(x0, x1, n)).astype(int); o[y, w // 2 - n // 2:w // 2 + n // 2] = a[y, src]
     a = o; o[h - 1, w // 2 - 1:w // 2 + 1] = MAG   # 尾板後緣中間有小缺口
     m = ~key_mask(a); g = a.astype(int).mean(-1); v = np.clip(18 + (g - 50) * 1.35, 24, 190)   # 去掉偏藍，拉開明暗：頁岩上的深灰黑色
     a[m] = np.stack([v * 1.03 + 2, v, v * .95], -1)[m].clip(0, 255).astype(np.uint8)
     D, G = rgb('#1E1C1A'), rgb('#5C5853')
-    for x, d in ((0, 1), (w - 1, -1)):   # 頰刺：3 格長，往後收尖
-        a[15:18, x] = D; a[15:17, x + d] = G; a[17:19, x + d] = D
+    for x, d in ((0, 1), (w - 1, -1)):   # 頰刺：貼著胸部往後，照標本伸到第四節旁邊，收尖
+        a[15:21, x] = D; a[15:19, x + d] = G; a[19:23, x + d] = D
     return a
 
 def urchin(a):
-    """中央頂系補 4 個生殖孔；花瓣和外圈加深。透孔照真標本改成細長的裂縫（Gemini 畫成小圓圈）：
-    從花瓣尖端外面一點開始，順著半徑往外，離邊緣還有一段；裡面填砂，所以是暗的。"""
-    m = ~key_mask(a); h, w = a.shape[:2]; cy, cx = (h - 1) / 2, (w - 1) / 2; yy, xx = np.mgrid[:h, :w]; r = np.hypot(yy - cy, (xx - cx) * h / w)
-    a[(r > 11.4) & (r < 17.6)] = rgb('#E9D3A8')
-    g = a.astype(int).mean(-1); a[m & (g < 190)] = (a[m & (g < 190)] * .8).astype(np.uint8); a[m & (g < 140)] = rgb('#6E4526')
-    for t, r0, r1 in ((-90, 12, 15.6), (-18, 12, 16.4), (198, 12, 16.4), (54, 12, 16.8), (126, 12, 16.8)):
-        c, s = np.cos(np.radians(t)), np.sin(np.radians(t)); dy, dx = yy - cy, xx - cx; al = dx * c + dy * s; ac = abs(dy * c - dx * s)
-        a[(al > r0 - .9) & (al < r1 + .9) & (ac < 1.75)] = rgb('#C6A472'); a[(al > r0) & (al < r1) & (ac < .95)] = rgb('#5A381E')
-    y, x = h // 2, w // 2
-    for dy, dx in ((-2, -1), (-2, 1), (0, -2), (0, 1)): a[y + dy, x + dx] = rgb('#5A381E')
+    """外形用 Gemini 的，花瓣和透孔照標本重畫：科博館高雅孔盾海膽 F034464 的照片，比例量自水湳洞化石的照片。
+    花瓣從中心到半徑的四成多，兩側是寬的孔帶；透孔是長卵形，從半徑約五成半到七成五，外面還有一圈完整的殼；孔裡填砂，所以是暗的。"""
+    m = ~key_mask(a); h, w = a.shape[:2]; cy, cx = (h - 1) / 2, (w - 1) / 2; yy, xx = np.mgrid[:h, :w]; dy, dx = yy - cy, xx - cx; r = np.hypot(dy, dx * h / w)
+    a[r < 17.4] = rgb('#E9D3A8'); g = a.astype(int).mean(-1); a[m & (g < 190)] = (a[m & (g < 190)] * .8).astype(np.uint8); a[m & (g < 140)] = rgb('#6E4526')
+    a[(r < 17) & (dy - dx > 21)] = rgb('#DFC798'); a[(r < 17) & (dx + dy < -19)] = rgb('#F2E0BA')
+    for t in (-90, -18, 198, 54, 126):
+        c, s = np.cos(np.radians(t)), np.sin(np.radians(t)); al = dx * c + dy * s; ac = abs(dy * c - dx * s); L = 9.6 if t == -90 else 9
+        u = np.clip(al / L, 0, 1); hw = 2.15 * np.sin(np.pi * u ** 1.5) ** .7; on = (al > 2) & (al < L + .3)
+        a[on & (ac < hw + .45)] = rgb('#9C6E42'); a[on & (ac < hw - .55)] = rgb('#F0DDB6')
+        a[(abs(al - L + .3) <= .75) & (ac < 1)] = rgb('#9C6E42')   # 末端閉合
+        a[((al - 13) / 2.5) ** 2 + (ac / 1.35) ** 2 <= 1] = rgb('#5A381E')
+    for y, x in ((-1, -1), (-1, 1), (1, -1), (1, 1)): a[h // 2 + y - (h % 2 == 0), w // 2 + x - (w % 2 == 0)] = rgb('#5A381E')   # 4 個生殖孔
     return a
 
 def slab(h, w, corners, seed):
@@ -70,37 +72,54 @@ def slab(h, w, corners, seed):
 
 def horseshoe(a):
     """頭胸甲留 Gemini 的；後體的活動刺糊在一起、尾劍太短、石板是正方形，這三樣重畫。
-    後體梯形、比頭短，兩側各 6 根長的活動刺，尾劍接近身體的長度（48 格放不下完整長度，約七成）。"""
+    照 Wikipedia 的索倫霍芬標本照片量比例；尾劍 48 格放不下完整長度。"""
     o = slab(48, 38, (6, 4, 7, 5), 4); D, M, L, H, S = map(rgb, ('#6A3F1E', '#9A6C3C', '#B98548', '#D3A468', '#7D522B'))
     head = a[3:19, 4:30]; dark = head.astype(int).sum(-1) < 560   # 棕色的部分才搬
     o[2:18, 6:32][dark] = head[dark]; c = 6 + 12   # 中軸在第 18 欄
-    for k in range(11):
-        y, hw = 17 + k, 9 - (k * 6 + 5) // 11
-        o[y, c - hw:c + hw + 1] = M; o[y, c - hw] = o[y, c + hw] = D; o[y, c - hw + 1:c - 2] = L if k % 4 < 2 else M; o[y, c + 2:c + hw] = M if k % 4 < 2 else S; o[y, c + hw - 1] = S
-        o[y, c - 1], o[y, c], o[y, c + 1] = L, H if k % 2 else L, D
-    for k in range(6):   # 活動刺：6 對，往外往後斜，越後面越短
-        y = 18 + 2 * k; hw = 9 - ((y - 17) * 6 + 5) // 11
-        for i in range(4 if k else 2):
-            for q in (c - hw - 1 - i, c + hw + 1 + i): o[y + (i + 1) // 2, q] = D
-    o[17, c - 7:c + 8] = D; o[28, c - 3:c + 4] = D
+    for y in range(17, 28):   # 後體：前面最寬，往後收成接近三角形
+        hw = min(9, 28 - y) if y > 17 else 8; hw = max(hw, 2)
+        o[y, c - hw:c + hw + 1] = L; o[y, c + 1:c + hw + 1] = M; o[y, c - hw] = o[y, c + hw] = D
+        if hw > 4: o[y, c - hw // 2 - 1] = S; o[y, c + hw // 2 + 1] = S   # 兩側的稜
+        o[y, c] = H if y % 2 else L
+    for k in range(5):   # 活動刺 5 對（Lamsdell 2020），短、往後斜、貼著邊緣
+        y = 19 + 2 * k; q = min(9, 28 - y) + 1
+        for d in (-1, 1): o[y, c + d * q] = o[y + 1, c + d * (q if k == 0 else q + 1)] = D; o[y + 2, c + d * (q + 1)] = D
+    o[17, c - 7:c + 8] = D; o[28, c - 3] = o[28, c + 3] = o[27, c - 3] = o[27, c + 3] = D
     o[28:42, c - 1] = D; o[28:45, c] = H; o[28:43, c + 1] = S; o[45:47, c] = D
-    for x, d in ((c - 12, 1), (c + 12, -1)):   # 頰刺：往後伸到後體前三分之一
-        o[18, x] = o[19, x] = o[20, x] = o[21, x + d] = o[18, x + 2 * d] = o[19, x + 2 * d] = D; o[18, x + d] = o[19, x + d] = L; o[20, x + d] = D
+    for d in (-1, 1):   # 頰刺：伸到後體一半的地方
+        o[18:23, c + d * 13] = D; o[18:21, c + d * 12] = L; o[21, c + d * 12] = D
     return o
 
 
+def clean(a, n):
+    """細像素的圖（鯊魚牙、鹿角）縮到 n 格：每一格取佔最多的顏色，不混色；外圈統一成深色描邊。"""
+    h, w = a.shape[:2]; k = n / max(h, w); H, W = round(h * k), round(w * k); fg = ~key_mask(a); o = np.full((H, W, 3), MAG, np.uint8)
+    for y in range(H):
+        for x in range(W):
+            ys, xs = slice(int(y / k), max(int(y / k) + 1, int((y + 1) / k))), slice(int(x / k), max(int(x / k) + 1, int((x + 1) / k))); m = fg[ys, xs]
+            if m.mean() < .5: continue
+            c = a[ys, xs][m].astype(int); o[y, x] = c[abs(c - np.median(c, 0)).sum(1).argmin()]
+    m = ~key_mask(o); p = np.pad(m, 1); edge = m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
+    return o, edge
+
 def tooth(a):
-    """真鯊牙（raw/sheet5.png）：Gemini 畫得比寬還高，真標本是寬比高多，所以抽掉幾列。鋸齒只有一格，用深淺交錯表示，不往外凸。"""
-    a = squash(a, a.shape[1], 41); m = ~key_mask(a); h, w = m.shape
-    for y in range(4, h):
-        xs = np.nonzero(m[y])[0]; e = xs[0], xs[-1]
-        for x in e:
-            if a[y, x].astype(int)[2] >= a[y, x].astype(int)[0] and y % 2: a[y, x] = rgb('#8FA0A6')
-    return a
+    """真鯊牙：外形用 Gemini 第一次畫的（raw/sheet2-fine.png，寬三角、粗鋸齒，Wei 說實體就是這樣）。
+    台灣六重溪層的公牛鯊牙（論文圖 9）寬比高多一到三成，所以高度縮成 41 格；鋸齒沿牙冠兩邊隔一格一個。"""
+    o, _ = clean(a, 46); o = squash(o, 46, 41); o = np.pad(o, ((0, 0), (1, 1), (0, 0))); o[:, 0] = o[:, -1] = MAG
+    m = ~key_mask(o); p = np.pad(m, 1); edge = m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]); o[edge] = rgb('#23292D'); h = len(o)
+    warm = lambda y: (lambda c: c[0] > c[2] + 12)(o[y, np.nonzero(m[y])[0][0] + 2].astype(int)); root = next(y for y in range(h // 2, h) if warm(y))
+    o[root:][edge[root:]] = rgb('#51453C')
+    for y in range(3, root - 1, 2):
+        xs = np.nonzero(m[y])[0]
+        for x, d in ((xs[0], -1), (xs[-1], 1)): o[y, x + d] = rgb('#3A4348'); o[y, x] = rgb('#6D787D')
+    return o
 
 def antler(a):
-    """四不像鹿角（raw/sheet4.png）：澎湖水道撈到的都是斷的，所以照科博館標本畫成兩枝粗的 Y、斷口鈍、有直的溝紋。"""
-    return squash(a, 42, 48)
+    """四不像鹿角（raw/sheet6.png）：照科博館的四不像角模型畫。主幹離基部一段才分前後；後枝又長又直、往後伸、不再分；
+    前枝往上，先有一個小叉，頂端再分成兩枝。沒有眉枝。"""
+    a = a.copy(); a[-8:, :26][~key_mask(a[-8:, :26])] = MAG   # 截圖時的游標
+    m = ~key_mask(a); ys, xs = np.nonzero(m.any(1))[0], np.nonzero(m.any(0))[0]; a = a[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
+    return squash(a, 45, 48)
 
 def line(o, pts, c):
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
@@ -112,9 +131,20 @@ def squash(a, w, h):
     H, W = a.shape[:2]; f = lambda n, k: ((np.arange(k) + .5) * n / k).astype(int)
     return a[f(H, h)][:, f(W, w)].copy()
 
-def molar(a):
-    """古菱齒象臼齒，咀嚼面（raw/sheet5.png）：抽掉幾欄縮到 48 格。"""
-    return squash(a, 48, a.shape[0])
+def molar():
+    """古菱齒象臼齒，咀嚼面。Gemini 兩次都把每一片畫成中間鼓起的大菱形，像串珠；科博館「古菱齒象上顎雙臼齒」的照片是十幾片
+    又細又密、彎彎曲曲、互相平行的橫脊，中間只微微鼓起，48 格看不出來所以不畫。照那張重畫：11 片，每片 4 格寬：琺瑯質、齒質、琺瑯質、白堊質。"""
+    O, C, C2, D0, E0, E1 = map(rgb, ('#3F2818', '#4E301C', '#A57C4E', '#DDBF90', '#F4E6C2', '#EFDDB4')); h, w = 24, 48; o = np.full((h, w, 3), MAG, np.uint8)
+    half = np.interp(np.arange(w), (0, 1, 3, 7, 13, 22, 32, 40, 44, 46, 47), (3, 5, 7.5, 10, 11.5, 11.5, 10.4, 8.4, 6.4, 4.4, 2.6)); mid = 11.5
+    m = np.abs(np.arange(h)[:, None] - mid) <= half[None]; o[m] = C2; p = np.pad(m, 1); edge = m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
+    for k in range(11):
+        x0 = 2 + 4 * k; t = int(half[min(x0 + 1, w - 1)] - 1.6); ph = .4
+        for y in range(round(mid - t), round(mid + t) + 1):
+            x = x0 + round(.8 * np.sin(y * .5 + ph)); d = abs(y - mid); end = d > t - 1
+            if not end: o[y, x + 3] = C
+            o[y, x:x + 3] = (E1, E0, E1) if end else (E0, D0, E1)
+    o[~m] = MAG; o[edge] = O
+    return o
 
 def fish():
     """Diplomystus。Gemini 五次都把嘴畫朝前、臀鰭畫成一片短三角，原圖又有 114 格寬，縮小後骨頭糊掉，
@@ -153,8 +183,8 @@ def main():
     out = ROOT / 'out'; out.mkdir(exist_ok=True); pics = {}
     tri, urc, crab = cut('sheet1.png', 9)
     pics['elrathia'], pics['star_urchin'], pics['mesolim'] = trilobite(tri), urchin(urc), horseshoe(crab)
-    four, three = cut('sheet4.png', 8), cut('sheet5.png', 8)
-    pics['sharktooth'], pics['deer'], pics['eleph'], pics['diplomystus'] = tooth(three[0]), antler(four[1]), molar(three[1]), fish()
+    fine, one = cut('sheet2-fine.png', 4.5), cut('sheet6.png', 16)
+    pics['sharktooth'], pics['deer'], pics['eleph'], pics['diplomystus'] = tooth(fine[0]), antler(one[0]), molar(), fish()
     sheet = Image.new('RGB', (4 * 300 + 12, 2 * 300 + 12), '#2C3134')
     for i, (n, a) in enumerate(pics.items()):
         p = picture(*icon(a, ~key_mask(a), 48, 40, 1)); p.save(out / f'{n}-48.png'); print(n, a.shape[1], 'x', a.shape[0])
