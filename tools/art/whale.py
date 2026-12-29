@@ -41,14 +41,18 @@ for x in (30, 88, 146):
 for x in range(16, 180):
     for y in (70, 71): put(x, y, 's')
 
-# 肋骨，照片的 x、下端 x、下端 y、往後鼓多少。前面第一根短而寬，中段最長、幾乎垂直，後面幾根往後彎
-RIB = [(1322, 1338, 322, 0), (1300, 1288, 366, 4), (1272, 1246, 384, 6), (1240, 1214, 386, 8), (1208, 1180, 384, 10), (1178, 1148, 380, 12), (1150, 1114, 374, 16), (1124, 1082, 366, 20), (1100, 1050, 358, 26), (1076, 1018, 346, 32), (1054, 990, 334, 36), (1032, 964, 322, 40), (1010, 940, 310, 42), (988, 920, 292, 42)]
-def rib(x0, x1, y1, b, dx=0, cut=0):
-    a = T(x0 - dx, at(AXIS, x0) + 14); e = T(x1 - dx, y1 - cut); c = T((x0 + x1) / 2 - dx - b * 1.6, 132 + (y1 - 132) * .42); return curve(a, c, e)
-for r in RIB: stroke(rib(*r, dx=14, cut=48), 'o')
-for k, r in enumerate(RIB):
-    p = rib(*r); stroke(p, 'md'); stroke(p[4:58], 'l')
-    if k == 0: stroke(p[60:], 'lmd')
+# 肋骨：每側 14 根，照同一張照片放大到 3840 寬重新量。(直的那段在哪一欄, 從脊椎往後彎多少, 下端 y)
+# 前 7 根間隔寬、幾乎垂直，縫裡看得到對側的肋骨；後 7 根從背上往後彎、越來越短。每根之間都留空，不黏在一起
+RIB = [(57, 0, 44), (61, 1, 49), (65, 1, 51), (69, 2, 51), (73, 3, 50.6), (77, 4, 50.4), (81, 5, 50), (85, 5.5, 49.4), (88, 6, 48.6), (91, 6.5, 47.4), (94, 7, 46), (97, 7.5, 44.4), (100, 8, 42.8), (103, 8.5, 41.4)]
+def rib(v, lean, y1, cs, y0=23):
+    knee = y0 + 2 + lean * 1.7; last = None
+    for y in range(int(y0), int(round(y1)) + 1):
+        u = min(1, (y - y0) / (knee - y0)); X = v - lean * (1 - u) ** 1.35 + max(0, (y - y1 + 7) / 7) * 1.2; X = int(round(X)); end = y >= round(y1) - 1
+        for x in range(X if last is None else min(X, last + 1), X + 1): put(x, y, cs[0])
+        if len(cs) > 1: put(X, y, 'h' if knee < y < knee + 6 else cs[0]); put(X + 1, y, 'd' if end or lean > 5 else cs[1])
+        last = X
+for v, l, y in RIB[:7]: rib(v + 3 - (l > 3), l, y - 4, 'o')
+for v, l, y in RIB: rib(v, l, y, 'lm')
 
 # 脊椎：一塊一塊分開，每節上面一片寬的棘突，腰椎兩側還有橫突（下面暗的那排）
 def vert(x, w):
@@ -95,11 +99,19 @@ for x, y in pts([(700, 272), (752, 298), (806, 326)]): put(x, y, 'o')
 # 前肢：很寬的扇形肩胛骨、短粗的肱骨、橈骨和尺骨、四根指頭，往後往下伸
 fill(pts([(195, 132), (214, 112), (250, 102), (300, 101), (345, 110), (364, 124), (352, 150), (354, 170), (336, 200), (312, 214), (276, 216), (252, 206), (236, 178), (216, 154)]), lambda x, y, e: 'h' if 'u' in e or 'l' in e else 'd' if 'r' in e or 'd' in e else 'l' if x - 67 < 11 - (y - 20) * .5 else 'm')
 stroke(seg(T(1245, 120), T(1262, 196)), 'd')                                  # 肩胛棘
-fill(pts([(312, 214), (322, 240), (300, 262), (258, 268), (244, 244), (262, 220)]), lambda x, y, e: 'h' if 'u' in e or 'l' in e else 'd' if 'd' in e or 'r' in e else 'l')
-stroke(seg(T(1158, 228), T(1008, 272)), 'hlmo'); stroke(seg(T(1166, 262), T(1022, 304)), 'lmdo')
-for a, c, b in (((98, 280), (52, 296), (4, 326)), ((100, 294), (52, 322), (6, 358)), ((108, 308), (70, 344), (28, 388)), ((118, 320), (96, 346), (74, 372))):
-    p = curve(T(a[0] + 900, a[1]), T(c[0] + 900, c[1]), T(b[0] + 900, b[1]), 40)
-    for i, q in enumerate(p): k = i % 10; put(q[0], q[1], 'o' if k == 9 else 'h'); put(q[0], q[1] + 1, 'o' if k == 9 else 'm')
+# 手：Wei 說用前一版的（張開的四根指頭）。從肩胛骨的關節接出來，周圍留一格空，才不會跟肋骨混在一起
+body = [r[:] for r in g]; g[:] = [['.'] * W for _ in range(H)]; DX, DY = 6, -4
+def mv(*q): return [(x + DX, y + DY) for x, y in q]
+fill(mv((68, 36.5), (72.5, 35.5), (78.5, 40.5), (76, 44), (70, 40.5)), lambda x, y, e: 'h' if 'u' in e else 'd' if 'd' in e else 'l')
+stroke(seg(*mv((78, 42), (88, 47))), 'hld'); stroke(seg(*mv((76, 45.5), (86, 51))), 'lmd')
+for x, y in mv((89, 48), (91, 50), (89, 51), (88, 53), (90, 53), (91, 52)): put(x, y, 'l'); put(x + 1, y, 'd')
+for f in (((92, 49), (99, 51), (104, 53.5)), ((92.5, 51), (101, 54), (109, 60)), ((91.5, 53), (98, 57.5), (104, 64)), ((89.5, 54.5), (92, 58), (95, 63))):
+    for i, q in enumerate(curve(*mv(*f), 40)): k = i % 11; put(q[0], q[1], 'o' if k == 10 else 'h' if k < 6 else 'l'); k != 10 and put(q[0], q[1] + 1, 'm')
+hand = g[:]; g[:] = body
+for y in range(H):
+    for x in range(W):
+        if hand[y][x] != '.': g[y][x] = hand[y][x]
+        elif y > 33 and g[y][x] in 'hlmdo' and any(hand[j][i] != '.' for j in range(max(0, y - 1), min(H, y + 2)) for i in range(max(0, x - 1), min(W, x + 2))): g[y][x] = '.'
 
 rows = [''.join(r) for r in g]
 if '--show' in sys.argv: print('\n'.join(rows)); sys.exit()
