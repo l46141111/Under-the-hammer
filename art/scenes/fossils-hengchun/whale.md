@@ -1,0 +1,22 @@
+# 頭溝的鬚鯨：骨架對照（2026/12/30）
+
+Wei：「我說過所有東西都要確保來源正確 細節正確吧」。
+
+**照誰畫**：頭溝這隻還沒有公開的整副骨架圖，種類也沒有定論（未定種）。看過骨頭的科博館姚秋如（[國家地理](https://www.natgeomedia.com/science/article/content-18352.html)）和日本的山田格（[頭溝鯨奇全紀錄](https://ocacnews.net/article/426660)）都說最接近灰鯨，所以骨架照灰鯨 *Eschrichtius robustus* 畫。現場出土的有頭骨後半、上下顎、肩胛骨、肋骨、胸椎、腰椎、連續的尾椎；圖是復原的整副骨架，缺的部分也補上了。
+
+**照片**（Wikimedia Commons，只看，沒有放進 repo）：
+- 整副側面，量比例用：[Mátrix Móvil azulada](https://commons.wikimedia.org/wiki/File:Mátrix_Móvil_azulada.jpg)，墨西哥市 Vasconcelos 圖書館的灰鯨骨架
+- 頭骨側面：[Westport Maritime Museum, Gray Whale 02](https://commons.wikimedia.org/wiki/File:Westport,_WA_Maritime_Museum_-_Gray_Whale_02.jpg)
+- 肩胛骨、前肢、肋骨：[Fossil gray whale](https://commons.wikimedia.org/wiki/File:Fossil_gray_whale.jpg)、倫敦自然史博物館的灰鯨（Em - Eschrichtius robustus）
+
+| 部位 | 舊圖 | 真的灰鯨 | 新圖 |
+| --- | --- | --- | --- |
+| 頭 | 占全長約 30% | 約 20%（[Eschrichtiidae 條目](https://www.sciencedirect.com/topics/agricultural-and-biological-sciences/eschrichtiidae)） | 約 23% |
+| 下頜骨 | 彎成大弧、很細 | 粗、幾乎直，冠狀突很低（[Royal Society Open Science 2022](https://royalsocietypublishing.org/doi/10.1098/rsos.220441)） | 照改 |
+| 頸椎 | 沒畫清楚 | 7 節 | 7 節 |
+| 肋骨 | 每側約 9 根 | 照片上約 14 對；對數沒找到能打開的文獻 | 每側 14 根 |
+| 肩胛骨 | 上窄的長方塊 | 寬扇形（同上論文） | 扇形 |
+| 指頭 | 糊在一起 | 4 根 | 4 根 |
+| 腰和尾 | 太短、尾巴突然垂下 | 占全長一半以上，慢慢變細，下面有人字骨 | 照改，加了退化的骨盆 |
+
+圖用 `tools/art/whale.py` 畫，192×72 格（其他大型骨架是一半大，展示時才放大），所以肋骨和指頭畫得下。
