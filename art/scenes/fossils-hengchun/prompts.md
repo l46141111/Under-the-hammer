@@ -44,4 +44,4 @@ Wei：「我覺得圖看起來不錯 你只要確定細節是符合現實就好�
 | pecten | NMR 92576（右殼） | 沒有 | 不變。約 12 條寬肋、兩耳一樣大、上緣直 |
 | tegil | [NMR 45636](https://www.gbif.org/occurrence/2570119774)、UF 296899 | 殼頂太尖，看不到鉸合線的肩角 | 殼頂寬圓，兩旁露出直的鉸合線；約 19 條肋，有突起 |
 
-murexl、tusk、tegil 的形狀照標本量的輪廓用程式重畫，pinna 是 Gemini 的花紋拉到標本的輪廓（`tools/art/shells.py`）。其他四種是 Gemini 的圖加小修。
+Wei 看過第二版：murexl、pinna、tegil 退回（「重畫 或是用上一版然後修細節」），其他 5 種通過。第三版這三種回到 Gemini 的圖再修：murexl 螺體縮小、水管溝拉長、刺照 NMR 58499 的位置；pinna 照 UF 585225 改成長約寬的兩倍，顏色和花紋不動；tegil 只把殼頂改寬圓、露出直的鉸合線。tusk 是照標本量的輪廓用程式畫的（`tools/art/shells.py`）。
