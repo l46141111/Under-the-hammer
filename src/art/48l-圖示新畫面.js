@@ -19,10 +19,10 @@ const iconOfSpec=(g,fg,hi)=>ICON_KEY[g+fg+hi];
 // 「雇用」和「擴充」：同一張圖加上綠色的加號
 function iconPlus(c){const n=c.width,o=cvs(n,n),x=o.getContext('2d'),a=n-17;x.drawImage(c,0,0);const r=(col,i,j,w,h)=>{x.fillStyle=col;x.fillRect(a+i,a+j,w,h);};
   r('#173D22',0,5,17,7);r('#173D22',5,0,7,17);r('#4DB463',1,6,15,5);r('#4DB463',6,1,5,15);r('#9BE0A4',1,6,15,1);r('#9BE0A4',6,1,5,1);return o;}
-// 技師（tech、hire）先用原本的圖：人物正在整套重畫，等 Wei 點頭再接
 // 升級和工具的圖示：n 是 54（升級清單）或 32（工具列、展示廳）
 function iconTool(id,n){
   const k='tool/'+id+n;if(iconCv[k])return iconCv[k];
+  if((id==='tech'||id==='hire')&&n===54){const c=pplImg('tech','icon');return iconCv[k]=id==='hire'?iconPlus(c):c;}   // 技師：新人物的上半身
   if(!ART_ICON[id]||!ART_ICON[id][n])return null;
   let c=iconCanvas(id,n);if(id==='bench'||id==='slots')c=iconPlus(c);
   return iconCv[k]=c;

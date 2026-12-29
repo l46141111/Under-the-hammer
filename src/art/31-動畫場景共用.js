@@ -66,17 +66,7 @@ const scGo=(p,x,y,arrive)=>{p.tx=x;p.ty=y;p.st='walk';p.arrive=arrive||null;};
 const scWait=(p,s,next,look)=>{p.st=look?'look':'idle';p.t=0;p.wait=s;p.next=next;};
 const scSay=(p,b)=>{p.bub=b;p.bt=0;};
 function scCap(o,t,force){const n=performance.now();if(!force&&n-o.capAt<5000)return;o.capAt=n;const el=document.getElementById(o.key+'Cap');if(el)el.innerHTML=t;}
-// 館長：卡其色田野背心、後背包
-function pplMakeMe(){
-  if(SC.me)return SC.me;
-  const look=pplLook('adult');Object.assign(look,{hs:'short',body:'vest',legs:'pants',acc:['pack']});
-  Object.assign(look.pal,{H:'#2B2420',s:'#E8B48A',t:'#E7E2D6',V:'#9C8458',p:'#4A4E58'});look.pal.T=shade(look.pal.t,-.15);
-  const head=PPL_HEAD.short,body=PPL_BODY.vest,legs=PPL_LEGS.pants,fr={};
-  for(const d of[-1,0,1]){const hd=pplEyes(head,d,false),er=hd.findIndex(r=>r.includes('E')),ec=[];[...hd[er]].forEach((ch,i)=>{if(ch==='E')ec.push(i+1);});
-    fr[d]=legs.map(lg=>pplSprite([...hd,...body,...lg],look.pal,pplAcc(look,{eyeRow:er+1,eyeCols:ec,bodyRow:head.length+1},false)));}
-  const back=pplSprite([...pplBack(head,false),...pplBackBody(body,'V'),...legs[1]],look.pal,pplAcc(look,{eyeRow:0,eyeCols:[],bodyRow:head.length+1},true));
-  return SC.me=Object.assign(look,{fr,back,w:arW(fr[0][1]),h:arH(fr[0][1]),me:true});
-}
+// 館長 pplMakeMe()：2026/12/30 換新圖，在 art/55-新人物.js
 // 小圖示（加在對話泡泡裡）
 HICON.coin=["..yyy..",".yokoy.",".yokky.",".yykoy.",".yokoy.","..yyy.."];
 
