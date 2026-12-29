@@ -104,4 +104,20 @@ function artPlace(c,mid){
 function arCtx(c,k=AR){const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.imageSmoothingEnabled=false;return x;}
 // 低解析度的螢幕（devicePixelRatio < 2）上，每一格單位要是偶數個裝置像素，細緻圖的像素才會一樣大
 function arFixS(s,dpr){return dpr<2&&s>=2&&s%2?s-1:s;}
-
+/* 標本放進櫃子、層板、玻璃櫃台：照那一格的寬和高縮到剛好放得下（Wei 2026/12/29：「放進櫃子這種地方的時候 尺寸要調整 不會遮擋 不會突兀」）。
+   w、h 是最大寬高（單位），回傳裁掉留白的畫布，一格兩個像素（跟其他小東西一樣粗）。各種大小挑最接近、比它大的那張來縮，
+   一個像素取原圖那一塊的平均色，再換成原圖裡最接近的顏色，才不會糊；邊緣不留半透明。dim：櫃子裡比外面暗一點，0 是不變。 */
+const specFitC={};
+function specFit(id,w,h,dim=0){
+  const W=Math.floor(w*2),H=Math.floor(h*2),k=[id,W,H,dim].join('/');if(specFitC[k])return specFitC[k];
+  const d=SPEC[id],ic=iconOfSpec(d.g,d.fg,d.hi),src=[spriteCanvas(d.g,d.fg,d.hi),specArt(d.g,d.fg,d.hi)];if(ic&&ART_ICON[ic][48])src.push(iconCanvas(ic,48));
+  const box=c=>{const n=c.width,m=c.height,q=c.getContext('2d').getImageData(0,0,n,m).data;let l=n,t=m,r=-1,b=-1;for(let y=0;y<m;y++)for(let x=0;x<n;x++)if(q[(y*n+x)*4+3]>40){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;b=y;}return{q,n,l,t,w:r-l+1,h:b-t+1};};
+  let s=null,z=1;for(const c of src){s=box(c);z=Math.min(W/s.w,H/s.h);if(z<=1)break;}
+  if(z>1)z=1;const nw=Math.max(1,Math.round(s.w*z)),nh=Math.max(1,Math.round(s.h*z)),o=cvs(nw,nh),g=o.getContext('2d'),pal=[...new Set(Array.from({length:s.q.length/4},(_,i)=>s.q[i*4+3]>200?(s.q[i*4]<<16|s.q[i*4+1]<<8|s.q[i*4+2]):-1))].filter(v=>v>=0);
+  for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){
+    const x0=x*s.w/nw,x1=(x+1)*s.w/nw,y0=y*s.h/nh,y1=(y+1)*s.h/nh;let A=0,N=0,R=0,G=0,B=0;
+    for(let j=Math.floor(y0);j<y1;j++)for(let i=Math.floor(x0);i<x1;i++){const f=(Math.min(x1,i+1)-Math.max(x0,i))*(Math.min(y1,j+1)-Math.max(y0,j));if(f<=0)continue;const p=((s.t+j)*s.n+s.l+i)*4,a=f*s.q[p+3]/255;N+=f;A+=a;R+=a*s.q[p];G+=a*s.q[p+1];B+=a*s.q[p+2];}
+    if(A/N<.45)continue;R/=A;G/=A;B/=A;let bd=1e9,c=0;for(const v of pal){const e=((v>>16)-R)**2+((v>>8&255)-G)**2+((v&255)-B)**2;if(e<bd){bd=e;c=v;}}
+    g.fillStyle=`rgb(${[c>>16,c>>8&255,c&255].map(v=>Math.round(v*(1-dim))).join(',')})`;g.fillRect(x,y,1,1);}
+  return specFitC[k]=arCv(o,2);
+}

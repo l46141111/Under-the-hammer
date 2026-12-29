@@ -26,8 +26,14 @@ function xaInk(i){
   if(x1<=x0){x0=0;x1=w;y0=0;y1=h;}const u=i.__u||1;q={x:(x0+x1)/2/u,y:(y0+y1)/2/u,b:y1/u,w:(x1-x0)/u};XINK.set(i,q);return q;
 }
 const xaMid=(c,i,cx,cy,k=1)=>{const q=xaInk(i);c.drawImage(i,hq(cx-q.x*k),hq(cy-q.y*k),arW(i)*k,arH(i)*k);};   // 圖案的正中央放在 cx, cy
-const xaMini=(c,id,cx,y)=>{const i=sprMini(id),q=xaInk(i);c.drawImage(i,hq(cx-q.x),hq(y-q.b));};                    // 小標本：左右置中，底部貼著 y
-const xaRow=(c,pk,a,z,y,n)=>{const st=(z-a)/n;for(let j=0;j<n;j++)xaMini(c,pk(),a+st*(j+.5),y);};                    // a 到 z 之間平均放 n 個
+// 小標本：左右置中，底部貼著 y，最大 w×h；腳下一道影子，才像放在板子上
+const xaMini=(c,id,cx,y,w=7,h=7,dim=0)=>{const i=specFit(id,w,h,dim),iw=arW(i),x=hq(cx-iw/2),b=hq(y);c.fillStyle='rgba(12,8,6,.34)';c.fillRect(x,b-.5,iw,1);c.drawImage(i,x,b-arH(i));};
+const xaRow=(c,pk,a,z,y,n,h,dim)=>{const st=(z-a)/n;for(let j=0;j<n;j++)xaMini(c,pk(),a+st*(j+.5),y,st-1,h,dim);};   // a 到 z 之間平均放 n 個，彼此至少隔一單位
+// 櫃子的一格：[左, 右, 頂, 站的線] 是櫃子圖上的像素。上面留半單位，寬的格子照高度決定放幾個
+const xaCell=(c,pk,X,Y,u,[a,z,t,b],dim,cap=9)=>{const w=(z-a)/u,h=Math.min(cap,(b-t)/u-.5);xaRow(c,pk,X+a/u,X+z/u,Y+b/u,Math.max(1,Math.floor(w/(h*1.12+1))),h,dim);};
+// 玻璃櫃台：原圖的玻璃太矮，標本會高出來。玻璃加高、木頭減掉一樣多，整座的大小不變。glass：[玻璃頂, 玻璃底, 加幾排]
+const xaCase=(I,[t,b,n])=>{if(I.cnt)return I.cnt;const i=I.counter,w=i.width,h=i.height,c=cvs(w,h),g=c.getContext('2d'),put=(sy,dy)=>g.drawImage(i,0,sy,w,1,0,dy,w,1);
+  for(let y=0;y<h;y++)put(y<t?y:y<b+n?t+Math.floor((y-t)*(b-t)/(b-t+n)):y<b+n+3?y-n:y<b+3+n+n?y:y,y);return I.cnt=arCv(c,i.__u);};
 // 招牌、名牌：底色、上亮下暗、遊戲的字
 function xaBoard(c,txt,col,cx,y){
   const tx=hallText(txt,'#F4F1EA',12),w=2*Math.ceil(xaInk(tx).w/2+5),x=hq(cx-w/2);
@@ -134,17 +140,17 @@ function xaTent(o,b,f,r,open,I){
    店裡分三區：門口（順手拿的、進門放的）、陳列（一對同款的主櫃，旁邊是各有用途的單件）、櫃台（結帳、窗光、收銀機）。
    row：陳列區由左到右 [圖, 優先順序]，數字小的先放，寬度不夠就不放後面的；順序固定，相關的東西排在一起（壁爐旁是小圓桌、石板架旁是劈石台）。
    above：矮的東西上面的牆掛什麼。最值錢的標本裝框掛在櫃台旁邊，老闆看得到的地方。
-   shelf：放遊戲標本的層板 [離頂多高, 左, 右]，都是佔整張圖的比例；沒寫的櫃子，圖裡已經有礦物。
+   cell：放遊戲標本的格子 [左, 右, 頂, 站的線]，是圖上的像素，標本照格子縮（xaCell）；沒寫的櫃子，圖裡已經有礦物。
    sight 窗在背景的左右（單位）；win 門的玻璃，關店時只有這裡是亮的；pipe 爐子的煙囪接到天花板；mat 放在櫃台左邊地上的明信片架。 */
 const XA_STORE={
-  us:{k:'store-us',rug:'us',cy:13,col:'#7A5230',trim:'#6A4628',sight:[338,394],shelf:{a:[[.3,.12,.88],[.5,.12,.88],[.71,.12,.88],[.905,.12,.88]],c:[[.285,.14,.445],[.285,.55,.86],[.445,.14,.445],[.445,.55,.86],[.605,.14,.445],[.605,.55,.86],[.757,.14,.445],[.757,.55,.86]]},
-    glass:[.15,.31],win:[[.147,.134,.431,.695],[.56,.134,.85,.695]],row:[['gum',3],['d',5],['c',1],['c',1],['stove',4],['b',2],['barrel',2],['ladder',8],['a',6],['easel',7]],above:{easel:'map'},mat:'cards',front:'crates',pipe:'stove'},
-  uk:{k:'store-uk',rug:'uk',cy:13,col:'#2F5E68',trim:'#3E5A6A',sight:[306,365],shelf:{a:[[.295,.18,.445],[.295,.565,.82],[.58,.18,.445],[.58,.565,.82],[.872,.18,.445],[.872,.565,.82]],b:[[.37,.2,.8],[.565,.14,.86],[.765,.14,.86],[.955,.2,.8]]},
-    glass:[.14,.39],win:[[.093,.083,.435,.7],[.56,.083,.9,.7]],row:[['umb',1],['boots',4],['a',1],['a',1],['c',5],['table',4],['fire',2],['b',3],['pot',3],['d',7]],above:{umb:'mirror',fire:'pic'},front:null},
-  de:{k:'store-de',rug:'de',cy:15,col:'#3E5236',trim:'#4A5A3A',sight:[279,366],shelf:{a:[[.325,.19,.445],[.325,.55,.805],[.497,.19,.445],[.497,.55,.805],[.7,.19,.445],[.7,.55,.805],[.855,.19,.445],[.855,.55,.805]],b:[[.277,.1,.9],[.433,.1,.9],[.575,.08,.92]]},
-    glass:[.14,.36],win:[[.15,.085,.905,.195],[.144,.29,.44,.69],[.555,.29,.845,.69]],row:[['milk',3],['a',1],['a',1],['b',5],['stove',4],['c',2],['block',2],['barrow',6],['flower',6],['d',7]],above:{milk:'sticks',barrow:'pic'},mat:'cards',front:null,pipe:'stove'},
-  ma:{k:'store-ma',rug:'ma',cy:13,col:'#8A4A2A',trim:'#7A4A2C',sight:[326,372],shelf:{a:[[.36,.22,.78],[.53,.22,.78],[.71,.22,.78],[.885,.22,.78]],b:[[.275,.56,.78],[.47,.19,.47],[.47,.56,.78],[.68,.18,.77],[.895,.18,.77]]},
-    glass:[.15,.33],win:[[.13,.11,.87,.985]],row:[['jar',5],['d',7],['a',1],['a',1],['chest',2],['b',4],['c',3],['wheel',5],['bask',5],['carpets',6],['teat',1]],above:{chest:'carpet'},front:null,hang:'lant'}
+  us:{k:'store-us',rug:'us',cy:13,col:'#7A5230',trim:'#6A4628',sight:[338,394],cell:{a:[[5,33,7,16],[5,33,18,27],[5,33,29,38],[5,33,40,48.5]],c:[[6,16,9,16],[21,31,9,16],[6,16,18,25],[21,31,18,25],[6,16,27,34],[21,31,27,34],[6,16,36,42.5],[21,31,36,42.5]]},
+    glass:[4,8,3],win:[[.147,.134,.431,.695],[.56,.134,.85,.695]],row:[['gum',3],['d',5],['c',1],['c',1],['stove',4],['b',2],['barrel',2],['ladder',8],['a',6],['easel',7]],above:{easel:'map'},mat:'cards',front:'crates',pipe:'stove'},
+  uk:{k:'store-uk',rug:'uk',cy:13,col:'#2F5E68',trim:'#3E5A6A',sight:[306,365],cell:{a:[[6,14,9,16],[18,26,9,16],[6,14,17,24],[18,26,17,24],[6,14,25,32],[18,26,25,32],[6,14,33,40],[18,26,33,40],[6,14,41,47],[18,26,41,47]],b:[[7,17,10,19],[4,20,21,30],[3,20,32,40.5],[4,19,42,50.5]]},
+    glass:[4,9,2],win:[[.093,.083,.435,.7],[.56,.083,.9,.7]],row:[['umb',1],['boots',4],['a',1],['a',1],['c',5],['table',4],['fire',2],['b',3],['pot',3],['d',7]],above:{umb:'mirror',fire:'pic'},front:null},
+  de:{k:'store-de',rug:'de',cy:15,col:'#3E5236',trim:'#4A5A3A',sight:[279,366],cell:{a:[[8,17,10,17],[21,31,10,17],[8,17,19,27],[21,31,19,27],[8,17,30,38],[21,31,30,38],[8,17,40,46],[21,31,40,46]],b:[[4,30,8,14.5],[4,30,16,22.5],[4,30,24,30.5]]},
+    glass:[4,9,2],win:[[.15,.085,.905,.195],[.144,.29,.44,.69],[.555,.29,.845,.69]],row:[['milk',3],['a',1],['a',1],['b',5],['stove',4],['c',2],['block',2],['barrow',6],['flower',6],['d',7]],above:{milk:'sticks',barrow:'pic'},mat:'cards',front:null,pipe:'stove'},
+  ma:{k:'store-ma',rug:'ma',cy:13,col:'#8A4A2A',trim:'#7A4A2C',sight:[326,372],cell:{a:[[9,23,12,20],[8,24,22,30],[8,24,32,40],[8,24,42,50]],b:[[5,13,9,24],[16,21,7,14],[16,21,17,24],[5,21,28,35],[5,21,38,45]]},
+    glass:[4,8,3],win:[[.13,.11,.87,.985]],row:[['jar',5],['d',7],['a',1],['a',1],['chest',2],['b',4],['c',3],['wheel',5],['bask',5],['carpets',6],['teat',1]],above:{chest:'carpet'},front:null,hang:'lant'}
 };
 const xaStoreCfg=()=>XA_STORE[S.region]||XA_STORE.us;
 // 地毯：不是貼圖，照地板的透視一塊一塊畫（中景的粗細）。兩側的邊和地磚的縫收到同一個消失點 (vx, 20)，越靠近看越寬；
@@ -196,13 +202,13 @@ function xaStore(o,b,f,r,open,I){
   const mat=C.mat&&I[C.mat],A0=dw+7,A1=cx0-(mat?arW(mat)+4:3),pick2=[];let left=A1-A0;
   C.row.map((q,i)=>[q[0],q[1],i]).sort((a,c)=>a[1]-c[1]||a[2]-c[2]).some(([q,,i])=>{const w=arW(I[q])+4;if(w>left)return true;pick2.push([i,q]);left-=w;return false;});
   const row=pick2.sort((a,c)=>a[0]-c[0]).map(q=>q[1]),pair=row.filter((q,i)=>i&&q===row[i-1]).length,gap=4+(left-4+pair*3)/Math.max(1,row.length+1-pair);let x=A0-2,tallR=A0;const ups=[];
-  const frame=(c,y)=>{const fx=hq(c-11),d=SPEC[best[0]];sQ(b,shade(C.trim,-.45),fx-.5,y-11.5,23,23);sQ(b,C.trim,fx,y-11,22,22);sQ(b,shade(C.trim,.25),fx,y-11,22,.5);sQ(b,shade(C.trim,-.3),fx+2,y-9,18,18);sQ(b,'#E9E2D0',fx+2.5,y-8.5,17,17);xaMid(b,specArt(d.g,d.fg,d.hi),fx+11,y);};
+  const frame=(c,y)=>{const fx=hq(c-11);sQ(b,shade(C.trim,-.45),fx-.5,y-11.5,23,23);sQ(b,C.trim,fx,y-11,22,22);sQ(b,shade(C.trim,.25),fx,y-11,22,.5);sQ(b,shade(C.trim,-.3),fx+2,y-9,18,18);sQ(b,'#E9E2D0',fx+2.5,y-8.5,17,17);xaMid(b,specFit(best[0],13,13),fx+11,y);};
   const sx=(A0+A1)/2,sw=xaInk(hallText(L.sign,'#F4F1EA',12)).w/2+8;
   row.forEach((q,i)=>{const im=I[q],w=arW(im),h=arH(im),y=h>=34?FB:FB+2;x+=i&&q===row[i-1]?1:gap;const X=hq(x),Y=hq(y-h),c=X+w/2;
     if(C.pipe===q){const px=hq(c-1.5);hR(b,'#2E2E34',px,11,3,Y-10);hR(b,'#4A4A52',px+.5,11,.5,Y-10);}
     const up=C.above[q];if(up){const uh=arH(I[up]),uy=Math.max(Math.abs(c-sx)<sw+12?28+uh/2:0,Math.min(44,Y-4-uh/2));if(uy+uh/2<Y)ups.push([I[up],c,uy]);}
     pool(b,c,y,w);xaAt(b,im,X,Y);
-    (C.shelf[q]||[]).forEach(([sy,a,z])=>{const n=Math.max(1,Math.floor((z-a)*w/8));xaRow(b,pk,X+a*w,X+z*w,Y+sy*h+.5,n);});
+    (C.cell[q]||[]).forEach(k=>xaCell(b,pk,X,Y,im.__u,k,C.dim||.12));
     if(h>=34)haPool(b,c,FB+5,w/2,5,XA_LIT,.08);
     x+=w;if(h>=34)tallR=x;});
   const fc=best[0]&&wl-2-tallR>=27?(tallR+wl-1)/2:null;if(fc!==null)frame(fc,44);
@@ -213,8 +219,8 @@ function xaStore(o,b,f,r,open,I){
   // 窗和牆角的中間：燈
   {const q=I[C.hang||'lamp'],w=arW(q),lx=(wr+W)/2;if(W-wr>=w+1){haPool(b,lx,C.hang?30:38,14,14,XA_LIT,.1);if(C.hang)xaAt(b,q,lx-w/2,9);else xaMid(b,q,lx,41);}}
   // 櫃台：玻璃檯面裡放標本，右邊收銀機、左邊明信片
-  const ch=arH(I.counter),cy=88-ch,gT=cy+ch*C.glass[0],gB=cy+ch*C.glass[1];haPool(f,cx0+cw/2,88,cw/2+3,2.5,'12,8,4',.3);
-  for(let q=0;q<cN;q++){xaAt(f,I.counter,cx0+q*(cu-1),cy);xaRow(f,pk,cx0+q*(cu-1)+3,cx0+q*(cu-1)+cu-3,gB+.5,Math.floor((cu-6)/9.5));}
+  const ch=arH(I.counter),cy=88-ch,cI=xaCase(I,C.glass),gu=cI.__u,gT=cy+C.glass[0]/gu,gB=cy+(C.glass[1]+C.glass[2])/gu;haPool(f,cx0+cw/2,88,cw/2+3,2.5,'12,8,4',.3);
+  for(let q=0;q<cN;q++){const X=cx0+q*(cu-1),m=cI.width/2;xaAt(f,cI,X,cy);for(const[a,z]of[[3.5,m-1],[m+1,cI.width-3.5]])xaRow(f,pk,X+a/gu,X+z/gu,gB-.5,3,gB-gT-1,.06);}
   f.fillStyle='rgba(214,236,240,.16)';f.fillRect(cx0+3,hq(gT),cw-6,hq(gB-gT));for(let q=cx0+8;q<cx0+cw-10;q+=22)hQL(f,'rgba(255,255,255,.45)',q,gB-.5,q+5,gT+.5);
   const tx=cx0+cw-4-arW(I.till)/2;xaStand(f,I.till,tx,cy+3);if(mat){pool(b,cx0-2-arW(mat)/2,87,arW(mat));xaStand(b,mat,cx0-2-arW(mat)/2,87);}else if(I.cards)xaStand(f,I.cards,cx0+3+arW(I.cards)/2,cy+2.5);
   // 地毯；最前面靠觀眾這邊的擺設
