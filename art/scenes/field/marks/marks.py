@@ -12,6 +12,12 @@ A = [['shell', 14], ['cone', 19], ['urchin', 16], ['ammo', 17], ['tooth', 13], [
      ['antler', 19], ['vert', 19], ['ear', 14], ['disc', 14], ['fang', 14], ['molar', 12], ['scales', 16], ['plate', 14]]
 B = [['trilo', 15], ['agno', 12], ['crab', 17], None, ['insect', 18], ['crinoid', 16], ['star', 20], ['spine', 16],
      ['burrow', 17], ['oyster', 15], ['crystal', 14], ['cluster', 15], ['garnet', 10], ['rose', 13], ['nodule', 14], ['vein', 15]]
+# 第三張照標本照片重畫，同名的蓋掉前面的
+C = [['crinoid', 18], ['ear', 17], ['scales', 18], ['cera', 16], ['burrow', 19], ['spine', 18], ['cidaris', 16], ['heart', 15],
+     ['crab', 23], ['vert', 21], ['molar', 15], ['insect', 24], ['lozenge', 18], ['leaf', 20], ['fang', 16], ['peg', 16]]
+# 已經對照過標本、Wei 放行的化石圖，直接縮小
+OK = [['fossils', 'deer', 'antler', 21], ['fossils', 'sharktooth', 'tooth', 15]] + [
+    ['fossils-hengchun', k, k, n] for k, n in (('bonnet', 16), ('morum', 16), ('pecten', 16), ('pinna', 18), ('tegil', 15), ('turfil', 20), ('tusk', 18))]
 
 def grid(f):
     a = np.asarray(Image.open(D / 'raw' / f).convert('RGB')).astype(int); h, w = a.shape[0] // 9, a.shape[1] // 9
@@ -23,7 +29,8 @@ def grid(f):
 
 def one(L, m, name, n):
     ys, xs = np.where(m); L = L[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    if name == 'crab':   # 甲殼上的笑臉拿掉
+    if name == 'crab':   # 化石的螯不會舉著：拿掉舉起來的部分；甲殼上的笑臉也拿掉
+        if m.shape[1] > 22: m = m.copy(); m[:6] = False; m[6:9, :5] = False; m[6:9, -5:] = False; ys = np.where(m)[0]; L = L[ys.min():]; m = m[ys.min():]
         h, w = m.shape; z = L[h * 4 // 10:h * 7 // 10, w * 3 // 10:w * 7 // 10]; z[z < np.median(z)] = np.median(z)
     h, w = m.shape; p = np.pad(m, 1); q = p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
     core = m & q; thin = m & ~core                       # 外框；細的地方去掉框就沒了，留一半
@@ -31,7 +38,10 @@ def one(L, m, name, n):
     fit = lambda x: np.asarray(Image.fromarray(x.astype('f4')).resize((W, H), Image.BOX))
     cov = fit(m * 1.); s = fit(wt); v = np.where(s > .01, fit(L * wt) / np.maximum(s, .01), 0); ok = cov > .5
     q = np.pad(ok, 1); near = sum(q[1 + a:H + 1 + a, 1 + b:W + 1 + b].astype(int) for a in (-1, 0, 1) for b in (-1, 0, 1)); ok = ok & (near > 1)   # 落單的雜點
+    if name in ('antler', 'tusk'):   # 太細，去掉框就沒了：框加在外面
+        ok = np.pad(ok, 1); v = np.pad(v, 1); H, W = ok.shape; c0 = ok; q = np.pad(ok, 1); ok = q[1:-1, 1:-1] | q[:-2, 1:-1] | q[2:, 1:-1] | q[1:-1, :-2] | q[1:-1, 2:]
     p = np.pad(ok, 1); inn = p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+    if name in ('antler', 'tusk'): inn = c0
     # 縮小後紋路會變淡：跟旁邊比，深的更深、淺的更淺，再拉滿明暗
     if inn.any():
         m0 = np.where(inn, v, v[inn].mean()); q = np.pad(m0, 1, 'edge'); near = sum(q[1 + a:H + 1 + a, 1 + b:W + 1 + b] for a in (-1, 0, 1) for b in (-1, 0, 1)) / 9
@@ -41,24 +51,33 @@ def one(L, m, name, n):
             for i in range(W):
                 x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y); d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5
                 v[j, i] = .1 if 1.8 < r < 5.6 and abs(r * np.sin(d)) < .75 else .95 if x + y < -5 else .72 if x + y < 5 else .5
+    if name == 'lozenge': v[:] = [[.95 if i == W // 2 else .1 if i == W // 2 + 1 else .66 if i < W // 2 else .45 for i in range(W)]] * H   # 中間一道直稜
+    if name == 'lunule':   # 孔盾海膽：花瓣短，花瓣外面還有五個透孔（科博館標本 F034464）
+        for j in range(H):
+            for i in range(W):
+                x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y); d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5; e = abs(r * np.sin(d))
+                v[j, i] = 0 if 4.6 < r < 6.7 and e < .75 else .35 if .8 < r < 3.7 and e < .7 else .95 if x + y < -5 else .75 if x + y < 5 else .55
     return [''.join('.' if not ok[j, i] else str(int(round(2.4 + 6.6 * v[j, i] if inn[j, i] else 1))) for i in range(W)) for j in range(H)]
 
 out = {}
-for f, T in (('a.png', A), ('b.png', B)):
+for f, T in (('a.png', A), ('b.png', B), ('c.png', C)):
     L, m = grid(f)
     for i, t in enumerate(T):
         if not t: continue
         r, c = divmod(i, 4); s = np.s_[r * 24:(r + 1) * 24, c * 32:(c + 1) * 32]; out[t[0]] = one(L[s].copy(), m[s].copy(), *t)
+L, m = grid('a.png'); out['lunule'] = one(L[:24, 64:96].copy(), m[:24, 64:96].copy(), 'lunule', 18)
+for d, f, k, n in OK:
+    a = np.asarray(Image.open(ROOT / f'art/scenes/{d}/out/{f}-32.png').convert('RGBA')).astype(float); out[k] = one(a[..., :3] @ [.3, .59, .11] / 255, a[..., 3] > 127, k, n)
 # 鱟直接用 Wei 放行的那張化石圖縮小
 a = np.asarray(Image.open(ROOT / 'art/scenes/fossils/out/mesolim-32.png').convert('RGBA')).astype(float)
 a = a[1:29, 8:25]; lu = a[..., :3] @ [.3, .59, .11] / 255
 out['rim'] = one(lu, lu < .62, 'rim', 21)   # 只要深色的鱟，不要石板
 p = ROOT / 'src/assets/48o-岩塊小圖標.js'
 p.write_text('// 岩塊上的小圖標（Gemini 畫，art/scenes/field/marks/marks.py 產生，不要手改）：0 到 9 是明暗，. 是空的\nconst MOT_ART=' + json.dumps({k: '/'.join(v) for k, v in out.items()}, ensure_ascii=False, separators=(',', ':')).replace('","', '",\n"') + ';\n', encoding='utf8')
-S = Image.new('RGB', (8 * 24, 4 * 23), (128, 112, 88)); q = S.load()
+S = Image.new('RGB', (8 * 24, 6 * 23), (128, 112, 88)); q = S.load()
 for n, (k, g) in enumerate(out.items()):
     for j, r in enumerate(g):
         for i, ch in enumerate(r):
             X, Y = n % 8 * 24 + 2 + i, n // 8 * 23 + 2 + j
             if ch != '.': t = int(ch) / 9; q[X, Y] = tuple(int(a + (b - a) * t) for a, b in ((60, 215), (50, 200), (40, 170)))
-S.resize((1536, 736), 0).save('/tmp/ab.png'); print(p.stat().st_size)
+S.resize((1536, 1104), 0).save('/tmp/ab.png'); print(p.stat().st_size)
