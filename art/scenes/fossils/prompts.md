@@ -49,14 +49,16 @@ Exactly the same style, pixel size, lighting, magenta background and layout rule
 
 上面的提示詞是第一版，實際送的有改：加了「CHUNKY LOW RESOLUTION, very big square pixel blocks」，一張只放 2～4 件。看還原後的 48×48（不是 32：13 節胸節最少要 26 列，32 格放不下；工坊的格子在電腦和手機上大多是 48px，剛好一格一像素）。後製和手改在 `tools/art/fossil_hand.py`，跑完看 `contact.png`。
 
-| 代號 | Gemini 畫錯的 | 怎麼改 | 最後核對 |
-| --- | --- | --- | --- |
-| elrathia | 胸節只有 10 節、頰刺太長 | 重畫一次頰刺變短；胸節手動補 3 節 | 13 節（逐列數過）、頰刺短、尾甲小有凹口：有 |
-| star_urchin | 多一個孔（畫成別種沙錢），重畫還是 6 個 | 新對話改用「五角星對稱、最下面沒有孔」描述才對；手補 4 個生殖孔 | 五孔對五瓣、離花瓣近離邊緣遠、前側兩孔較短：有 |
-| mesolim | 活動刺糊在一起、石板是正方形 | 頭胸甲用 Gemini 的，後體、尾劍、石板手畫 | 頰刺到後體前五分之一、眼脊、兩側各 6 根刺：有 |
-| sharktooth | 第一次像彎鉤 | 重畫後對；縮小時手補鋸齒 | 寬三角、鋸齒、淺凹、V 形牙頸、牙根溝：有 |
-| deer | 第一次後支是彎的 | 重畫後對；手補瘤突 | 前支兩叉、後支長直、沒有眉枝：有 |
-| eleph | 第一次畫成鋸齒線 | 重畫後對，但有 84 格寬，縮小會糊，照它手畫 | 環封閉、中間菱形、三種顏色：有。**環只有 7 片，比真的少**，48 格放不下更多 |
-| diplomystus | 三次都嘴朝前、臀鰭太短 | 照它的顏色手畫 | 嘴朝上、肚子深、臀鰭長、稜鱗、尾鰭下葉略長：有。臀鰭畫 12 根鰭條，真的是 38～40 根 |
+Wei 12/29 問「你自己有確認過特徵是不是真的符合嗎」：第一次核對只對了文字描述，沒看標本照片，7 種全寫「有」是錯的。12/30 找真標本照片重對，每一種都有要改的。**以後先看照片再寫提示詞，核對也要對照片。** 照片是在搜尋預覽和網頁上看的，不是原尺寸。
 
-對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/9d3e46e4b9552985 （sheet2-fine）、https://gemini.google.com/app/3de3f255cdffbf6d （sheet3）。還沒接進遊戲，等 Wei 看過對照圖。
+| 代號 | 跟照片比，上一版哪裡不符 | 現在的做法 | 還沒做到或沒確認的 | 看的照片 |
+| --- | --- | --- | --- | --- |
+| elrathia | 胸部兩側平行、頰刺被切平 | sheet1 的圖，手補成 13 節，胸部往後收窄，頰刺補尖 | | [Wikipedia](https://en.wikipedia.org/wiki/Elrathia) |
+| star_urchin | 透孔畫成小圓圈，真的是細長裂縫 | sheet1 的圖，透孔重畫，裡面填暗色 | 照片是現生的曼氏孔盾海膽，和只寫「五孔星盾海膽」「水湳洞」的台灣化石；沒找到標明 *A. elegans* 的照片，細節只有科博館的文字描述 | [科博館 博學多文「海龍王的銀幣」](https://www.google.com/search?udm=2&q=Astriclypeus+elegans+Taiwan+Miocene+sand+dollar+孔盾海膽)、[我們的島](https://ourisland.pts.org.tw/content/10865) |
+| mesolim | 後體太長、側刺和尾劍太短 | 頭胸甲用 sheet1，其他手畫 | 側刺 6 對是推測；尾劍約身體的七成，照片更長，48 格放不下 | [Wikipedia](https://en.wikipedia.org/wiki/Mesolimulus) |
+| sharktooth | 太高太尖、牙根太薄、鋸齒太大，像巨齒鯊 | sheet5 重畫，抽掉幾列變寬矮 | 照公牛鯊（*C. leucas*）畫；鋸齒真的更細 | [Google 圖片：C. leucas 化石](https://www.google.com/search?udm=2&q=Carcharhinus+leucas+fossil+tooth+upper) |
+| deer | 枝太細、尖端完整；台灣的標本都是斷的粗枝 | sheet4 重畫成兩枝粗的 Y、鈍斷口 | 前支再分叉的部分已斷掉，不畫 | [科博館](https://www.nmns.edu.tw/ch/research/specimen/featured/Collection-000293/) |
+| eleph | 齒板像串珠、外形太對稱 | sheet5 重畫，波浪狀、一頭較窄 | 只有約 9 片，真的十幾片，48 格放不下 | [Google 圖片：科博館 上顎雙臼齒](https://www.google.com/search?udm=2&q=古菱齒象上顎雙臼齒+國立自然科學博物館) |
+| diplomystus | 身體太高太短、骨頭太淡 | Gemini 五次都嘴朝前、臀鰭太短，照它的顏色和照片的比例手畫 | 臀鰭 14 根，真的 38～40 根；稜鱗縮小看不到，沒畫 | [Wikipedia](https://en.wikipedia.org/wiki/Diplomystus) |
+
+對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/3e4882001a4cebb1 （sheet4：鹿角）、https://gemini.google.com/app/3d3d00e1cd0a0dec （sheet5：牙、臼齒）。鯊魚牙的提示詞要寫明「單一三角形、沒有側齒尖」，不然會畫成別種鯊魚。還沒接進遊戲，等 Wei 看過對照圖。
