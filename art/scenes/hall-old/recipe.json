@@ -1,0 +1,224 @@
+{
+ "colors": 200,
+ "bg": "#4B4238",
+ "sources": [
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 422,
+   "bands": [
+    [
+     20,
+     113,
+     54
+    ],
+    [
+     113,
+     293,
+     116
+    ],
+    [
+     293,
+     355,
+     40
+    ],
+    [
+     355,
+     370,
+     10
+    ]
+   ],
+   "wide": {
+    "w": 1280,
+    "even": true,
+    "bands": [
+     0,
+     54,
+     170,
+     210,
+     220
+    ]
+   },
+   "floor": {
+    "from": 370,
+    "to": 523,
+    "h": 116,
+    "cx": 348,
+    "y0": 372,
+    "s": 2.05,
+    "slab": 76.3,
+    "period": 4,
+    "out": 1.25,
+    "line": "#8a7a50",
+    "rows": [
+     399,
+     454
+    ]
+   },
+   "px": 2,
+   "px_bands": [
+    0,
+    54,
+    170,
+    210,
+    220,
+    336
+   ],
+   "px_colors": [
+    8,
+    7,
+    6,
+    5,
+    7
+   ],
+   "sharp": 0.8,
+   "px_soft": [
+    1,
+    1,
+    1,
+    1,
+    0.45
+   ],
+   "tile": [
+    {
+     "band": 0,
+     "from": 20,
+     "to": 113,
+     "x0": 193,
+     "period": 102,
+     "cells": 31,
+     "colors": 8,
+     "gain": 1.25
+    }
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "names": [
+    {
+     "name": "door",
+     "scale": 0.42,
+     "layer": "back"
+    },
+    {
+     "name": "arch",
+     "scale": 0.46,
+     "layer": "back"
+    },
+    {
+     "name": "win",
+     "scale": 0.37,
+     "layer": "back"
+    },
+    {
+     "name": "clock",
+     "scale": 0.42,
+     "layer": "mid",
+     "plain": true
+    },
+    {
+     "name": "pic_column",
+     "scale": 0.42,
+     "layer": "mid",
+     "more": [
+      {
+       "name": "pic_big",
+       "scale": 0.63,
+       "layer": "mid"
+      }
+     ]
+    },
+    {
+     "name": "pic_photo",
+     "scale": 0.42,
+     "layer": "mid"
+    },
+    {
+     "name": "desk",
+     "scale": 0.3,
+     "layer": "mid"
+    },
+    {
+     "name": "chair",
+     "scale": 0.29,
+     "layer": "mid"
+    },
+    {
+     "name": "palm",
+     "scale": 0.38,
+     "layer": "mid"
+    },
+    {
+     "name": "stool",
+     "scale": 0.27,
+     "layer": "mid"
+    },
+    {
+     "name": "umbrella",
+     "scale": 0.28,
+     "layer": "mid"
+    },
+    {
+     "name": "calendar",
+     "scale": 0.42,
+     "layer": "mid"
+    },
+    {
+     "name": "bench",
+     "scale": 0.29,
+     "layer": "front"
+    },
+    {
+     "name": "spot",
+     "scale": 0.38,
+     "layer": "mid",
+     "plain": true
+    },
+    {
+     "name": "hat",
+     "scale": 0.34,
+     "layer": "mid"
+    },
+    null,
+    null
+   ],
+   "fringe": 3
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "names": [
+    null,
+    {
+     "name": "case_teak",
+     "scale": 0.36,
+     "glass": true,
+     "layer": "mid"
+    },
+    null,
+    null,
+    {
+     "name": "vitrine",
+     "scale": 0.37,
+     "glass": true,
+     "layer": "front"
+    },
+    {
+     "name": "platform",
+     "scale": 0.615,
+     "h": 38,
+     "layer": "front"
+    }
+   ]
+  }
+ ],
+ "pack": {
+  "file": "src/assets/48a2-展示廳老房子圖.js",
+  "name": "ART_HALL_OLD"
+ }
+}
