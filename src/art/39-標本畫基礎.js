@@ -88,7 +88,7 @@ function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];cons
 const artOxC={};
 function artOx(g,fg,hi){
   const k=g+fg+hi;if(k in artOxC)return artOxC[k];
-  const c=specArt(g,fg,hi),w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,r=0,s=0,n=0;
+  const ic=iconOfSpec(g,fg,hi),c=ic&&ART_ICON[ic][48]?iconCanvas(ic,48):specArt(g,fg,hi),w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,r=0,s=0,n=0;
   for(let i=0;i<w*h;i++)if(d[i*4+3]>40){const x=i%w;if(x<l)l=x;if(x>r)r=x;s+=x+.5;n++;}
   return artOxC[k]=n?+((w/2-((l+r+1)/2+s/n)/2)/w*100).toFixed(1):0;
 }
