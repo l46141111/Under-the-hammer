@@ -249,7 +249,7 @@ async function playCrate(items){
   const cv=cvs(ST_W*AR,ST_H*AR);E.ovArt.appendChild(cv);
   const rock=buildCrate(),rx=Math.round(ST_W/2-rock.W/2),ry=GROUND-rock.H+1;
   A={alive:true,ctx:arCtx(cv),f:0,rock,rx,ry,rk:'gravel',tier:1,offL:{x:0,y:-46},offR:{x:0,y:-46},crackPts:[],crackN:0,cue:null,glow:0,opened:false,ham:{show:false,th:0},parts:[],shake:0,flash:0,spk:[],sprite:null,spark:null,hand:[74,25],extra:drawCrateItems,
-    items:items.map((it,k)=>{const d=SPEC[it.id];return{c:spriteCanvas(d.g,d.fg,d.hi),x:20+k*18,y:GROUND-20,show:false};})};
+    items:items.map((it,k)=>{const d=SPEC[it.id];return{c:specArt(d.g,d.fg,d.hi),x:20+k*18,y:GROUND-20,show:false};})};
   A.ctx.imageSmoothingEnabled=false;requestAnimationFrame(stageLoop);
   E.ovMsg.textContent='一個封得很緊的舊紙箱，上面寫著看不清楚的編號。';
   await tween(320,t=>{A.offL.y=A.offR.y=-46*(1-t);},easeIn);A.shake=3;dust(48,GROUND-1,10);sfx.thud();

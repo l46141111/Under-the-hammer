@@ -17,7 +17,7 @@ function renderAll(){
   E.soundBtn.textContent=S.sound?'開':'關';E.soundBtn.setAttribute('aria-pressed',String(!!S.sound));
   hud(now());visitorLine();renderGates();hallDirty();hallReset();renderComm();renderTools();renderRooms();renderBookBtn();
 }
-function startGhost(i){const el=slotEl(i);if(!el)return;const r=el.getBoundingClientRect();E.ghost.style.width=r.width+'px';E.ghost.style.height=r.height+'px';E.ghost.innerHTML=tileHTML(S.grid[i]);E.ghost.hidden=false;el.classList.add('lift');}
+function startGhost(i){const el=slotEl(i);if(!el)return;const r=el.getBoundingClientRect();E.ghost.style.width=r.width+'px';E.ghost.style.height=r.width+'px';E.ghost.innerHTML=tileHTML(S.grid[i]);E.ghost.hidden=false;el.classList.add('lift');}
 function moveGhost(x,y){E.ghost.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;}
 function hl(x,y){const t=document.elementFromPoint(x,y);const el=t&&(t.closest('#tray .slot')||t.closest('#cases .case'));if(el!==overEl){if(overEl)overEl.classList.remove('over');overEl=el;if(overEl)overEl.classList.add('over');}}
 function clearOver(){if(overEl)overEl.classList.remove('over');overEl=null;}
