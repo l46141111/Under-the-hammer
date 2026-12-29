@@ -9,12 +9,12 @@ const RK_CLASS={sand:'sand',hcsand:'sand',silt:'sand',shell:'shell',bonebed:'bon
 function buildRock(rk){
   const R=ROCK[rk]||ROCK.sand,cls=RK_CLASS[rk]||'sand',bed=cls==='lam'||cls==='schist',rng=Math.random;
   // 外形（格子單位）：石板扁扁的、礫石圓圓的、角礫有稜角，其他是不規則的石塊
-  const W=bed?46:cls==='cobble'?40:42,H=bed?20:cls==='cobble'?26:30,pts=[];
+  const SP=rockArt(rk,cls,rng),W=SP?SP.W:bed?46:cls==='cobble'?40:42,H=SP?SP.H:bed?20:cls==='cobble'?26:30,pts=[];   // SP：有新圖的時候，外形和表面都用圖
   if(bed){const c=[[0,2],[2,0],[W-3,.5],[W,3],[W-.5,H-2],[W-3,H],[2,H],[0,H-3]];c.forEach(([a,b2])=>pts.push([a+(rng()-.5)*1.4,b2+(rng()-.5)*1.2]));}
   else{const n=cls==='clast'?8:cls==='cobble'?14:14,va=cls==='clast'?.26:cls==='cobble'?.04:cls==='soil'?.2:.15;
     for(let k=0;k<n;k++){const a=k/n*Math.PI*2-Math.PI/2+(rng()-.5)*(cls==='clast'?.35:.12),r=1-va*rng();pts.push([W/2+Math.cos(a)*(W/2-.5)*r,H/2+1+Math.sin(a)*(H/2-.5)*r]);}
     pts.forEach(q=>{if(q[1]>H-3)q[1]=H-.5;});}
-  const W2=W*2,H2=H*2,P2=PX(W2,H2).poly(pts.map(([a,b2])=>[a*2,b2*2])),m2=(i,j)=>P2.get(i,j)!=null;
+  const W2=W*2,H2=H*2,P2=PX(W2,H2).poly(pts.map(([a,b2])=>[a*2,b2*2])),m2=SP?SP.on:(i,j)=>P2.get(i,j)!=null;
   // 裂縫（兩倍的像素）：葳選的 B ——從敲的地方往下（頁岩是沿著層面往左）一段一段折線，越走越細，
   // 走到一半多分成三叉；中間那一叉一路裂到底，是兩半分開的地方；兩邊的叉比較短，有時再分一小段
   const dir=a=>bed?[-Math.cos(a),Math.sin(a)]:[Math.sin(a),Math.cos(a)];
@@ -42,7 +42,7 @@ function buildRock(rk){
   if(cls==='clast')addF(16,(x,y)=>({x,y,t:'cell',s:(rng()-.5)*.3}));
   if(cls==='soil'&&rk==='prairie')addF(W2*H2/300,(x,y)=>({x,y,t:'root',a:rng()*6.28}));
   const cellAt=(i,j)=>{let best=null,bd=1e9,sec=1e9;feat.forEach(f=>{if(f.t!=='cell')return;const d=(f.x-i)**2+(f.y-j)**2;if(d<bd){sec=bd;bd=d;best=f;}else if(d<sec)sec=d;});return best?{f:best,edge:Math.sqrt(sec)-Math.sqrt(bd)<1.2}:null;};
-  const texAt=(i,j)=>{let c=tx[(((j>>1)%16+16)%16)*16+(((i>>1)%16+16)%16)];const h=hh(i,j);
+  const texAt=SP?SP.col:(i,j)=>{let c=tx[(((j>>1)%16+16)%16)*16+(((i>>1)%16+16)%16)];const h=hh(i,j);
     switch(cls){
       case 'sand':c=shade(c,(h-.5)*.12);if(h>.95)c=shade(c,.22);else if(h<.05)c=shade(c,-.28);break;
       case 'mud':c=shade(base,(h-.5)*.06);if(h<.015)c=shade(base,-.3);break;
@@ -75,9 +75,9 @@ function buildRock(rk){
     const pk=m2(i,j)?pieceOf(i,j):pieceOf(Math.max(0,Math.min(W2-1,i)),Math.max(0,Math.min(H2-1,j))),ctx=pcx[pk];
     if(m2(i,j)){let c=deco[j*W2+i]||texAt(i,j);
       const o1=!m2(i-1,j)||!m2(i,j-1),o2=!m2(i-2,j)||!m2(i,j-2),d1=!m2(i+1,j)||!m2(i,j+1),d2=!m2(i+2,j)||!m2(i,j+2),d3=!m2(i+3,j)||!m2(i,j+3);
-      if(cls!=='cobble')c=mix(c,'#6A5640',(o1||d1)?.12:(o2||d2)?.08:0);
+      if(!SP){if(cls!=='cobble')c=mix(c,'#6A5640',(o1||d1)?.12:(o2||d2)?.08:0);
       if(o1)c=shade(c,cls==='cobble'?.3:.24);else if(d1)c=shade(c,-.32);else if(o2)c=shade(c,.1);else if(d2)c=shade(c,-.16);else if(d3)c=shade(c,-.06);else c=shade(c,.06-.16*(j/H2));
-      if(cls==='cobble'&&(i-W2*.3)**2/(W2*W2*.02)+(j-H2*.25)**2/(H2*H2*.02)<1)c=shade(c,.12);
+      if(cls==='cobble'&&(i-W2*.3)**2/(W2*W2*.02)+(j-H2*.25)**2/(H2*H2*.02)<1)c=shade(c,.12);}
       put(ctx,i+2,j+2,c);pBot[pk]=Math.max(pBot[pk],j);
       // 碎開之後看得到的新鮮斷面：靠著別的碎塊的那一圈，顏色淺一點
       let edge=0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1],[2,0],[-2,0],[0,2],[0,-2]]){if(m2(i+dx,j+dy)&&pieceOf(i+dx,j+dy)!==pk){edge=Math.abs(dx)+Math.abs(dy);break;}}
@@ -101,10 +101,11 @@ function buildRock(rk){
   // 每一塊碎開後要飛去哪裡（格子單位）：往外推、拋起來、掉到桌上
   const rb=Math.max(...pBot),TX=bed?[-4,30,-24]:[-26,-9,9,26],ARC=bed?[0,8,8]:[6,2.5,2.5,6],GAP=bed?[[0,0],[.3,-.7],[-.3,-.7]]:[[-.7,0],[-.3,.1],[.3,.1],[.7,0]];
   const pieces=PC.map((c,k)=>({c:arCv(c),f:arCv(PF[k]),tx:TX[k],arc:ARC[k],drop:pBot[k]<0?0:(rb-pBot[k])/2,gap:GAP[k],empty:pBot[k]<0}));
-  return{pieces,crack,net:netL,maxB,bed,W:W+2,H:H+2};
+  return{pieces,crack,net:netL,maxB,bed,W:W+2,H:H+2,geo:{trunk,midP,sideP,subP,m2,texAt,pieceOf,W2,H2,bed}};
 }
 // 工作台：桌面、木紋、接縫、前緣的陰影
 function drawBench(x){
+  if(splitArtOn())return drawBench2(x);
   hQ(x,'#8A6440',0,GROUND,ST_W,1);hQ(x,'#A47A50',0,GROUND,ST_W,.5);hQ(x,'#6B4A2E',0,GROUND+1,ST_W,1);hQ(x,'#5A3E26',0,GROUND+2,ST_W,1);hQ(x,'#3D2A1A',0,GROUND+3,ST_W,1);
   for(let i=0;i<ST_W;i+=3){const h=hHash(i,5);if(h<.5)hQ(x,'#7A5636',i,GROUND+.5,1.5+h*5,.5);if(h>.7)hQ(x,'#5E4228',i,GROUND+1.5,1+h*3,.5);}
   for(let i=7;i<ST_W;i+=31){hQ(x,'#3D2A1A',i,GROUND+1,.5,2);hQ(x,'#7A5636',i+.5,GROUND+1,.5,2);}
@@ -113,6 +114,7 @@ function drawBench(x){
 }
 // 地質鎚：木柄（握把纏著黑色的膠帶）、鋼頭（一邊方頭、一邊尖嘴），亮面在上
 function drawHammer(x,th){
+  if(splitArtOn())return drawHammer2(x,th);
   const [hx0,hy0]=A.hand,ux=Math.cos(th),uy=Math.sin(th),vx=-uy,vy=ux,ex=hx0+ux*A.hL,ey=hy0+uy*A.hL;
   // 逐格判斷每個半格在不在柄或鎚頭裡（不會有斷掉的縫）
   const pts=[[hx0-ux*3,hy0-uy*3],[ex,ey],[ex+vx*5,ey+vy*5],[ex-vx*5,ey-vy*5]];
@@ -142,6 +144,7 @@ function drawPieces(x){
 const crackBloom={};
 function bloomCv(k,w,h){let c=crackBloom[k];if(!c||c.width!==w||c.height!==h)c=crackBloom[k]=cvs(w,h);const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,w,h);return[c,g];}
 function drawCrackGlow(x){
+  if(CRACK_STYLE!=='A')return drawCrackNew(x);
   const net=A.rock.net;if(!net)return;const n=A.crackPts.length||1,thr=A.rock.maxB*Math.min(1,A.crackN/n)+.01,NP=A.rock.pieces?A.rock.pieces.length:2;
   // 灰色的提示是「一道細細的裂縫」：沒有光，裂縫就是暗的；藍、綠、紅、彩虹才發光
   const lit=A.cue&&A.cue!=='gray',pul=.5+.5*Math.sin(A.f/11),rb=A.cue==='rainbow',cue=lit&&!rb?CUE_HEX[A.cue]:null,pos=[...Array(NP)].map((_,k)=>pcPos(k));

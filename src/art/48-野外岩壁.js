@@ -47,7 +47,7 @@ function litURI(rk){
   return litCache[key]=`url(${c.toDataURL()})`;
 }
 // 同一層的岩塊花紋接起來：每一塊的背景往回推它自己的位置
-function litAlign(){const oc=E.outcrop;if(!oc)return;oc.querySelectorAll('.rock').forEach(el=>{el.style.backgroundPosition=`${-el.offsetLeft}px ${-el.offsetTop}px`;});}
+function litAlign(){const oc=E.outcrop;if(!oc)return;oc.querySelectorAll('.rock').forEach(el=>{el.style.backgroundPosition=`${-el.offsetLeft}px ${-el.offsetTop}px`;});faMount();faAlign();}   // faMount、faAlign：48j 的新畫面，沒有圖的產地什麼都不做
 let litRO=null;function litWatch(){if(litRO||!E.outcrop||typeof ResizeObserver==='undefined')return;litRO=new ResizeObserver(()=>litAlign());litRO.observe(E.outcrop);}
 
 
