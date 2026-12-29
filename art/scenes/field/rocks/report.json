@@ -80,6 +80,70 @@
   "rock_sthbone": [
    277,
    44
+  ],
+  "rock_prairie": [
+   277,
+   43
+  ],
+  "rock_hcsand": [
+   277,
+   44
+  ],
+  "rock_hcmud": [
+   277,
+   44
+  ],
+  "rock_hcbone": [
+   277,
+   44
+  ],
+  "rock_hcbone2": [
+   277,
+   44
+  ],
+  "rock_sthbone2": [
+   277,
+   44
+  ],
+  "rock_shingle": [
+   276,
+   44
+  ],
+  "rock_mudflow": [
+   276,
+   41
+  ],
+  "rock_bvmarl": [
+   277,
+   43
+  ],
+  "rock_bvmarl2": [
+   276,
+   43
+  ],
+  "rock_belmarl": [
+   276,
+   43
+  ],
+  "rock_plscree": [
+   277,
+   41
+  ],
+  "rock_platten": [
+   277,
+   44
+  ],
+  "rock_platten2": [
+   277,
+   44
+  ],
+  "rock_plthick": [
+   277,
+   44
+  ],
+  "rock_plthick2": [
+   277,
+   41
   ]
  },
  "warnings": []

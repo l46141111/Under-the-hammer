@@ -38,7 +38,48 @@ const FA_SITES={
     at:[['ridge',-8,70],['foot',-8,79],['water',0,103],['volc3',176,94],['volc2',258,101],['bed',0,150],['volc1',36,118],['bag',206,130],['hammer',230,130]],
     shade:[[188,93,22],[271,100,28],[68,117,60],[220,129,28]],
     water:[20,390,80,94],
-    anim:[[['fern1','fern2','fern3','fern2'],306,139,4]],off:{}}
+    anim:[[['fern1','fern2','fern3','fern2'],306,139,4]],off:{}},
+  udig:{art:()=>typeof ART_F_UDIG==='undefined'?null:ART_F_UDIG,edge:'floor',
+    far:['range'],mid:['valley','digger'],
+    at:[['range',-8,72],['valley',0,92],['digger',236,95],['floor',0,150],['step1',18,112],['spoil',276,116],['stack',160,122],['bucket',196,123],['bag',222,131],['hammer',246,131]],
+    shade:[[236,130,28],[203,122,16],[177,121,36],[320,115,88]],
+    water:null,
+    anim:[[['shrub1','shrub2','shrub3','shrub2'],312,140,5]],off:{}},
+  kemmerer:{art:()=>typeof ART_F_KEMMERER==='undefined'?null:ART_F_KEMMERER,edge:'floor',
+    far:['butte'],mid:['sage'],
+    at:[['butte',-4,72],['sage',0,102],['floor',0,150],['face',228,112],['slabs2',206,110],['slabs1',120,122],['bag',190,131],['hammer',214,131]],
+    shade:[[204,130,28],[147,121,54],[219,109,24]],
+    water:null,
+    anim:[[['sage1','sage2','sage3','sage2'],26,140,5]],off:{}},
+  mtida:{art:()=>typeof ART_F_MTIDA==='undefined'?null:ART_F_MTIDA,edge:'soil',
+    far:['ridge','trees'],mid:[],
+    at:[['ridge',-8,84],['trees',-6,97],['soil',0,150],['cut',14,110],['puddle',192,112],['heap1',274,118],['shovel',250,120],['q2',232,124],['q1',122,124],['bag',178,132],['hammer',202,132]],
+    shade:[[192,131,28],[134,123,26],[244,123,22],[318,117,86]],
+    water:null,anim:[],off:{}},
+  sth:{art:()=>typeof ART_F_STH==='undefined'?null:ART_F_STH,edge:'floor',
+    far:['hills'],mid:['slope','conc2'],
+    at:[['hills',-8,86],['slope',0,106],['conc2',150,96],['floor',0,150],['trench',222,112],['conc1',110,112],['sieve',166,130],['bag',202,131],['hammer',226,131]],
+    shade:[[216,130,28],[128,111,40],[181,129,32]],
+    water:null,
+    anim:[[['grass1','grass2','grass3','grass2'],24,140,4]],off:{}},
+  hellcreek:{art:()=>typeof ART_F_HELLCREEK==='undefined'?null:ART_F_HELLCREEK,edge:'floor',
+    far:['prairie'],mid:['bad2','bad3','flat','juniper'],
+    at:[['prairie',-8,82],['flat',0,108],['bad2',-10,84],['bad3',250,84],['juniper',196,98],['floor',0,150],['sand',252,116],['plaster',144,128],['bag',180,131],['hammer',204,131]],
+    shade:[[194,130,28],[160,127,34],[306,115,96]],
+    water:null,
+    anim:[[['grass1','grass2','grass3','grass2'],26,140,4]],off:{}},
+  charmouth:{art:()=>typeof ART_F_CHARMOUTH==='undefined'?null:ART_F_CHARMOUTH,edge:'shingle',
+    far:['cape'],mid:['cliff','water','wet'],
+    at:[['cape',84,72],['water',0,106],['wet',0,118],['cliff',132,90],['shingle',0,150],['slip',238,116],['lime',306,128],['drift',96,122],['bag',168,132],['hammer',192,132]],
+    shade:[[182,131,28],[326,126,40],[118,121,40]],
+    water:[10,300,71,84],
+    anim:[[['gull1','gull1','gull1','gull2','gull2','gull1','gull4','gull1','gull3','gull3'],58,118,6]],off:{}},
+  blumenberg:{art:()=>typeof ART_F_BLUMENBERG==='undefined'?null:ART_F_BLUMENBERG,edge:'floor',
+    far:['trees'],mid:['terrace','dump'],
+    at:[['trees',-8,64],['terrace',0,100],['dump',10,100],['floor',0,150],['wall',226,114],['pile1',66,122],['stack',156,124],['chisel',166,110],['bag',196,131],['hammer',220,131]],
+    shade:[[210,130,28],[99,121,66],[172,123,32]],
+    water:null,
+    anim:[[['grass1','grass2','grass3','grass2'],322,140,4]],off:{}}
 };
 // 各產地共用的圖：雲、背包、鎚子和台灣常見的岩面在大溪那一份，其他岩面在 48i0
 const FA_SHARE=/^(cloud\d|bag|hammer|rock_.*)$/;
@@ -60,16 +101,17 @@ function faLoad(id){
 }
 // 岩面：貝殼和骨頭的記號不用 AI 圖，照 48 原本的花紋疊上去
 function faRocks(id){
-  const im=FA.im[id];
+  const im=FA.im[id],out=FA.rock[id]={};
   for(const k in im)if(k.startsWith('rock_')){
     const rn=k.slice(5),rk=rn.replace(/\d$/,''),i=im[k],W=i.width,H=i.height,c=cvs(W,H),x=c.getContext('2d'),b=ROCK[rk].color,rng=seedRng('fa'+rk),kind=LITH_KIND[rk];x.drawImage(i,0,0);
     const P=(a,d,col)=>{x.fillStyle=col;x.fillRect(a|0,d|0,1,1);},ink=shade(b,-.46),lite=shade(b,.3);
     if(kind==='shell')for(let n=0;n<W*H/170;n++){const a=rng()*(W-4),d=2+rng()*(H-4),u=rng()<.5?1:-1;P(a,d,ink);P(a+1,d+u,ink);P(a+2,d+u,ink);P(a+3,d,ink);P(a+1,d,lite);P(a+2,d,lite);}
     if(kind==='bone')for(let n=0;n<W*H/300;n++){const a=rng()*(W-6),d=2+rng()*(H-5);for(let q=1;q<4;q++){P(a+q,d,lite);P(a+q,d+1,ink);}P(a,d-1,lite);P(a,d+1,lite);P(a+4,d-1,lite);P(a+4,d+1,lite);}
-    FA.rock[rn]={u:`url(${c.toDataURL()})`,w:W,h:H,site:id};
+    out[rn]={u:`url(${c.toDataURL()})`,w:W,h:H};
   }
 }
-const faRock=rk=>{const r=FA.rock[rk];return r&&faNow()&&r.site===S.site?r:null;};
+// 岩面照產地分開存：好幾個產地有同一種岩石，換產地再回來才不會變回舊圖
+const faRock=rk=>faNow()&&(FA.rock[S.site]||{})[rk]||null;
 const faScale=()=>E.ofwrap.clientWidth>=600?2:1;
 // 岩面接起來：一排是同一張圖；下一排遇到同一種岩石，有第二張（名字後面加 2）就換一張，沒有就往旁邊錯開半張
 function faAlign(){

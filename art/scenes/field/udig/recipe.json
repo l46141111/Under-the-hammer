@@ -1,0 +1,10 @@
+{
+ "colors": 64,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.247, "fringe": 8, "gap": 6, "names": [{"name": "range", "trim": 4, "scale": 0.247}, {"name": "valley", "scale": 0.296, "h": 22, "sat": 0.8}, null, null]},
+  {"file": "raw/ground.png", "kind": "sheet", "sharp": 60, "scale": 0.37, "fringe": 8, "gap": 8, "names": [null, {"name": "floor", "scale": 0.37, "foot": 8, "h": 66, "seam": 14}]},
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "gap": 8, "names": [{"name": "step1", "scale": 0.22}, {"name": "digger", "scale": 0.1}, {"name": "spoil", "scale": 0.2}, {"name": "stack", "scale": 0.11}, {"name": "bucket", "scale": 0.075}, {"name": "shrub1", "scale": 0.17, "sat": 0.35, "tint": [98, 112, 84, 0.4]}, {"name": "shrub2", "scale": 0.17, "sat": 0.35, "tint": [98, 112, 84, 0.4]}, {"name": "shrub3", "scale": 0.17, "sat": 0.35, "tint": [98, 112, 84, 0.4]}]}
+ ],
+ "pack": {"file": "src/assets/48i6-野外圖-猶他.js", "name": "ART_F_UDIG"}
+}

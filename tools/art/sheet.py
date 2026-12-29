@@ -190,6 +190,7 @@ def main():
             if isinstance(n, dict) and n.get('gain'): sub = np.clip(sub * np.asarray(n['gain'], float), 0, 255).astype(np.uint8)   # 調亮或調暗
             if isinstance(n, dict) and n.get('sat') is not None: g = sub.astype(np.float32).mean(-1, keepdims=True); sub = np.clip(g + (sub - g) * n['sat'], 0, 255).astype(np.uint8)   # 顏色太鮮豔時降低飽和度
             if isinstance(n, dict) and n.get('tint'): *c, q = n['tint']; sub = np.clip(sub * (1 - q) + np.array(c, np.float32) * q, 0, 255).astype(np.uint8)   # 往某個顏色靠：[紅, 綠, 藍, 比例]
+            if isinstance(n, dict) and n.get('trim'): q = n['trim']; m = m & np.pad(m, ((q, 0), (0, 0)))[:-q]   # 上緣沾到底色的幾個原圖像素不要（遠山的稜線才不會有紅點）
             if isinstance(n, dict) and n.get('foot'): sub, m = sub[:-n['foot']], m[:-n['foot']]   # 底邊多出來的幾列原圖像素不要
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             for _ in range(n.get('thin', 0) if isinstance(n, dict) else 0): m = erode(m)   # 鐵窗、欄杆太密的時候把線修細
@@ -206,6 +207,8 @@ def main():
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
             if isinstance(n, dict) and n.get('warm'):   # 透明的水晶、燭光透出洋紅底：粉紅的地方改成暖白
                 f = rgb.astype(int); pink = f[..., 2] > f[..., 1] + 3; f[..., 1] = np.where(pink, np.maximum(f[..., 1], f[..., 0] * 84 // 100), f[..., 1]); f[..., 2] = np.where(pink, np.minimum(f[..., 2], f[..., 0] * 68 // 100), f[..., 2]); rgb = f.astype(np.uint8)
+            if isinstance(n, dict) and n.get('straw'):   # 枯草的細葉沾到洋紅底偏粉紅的地方，改回草黃色
+                f = rgb.astype(int); pink = (f[..., 2] * 100 > f[..., 1] * 70) & (f[..., 1] * 100 < f[..., 0] * 82); f[..., 1] = np.where(pink, f[..., 0] * 80 // 100, f[..., 1]); f[..., 2] = np.where(pink, f[..., 0] * 48 // 100, f[..., 2]); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('green'):   # 葉子縫隙透出洋紅底：偏紫的地方改成暗綠
                 f = rgb.astype(int); bad = f[..., 2] > f[..., 1] - 4; f[..., 0] = np.where(bad, f[..., 1] * 7 // 10, f[..., 0]); f[..., 2] = np.where(bad, f[..., 1] * 6 // 10, f[..., 2]); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('cut'): y0, y1 = (round(v * (LAYER[n['layer']] / 2 if n.get('layer') else 1)) for v in n['cut']); rgb = np.delete(rgb, np.s_[y0:y1], 0); al = np.delete(al, np.s_[y0:y1], 0)   # 抽掉中間幾列（玻璃罩太高時）

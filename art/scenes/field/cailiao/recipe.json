@@ -2,9 +2,9 @@
  "colors": 64,
  "bg": "#9FC4D4",
  "sources": [
-  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.17, "fringe": 8, "leaf": true, "gap": 6, "names": [{"name": "hills", "scale": 0.247, "h": 15}, {"name": "bamboo1", "scale": 0.17}, {"name": "bamboo2", "scale": 0.17}, null]},
+  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.17, "fringe": 8, "leaf": true, "gap": 6, "names": [{"name": "hills", "trim": 4, "scale": 0.247, "h": 15}, {"name": "bamboo1", "scale": 0.17}, {"name": "bamboo2", "scale": 0.17}, null]},
   {"file": "raw/water.png", "kind": "sheet", "sharp": 60, "scale": 0.296, "fringe": 8, "gap": 6, "names": [null, null, {"name": "water", "scale": 0.296, "h": 26}]},
-  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.24, "fringe": 8, "gap": 8, "names": [{"name": "mud", "scale": 0.37, "h": 50, "foot": 12, "seam": 11}, {"name": "bank", "scale": 0.2}, {"name": "clods", "scale": 0.13}, {"name": "reed1", "warm": 1}, {"name": "reed2", "warm": 1}, {"name": "reed3", "warm": 1}, {"name": "tray", "scale": 0.12, "warm": 1}]}
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.24, "fringe": 8, "gap": 8, "names": [{"name": "mud", "scale": 0.37, "h": 50, "foot": 12, "seam": 11}, {"name": "bank", "straw": 1, "scale": 0.2}, {"name": "clods", "scale": 0.13}, {"name": "reed1", "straw": 1}, {"name": "reed2", "straw": 1}, {"name": "reed3", "straw": 1}, {"name": "tray", "scale": 0.12, "warm": 1}]}
  ],
  "pack": {"file": "src/assets/48i3-野外圖-菜寮溪.js", "name": "ART_F_CAILIAO"}
 }
