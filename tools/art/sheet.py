@@ -26,13 +26,17 @@ def despill(a):
     f[..., 0] = np.where(bad, r - m + 8, r); f[..., 2] = np.where(bad, b - m + 8, b)
     return np.clip(f, 0, 255).astype(np.uint8)
 
-def defringe(a, key, n):
+def defringe(a, key, n, leaf=False):
     """離洋紅底 n 個像素以內：紅、藍同時高過綠的部分整個拿掉。細桿子、鍊條才不會變成紫紅色。"""
     near = key.copy()
     for _ in range(n): near = ~erode(~near)
     f = a.astype(np.int16); m = np.minimum(f[..., 0], f[..., 2]) - f[..., 1]; cut = np.where(near & (m > 4), m - 4, 0)
     f[..., 0] -= cut; f[..., 2] -= cut
     d = f[..., 0] - f[..., 1]; pink = near & (d > 6) & (d < 60) & (f[..., 2] >= f[..., 1] - 6); f[..., 0] = np.where(pink, f[..., 1] + 6, f[..., 0])   # 灰色的細桿子沾到底色會偏粉紅
+    if leaf:
+        hole = np.minimum(f[..., 0], f[..., 2]) - f[..., 1] > 2   # 葉子之間小到沒去背的洞
+        fix = hole if leaf == 'holes' else near | hole            # 山和樹：靠近底色的地方也不該有比綠還高的紅
+        f[..., 0] = np.where(fix, np.minimum(f[..., 0], f[..., 1]), f[..., 0]); f[..., 2] = np.where(fix, np.minimum(f[..., 2], f[..., 1] + 14), f[..., 2])
     return np.clip(f, 0, 255).astype(np.uint8)
 
 def components(mask, gap):
@@ -170,7 +174,7 @@ def main():
         # 單張圖外圍的框線不要：四邊各去掉 trim 像素
         t = s.get('trim', 2); a = a[t:-t, t:-t] if t else a
         fg = ~key_mask(a); core = erode(fg)
-        if s.get('fringe'): a = defringe(a, ~fg, s['fringe']); core = fg   # 邊緣已經清乾淨，不用往內縮，細桿子和鍊條才不會斷
+        if s.get('fringe'): a = defringe(a, ~fg, s['fringe'], s.get('leaf')); core = fg   # 邊緣已經清乾淨，不用往內縮，細桿子和鍊條才不會斷
         boxes = [b for b in components(fg, s.get('gap', 4)) if (b[2] - b[0]) * (b[3] - b[1]) > s.get('min', 150)]
         boxes = reading_order(boxes); names = s['names']
         if len(boxes) != len(names): warn.append(f"{s['file']}：找到 {len(boxes)} 個部件，名單有 {len(names)} 個"); print('座標', boxes)
@@ -178,7 +182,12 @@ def main():
         jobs = [(b, v) for b, n in zip(boxes, names) if n is not None for v in [n] + (n.get('more', []) if isinstance(n, dict) else [])]   # more：同一個部件另外出一張（例如放大的掛畫、最前面的葉子）
         for b, n in jobs:
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
+            q = s.get('inset', 0); b = (b[0] + q, b[1] + q, b[2] - q, b[3] - q)   # 方塊的岩面：四邊沾到底色的幾個像素不要
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
+            if isinstance(n, dict) and n.get('slice'):   # slice：[從, 到, 斜度]，照斜的岩層切一段（寬度的比例；斜度＝每往上一個像素往右幾個像素）
+                c0, c1, lean = n['slice']; H, W = m.shape; X = np.arange(W)[None] - lean * (H - 1 - np.arange(H))[:, None]; m = m & (X >= c0 * W) & (X < c1 * W)
+                xs = np.nonzero(m.any(0))[0]; ys = np.nonzero(m.any(1))[0]; sub, m = sub[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
+            if isinstance(n, dict) and n.get('gain'): sub = np.clip(sub * np.asarray(n['gain'], float), 0, 255).astype(np.uint8)   # 調亮或調暗
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             if isinstance(n, dict) and n.get('h'): h = n['h']   # 要壓扁或拉高時直接指定高度（像素）
             if isinstance(n, dict) and n.get('layer'):   # 直接縮到那一層的粗細，一個像素塊存一個像素
@@ -197,6 +206,24 @@ def main():
             if name in units: rgb = crisp(rgb, al, n.get('sharp', .6))
             if isinstance(n, dict) and n.get('plain'):   # 本來沒有紫色的東西（黑鐵、黃銅）：縮小後浮出來的紫紅色壓掉
                 f = rgb.astype(int); bad = (f[..., 2] > f[..., 1] + 4) & (f[..., 0] > f[..., 1] + 4); f[..., 0] = np.where(bad, f[..., 1] + 6, f[..., 0]); f[..., 2] = np.where(bad, f[..., 1], f[..., 2]); rgb = f.astype(np.uint8)
+            if s.get('sharp'): rgb = np.asarray(Image.fromarray(np.where(al[..., None], rgb, rgb[al].mean(0).astype(np.uint8))).filter(ImageFilter.UnsharpMask(1, s['sharp'], 0)))   # 粗像素：縮小後會糊，把明暗拉開
+            if s.get('edge'):   # 山和樹的上緣混到底色而偏紅的，換成底下附近的綠
+                far = rgb.astype(int); pink = np.maximum(np.minimum(far[..., 0], far[..., 2]) - far[..., 1], 0)   # 山稜和樹縫裡剩下的一點點粉紅
+                far[..., 0] -= pink; far[..., 2] -= pink; rgb = far.astype(np.uint8); src = far; ok = al & (src[..., 1] >= src[..., 0] + 3); W = al.shape[1]
+                for x in range(W):
+                    ys = np.nonzero(al[:, x])[0]
+                    for d, y in enumerate(ys[:7]):
+                        if d and ok[y, x]: continue
+                        v = (x + (y * 5 + x * 3) % 5 - 2) % W; g = np.nonzero(ok[y + 1:, v])[0]   # 左右錯開取色，才不會拉出直條
+                        if len(g): rgb[y, x] = src[y + 1 + g[0], v]
+            if isinstance(n, dict) and n.get('seam'):   # 底邊沿著石頭之間最暗的縫切，變成一顆顆石頭的邊，不是一條直線
+                q = n['seam']; lum = rgb[-q:].astype(int).sum(-1); cost = lum.astype(float); W = lum.shape[1]
+                for x in range(1, W):
+                    pv = np.pad(cost[:, x - 1], 1, constant_values=1e9); cost[:, x] += np.minimum(np.minimum(pv[:-2] + 20, pv[1:-1]), pv[2:] + 20)
+                y = int(cost[:, -1].argmin()); al = al.copy()
+                for x in range(W - 1, -1, -1):
+                    al[al.shape[0] - q + y + 1:, x] = False
+                    if x: ys = [v for v in (y - 1, y, y + 1) if 0 <= v < q]; y = min(ys, key=lambda v: cost[v, x - 1] + (20 if v != y else 0))
             if k > 1: warn.append(f'{name}：原圖太小，放大了 {k:.2f} 倍')
             items.append((name, rgb, al))
     # 共用配色
