@@ -41,18 +41,13 @@ for x in (30, 88, 146):
 for x in range(16, 180):
     for y in (70, 71): put(x, y, 's')
 
-# 肋骨：每側 14 根，照同一張照片放大到 3840 寬重新量。(直的那段在哪一欄, 從脊椎往後彎多少, 下端 y)
-# 前 7 根間隔寬、幾乎垂直，縫裡看得到對側的肋骨；後 7 根從背上往後彎、越來越短。每根之間都留空，不黏在一起
-RIB = [(57, 0, 44), (61, 1, 49), (65, 1, 51), (69, 2, 51), (73, 3, 50.6), (77, 4, 50.4), (81, 5, 50), (85, 5.5, 49.4), (88, 6, 48.6), (91, 6.5, 47.4), (94, 7, 46), (97, 7.5, 44.4), (100, 8, 42.8), (103, 8.5, 41.4)]
-def rib(v, lean, y1, cs, y0=23):
-    knee = y0 + 2 + lean * 1.7; last = None
-    for y in range(int(y0), int(round(y1)) + 1):
-        u = min(1, (y - y0) / (knee - y0)); X = v - lean * (1 - u) ** 1.35 + max(0, (y - y1 + 7) / 7) * 1.2; X = int(round(X)); end = y >= round(y1) - 1
-        for x in range(X if last is None else min(X, last + 1), X + 1): put(x, y, cs[0])
-        if len(cs) > 1: put(X, y, 'h' if knee < y < knee + 6 else cs[0]); put(X + 1, y, 'd' if end or lean > 5 else cs[1])
-        last = X
-for v, l, y in RIB[:7]: rib(v + 3 - (l > 3), l, y - 4, 'o')
-for v, l, y in RIB: rib(v, l, y, 'lm')
+# 肋骨：Wei 圈的第二版，每側 14 根，中段最長，往後彎；對側的在縫裡，暗色
+def back(x): return 21 + (4.5 * ((x - 104) / 84) ** 2 if x > 104 else 1.2 * ((104 - x) / 56) ** 2)
+def rib(i, far):
+    x = 57 + i * 3.45 + (1.6 if far else 0); L = (15, 20, 24, 26, 27, 27.5, 27.5, 27, 26, 24.5, 22.5, 20, 17, 13)[i] - (5 if far else 0); b = i * .55 + (1 if far else 0); y = back(x)
+    return curve((x, y + 3), (x + 5 + b * .5, y + L * .5), (x + 1 + b, y + L))
+for i in range(14): stroke(rib(i, True), 'o')
+for i in range(14): p = rib(i, False); stroke(p, 'md'); stroke(p[:60], 'l')
 
 # 脊椎：一塊一塊分開，每節上面一片寬的棘突，腰椎兩側還有橫突（下面暗的那排）
 def vert(x, w):
@@ -99,7 +94,7 @@ for x, y in pts([(700, 272), (752, 298), (806, 326)]): put(x, y, 'o')
 # 前肢：很寬的扇形肩胛骨、短粗的肱骨、橈骨和尺骨、四根指頭，往後往下伸
 fill(pts([(195, 132), (214, 112), (250, 102), (300, 101), (345, 110), (364, 124), (352, 150), (354, 170), (336, 200), (312, 214), (276, 216), (252, 206), (236, 178), (216, 154)]), lambda x, y, e: 'h' if 'u' in e or 'l' in e else 'd' if 'r' in e or 'd' in e else 'l' if x - 67 < 11 - (y - 20) * .5 else 'm')
 stroke(seg(T(1245, 120), T(1262, 196)), 'd')                                  # 肩胛棘
-# 手：Wei 說用前一版的（張開的四根指頭）。從肩胛骨的關節接出來，周圍留一格空，才不會跟肋骨混在一起
+# 手：Wei 說用前一版的（張開的四根指頭）。從肩胛骨的關節接出來
 body = [r[:] for r in g]; g[:] = [['.'] * W for _ in range(H)]; DX, DY = 6, -4
 def mv(*q): return [(x + DX, y + DY) for x, y in q]
 fill(mv((68, 36.5), (72.5, 35.5), (78.5, 40.5), (76, 44), (70, 40.5)), lambda x, y, e: 'h' if 'u' in e else 'd' if 'd' in e else 'l')
@@ -111,7 +106,6 @@ hand = g[:]; g[:] = body
 for y in range(H):
     for x in range(W):
         if hand[y][x] != '.': g[y][x] = hand[y][x]
-        elif y > 33 and g[y][x] in 'hlmdo' and any(hand[j][i] != '.' for j in range(max(0, y - 1), min(H, y + 2)) for i in range(max(0, x - 1), min(W, x + 2))): g[y][x] = '.'
 
 rows = [''.join(r) for r in g]
 if '--show' in sys.argv: print('\n'.join(rows)); sys.exit()
