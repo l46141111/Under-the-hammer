@@ -77,7 +77,7 @@
    "layer": "back"
   },
   {
-   "file": "raw/stalls1.png",
+   "file": "raw/stalls1-less.png",
    "kind": "sheet",
    "scale": 0.228,
    "gap": 6,
@@ -180,7 +180,7 @@
    ]
   },
   {
-   "file": "raw/stalls2.png",
+   "file": "raw/stalls2-less.png",
    "kind": "sheet",
    "scale": 0.1736,
    "gap": 6,
@@ -236,7 +236,7 @@
    ]
   },
   {
-   "file": "raw/stalls3.png",
+   "file": "raw/stalls3-less.png",
    "kind": "sheet",
    "scale": 0.1736,
    "gap": 6,
