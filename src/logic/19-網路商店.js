@@ -76,7 +76,7 @@ function renderTravel(){
         const s=SITES[id],here=S.site===id,c=costTo(r,id),shut=siteShut(id);
         if(!siteOpen(id))return lockRow(s.name,UNL_HINT[SITE_UNL[id]]||'');
         const finds=[...new Set(s.rows.flatMap(L=>L.con.map(x=>SPEC[x[0]].name)))].join('、');
-        return `<div class="dest${here?' here':''}"><div><b>${s.name}</b><p>${s.strat} · ${s.age}</p><p>可能找到：${finds}</p>${s.big?`<p class="dhint">運氣好的話，可能挖到${SPEC[s.big.id].name}，不過要花好幾天。</p>`:''}${s.shut?`<p class="dhint">${shut?'現在是冬天，採石場休息中，':'冬天不開放，'}春天才會再開。</p>`:''}</div><button class="btn${here?'':' primary'}" type="button" data-go="${r}:${id}"${here||S.money<c||shut?' disabled':''}>${here?'目前在這裡':shut?'冬季休息':c?nt(c):'免費回台灣'}</button></div>`;
+        return `<div class="dest${here?' here':''}"><div><b>${s.name}</b><p>${s.strat} · ${s.age}</p><p>可能找到：${finds}</p>${s.big?`<p class="dhint">運氣好的話，可能挖到${SPEC[s.big.id].name}，不過要花好幾天。</p>`:''}${s.shut?`<p class="dhint">${shut?'現在是冬天，採石場休息中，':'冬天不開放，'}春天才會再開。</p>`:''}${s.warn?`<p class="dhint">${s.warn}</p>`:''}</div><button class="btn${here?'':' primary'}" type="button" data-go="${r}:${id}"${here||S.money<c||shut?' disabled':''}>${here?'目前在這裡':shut?'冬季休息':c?nt(c):'免費回台灣'}</button></div>`;
       }).join('');
     }
     const fare=r!==S.region&&RG.fare?`來回機票 ${nt(RG.fare)} · 住宿每天 ${nt(RG.stay)}`:r==='tw'&&S.region!=='tw'?'回程機票已經付過了，回台灣免費':r===S.region&&r!=='tw'&&!RG.mk?'境內移動只付車資':'';
@@ -93,6 +93,7 @@ function travel(region,site){
   if(region!=='tw'&&LINES[region])narrateOnce(region,LINES[region]);
   if(site==='sth')narrateOnce('sth',LINES.sth);
   if(site==='hellcreek')narrateOnce('hellcreek',LINES.hellcreek);
+  if(['toukou','sankou','szekou'].includes(site))narrateOnce(site,LINES[site]);
   if(region==='tw'&&prev!=='tw')narrate(LINES.home);
   setView(REG[region].mk?'market':'field');
   renderField();renderMarket();hud(now());save();

@@ -50,7 +50,7 @@ function hallDoorFine(c,T){
 const HSTAR=["....##....","....##....","...####...","##########",".########.","..######..","..######..",".###..###.",".##....##."];
 function hallStars(c,T,sx,sy){
   hQ(c,T.plate,sx+1,sy+1,31,7);hQ(c,shade(T.plate,.2),sx+1,sy+1,31,.5);hQ(c,shade(T.plate,-.2),sx+1,sy+7.5,31,.5);
-  for(let k=0;k<5;k++){const on=k<S.star,x0=sx+1.5+k*6,y0=sy+2.5,base=on?'#C9952E':'#C9C1AE',hi=on?'#F2D06A':'#DDD6C6',lo=on?'#9A6E1E':'#ADA592';
+  for(let k=0;k<5;k++){const on=k<S.star,x0=sx+2+k*6,y0=sy+2.5,base=on?'#C9952E':'#C9C1AE',hi=on?'#F2D06A':'#DDD6C6',lo=on?'#9A6E1E':'#ADA592';
     HSTAR.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='#')return;const up=j===0||HSTAR[j-1][i]!=='#',rt=i===9||r[i+1]!=='#',dn=j===8||HSTAR[j+1][i]!=='#';
       hQ(c,up&&i<6?hi:dn||rt?lo:base,x0+i/2,y0+j/2,.5,.5);}));}
 }
@@ -92,6 +92,7 @@ function hallDecoFine(c,T,L,t,cx){
 }
 // 紅龍：柱子有亮邊和圓頭，繩子半格粗、有一節一節的光
 function hallDrawRope(c,T,p){
+  if(hallArtOn())return haRope(c,T,p);
   const x0=p.x-6,x1=p.x+PW+5,B=HROPE_B;
   [x0,x1].forEach(x=>{hQ(c,'rgba(0,0,0,.22)',x-1.5,B,5,1);hQ(c,shade(T.post,-.3),x-1,B-1,4,1);hQ(c,shade(T.post,.15),x-1,B-1,4,.5);
     hQ(c,T.post,x,B-10,2,9);hQ(c,T.postH,x,B-10,.5,9);hQ(c,shade(T.post,-.3),x+1.5,B-10,.5,9);
@@ -121,6 +122,7 @@ function hallDrawPlant(c,T,L){
 function bigArtCanvas(id){
   if(HALL.bigC[id])return HALL.bigC[id];const d=SPEC[id],fg=d.fg,hi=d.hi;
   const pal={o:shade(fg,-.62),d:shade(fg,-.28),m:fg,l:shade(fg,.22),h:shade(fg,.5),a:hi,b:shade(hi,-.35),c:shade(hi,.3),w:'#ffffff',k:'#15110d',s:'#2A2D31',t:'#5A6068'};
+  if(bigFine(id))return HALL.bigC[id]=arCv(gridCanvas(BIGART[id].map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal));
   const g=BIGART[id],h=g.length,w=g[0].length,G=(x,y)=>(g[y]&&g[y][x])||'.',q=Array.from({length:h*2},()=>Array(w*2).fill('.'));
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const P=G(x,y),A=G(x,y-1),B=G(x+1,y),C=G(x-1,y),D=G(x,y+1);let e0=P,e1=P,e2=P,e3=P;
     if(C!==B&&A!==D){if(C===A)e0=A;if(A===B)e1=B;if(C===D)e2=C;if(D===B)e3=D;}
