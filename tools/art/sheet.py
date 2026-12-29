@@ -179,6 +179,8 @@ def main():
         for b, n in jobs:
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
+            if isinstance(n, dict) and n.get('rows'):   # 直的方向分段拉長或壓扁：[原圖從第幾列, 到（-1 是最底）, 變成幾格高]，例如桌面拉深、桌腳縮短
+                ix = np.concatenate([np.linspace(y0, (y1 if y1 > 0 else len(sub)) - 1, max(1, round(u * 2 / k))).round().astype(int) for y0, y1, u in n['rows']]); sub, m = sub[ix], m[ix]
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             if isinstance(n, dict) and n.get('h'): h = n['h']   # 要壓扁或拉高時直接指定高度（像素）
             if isinstance(n, dict) and n.get('layer'):   # 直接縮到那一層的粗細，一個像素塊存一個像素

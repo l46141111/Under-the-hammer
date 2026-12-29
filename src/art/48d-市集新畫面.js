@@ -30,30 +30,34 @@ function maInk(t){let k=maInkC.get(t);if(k)return k;const w=t.width,h=t.height,d
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1);}
   k={x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0};maInkC.set(t,k);return k;}
 const maText=(c,t,cx,cy)=>{const k=maInk(t);c.drawImage(t,maQ(cx-k.x),maQ(cy-k.y));};
-/* 桌上的貨：每一攤的貨跟招牌對得上。l、r＝後排左右兩邊（中間留給攤販），f＝前排，由左到右。位置由 maDress 算：左右對稱、間隔一樣寬，整排置中 */
+/* 桌上的貨：每一攤的貨跟招牌對得上，由左到右。桌子和貨是固定搭配（maTable 跟貨的順序一樣），高的放兩邊，中間留給攤販。
+   全部排成一排，左右不重疊、整排置中；每一樣都要整個落在桌面上：矮的、平放的擺在桌面深度的正中間，高的底邊站在桌面中間偏前。
+   階梯架那張（up）分兩排：上排站在最高那一階，下排放在最前面的桌面 */
 const MA_SET={
   tw:{
-    '玉':{l:['h_lamp'],r:['h_gourd','g_bust'],f:['g_case','h_card','g_amber']},
-    '翡翠':{l:['g_rack'],r:['g_slab'],f:['g_glass','h_loupe','h_scale']},
-    '手鐲':{l:['h_mirror'],r:['g_peg'],f:['h_rings','h_beads','h_gift']},
-    '原石':{l:['g_boulder'],r:['h_flask'],f:['h_cord','g_bin','h_news']},
-    '玉石':{l:['g_arag'],r:['g_rose'],f:['g_seal','g_amber']},
-    '藍玉髓':{l:['h_chest'],r:['g_tea'],f:['h_beads','g_blue','h_card']}
+    '玉':['g_bust','g_case','h_gourd','g_amber'],
+    '翡翠':['g_rack','g_glass','h_loupe','g_slab'],
+    '手鐲':['h_mirror','h_rings','h_beads','h_gift','g_peg'],
+    '原石':['g_boulder','g_bin','h_news','h_flask'],
+    '玉石':{up:['g_arag','g_rose'],low:['g_seal','g_amber']},
+    '藍玉髓':['h_chest','g_blue','h_card','g_tea']
   },
   mm:[
-    {l:['g_yellow'],r:['g_red'],f:['g_torch','h_green','g_bowl','h_spray']},
-    {l:['g_kettle'],r:['g_lav'],f:['g_cab','h_discs','g_slices']},
-    {l:['g_scale'],r:['h_flask'],f:['g_bangle','h_blank','g_packet']},
-    {l:['g_pile'],r:['g_black'],f:['h_betel','h_long','h_cash']},
-    {l:['h_books'],r:['h_tiffin'],f:['h_white','g_bowl','g_ledger']},
-    {l:['g_yellow'],r:['g_kettle'],f:['h_parcels','h_chips','h_green']}
+    ['g_yellow','g_torch','g_bowl','g_red'],
+    ['g_kettle','g_cab','h_discs','g_lav'],
+    ['g_ledger','g_bangle','g_packet','h_flask'],
+    ['g_black','h_white','h_long','g_red'],
+    ['g_scale','g_pile','g_bowl','h_tiffin'],
+    ['g_yellow','h_parcels','h_chips','g_kettle']
   ]
 };
-// 桌子的高度不一樣：桌面後緣就是圖的上緣，兩排貨的底邊各在往下 back、front 格。有階梯架的桌子（藍布那張）後排放在架子上
-function maDress(c,I,set,cx,F,tb,back,front){
-  const top=F-arH(tb),put=(ks,mid,span,y)=>{const w=ks.map(k=>arW(I[k])),sum=w.reduce((a,v)=>a+v,0),gap=span?(span-sum)/(ks.length+1):1;let x=mid-(sum+(ks.length-1)*gap)/2;
-    ks.forEach((k,i)=>{const m=x+w[i]/2;haPool(c,m,y,w[i]*.45,1,'10,12,18',.09);maStand(c,I[k],m,y);x+=w[i]+gap;});};
-  put(set.l,cx-14.5,0,top+back);put(set.r,cx+14.5,0,top+back);put(set.f,cx,46,top+front);
+const maTable=q=>'table'+(q*5%6+1);
+const MA_DEEP=9;   // 桌面前後有幾格深（recipe 的 rows 把每張桌子都拉成這樣）
+function maDress(c,I,set,cx,F,tb){
+  const top=F-arH(tb),row=(ks,span,at,most=4)=>{const w=ks.map(k=>arW(I[k])),gap=Math.min(most,(span-w.reduce((a,v)=>a+v,0))/(ks.length-1));let x=cx-(w.reduce((a,v)=>a+v,0)+gap*(ks.length-1))/2;
+    ks.forEach((k,i)=>{const m=x+w[i]/2,y=top+at(arH(I[k]));haPool(c,m,y-.5,w[i]*.5,1,'10,12,18',.12);maStand(c,I[k],m,y);x+=w[i]+gap;});};
+  if(set.up){row(set.up,34,()=>1.4,9);row(set.low,40,()=>12);return;}
+  row(set,arW(tb)-9.5,h=>h>7?6.8:Math.min(8.2,(MA_DEEP+h)/2));
 }
 /* ---------- 建國假日玉市 ---------- */
 /* 構圖（每樣東西為什麼在那裡，見 art/scenes/market-tw、market-mm 的 layout.md）
@@ -93,8 +97,8 @@ function mkTwArt(o,b,f,r,open){
     }else{const t=hallText(T.sg,'#F6DC98',12),w=maInk(t).w+9;
       if(T.fr==='wood'){const top=F-3-arH(I.fr_wood);maStand(b,I.fr_wood,cx,F-3);plaque(top+11,w,['#6B4430','#8A5C3E','#3A241A']);maText(b,t,cx,top+11);}
       else{const cl=Math.round(cx-w/2)+3,cr=Math.round(cx+w/2)-4;hR(b,'#5E686F',cl,ty,1,8);hR(b,'#5E686F',cr,ty,1,8);plaque(ty+13.5,w,T.col);maText(b,t,cx,ty+13.5);}}
-    const tk='table'+(q*5%6+1),tb=I[tk],up=tk==='table3';
-    maShadow(f,cx,F,24);maStand(f,tb,cx,F);maDress(f,I,set,cx,F,tb,up?5:4,up?13:9);
+    const tb=I[maTable(q)];
+    maShadow(f,cx,F,24);maStand(f,tb,cx,F);maDress(f,I,set,cx,F,tb);
     if(q%2)maStand(f,q%4===1?I.stool:I.stool2,cx+(q%4===1?-17:17),F+3);   // 客人坐下來慢慢看的凳子，在桌子前面
     o.lay.stalls.push({x,w:sw+6,cx,vx:cx,vy:72});
   }
@@ -119,12 +123,12 @@ function mkMmArt(o,b,f,r,open){
   maPlate(b,'mm',W,H);
   if(open)maCrowd(b,'mm',W,75,.8);
   for(let i=0;i<n;i++){
-    const x=x0+i*(sw+gap),cx=x+sw/2,q=i+S.day,M=MA_MM[q%L],set=MA_SET.mm[q%6],tb=I['table'+(q*5%6+1)],gx=x+sw+gap/2;
+    const x=x0+i*(sw+gap),cx=x+sw/2,q=i+S.day,M=MA_MM[q%L],set=MA_SET.mm[q%6],tb=I[maTable(q)],gx=x+sw+gap/2;
     maShadow(f,cx,F,24);
     if(open){
       if(M.sh)maStand(b,I[M.sh],cx,F-4-(M.sh[0]==='p'||M.sh==='sh_blue'?0:3));
       if(i<n-1){maShadow(b,gx,F-2,arW(I[M.sd])*.5);maStand(b,I[M.sd],gx,F-2);}
-      maStand(f,tb,cx,F);maDress(f,I,set,cx,F,tb,4.5,9.5);
+      maStand(f,tb,cx,F);maDress(f,I,set,cx,F,tb);
       if(q%2)maStand(f,I[q%4===1?'stool_red':'stool_blue'],cx+(q%4===1?-17:17),F+3);
     }else if(q%3===0)maStand(f,I.covered,cx,F);   // 收攤：有的蓋起來綁好，有的只剩空桌
     else{maStand(f,tb,cx,F);if(i<n-1)maStand(b,I[q%2?'s_mats':'baskets'],gx,F-2);}

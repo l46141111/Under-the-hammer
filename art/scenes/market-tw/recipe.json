@@ -86,11 +86,35 @@
    "names": [
     {
      "name": "table1",
-     "layer": "mid"
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       31,
+       9
+      ],
+      [
+       31,
+       -1,
+       12.5
+      ]
+     ]
     },
     {
      "name": "table2",
-     "layer": "mid"
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       40,
+       9
+      ],
+      [
+       40,
+       -1,
+       12.5
+      ]
+     ]
     },
     {
      "name": "table3",
@@ -98,15 +122,51 @@
     },
     {
      "name": "table4",
-     "layer": "mid"
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       35,
+       9
+      ],
+      [
+       35,
+       -1,
+       12.5
+      ]
+     ]
     },
     {
      "name": "table5",
-     "layer": "mid"
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       31,
+       9
+      ],
+      [
+       31,
+       -1,
+       12.5
+      ]
+     ]
     },
     {
      "name": "table6",
-     "layer": "mid"
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       31,
+       9
+      ],
+      [
+       31,
+       -1,
+       12.5
+      ]
+     ]
     }
    ]
   },
@@ -298,7 +358,7 @@
   {
    "file": "raw/goods1.png",
    "kind": "sheet",
-   "scale": 0.185,
+   "scale": 0.1573,
    "gap": 3,
    "fringe": 3,
    "min": 900,
@@ -367,18 +427,18 @@
   {
    "file": "raw/goods2.png",
    "kind": "sheet",
-   "scale": 0.15,
+   "scale": 0.1275,
    "gap": 3,
    "fringe": 3,
    "min": 900,
    "names": [
     {
      "name": "h_lamp",
-     "scale": 0.17
+     "scale": 0.1445
     },
     {
      "name": "h_scale",
-     "scale": 0.14
+     "scale": 0.119
     },
     null,
     null,
@@ -392,7 +452,7 @@
     "h_flask",
     {
      "name": "h_chest",
-     "scale": 0.17
+     "scale": 0.1445
     },
     null,
     "h_cord"
@@ -407,14 +467,14 @@
     410,
     175
    ],
-   "scale": 0.15,
+   "scale": 0.1275,
    "gap": 14,
    "fringe": 3,
    "min": 900,
    "names": [
     {
      "name": "h_loupe",
-     "scale": 0.13
+     "scale": 0.1105
     }
    ]
   },
