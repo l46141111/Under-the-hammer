@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""化石：Gemini 的圖還原成一格一像素後，把不符合物種特徵的地方逐格改掉，再輸出 48×48。
+"""化石：Gemini 的圖還原成一格一像素後，把不符合物種特徵的地方逐格改掉，再輸出 48、32、16 三種大小，存成遊戲讀的 src/assets/48n-化石圖.js。
 用法：python tools/art/fossil_hand.py
 特徵和來源在 art/scenes/fossils/prompts.md。輸出：art/scenes/fossils/out/<代號>-48.png 和 contact.png（放大 6 倍，核對用）。"""
-import sys
+import json, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
-from icons import icon, picture, snap, tidy
+from icons import code, icon, picture, snap, tidy
 from sheet import components, key_mask, reading_order
 
 ROOT = Path(__file__).resolve().parents[2] / 'art/scenes/fossils'
@@ -132,20 +132,9 @@ def squash(a, w, h):
     H, W = a.shape[:2]; f = lambda n, k: ((np.arange(k) + .5) * n / k).astype(int)
     return a[f(H, h)][:, f(W, w)].copy()
 
-def molar():
-    """古菱齒象臼齒，咀嚼面。Gemini 兩次都把每一片畫成中間鼓起的大菱形，像串珠；科博館「古菱齒象上顎雙臼齒」的照片是十幾片
-    又細又密、彎彎曲曲、互相平行的橫脊，中間只微微鼓起，48 格看不出來所以不畫。照那張重畫：11 片，每片 4 格寬：琺瑯質、齒質、琺瑯質、白堊質。"""
-    O, C, C2, D0, E0, E1 = map(rgb, ('#3F2818', '#4E301C', '#A57C4E', '#DDBF90', '#F4E6C2', '#EFDDB4')); h, w = 24, 48; o = np.full((h, w, 3), MAG, np.uint8)
-    half = np.interp(np.arange(w), (0, 1, 3, 7, 13, 22, 32, 40, 44, 46, 47), (3, 5, 7.5, 10, 11.5, 11.5, 10.4, 8.4, 6.4, 4.4, 2.6)); mid = 11.5
-    m = np.abs(np.arange(h)[:, None] - mid) <= half[None]; o[m] = C2; p = np.pad(m, 1); edge = m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])
-    for k in range(11):
-        x0 = 2 + 4 * k; t = int(half[min(x0 + 1, w - 1)] - 1.6); ph = .4
-        for y in range(round(mid - t), round(mid + t) + 1):
-            x = x0 + round(.8 * np.sin(y * .5 + ph)); d = abs(y - mid); end = d > t - 1
-            if not end: o[y, x + 3] = C
-            o[y, x:x + 3] = (E1, E0, E1) if end else (E0, D0, E1)
-    o[~m] = MAG; o[edge] = O
-    return o
+def molar(a):
+    """古菱齒象臼齒，咀嚼面（raw/sheet5.png，抽掉幾欄縮到 48 格）。後來照科博館標本改畫過細密平行的 11 片，Wei 2026/12/30 看過說用這一版。"""
+    return squash(a, 48, a.shape[0])
 
 def fish():
     """Diplomystus。Gemini 五次都把嘴畫朝前、臀鰭畫成一片短三角，原圖又有 114 格寬，縮小後骨頭糊掉，
@@ -180,16 +169,73 @@ def fish():
             for j in range(wd): o[e + sg * j, 36 + i] = D if j == 0 else (B if (i + j) % 2 else M)
     return o
 
+def less(a, n, keep):
+    """縮到 n 格以內（展示廳用 32、貨架用 16）：每一格取最接近中間的顏色，不混色；外圈換成深色描邊。keep：佔多少才算有，細長的要低一點才不會斷。"""
+    h, w = a.shape[:2]; k = min(1, n / max(h, w)); fg = ~key_mask(a)
+    if k == 1: return a
+    H, W = round(h * k), round(w * k); o = np.full((H, W, 3), MAG, np.uint8); lum = a.astype(int).sum(-1); dark = np.median(a[fg][lum[fg].argsort()[:max(1, fg.sum() // 12)]], 0)
+    for y in range(H):
+        for x in range(W):
+            ys, xs = slice(int(y * h / H), -int(-(y + 1) * h // H)), slice(int(x * w / W), -int(-(x + 1) * w // W)); q = fg[ys, xs]
+            if q.mean() < keep: continue
+            c = a[ys, xs][q].astype(int); o[y, x] = c[abs(c - c.mean(0)).sum(1).argmin()]
+    q = ~key_mask(o); p = np.pad(q, 1); o[q & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])] = dark
+    return o
+
+def small(n, a, z):
+    """32 和 16 格另外處理，平均縮小會把節、花瓣、齒板糊掉。這兩種只在展示廳和貨架上出現，數量（13 節、6 根刺）放不下，只保留看得出來的樣子。"""
+    if n == 'elrathia':   # 照 48 格的輪廓重畫：半圓的頭、三葉、一亮一暗的胸節（32 格 9 節、16 格 4 節）
+        H, w, head, tail = (32, 22, 10, 4) if z == 32 else (16, 12, 5, 3); c = w // 2; ax = 3 if z == 32 else 1; o = np.full((H, w, 3), MAG, np.uint8); D, G, L, W = map(rgb, ('#1E1C1A', '#55514C', '#7B766F', '#989289'))
+        for y in range(H):
+            t = (y - head) / (H - head); hw = round(c * np.sqrt(1 - ((head - 1 - y) / (head + .3)) ** 2)) if y < head else round((c - (z == 32)) * (1 - .55 * t ** 2.4)); o[y, c - hw:c + hw] = G
+            if head <= y < H - tail:
+                if (y - head) % 2: o[y, c - hw:c + hw] = L; o[y, c - ax:c + ax] = W
+                else: o[y, c - hw:c + hw] = D
+            if y >= 3 * z // 32: o[y, c - ax - 1] = o[y, c + ax] = D
+            if z == 32 and 3 <= y < head - 1: o[y, c - ax:c + ax] = L; o[y, c - ax - 4 + (y > 5)] = o[y, c + ax + 3 - (y > 5)] = D if 4 <= y <= 7 else G
+        for x in (0, w - 1): o[head - 1:head + 3 * z // 32, x] = D   # 頰刺
+        q = ~key_mask(o); p = np.pad(q, 1); o[q & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])] = D; return o
+    if n == 'star_urchin':   # 花瓣畫成五條，透孔一到兩格
+        o = squash(a, z, round(38 * z / 40)); h, w = o.shape[:2]; cy, cx = (h - 1) / 2, (w - 1) / 2; yy, xx = np.mgrid[:h, :w]; r = np.hypot(yy - cy, (xx - cx) * h / w); R = h / 2; o[r < R * .86] = rgb('#E9D3A8')
+        for t in (-90, -18, 198, 54, 126):
+            cs, sn = np.cos(np.radians(t)), np.sin(np.radians(t)); dy, dx = yy - cy, xx - cx; al = dx * cs + dy * sn; ac = abs(dy * cs - dx * sn)
+            if z == 32: o[(al > 1.5) & (al < R * .48) & (ac < 1.7)] = rgb('#9C6E42'); o[(al > 2) & (al < R * .42) & (ac < .6)] = rgb('#F0DDB6'); o[(al > R * .58) & (al < R * .8) & (ac < .8)] = rgb('#5A381E')
+            else: o[(al > .5) & (al < R * .42) & (ac < .6)] = rgb('#B98C5C'); o[round(cy + sn * R * .68), round(cx + cs * R * .68)] = rgb('#5A381E')
+        return o
+    if n == 'diplomystus':   # 石板縮小，魚用同一個輪廓：背鰭、臀鰭、分叉的尾巴、淺色脊椎
+        D, B, T = map(rgb, ('#33201A', '#6B4429', '#C99F68'))
+        if z == 32: o = slab(22, 32, (5, 3, 4, 5), 11); top, bot, x1, my = np.interp(range(32), (2, 5, 9, 14, 23), (6, 5, 4.6, 5.6, 8)), np.interp(range(32), (2, 4, 7, 11, 16, 23), (8, 11, 13.4, 14, 12.8, 10)), 24, 9
+        else: o = np.full((12, 16, 3), MAG, np.uint8); o[:, 1:15] = o[1:11] = rgb('#A6825A'); o[1:11, 1:15] = rgb('#F1E0AC'); top, bot, x1, my = np.interp(range(16), (1, 4, 7, 11), (3, 2.6, 3, 4.6)), np.interp(range(16), (1, 3, 5, 8, 11), (4, 7, 7.6, 7, 5.6)), 12, 5
+        for x in range(2 if z == 32 else 1, x1):
+            a0, b0 = round(top[x]), round(bot[x]); o[a0:b0 + 1, x] = B
+            if z == 32: o[a0, x] = o[b0, x] = D
+            if x > x1 // 3: o[my, x] = T
+        if z == 32:
+            for x in range(10, 22, 2): o[my + 2:round(bot[x]) - 1, x] = T
+            o[7:9, 5] = D; o[5, 2] = D; o[6:12, 8] = D; o[4, 11:15] = B; o[3, 12:14] = D; o[2, 13] = D; o[15, 11] = D
+            for k, x in enumerate(range(15, 23)): o[round(bot[x]) + 1:round(bot[x]) + (3 if k < 4 else 2), x] = D if k % 2 == 0 else T
+            for i in range(6): o[8 - i:11 - i, x1 + i] = D, B, B; o[9 + i:12 + i, x1 + i] = B, B, D
+        else:
+            o[4, 3] = D; o[1, 6] = o[2, 6] = D; o[8, 8] = o[7, 9] = D
+            for i in range(3): o[4 - i, x1 + i] = o[6 + i, x1 + i] = D
+        return o
+    if n in ('eleph', 'mesolim'): return squash(a, round(a.shape[1] * z / 48), round(a.shape[0] * z / 48))
+    return less(a, z, .4 if n == 'deer' else .5)
+
 def main():
     out = ROOT / 'out'; out.mkdir(exist_ok=True); pics = {}
     tri, urc, crab = cut('sheet1.png', 9)
     pics['elrathia'], pics['star_urchin'], pics['mesolim'] = trilobite(tri), urchin(urc), horseshoe(crab)
-    fine, one = cut('sheet2-fine.png', 4.5), cut('sheet6.png', 16)
-    pics['sharktooth'], pics['deer'], pics['eleph'], pics['diplomystus'] = tooth(fine[0]), antler(one[0]), molar(), fish()
+    fine, two, one = cut('sheet2-fine.png', 4.5), cut('sheet5.png', 8), cut('sheet6.png', 16)
+    pics['sharktooth'], pics['deer'], pics['eleph'], pics['diplomystus'] = tooth(fine[0]), antler(one[0]), molar(two[1]), fish()
     sheet = Image.new('RGB', (4 * 300 + 12, 2 * 300 + 12), '#2C3134')
+    data = {}
     for i, (n, a) in enumerate(pics.items()):
-        p = picture(*icon(a, ~key_mask(a), 48, 40, 1)); p.save(out / f'{n}-48.png'); print(n, a.shape[1], 'x', a.shape[0])
-        b = p.resize((288, 288), Image.NEAREST); sheet.paste(b, (12 + i % 4 * 300, 12 + i // 4 * 300), b)
+        data[n] = {}
+        for z in (48, 32, 16):
+            q = a if z == 48 else small(n, a, z); g = icon(q, ~key_mask(q), z, 40 if z > 16 else 16, 1); data[n][z] = code(*g); p = picture(*g); p.save(out / f'{n}-{z}.png')
+            if z == 48: b = p.resize((288, 288), Image.NEAREST); sheet.paste(b, (12 + i % 4 * 300, 12 + i // 4 * 300), b)
+    (ROOT.parents[2] / 'src/assets/48n-化石圖.js').write_text('const ART_FOS=' + json.dumps(data, separators=(',', ':')).replace('}},"', '}},\n"') + ';\n', 'utf8')
     sheet.save(ROOT / 'contact.png')
 
 if __name__ == '__main__': main()

@@ -60,8 +60,8 @@ Exactly the same style, pixel size, lighting, magenta background and layout rule
 | deer | 沒有眉枝；主幹一段後分前後；後枝長直往後；前枝往上再分兩枝，有一個小叉 | sheet6 新畫 | 模型照現生種做的；台灣種完整的角沒找到照片，台灣的化石多半是斷的 | [科博館：帶鋸痕的四不像角化石](https://epub.nmns.edu.tw/j365-1/)（文字和右角模型） |
 | mesolim | 活動刺每邊 6 根、往後斜，最前面那根短、藏在頰刺旁；最後靠近尾劍的一對是固定的尖角，不算。FossilEra 兩件 *M. walchi* 都數到 6（5.8 吋那件左右各 6；5.3 吋那件一側 6）；Wikipedia 那件清楚的只有 5，最前面那根看不清楚；後體前寬後窄 | 頭胸甲用 sheet1，其他手畫 | 尾劍比真的短，48 格放不下 | [Lamsdell 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720731/)、[索倫霍芬標本](https://en.wikipedia.org/wiki/Mesolimulus)、[FossilEra 標本（搜尋頁）](https://www.google.com/search?udm=2&q=Mesolimulus+walchi+Solnhofen+fossilera+horseshoe+crab) |
 | star_urchin | 花瓣到半徑四成多；透孔長卵形，約在半徑五成半到七成五，外面有完整的殼 | sheet1 的外形，花瓣和透孔手畫 | 科博館那張只拍到中間，外圈比例量自水湳洞化石，那張沒寫種名 | [科博館 F034464](https://catalog.digitalarchives.tw/item/00/14/34/61.html)、[我們的島：水湳洞](https://ourisland.pts.org.tw/content/10865) |
-| eleph | 十幾片細密平行、彎曲的橫脊，不是一顆顆大菱形 | 手畫 11 片 | 中間的菱形 48 格看不出來 | [科博館「古菱齒象上顎雙臼齒」](https://www.google.com/search?udm=2&q=63.+古菱齒象上顎雙臼齒+nmns.edu.tw) |
+| eleph | 十幾片細密平行、彎曲的橫脊，不是一顆顆大菱形 | 用第一次修正那張（sheet5），約 9 片橫脊。Wei 12/30 看過兩版，選這張，不用手畫 11 片的那張 | 中間的菱形 48 格看不出來 | [科博館「古菱齒象上顎雙臼齒」](https://www.google.com/search?udm=2&q=63.+古菱齒象上顎雙臼齒+nmns.edu.tw) |
 | elrathia | 頰刺貼著胸部往後，到第四節旁；胸部往後收窄 | sheet1 的圖手改，13 節 | | [Wikipedia 標本](https://en.wikipedia.org/wiki/Elrathia) |
 | diplomystus | 下頜陡、背鰭在中間、臀鰭往尾巴越來越短、尾鰭下葉較長 | 手畫 | 臀鰭 14 根，真的 38～40 根；稜鱗沒畫 | [Wikipedia 標本](https://en.wikipedia.org/wiki/Diplomystus) |
 
-對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/9d3e46e4b9552985 （sheet2-fine）、https://gemini.google.com/app/3ccadc632b4be902 （sheet6：鹿角）。還沒接進遊戲，等 Wei 看過對照圖。
+對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/9d3e46e4b9552985 （sheet2-fine）、https://gemini.google.com/app/3d3d00e1cd0a0dec （sheet5：古菱齒象臼齒）、https://gemini.google.com/app/3ccadc632b4be902 （sheet6：鹿角）。Wei 12/30 看過放行，7 種都接進遊戲（`src/assets/48n-化石圖.js`，由 `tools/art/fossil_hand.py` 產生 48、32、16 三種大小）。
