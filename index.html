@@ -7660,8 +7660,8 @@ const SPL_IMG={
    Wei：「那個敲開的動畫你直接全部重做吧，現在這樣太可怕了。」
    分鏡（2026/12/28 第三次改）：Wei 說從撬開、碎裂到露出標本「怪怪的 不太合理」，一束束的光很醜。前兩次的規矩照舊：發光後石頭不動、不畫手。
          石塊：鑿子從上面敲三下，裂縫先往下、再往兩邊分岔，石頭前面裂成四塊 → 工具收走，光只在裂縫裡 → 前面四塊鬆開，一塊一塊往前倒，
-         落在桌上、斷面朝上（上面留著標本的印子），就留在那裡。後半塊從頭到尾沒動過，標本本來就嵌在它的斷面上；石塊都落定以後，標本往上升到石頭上面，斷面留下它的印子，才不會被石塊擋住。
-         石板（頁岩、片岩、板狀石灰岩）：從側面沿著層面敲開，上面那一片像翻書一樣掀起來，靠在後面的木擋板上；標本在翻起來的那一面，下面那片留著印子。
+         落在桌上、斷面朝上（上面留著標本的印子）→ 後半塊沒東西撐著，也往後倒在沙袋上，只有標本留在空中、升高一點，四周都不擋（Wei 2026/12/29）。
+         石板（頁岩、片岩、板狀石灰岩）：從側面沿著層面敲開，上面那一片像翻書一樣掀起來，掀到直立以後往後翻倒；標本留在空中，下面那片留著印子。
          稀有度只用顏色表示：裂縫裡的光、標本外圍一圈會呼吸的亮邊、幾顆小星星。沒有光束。
    畫面 112×106，全部用同一種大小的像素，跟標本圖一樣；不旋轉圖片、不用模糊的光。
    敲擊時提示色一階一階往上跳，最後那一階才是真正的提示色；機率和規則都沒有變。 */
@@ -7702,7 +7702,8 @@ function spRock(rk){
   }
   const lines=crk.filter(q=>on(q[0],q[1])),dist=new Uint8Array(W*H).fill(99);lines.forEach(([a,b])=>{for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++)if(on(a+i,b+j)){const k=(b+j)*W+a+i;dist[k]=Math.min(dist[k],Math.round(Math.hypot(i,j)));}});
   const part=q=>{const h=cvs(W,H),y=h.getContext('2d');y.drawImage(c,0,0);for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(side(i,j)!==q)y.clearRect(i,j,1,1);return h;},parts=(slab?[0,1]:[0,1,2,3]).map(part);
-  return{c,W,H,slab,path,on,lines,dist,parts,dk,md,lt,cls,key,col:ROCK[rk].color,x0:SP_CX-Math.round(W/2),y0:SP_BASE-H};
+    const lid=slab?path.map((q,i)=>{let t=0;while(t<q&&!on(i,t))t++;let b=q;while(b>t&&!on(i,b-1))b--;return b>t?[t,b]:null;}):null;   // 石板上面那片，每一直行的上下範圍
+  return{lid,c,W,H,slab,path,on,lines,dist,parts,dk,md,lt,cls,key,col:ROCK[rk].color,x0:SP_CX-Math.round(W/2),y0:SP_BASE-H};
 }
 // 打開後的斷面：外形照石頭（石板是攤開的層面），外圈是舊的外皮，裡面是新鮮的顏色，有大片的起伏
 function spFace(K,sprite){
@@ -7734,9 +7735,10 @@ function spFace(K,sprite){
   const bits=K.slab?[]:K.parts.map((f,k)=>{const D=f.getContext('2d').getImageData(0,0,W,H).data;let a=W,b=0,t=H,e=0;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(D[(j*W+i)*4+3]){a=Math.min(a,i);b=Math.max(b,i);t=Math.min(t,j);e=Math.max(e,j);}
     const w=b-a+1,h=e-t+1,A1=cvs(w,h),B=cvs(w,h),u=B.getContext('2d');A1.getContext('2d').drawImage(f,-a,-t);u.translate(0,h);u.scale(1,-1);u.drawImage(A1,0,0);u.setTransform(1,0,0,1,0,0);u.globalCompositeOperation='source-in';u.drawImage(flip,-a,-(H-1-e));
     return{a:A1,b:B,e:solid(A1,shade(K.dk,-.12)),e2:solid(B,shade(K.dk,-.12)),i:a,j:t,w,h,dx:[-15,-4,12,6][k],fl:[95,92,95,88][k],at:[.24,.04,.34,.12][k]};});
-  // 石塊的標本最後要升到石頭上面，底邊剛好離開石頭，整件都看得到
-  let up=0;if(sp&&!K.slab){let t=32,b=0;const sd=sp.getContext('2d').getImageData(0,0,32,32).data;for(let j=0;j<32;j++)for(let i=0;i<32;i++)if(sd[(j*32+i)*4+3]>40){t=Math.min(t,j);b=Math.max(b,j);}up=Math.max(0,Math.min(sy+b+3,K.y0+sy+t-1));}
-  return{up,c,imp,flip,bits,ring,W,H,sp,sx,sy,x0:K.x0,y0:K.slab?K.y0+3-H:K.y0};
+  // 標本停在倒下的石頭上面，底邊離石頭四格，整件都看得到
+  let up=0;if(sp){let t=32,b=0;const sd=sp.getContext('2d').getImageData(0,0,32,32).data;for(let j=0;j<32;j++)for(let i=0;i<32;i++)if(sd[(j*32+i)*4+3]>40){t=Math.min(t,j);b=Math.max(b,j);}up=clamp(sy+b+1-(K.slab?36:H-Math.round(H*.42)-9),0,(K.slab?K.y0+K.path[K.W>>1]-7-H:K.y0)+sy+t-1);}
+  const top=Array.from({length:W},(_,i)=>{for(let j=0;j<H;j++)if(ins(i,j))return j;return -1;});
+  return{top,up,c,imp,flip,bits,ring,W,H,sp,sx,sy,x0:K.x0,y0:K.slab?K.y0+3-H:K.y0};
 }
 
 /* ---------- 鎚子和鑿子 ---------- */
@@ -7771,8 +7773,6 @@ function spBg(){
   x.translate(0,-SPT);spR(x,'#15191A',55,0,2,2);for(let j=0;j<5;j++){const w=5+j*2;spR(x,'#1A1512',SP_CX-w-1,2+j,w*2+2);spR(x,j===4?'#5E7F6E':'#2F5A4A',SP_CX-w,2+j,w*2);spR(x,'#4F8A74',SP_CX-w,2+j,2);}spR(x,'#FFF3C4',SP_CX-7,7,14);
   return SPI.im.wall?spBg.c=c:c;
 }
-// 石板後面立著的木擋板，掀開的那一片會靠在上面
-function spProp(x){for(let i=0;i<34;i++)for(let j=45;j<74;j++){const q=i%12;spR(x,j===45?'#6E4C2E':q===0||i===33?'#23170E':j>=53&&j<=56?(j===53?'#6A482A':j===56?'#23170E':'#573A20'):q===1?'#5A3D24':hHash(i,j>>2)>.8?'#3D2816':'#48301C',39+i,j);}for(const i of[44,56,68])spR(x,'#8C969C',i,54);}
 // 前面的碎塊往前倒：u=0 還在原位，u=1 平躺在桌上、斷面朝上。只縮放高度，不旋轉圖片
 function spFall(x,b,u,K,loose){
   const v0=Math.cos(25*Math.PI/180),a=u*90*Math.PI/180+25*Math.PI/180,v=Math.cos(a)/v0,T=Math.round(5*Math.sin(a)*(u>0?1:0)),h=Math.max(1,Math.round(b.h*Math.abs(v))),lie=Math.round(b.h*.466);
@@ -7794,7 +7794,6 @@ function spDraw(){
   if(P.dim>0){x.fillStyle=`rgba(5,9,16,${(Math.round(P.dim*4)/4*.72).toFixed(2)})`;x.fillRect(0,-SPT,SPW,71+SPT);x.fillStyle=`rgba(5,9,16,${(Math.round(P.dim*4)/4*.5).toFixed(2)})`;x.fillRect(0,71,SPW,25);}
   x.save();if(P.shake>0&&!RM)x.translate(P.shake%4<2?1:-1,P.shake%6<3?1:0);
   const o=P.open,ry=K.y0+Math.round(P.dy),glow=mix(cc,'#FFFFFF',.72),tint=(im,a,X,Y,w,h)=>{x.globalAlpha=a;x.drawImage(im,0,0,im.width,im.height,X,Y,w,h);x.globalAlpha=1;},wh=Math.ceil(P.white*4)/4;
-  if(K.slab)spProp(x);
   if(!o){
     x.drawImage(K.c,K.x0,ry);
     // 光只在裂縫裡：旁邊的石頭被照亮，越遠越淡，三階
@@ -7805,16 +7804,21 @@ function spDraw(){
   }else{
     if(K.slab){
       // 下面那片不動，露出來的層面看得到一點；上面那片以後緣為軸掀起來
-      const hy=K.y0+K.path[K.W>>1]-8,th=(4+o*91)*Math.PI/180,D=F.H,h=Math.round(D*(Math.sin(th)*.98-Math.cos(th)*.19)),eh=Math.max(0,Math.round(K.H*.55*Math.cos(th)));
+      const hy=K.y0+K.path[K.W>>1]-8,th=(4+o*91+P.drop*85)*Math.PI/180,D=F.H,h=Math.round(D*(Math.sin(th)*.98-Math.cos(th)*.19));
+      // 翻過去以後落到後面的桌上，被下面那片擋住一半
+      const ly=hy+1+Math.round(P.drop*P.drop*9),lid=()=>{if(h>0){x.drawImage(P.drop>0?F.imp:F.c,0,0,F.W,F.H,K.x0,ly-h,F.W,h);if(F.sp&&!P.set)x.drawImage(F.sp,0,0,32,32,K.x0+F.sx,ly-h+Math.round(F.sy*h/F.H),32,Math.max(1,Math.round(32*h/F.H)));if(wh>0)tint(P.wf,wh,K.x0,ly-h,F.W,h);}};
+      if(P.drop>0)lid();
       for(let k=0;k<9;k++){const w=K.W-2*Math.max(0,3-(k>>1));x.drawImage(F.flip,(K.W-w)/2,Math.floor(k*F.H/9),w,1,K.x0+(K.W-w)/2,hy+k,w,1);}
       if(wh>0)tint(P.wf,wh*.8,K.x0+2,hy,K.W-4,9);
       x.drawImage(K.parts[1],K.x0,ry);
-      if(h>0){x.drawImage(F.edge,0,0,F.W,F.H,K.x0,hy+1-h-Math.min(3,h>>2),F.W,h);x.drawImage(F.c,0,0,F.W,F.H,K.x0,hy+1-h,F.W,h);if(F.sp&&P.set)x.drawImage(F.sp,K.x0+F.sx,hy+1-h+F.sy);else if(F.sp)x.drawImage(F.sp,0,0,32,32,K.x0+F.sx,hy+1-h+Math.round(F.sy*h/F.H),32,Math.max(1,Math.round(32*h/F.H)));if(wh>0)tint(P.wf,wh,K.x0,hy+1-h,F.W,h);}
-      if(eh>0){const bb=Math.round(K.H*.6);x.drawImage(K.parts[0],0,0,K.W,bb,K.x0,hy+1-h-eh+(h<0?0:1),K.W,eh);}
-      F.y0=hy+1-D;
+      if(!P.drop)lid();
+      // 石板的厚度：一直行一直行貼著掀起來那片的上緣，才不會像另外飛出一塊（Wei 2026/12/29：「會多一塊不知道甚麼東西」）
+      const cs=Math.cos(th);if(cs>.16)for(let i=0;i<K.W;i++){const e=K.lid[i];if(!e||(h>5&&(F.top[i]<0||F.top[i]>F.H*.3)))continue;const d=Math.max(1,e[1]-e[0]-(h>5?2:0)),n=Math.round(d*cs),t=(h>5?1:0)+ly-Math.max(0,h)+(h>0&&F.top[i]>0?Math.floor(F.top[i]*h/F.H):0);if(n>(h>5?1:0))x.drawImage(K.parts[0],i,e[0],1,d,K.x0+i,t-n,1,n);}
+      F.y0=hy+1-D;if(F.sp&&P.set&&!P.rise)x.drawImage(F.sp,K.x0+F.sx,F.y0+F.sy);
     }else{
       // 後半塊就是原來的石頭，完全不動；標本本來就在它的斷面上
-      x.drawImage(P.rise>0?F.imp:F.c,F.x0,F.y0);if(F.sp&&!P.rise)x.drawImage(F.sp,F.x0+F.sx,F.y0+F.sy);if(wh>0)tint(P.wf,wh,F.x0,F.y0,F.W,F.H);
+      if(P.drop>0){const a=P.drop*Math.PI/2,h=Math.round(F.H*(Math.cos(a)+Math.sin(a)*.42)),T=Math.round(5*Math.sin(a)),b=F.y0+F.H;for(let q=0;q<T;q++)x.drawImage(F.edge,0,0,F.W,F.H,F.x0,b-h-q,F.W,h);x.drawImage(F.imp,0,0,F.W,F.H,F.x0,b-h-T,F.W,h);}
+      else x.drawImage(F.c,F.x0,F.y0);if(F.sp&&!P.rise)x.drawImage(F.sp,F.x0+F.sx,F.y0+F.sy);if(wh>0)tint(P.wf,wh,F.x0,F.y0,F.W,F.H);
     }
     const sy=F.y0+F.sy-Math.round(P.rise*F.up);
     if(P.rise>0)x.drawImage(F.sp,F.x0+F.sx,sy);
@@ -7841,7 +7845,7 @@ function spLoop(ts){
 }
 
 /* ---------- 整段演出 ---------- */
-const SP_SLOW=1.6;   // 整段放慢（Wei 2026/12/29：「整個過程太快了」）；改快慢只改這個數字
+const SP_SLOW=1.6;   // 放慢（Wei 2026/12/29：「整個過程太快了」）；石塊掉落、倒下照自然的速度，不放慢（「掉下來的部分不需要減慢」）
 const spTween=(ms,f,e)=>tween(ms*SP_SLOW,f,e),spWait=ms=>ovWait(ms*SP_SLOW);
 async function playSplit(r){
   if(ovBusy)return;ovOpen('剖開岩塊');ovBusy=true;
@@ -7849,7 +7853,7 @@ async function playSplit(r){
   const dpr=window.devicePixelRatio||1,k=Math.max(1,Math.floor(E.ovArt.clientWidth*dpr/SPW));cv.style.width=SPW*k/dpr+'px';cv.style.height=(SPH+SPT)*k/dpr+'px';   // 整數倍放大，像素才會一樣大
   const d=r.hid?SPEC[r.hid]:null,K=spRock(r.rk),F=spFace(K,d?specArt(d.g,d.fg,d.hi):null),deg0=K.slab?-90:-180;
   const seam=K.slab?K.W-1:0;let tip=K.slab?[K.x0+K.W-1,K.y0+K.path[seam]]:[K.x0+K.path[2],K.y0];if(K.slab){let i=K.W-1;while(i>0&&!K.on(i,K.path[i]))i--;tip=[K.x0+i,K.y0+K.path[i]];}else{let j=0;while(j<K.H-1&&!K.on(K.path[j],j))j++;tip=[K.x0+K.path[j],K.y0+j+1];}
-  SP=A={alive:true,x:cv.getContext('2d'),f:0,acc:0,K,F,tier:r.tier,ps:[],stars:[],dy:-14,crack:0,open:0,flow:0,white:0,dim:0,glow:0,halo:0,rise:0,set:false,cue:null,hit:0,shake:0,shine:0,smear:false,ham:0,hx:0,hy:0,deg:deg0,deg0,chis:{show:false,off:0,x:tip[0],y:tip[1],flat:K.slab}};
+  SP=A={alive:true,x:cv.getContext('2d'),f:0,acc:0,K,F,tier:r.tier,ps:[],stars:[],dy:-14,crack:0,open:0,flow:0,white:0,dim:0,glow:0,halo:0,rise:0,drop:0,set:false,cue:null,hit:0,shake:0,shine:0,smear:false,ham:0,hx:0,hy:0,deg:deg0,deg0,chis:{show:false,off:0,x:tip[0],y:tip[1],flat:K.slab}};
   if(F.sp){const q=F.sp.getContext('2d').getImageData(0,0,32,32).data;SP.sm=Array.from({length:1024},(_,k2)=>q[k2*4+3]>40);}
   const P=SP,name=ROCK[r.rk].name;spDraw();requestAnimationFrame(spLoop);
   E.ovMsg.textContent=r.rich?(r.rich==='m'?`${name}，表面閃著礦物的光。`:`${name}，表面看得到化石的紋路。`):name;
@@ -7879,11 +7883,14 @@ async function playSplit(r){
   const tn=(im,col)=>{const c=cvs(im.width,im.height),y=c.getContext('2d');y.drawImage(im,0,0);y.globalCompositeOperation='source-in';y.fillStyle=col;y.fillRect(0,0,c.width,c.height);return c;},gl=mix(cue==='rainbow'?'#FFE9B0':spCue(cue),'#FFFFFF',.72);
   P.wf=tn(F.c,gl);F.edge=tn(F.c,shade(K.dk,-.35));P.white=gray?0:.75;sfx.brk();
   spBits(SP_CX,K.y0+K.H*.4,gray?6:9,{v:1,w:30});if(gray)spDust(SP_CX,SP_BASE-6,10,44);
-  if(K.slab){await spTween(520,t=>{P.open=Math.max(.02,t);P.white=gray?0:.75*(1-t);},easeOut);P.set=true;spDust(SP_CX,F.y0+F.H,8,40);if(!ovFast)sfx.thud();}
-  else await spTween(1500,t=>{P.open=Math.max(.02,t);P.white=gray?0:Math.max(0,.75-t*.9);},t=>t);
-  P.open=1;P.white=0;await spWait(120);
+  if(K.slab){await spTween(520,t=>{P.open=Math.max(.02,t);P.white=gray?0:.75*(1-t);},easeOut);P.set=true;await spWait(110);}
+  else await tween(1200,t=>{P.open=Math.max(.02,t);P.white=gray?0:Math.max(0,.75-t*.9);},t=>t);
+  P.open=1;P.white=0;await spWait(90);
+  // 後面那一塊沒東西撐著，也往後倒下；標本留在空中、同時往上升一點
+  const fall=tween(420,t=>{P.drop=Math.max(.001,t);},t=>t*t).then(()=>{P.drop=1;spDust(SP_CX,K.slab?K.y0+4:SP_BASE-4,9,46);spBits(SP_CX,SP_BASE-6,5,{v:.9,w:40});if(!ovFast)sfx.thud();});
+  if(d)await spTween(460,t=>{P.rise=Math.max(.001,t);},t=>t*t*(3-2*t));
+  await fall;if(d)P.rise=1;await spWait(60);
   if(d){
-    if(!K.slab){if(!ovFast)tone(330,.5,'triangle',.06,0,660);await spTween(620,t=>{P.rise=Math.max(.001,t);},t=>t*t*(3-2*t));P.rise=1;await spWait(60);}
     const cy=F.y0+F.H/2-F.up;
     const sc=r.tier>=4?['#FFD23D','#4FA3FF','#FF4A3D','#3BD47A']:r.tier>=3?['#FFC24A','#FF8A4A']:r.tier>=2?['#9FF0C0']:['#FFF3C4'];
     for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(cy+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
