@@ -6,7 +6,7 @@ const FA_W=400,FA_H=138,FA_LIP=12,FA_K=4,FA_FAR=6,FA_MID=5,FA_NEAR=4;   // 畫�
 /* at：[部件, 左邊 x, 底邊 y]。water：水面的範圍 [x0,x1,y0,y1]，只在這裡閃亮點。
    anim：[格子清單, x, 底邊 y, 每格停幾拍]，一拍 1/6 秒。off：那一格往左右挪幾個像素，腳才會站在同一點。 */
 const FA_SITES={
-  dahan:{art:()=>typeof ART_F_DAHAN==='undefined'?null:ART_F_DAHAN,sky:1,edge:'cobbles',
+  dahan:{art:()=>typeof ART_F_DAHAN==='undefined'?null:ART_F_DAHAN,edge:'cobbles',
     far:['far1','far2','terrace','bank'],mid:['water','ledge','ledgeA','ledgeB','ledgeC'],
     at:[['far1',0,46],['far2',0,68],['terrace',154,76],['bank',-14,80],['water',0,114],
       ['ledgeC',238,88],['ledgeB',272,96],['ledge',306,106],['ledgeA',258,106],
@@ -15,8 +15,38 @@ const FA_SITES={
     shade:[[132,109,20],[159,114,26],[344,127,34],[210,129,28],[258,88,36],[282,96,24],[330,106,60],[274,106,28]],
     water:[60,390,78,100],
     anim:[[['egret1','egret1','egret1','egret2','egret2','egret1','egret3','egret3','egret1','egret4','egret4'],214,107,6],[['sway1','sway2','sway3','sway2'],30,140,4]],
-    off:{egret3:-2,egret4:0,sway3:-2}}
+    off:{egret3:-2,egret4:0,sway3:-2}},
+  shuinan:{art:()=>typeof ART_F_SHUINAN==='undefined'?null:ART_F_SHUINAN,edge:'bench',
+    far:['far1','hill'],mid:['water','stack','stack2','wave1','wave2','wave3'],
+    at:[['far1',120,70],['water',0,108],['hill',-30,76],['stack2',222,100],['stack',290,110],['bench',0,150],['bag',196,130],['hammer',220,130]],
+    shade:[[210,129,28],[241,99,36],[322,109,60]],
+    water:[10,390,72,98],
+    anim:[[['wave1','wave2','wave1','wave3'],0,108,5],[['sway1','sway2','sway3','sway2'],24,139,4]],off:{}},
+  cailiao:{art:()=>typeof ART_F_CAILIAO==='undefined'?null:ART_F_CAILIAO,edge:'mud',
+    far:['hills','bamboo1','bamboo2'],mid:['water'],
+    at:[['hills',0,78],['bamboo2',240,78],['bamboo1',-14,79],['water',0,104],['mud',0,150],['bank',272,112],['clods',250,122],['bag',188,130],['hammer',212,130],['tray',150,129]],
+    shade:[[200,129,28],[165,128,26],[266,121,30]],
+    water:[60,260,80,98],
+    anim:[[['reed1','reed2','reed3','reed2'],22,140,4]],off:{}},
+  sanzhan:{art:()=>typeof ART_F_SANZHAN==='undefined'?null:ART_F_SANZHAN,edge:'gravel',
+    far:['peak','left','right','mist'],mid:['water','marble2'],
+    at:[['peak',92,74],['mist',120,56],['left',-14,79],['right',214,79],['water',0,104],['marble2',150,103],['gravel',0,150],['marble1',286,118],['schist',60,116],['dark',250,124],['wood',90,134],['bag',178,130],['hammer',202,130]],
+    shade:[[192,129,28],[316,117,60],[81,115,42],[260,123,20],[118,133,46]],
+    water:[30,380,80,98],anim:[],off:{}},
+  dulan:{art:()=>typeof ART_F_DULAN==='undefined'?null:ART_F_DULAN,edge:'bed',
+    far:['ridge','foot'],mid:['water','volc2','volc3'],
+    at:[['ridge',-8,70],['foot',-8,79],['water',0,103],['volc3',176,94],['volc2',258,101],['bed',0,150],['volc1',36,118],['bag',206,130],['hammer',230,130]],
+    shade:[[188,93,22],[271,100,28],[68,117,60],[220,129,28]],
+    water:[20,390,80,94],
+    anim:[[['fern1','fern2','fern3','fern2'],306,139,4]],off:{}}
 };
+// 各產地共用的圖：雲、背包、鎚子和台灣常見的岩面在大溪那一份，其他岩面在 48i0
+const FA_SHARE=/^(cloud\d|bag|hammer|rock_.*)$/;
+function faArt(id){
+  const own=FA_SITES[id].art();if(!own)return null;const A={},rk=new Set(SITES[id].rows.map(r=>r.rk)),pool=Object.assign({},typeof ART_F_DAHAN==='undefined'?{}:ART_F_DAHAN,typeof ART_F_ROCKS==='undefined'?{}:ART_F_ROCKS);
+  for(const k in pool)if(FA_SHARE.test(k)&&(!k.startsWith('rock_')||rk.has(k.slice(5).replace(/2$/,''))))A[k]=pool[k];
+  return Object.assign(A,own);
+}
 const FA={im:{},st:{},rock:{},cv:null,site:null,bg:null,key:'',t:0};
 // 像素分三層粗細（Wei 2026/12/28 定的）：遠景 1.5、中景 1.25、前景 1。產地的 far、mid 清單以外都是前景。同一層的位置對齊同一套格子，才不會錯開。ox：整個場景往右挪多少（畫布的像素）
 const faSnap=(v,k)=>Math.round(v*FA_K/k)*k;
@@ -24,7 +54,7 @@ const faPut=(x,F,im,n,a,b,ox=0)=>{const i=im[n];if(!i)return;const k=F.far.inclu
 const faNow=()=>S&&S.site&&FA_SITES[S.site]&&FA.st[S.site]===2?FA_SITES[S.site]:null;
 // 第一次走到那個產地才解開圖檔
 function faLoad(id){
-  const F=FA_SITES[id],A=F&&F.art();if(!A||FA.st[id])return;FA.st[id]=1;
+  const A=FA_SITES[id]&&faArt(id);if(!A||FA.st[id])return;FA.st[id]=1;
   const ks=Object.keys(A),im=FA.im[id]={};let n=0;
   ks.forEach(k=>{const i=new Image();i.onload=()=>{im[k]=i;if(++n===ks.length){FA.st[id]=2;faRocks(id);if(S&&S.site===id&&S.view==='field')renderField();}};i.src=A[k];});
 }
@@ -60,11 +90,11 @@ const faSkyKey=()=>{const w=S.wx,pm=dayProg()>=.5;return w==='storm'?(pm?'rain':
 function faBuild(){
   const F=faNow(),im=FA.im[S.site],k=faSkyKey(),key=S.site+k;if(FA.key===key)return;FA.key=key;
   const g=cvs(FA_W*FA_K,(FA_H+FA_LIP)*FA_K),x=g.getContext('2d');
-  // shade：貼著地面的影子 [中心 x, y, 寬]，水裡的（y 不到 100）在 water 之後畫，岸上的在 cobbles 之後
+  // shade：貼著地面的影子 [中心 x, y, 寬]，水裡的（y 不到 100）在 water 之後畫，岸上的在 edge 之後
   F.at.forEach(([n,a,b])=>{
     // edge：腳下的地，前緣是一顆顆石頭，蓋在第一排岩塊上面，底下壓一道影子，風景和剖面才像同一塊地切開來的
     if(n===F.edge&&im[n]){const i=im[n],c=cvs(i.width,i.height),y=c.getContext('2d');y.drawImage(i,0,0);y.globalCompositeOperation='source-in';y.fillStyle='rgba(22,17,12,.5)';y.fillRect(0,0,c.width,c.height);x.imageSmoothingEnabled=false;[2,4].forEach(q=>x.drawImage(c,a*FA_K,faSnap(b+q,FA_NEAR)-c.height*FA_NEAR,c.width*FA_NEAR,c.height*FA_NEAR));}
-    faPut(x,F,im,n,a,b);if(n==='water'||n==='cobbles')F.shade.forEach(([c,d,w])=>{if((d<100)!==(n==='water'))return;x.fillStyle='rgba(38,42,48,.42)';const k=n==='water'?FA_MID:FA_NEAR,X=faSnap(c-w/2,k),Y=faSnap(d,k),L=faSnap(w,k);x.fillRect(X,Y,L,k);x.fillRect(X+k*2,Y+k,L-k*3,k);});});
+    faPut(x,F,im,n,a,b);if(n==='water'||n===F.edge)F.shade.forEach(([c,d,w])=>{if((d<100)!==(n==='water'))return;x.fillStyle='rgba(38,42,48,.42)';const k=n==='water'?FA_MID:FA_NEAR,X=faSnap(c-w/2,k),Y=faSnap(d,k),L=faSnap(w,k);x.fillRect(X,Y,L,k);x.fillRect(X+k*2,Y+k,L-k*3,k);});});
   // 陰雨、沙塵：整片風景蓋一層同色的薄霧，愈遠愈淡已經畫在圖裡
   const veil={rain:'rgba(70,86,98,.34)',cloud:'rgba(120,136,146,.14)',dust:'rgba(176,138,85,.42)',snow:'rgba(214,222,228,.4)'}[k];
   if(veil){x.globalCompositeOperation='source-atop';x.fillStyle=veil;x.fillRect(0,0,FA_W*FA_K,FA_H*FA_K);}

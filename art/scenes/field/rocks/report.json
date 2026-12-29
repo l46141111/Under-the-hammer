@@ -1,0 +1,86 @@
+{
+ "palette": 160,
+ "items": {
+  "rock_shale": [
+   277,
+   43
+  ],
+  "rock_marble": [
+   276,
+   44
+  ],
+  "rock_schist": [
+   277,
+   44
+  ],
+  "rock_bonebed": [
+   277,
+   44
+  ],
+  "rock_mn": [
+   276,
+   43
+  ],
+  "rock_mn2": [
+   276,
+   43
+  ],
+  "rock_qvein": [
+   277,
+   44
+  ],
+  "rock_qvein2": [
+   277,
+   43
+  ],
+  "rock_volc": [
+   276,
+   43
+  ],
+  "rock_volc2": [
+   276,
+   44
+  ],
+  "rock_cuvein": [
+   276,
+   44
+  ],
+  "rock_clay": [
+   277,
+   44
+  ],
+  "rock_wheeler": [
+   277,
+   43
+  ],
+  "rock_wheeler2": [
+   276,
+   43
+  ],
+  "rock_green": [
+   277,
+   44
+  ],
+  "rock_green2": [
+   277,
+   44
+  ],
+  "rock_clay2": [
+   277,
+   43
+  ],
+  "rock_silt": [
+   277,
+   44
+  ],
+  "rock_silt2": [
+   277,
+   44
+  ],
+  "rock_sthbone": [
+   277,
+   44
+  ]
+ },
+ "warnings": []
+}

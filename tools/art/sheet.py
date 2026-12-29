@@ -188,6 +188,9 @@ def main():
                 c0, c1, lean = n['slice']; H, W = m.shape; X = np.arange(W)[None] - lean * (H - 1 - np.arange(H))[:, None]; m = m & (X >= c0 * W) & (X < c1 * W)
                 xs = np.nonzero(m.any(0))[0]; ys = np.nonzero(m.any(1))[0]; sub, m = sub[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
             if isinstance(n, dict) and n.get('gain'): sub = np.clip(sub * np.asarray(n['gain'], float), 0, 255).astype(np.uint8)   # 調亮或調暗
+            if isinstance(n, dict) and n.get('sat') is not None: g = sub.astype(np.float32).mean(-1, keepdims=True); sub = np.clip(g + (sub - g) * n['sat'], 0, 255).astype(np.uint8)   # 顏色太鮮豔時降低飽和度
+            if isinstance(n, dict) and n.get('tint'): *c, q = n['tint']; sub = np.clip(sub * (1 - q) + np.array(c, np.float32) * q, 0, 255).astype(np.uint8)   # 往某個顏色靠：[紅, 綠, 藍, 比例]
+            if isinstance(n, dict) and n.get('foot'): sub, m = sub[:-n['foot']], m[:-n['foot']]   # 底邊多出來的幾列原圖像素不要
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             if isinstance(n, dict) and n.get('h'): h = n['h']   # 要壓扁或拉高時直接指定高度（像素）
             if isinstance(n, dict) and n.get('layer'):   # 直接縮到那一層的粗細，一個像素塊存一個像素

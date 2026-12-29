@@ -1,0 +1,11 @@
+{
+ "colors": 64,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "leaf": "holes", "gap": 6, "names": [{"name": "ridge", "scale": 0.248}, {"name": "foot", "scale": 0.248, "h": 30}, null]},
+  {"file": "raw/water.png", "kind": "sheet", "sharp": 60, "scale": 0.296, "fringe": 8, "gap": 6, "names": [null, {"name": "water", "scale": 0.296, "h": 26, "sat": 0.85}, null]},
+  {"file": "raw/ground.png", "kind": "sheet", "sharp": 60, "scale": 0.37, "fringe": 8, "gap": 8, "names": [{"name": "bed", "scale": 0.37, "foot": 18, "h": 58, "seam": 12}, null]},
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "leaf": "holes", "gap": 8, "names": [null, {"name": "volc1", "scale": 0.2}, {"name": "volc2", "scale": 0.1}, {"name": "volc3", "scale": 0.075}, "fern1", "fern2", "fern3"]}
+ ],
+ "pack": {"file": "src/assets/48i5-野外圖-都蘭山.js", "name": "ART_F_DULAN"}
+}
