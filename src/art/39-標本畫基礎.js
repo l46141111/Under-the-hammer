@@ -100,24 +100,31 @@ function artPlace(c,mid){
   const dx=Math.floor((w-(r-l+1))/2)-l,dy=(mid?Math.floor((h-(b-t+1))/2)-t:h-1-b);if(!dx&&!dy)return c;
   const o=cvs(w,h);o.getContext('2d').drawImage(c,dx,dy,w,h);if(c.__u)o.__u=c.__u;return o;
 }
+/* 標本放進櫃子、層架用的尺寸（Wei 2026/12/29：「放進櫃子這種地方的時候 尺寸要調整 不會遮擋 不會突兀」）。
+   w、h 是可以放的寬高（單位）。先量真正有畫的範圍，超過才等比例縮小，原本就放得下的不動；有 48 格的圖就從 48 格縮，細節比較清楚。
+   回傳剛好裁到邊的圖：左右置中用 arW(圖)/2，底部就是圖的底。顏色只用原圖有的。dim 讓櫃子裡的標本暗一點（0 到 1），grey 是還沒收集到的剪影。 */
+const specFitC={};
+function specFit(id,w,h,dim=0,grey=false){
+  const k=[id,w.toFixed(1),h.toFixed(1),dim,grey?1:0].join();if(specFitC[k])return specFitC[k];const d=SPEC[id];if(!d)return null;
+  const ic=iconOfSpec(d.g,d.fg,d.hi),box=c=>{const D=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let l=c.width,t=c.height,r=-1,b=-1;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(D[(y*c.width+x)*4+3]>40){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;b=y;}return{D,l,t,w:r-l+1,h:b-t+1};};
+  const base=ic?iconCanvas(ic,32,grey):specArt(d.g,grey?'#9C9488':d.fg,grey?'#B9B2A6':d.hi),B0=box(base);if(B0.w<1)return null;
+  const q=Math.min(1,w*AR/B0.w,h*AR/B0.h),fl=v=>Math.max(1,Math.floor(v+.001));let W=fl(B0.w*q),H=fl(B0.h*q),src=q<1&&ic&&ART_ICON[ic][48]?iconCanvas(ic,48,grey):base,B=src===base?B0:box(src);
+  // 很小的格子（8 單位以下，國外的櫃子和玻璃櫃台）：從 16 格的圖縮，那張的線條本來就簡化過，縮了還認得出是什麼
+  if(!grey&&q<1&&Math.max(W,H)<=16){const c=spriteCanvas(d.g,d.fg,d.hi),b=box(c),z=Math.min(w*AR/b.w,h*AR/b.h);if(b.w>0&&z<=1){src=c;B=b;W=fl(b.w*z);H=fl(b.h*z);}}
+  const sw=src.width;
+  const o=cvs(W,H),x=o.getContext('2d'),im=x.createImageData(W,H),F=new Float32Array(W*H*4);
+  const pal=[...new Set(Array.from({length:B.D.length/4},(_,i)=>B.D[i*4+3]>200?B.D[i*4]<<16|B.D[i*4+1]<<8|B.D[i*4+2]:-1))].filter(v=>v>=0);
+  // 面積平均縮小，再把明暗邊界拉回來，最後換成原圖裡最接近的顏色；輪廓維持硬邊
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x0=B.l+i*B.w/W,x1=B.l+(i+1)*B.w/W,y0=B.t+j*B.h/H,y1=B.t+(j+1)*B.h/H;let r=0,g=0,b=0,a=0;
+    for(let v=Math.floor(y0);v<y1;v++)for(let u=Math.floor(x0);u<x1;u++){const s=(Math.min(u+1,x1)-Math.max(u,x0))*(Math.min(v+1,y1)-Math.max(v,y0)),p=(v*sw+u)*4,z=B.D[p+3]/255*s;if(z>0){r+=B.D[p]*z;g+=B.D[p+1]*z;b+=B.D[p+2]*z;a+=z;}}
+    const p=(j*W+i)*4;if(a>0){F[p]=r/a;F[p+1]=g/a;F[p+2]=b/a;}F[p+3]=a/((x1-x0)*(y1-y0));}
+  const on=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&F[(j*W+i)*4+3]>=.42;
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=(j*W+i)*4;if(!on(i,j))continue;const v=[0,0,0];for(let c=0;c<3;c++){let s=0,n=0;for(let y=-1;y<2;y++)for(let u=-1;u<2;u++)if(on(i+u,j+y)){s+=F[((j+y)*W+i+u)*4+c];n++;}v[c]=q<1&&sw>16?F[p+c]+(F[p+c]-s/n)*.55:F[p+c];}
+    let e=1e9,k=0;for(const a of pal){const z=((a>>16)-v[0])**2+((a>>8&255)-v[1])**2+((a&255)-v[2])**2;if(z<e){e=z;k=a;}}
+    im.data[p]=(k>>16)*(1-dim);im.data[p+1]=(k>>8&255)*(1-dim);im.data[p+2]=(k&255)*(1-dim);im.data[p+3]=255;}
+  x.putImageData(im,0,0);return specFitC[k]=arCv(o);
+}
 // 兩倍畫布的 context：之後一律用「單位」座標畫
 function arCtx(c,k=AR){const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.imageSmoothingEnabled=false;return x;}
 // 低解析度的螢幕（devicePixelRatio < 2）上，每一格單位要是偶數個裝置像素，細緻圖的像素才會一樣大
 function arFixS(s,dpr){return dpr<2&&s>=2&&s%2?s-1:s;}
-/* 標本放進櫃子、層板、玻璃櫃台：照那一格的寬和高縮到剛好放得下（Wei 2026/12/29：「放進櫃子這種地方的時候 尺寸要調整 不會遮擋 不會突兀」）。
-   w、h 是最大寬高（單位），回傳裁掉留白的畫布，一格兩個像素（跟其他小東西一樣粗）。各種大小挑最接近、比它大的那張來縮，
-   一個像素取原圖那一塊的平均色，再換成原圖裡最接近的顏色，才不會糊；邊緣不留半透明。dim：櫃子裡比外面暗一點，0 是不變。 */
-const specFitC={};
-function specFit(id,w,h,dim=0){
-  const W=Math.floor(w*2),H=Math.floor(h*2),k=[id,W,H,dim].join('/');if(specFitC[k])return specFitC[k];
-  const d=SPEC[id],ic=iconOfSpec(d.g,d.fg,d.hi),src=[spriteCanvas(d.g,d.fg,d.hi),specArt(d.g,d.fg,d.hi)];if(ic&&ART_ICON[ic][48])src.push(iconCanvas(ic,48));
-  const box=c=>{const n=c.width,m=c.height,q=c.getContext('2d').getImageData(0,0,n,m).data;let l=n,t=m,r=-1,b=-1;for(let y=0;y<m;y++)for(let x=0;x<n;x++)if(q[(y*n+x)*4+3]>40){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;b=y;}return{q,n,l,t,w:r-l+1,h:b-t+1};};
-  let s=null,z=1;for(const c of src){s=box(c);z=Math.min(W/s.w,H/s.h);if(z<=1)break;}
-  if(z>1)z=1;const nw=Math.max(1,Math.round(s.w*z)),nh=Math.max(1,Math.round(s.h*z)),o=cvs(nw,nh),g=o.getContext('2d'),pal=[...new Set(Array.from({length:s.q.length/4},(_,i)=>s.q[i*4+3]>200?(s.q[i*4]<<16|s.q[i*4+1]<<8|s.q[i*4+2]):-1))].filter(v=>v>=0);
-  for(let y=0;y<nh;y++)for(let x=0;x<nw;x++){
-    const x0=x*s.w/nw,x1=(x+1)*s.w/nw,y0=y*s.h/nh,y1=(y+1)*s.h/nh;let A=0,N=0,R=0,G=0,B=0;
-    for(let j=Math.floor(y0);j<y1;j++)for(let i=Math.floor(x0);i<x1;i++){const f=(Math.min(x1,i+1)-Math.max(x0,i))*(Math.min(y1,j+1)-Math.max(y0,j));if(f<=0)continue;const p=((s.t+j)*s.n+s.l+i)*4,a=f*s.q[p+3]/255;N+=f;A+=a;R+=a*s.q[p];G+=a*s.q[p+1];B+=a*s.q[p+2];}
-    if(A/N<.45)continue;R/=A;G/=A;B/=A;let bd=1e9,c=0;for(const v of pal){const e=((v>>16)-R)**2+((v>>8&255)-G)**2+((v&255)-B)**2;if(e<bd){bd=e;c=v;}}
-    g.fillStyle=`rgb(${[c>>16,c>>8&255,c&255].map(v=>Math.round(v*(1-dim))).join(',')})`;g.fillRect(x,y,1,1);}
-  return specFitC[k]=arCv(o,2);
-}
