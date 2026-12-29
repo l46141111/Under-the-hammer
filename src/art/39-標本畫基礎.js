@@ -82,8 +82,16 @@ const AR3=6;
 const arCv=(c,u)=>{c.__u=u||AR;return c;};
 // 標本的細緻圖（32×32），有快取
 const specArtC={};
-function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
-  if(!c){const s=spriteCanvas(g,fg,hi);c=cvs(32,32);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,32,32);}return specArtC[k]=arCv(c);}
+function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];const ic=iconOfSpec(g,fg,hi);if(ic)return specArtC[k]=arCv(iconCanvas(ic,32));let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
+  if(!c){const s=spriteCanvas(g,fg,hi);c=cvs(32,32);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,32,32);}return specArtC[k]=artPlace(arCv(c),true);}
+// 置中：量出真正有畫東西的範圍，再擺到畫布正中間。mid 是 false 時左右置中、底部貼齊（放在展示台、桌上用，才不會浮著）
+function artPlace(c,mid){
+  const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,t=h,r=-1,b=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>40){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;b=y;}
+  if(r<0)return c;
+  const dx=Math.floor((w-(r-l+1))/2)-l,dy=(mid?Math.floor((h-(b-t+1))/2)-t:h-1-b);if(!dx&&!dy)return c;
+  const o=cvs(w,h);o.getContext('2d').drawImage(c,dx,dy,w,h);if(c.__u)o.__u=c.__u;return o;
+}
 // 兩倍畫布的 context：之後一律用「單位」座標畫
 function arCtx(c,k=AR){const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.imageSmoothingEnabled=false;return x;}
 // 低解析度的螢幕（devicePixelRatio < 2）上，每一格單位要是偶數個裝置像素，細緻圖的像素才會一樣大
