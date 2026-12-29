@@ -24,7 +24,7 @@
      80
     ]
    ],
-   "px": 1.5,
+   "px": 2,
    "px_bands": [
     0,
     26,
@@ -59,34 +59,29 @@
       "g": "#8D978F"
      },
      "grid": [
-      "DDDDDDDDDDDD",
-      "BBBBBgWWWWWg",
-      "BTTTBgWBBBWg",
-      "BTWTBgWBTBWg",
-      "BTTTBgWBBBWg",
-      "BBBBBgWWWWWg",
-      "gggggggggggg",
-      "WWWWWgBBBBBg",
-      "WBBBWgBTTTBg",
-      "WBTBWgBTWTBg",
-      "WBBBWgBTTTBg",
-      "WWWWWgBBBBBg",
-      "gggggggggggg",
-      "BBBBBgWWWWWg",
-      "BTTTBgWBBBWg",
-      "BTWTBgWBTBWg",
-      "BTTTBgWBBBWg",
-      "BBBBBgWWWWWg",
-      "gggggggggggg",
-      "WWWWWgBBBBBg",
-      "WBBBWgBTTTBg",
-      "WBTBWgBTWTBg",
-      "WBBBWgBTTTBg",
-      "WWWWWgBBBBBg",
-      "gggggggggggg"
+      "DDDDDDDD",
+      "LLLLLLLL",
+      "BBBgWWWg",
+      "BWBgWTWg",
+      "BBBgWWWg",
+      "gggggggg",
+      "WWWgBBBg",
+      "WTWgBWBg",
+      "WWWgBBBg",
+      "gggggggg",
+      "BBBgWWWg",
+      "BWBgWTWg",
+      "BBBgWWWg",
+      "gggggggg",
+      "WWWgBBBg",
+      "WTWgBWBg",
+      "WWWgBBBg",
+      "gggggggg",
+      "DDDDDDDD"
      ]
     }
-   ]
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/sheet.png",
@@ -96,7 +91,7 @@
     {
      "name": "door",
      "scale": 0.3917,
-     "px": 1.25
+     "layer": "back"
     },
     null,
     null,
@@ -104,7 +99,7 @@
      "name": "counter",
      "scale": 0.3547,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "till",
@@ -114,17 +109,19 @@
     null,
     {
      "name": "clock",
-     "scale": 0.3086
+     "scale": 0.3086,
+     "layer": "mid"
     },
     null,
     {
      "name": "lamp",
-     "scale": 0.2728
+     "scale": 0.2728,
+     "layer": "mid"
     },
     {
      "name": "carpet",
      "scale": 0.48,
-     "px": 1.25
+     "layer": "mid"
     },
     null,
     null,
@@ -142,53 +139,60 @@
     {
      "name": "a",
      "scale": 0.1977,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "b",
      "scale": 0.1867,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "c",
      "scale": 0.1751,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "d",
      "scale": 0.1762,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "lant",
      "scale": 0.2447,
-     "spill": true
+     "spill": true,
+     "layer": "mid"
     },
     {
      "name": "chest",
-     "scale": 0.1359
+     "scale": 0.1359,
+     "layer": "front"
     },
     {
      "name": "carpets",
-     "scale": 0.1558
+     "scale": 0.1558,
+     "layer": "front"
     },
     {
      "name": "teat",
-     "scale": 0.1406
+     "scale": 0.1406,
+     "layer": "front"
     },
     {
      "name": "jar",
      "scale": 0.1821,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "wheel",
-     "scale": 0.1571
+     "scale": 0.1571,
+     "layer": "front"
     },
     {
      "name": "bask",
      "scale": 0.1314,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     }
    ]
   }

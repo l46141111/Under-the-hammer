@@ -107,11 +107,18 @@ def widen(rgb, W, bands, ov=36):
         out.append(cur[:, :W])
     return np.vstack(out).astype(np.uint8)
 
+LAYER = {'back': 1.0, 'mid': 1.2, 'front': 1.5}   # 三層的粗細：背景 1.5 點、中景 1.25 點、前景 1 點。數字是一格（手機上 1.5 點）放幾個像素塊
+
+def crisp(f, a, sharp):
+    """縮小之後把明暗邊界拉回來。f 顏色（float）、a 哪些像素有畫。"""
+    f = f.astype(np.float32); f[~a] = f[a].mean(0) if a.any() else 0; p = np.pad(f, ((1, 1), (1, 1), (0, 0)), 'edge')
+    blur = sum(p[1 + dy:p.shape[0] - 1 + dy, 1 + dx:p.shape[1] - 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)) / 9
+    return np.clip(f + (f - blur) * sharp, 0, 255).astype(np.uint8)
+
 def chunky(rgb, al, n, colors=0, sharp=.7):
     """把一張圖改成粗像素：先縮成 1/n，加強明暗邊界（不然只是糊），需要時減少顏色，再用整塊放大回來。"""
     h, w = rgb.shape[0] // n * n, rgb.shape[1] // n * n; r, a = shrink(rgb[:h, :w], al[:h, :w].astype(np.float32), w // n, h // n); f = r.astype(np.float32)
-    f[~a] = f[a].mean(0) if a.any() else 0; p = np.pad(f, ((1, 1), (1, 1), (0, 0)), 'edge'); blur = sum(p[1 + dy:p.shape[0] - 1 + dy, 1 + dx:p.shape[1] - 1 + dx] for dy in (-1, 0, 1) for dx in (-1, 0, 1)) / 9
-    f = np.clip(f + (f - blur) * sharp, 0, 255).astype(np.uint8)
+    f = crisp(f, a, sharp)
     if colors: f = np.asarray(Image.fromarray(f).quantize(colors, Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE).convert('RGB'))
     return np.repeat(np.repeat(f, n, 0), n, 1), np.repeat(np.repeat(a, n, 0), n, 1)
 
@@ -131,12 +138,6 @@ def persp_floor(a, F, W, k):
     big = a[np.clip(ys.astype(int), 0, a.shape[0] - 1)[:, None], sx].astype(np.float32)
     return big.reshape(h, q, W, q, 3).mean((1, 3)).astype(np.uint8)
 
-def frac(s):
-    """px 不是整數（1.25、1.5 倍）的背景：直接縮成一塊一個像素，遊戲載入時再照 report.json 的 px 放大。每一段的高度照累加後四捨五入，接縫才不會跑掉。"""
-    p = s['px']; cut = np.cumsum([0] + [b[2] for b in s['bands']]); r = [round(v / p) for v in cut]; r[-1] = int(np.ceil(cut[-1] / p))
-    return {**s, 'w': round(s['w'] / p), 'bands': [[a, b, r[i + 1] - r[i]] for i, (a, b, _) in enumerate(s['bands'])],
-            'px_bands': [r[-1] if v == cut[-1] else round(v / p) for v in s.get('px_bands', cut)], 'px': 1, 'raw': p}
-
 def slab_lines(rgb, F, k, n):
     """格子地板的銅條：縮成粗像素後會斷掉，照同一個透視重畫。line 顏色、rows 原圖裡橫線的列。"""
     h, W = F['h'], rgb.shape[1]; top = len(rgb) - h; col = [int(F['line'][i:i + 2], 16) for i in (1, 3, 5)]
@@ -150,9 +151,8 @@ def slab_lines(rgb, F, k, n):
 
 def main():
     rp = Path(sys.argv[1]).resolve(); root = rp.parent; R = json.loads(rp.read_text('utf8')); out = root / 'out'; out.mkdir(exist_ok=True)
-    items, warn, raws = [], [], {}   # raws：一塊存成一個像素的圖，{名稱: 幾倍}
+    items, warn, units = [], [], {}
     for s in R['sources']:
-        if s['kind'] == 'plate' and s.get('px', 1) % 1: s = frac(s); raws[s['name']] = s['raw']
         im = Image.open(root / s['file']).convert('RGB')
         if s.get('crop'): im = im.crop(s['crop'])
         a = np.asarray(im)
@@ -166,10 +166,10 @@ def main():
                 rgb = widen(rgb, s['wide']['w'], s['wide']['bands'])
                 if s.get('floor'): rgb = np.vstack([rgb, even(persp_floor(a, s['floor'], s['wide']['w'], w / a.shape[1]), [0, s['floor']['h']])])
                 al = np.ones(rgb.shape[:2], bool)
-            if s.get('px', 1) > 1 or s.get('raw'):   # 每一段（天花板、牆、護牆板、地板）各自只用幾個顏色，色塊才乾淨
+            if s.get('px', 1) > 1:   # 每一段（天花板、牆、護牆板、地板）各自只用幾個顏色，色塊才乾淨
                 bs = s.get('px_bands') or [0, len(rgb)]; cs = s.get('px_colors') or [0] * (len(bs) - 1)
                 for (y0, y1), g in zip(zip(bs, bs[1:]), s.get('px_soft', [])):   # 磨石子這種滿是碎點的面：先把碎點的對比壓低，縮成粗像素才不會變雜訊
-                    if g < 1: f = rgb[y0:y1].astype(np.float32); b = np.asarray(Image.fromarray(rgb[y0:y1]).filter(ImageFilter.GaussianBlur(8 / s.get('raw', 1))), np.float32); rgb[y0:y1] = np.clip(b + (f - b) * g, 0, 255).astype(np.uint8)
+                    if g < 1: f = rgb[y0:y1].astype(np.float32); b = np.asarray(Image.fromarray(rgb[y0:y1]).filter(ImageFilter.GaussianBlur(8)), np.float32); rgb[y0:y1] = np.clip(b + (f - b) * g, 0, 255).astype(np.uint8)
                 rgb = np.vstack([chunky(rgb[y0:y1], al[y0:y1], s['px'], c, s.get('sharp', .7))[0] for y0, y1, c in zip(bs, bs[1:], cs)]); al = np.ones(rgb.shape[:2], bool)
                 for t in s.get('tile', []):   # 線腳、護牆板這種一模一樣重複的建築：只取一格，縮到整數個粗像素再排開，每一格才會一樣清楚
                     if t.get('grid'):   # 直接照格子畫：線腳、護牆板只有幾個粗像素高，一格一格指定顏色最乾淨（顏色取自生成的圖）
@@ -179,6 +179,7 @@ def main():
                     g = np.asarray(cell, np.float32); m = g.mean((0, 1)); cell = Image.fromarray(np.clip(m + (g - m) * t.get('gain', 1.0) + t.get('lift', 0), 0, 255).astype(np.uint8))   # 縮這麼小明暗會變平，拉開一點
                     f = np.asarray(cell.quantize(t.get('colors', 6), Image.Quantize.MEDIANCUT, kmeans=3, dither=Image.Dither.NONE).convert('RGB')); f = np.repeat(np.repeat(f, n, 0), n, 1); rgb[y0:y1] = np.tile(f, (1, rgb.shape[1] // f.shape[1] + 1, 1))[:, :rgb.shape[1]]
                 if (s.get('floor') or {}).get('line'): slab_lines(rgb, s['floor'], w / a.shape[1], s['px'])
+            if s.get('layer'): n = s['px']; rgb, al = rgb[::n, ::n], al[::n, ::n]; units[s['name']] = LAYER[s['layer']]   # 一個像素塊存一個像素，遊戲裡再放大
             items.append((s['name'], rgb, al)); continue
         # 單張圖外圍的框線不要：四邊各去掉 trim 像素
         t = s.get('trim', 2); a = a[t:-t, t:-t] if t else a
@@ -188,14 +189,16 @@ def main():
         boxes = reading_order(boxes); names = s['names']
         if len(boxes) != len(names): warn.append(f"{s['file']}：找到 {len(boxes)} 個部件，名單有 {len(names)} 個"); print('座標', boxes)
         scale = s['scale']
-        for b, n in zip(boxes, names):
-            if n is None: continue
+        jobs = [(b, v) for b, n in zip(boxes, names) if n is not None for v in [n] + (n.get('more', []) if isinstance(n, dict) else [])]   # more：同一個部件另外出一張（例如放大的掛畫、最前面的葉子）
+        for b, n in jobs:
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
             if isinstance(n, dict) and n.get('spill'): sub = defringe(sub, np.ones(sub.shape[:2], bool), 0)   # 葉子、欄杆這種縫很細的：整件都去紫（本來就沒有紫色的才能用）
             if any(o != b and o[0] < b[2] and b[0] < o[2] and o[1] < b[3] and b[1] < o[3] for o in boxes): m = own(m, s.get('gap', 4))
-            px = n.get('px', s.get('px', 1)) if isinstance(n, dict) else s.get('px', 1); raw = px if px % 1 else 0; w, h = max(1, round(sub.shape[1] * k / (raw or 1))), max(1, round(sub.shape[0] * k / (raw or 1)))
+            w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             if isinstance(n, dict) and n.get('h'): h = n['h']   # 要壓扁或拉高時直接指定高度（像素）
+            if isinstance(n, dict) and n.get('layer'):   # 直接縮到那一層的粗細，一個像素塊存一個像素
+                q = LAYER[n['layer']] / 2; units[name] = LAYER[n['layer']]; w, h = max(1, round(sub.shape[1] * k * q)), max(1, round((n.get('h') or sub.shape[0] * k) * q))
             rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
             if isinstance(n, dict) and n.get('glass'):   # 玻璃的部分挖空，遊戲裡再疊透明的反光
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
@@ -203,10 +206,13 @@ def main():
                 f = rgb.astype(int); pink = f[..., 2] > f[..., 1] + 3; f[..., 1] = np.where(pink, np.maximum(f[..., 1], f[..., 0] * 84 // 100), f[..., 1]); f[..., 2] = np.where(pink, np.minimum(f[..., 2], f[..., 0] * 68 // 100), f[..., 2]); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('green'):   # 葉子縫隙透出洋紅底：偏紫的地方改成暗綠
                 f = rgb.astype(int); bad = f[..., 2] > f[..., 1] - 4; f[..., 0] = np.where(bad, f[..., 1] * 7 // 10, f[..., 0]); f[..., 2] = np.where(bad, f[..., 1] * 6 // 10, f[..., 2]); rgb = f.astype(np.uint8)
-            if isinstance(n, dict) and n.get('cut'): y0, y1 = n['cut']; rgb = np.delete(rgb, np.s_[y0:y1], 0); al = np.delete(al, np.s_[y0:y1], 0)   # 抽掉中間幾列（玻璃罩太高時）
-            if raw: rgb, al = chunky(rgb, al, 1); raws[name] = raw
-            elif px > 1:
+            if isinstance(n, dict) and n.get('cut'): y0, y1 = (round(v * (LAYER[n['layer']] / 2 if n.get('layer') else 1)) for v in n['cut']); rgb = np.delete(rgb, np.s_[y0:y1], 0); al = np.delete(al, np.s_[y0:y1], 0)   # 抽掉中間幾列（玻璃罩太高時）
+            px = n.get('px', s.get('px', 1)) if isinstance(n, dict) else s.get('px', 1)
+            if px > 1:
                 ph, pw = -rgb.shape[0] % px, -rgb.shape[1] % px; pad = ((ph, 0), (pw // 2, pw - pw // 2)); rgb, al = chunky(np.pad(rgb, pad + ((0, 0),)), np.pad(al, pad), px)
+            if name in units: rgb = crisp(rgb, al, n.get('sharp', .6))
+            if isinstance(n, dict) and n.get('plain'):   # 本來沒有紫色的東西（黑鐵、黃銅）：縮小後浮出來的紫紅色壓掉
+                f = rgb.astype(int); bad = (f[..., 2] > f[..., 1] + 4) & (f[..., 0] > f[..., 1] + 4); f[..., 0] = np.where(bad, f[..., 1] + 6, f[..., 0]); f[..., 2] = np.where(bad, f[..., 1], f[..., 2]); rgb = f.astype(np.uint8)
             if k > 1: warn.append(f'{name}：原圖太小，放大了 {k:.2f} 倍')
             items.append((name, rgb, al))
     # 共用配色
@@ -217,7 +223,7 @@ def main():
         side = int(np.ceil(np.sqrt(len(px)))); buf = np.resize(px, (side * side, 3)).reshape(side, side, 3)
         q = Image.fromarray(buf).quantize(R.get('colors', 64), Image.Quantize.MEDIANCUT, kmeans=4); pal = np.array(q.getpalette()[:R.get('colors', 64) * 3], np.uint8).reshape(-1, 3)
         pal = np.unique(pal, axis=0); Image.fromarray(pal.reshape(1, -1, 3)).save(pal_file)
-    rep = {'palette': len(pal), 'items': {}, 'px': raws, 'warnings': warn}; cells = []
+    rep = {'palette': len(pal), 'items': {}, 'units': units, 'warnings': warn}; cells = []
     for name, rgb, al in items:
         if len(pal) > 255: sys.exit('配色最多 255 色')
         d = ((rgb[:, :, None].astype(np.int32) - pal[None, None].astype(np.int32)) ** 2 * np.array([3, 4, 2])).sum(-1); idx = d.argmin(-1)
@@ -227,9 +233,11 @@ def main():
         top = next(p for p in root.parents if (p / 'src' / 'parts.json').exists()); js = []
         for (name, _, _), im in zip(items, cells):
             buf = io.BytesIO(); im.quantize(256, Image.Quantize.FASTOCTREE).save(buf, 'PNG', optimize=True); js.append(f"  {name}:'data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}'")
+        if units: js.append('  _u:' + json.dumps(units, separators=(',', ':')).replace('"', ''))   # 每張圖一格放幾個像素
         (top / R['pack']['file']).write_text(f"const {R['pack']['name']}={{\n" + ',\n'.join(js) + '\n};\n', 'utf8')
-    z = 2; W = 1400; x = y = 8; rowh = 0; sheet = Image.new('RGB', (W, 4000), R.get('bg', '#2E4B48'))
+    z = 3 if units else 2; W = 1400; x = y = 8; rowh = 0; sheet = Image.new('RGB', (W, 4000), R.get('bg', '#2E4B48'))
     for c in cells:
+        if c.width * z > W: c = c.crop((0, 0, W // z - 8, c.height))
         b = c.resize((c.width * z, c.height * z), Image.NEAREST)
         if x + b.width > W - 8: x = 8; y += rowh + 12; rowh = 0
         sheet.paste(b, (x, y), b); x += b.width + 12; rowh = max(rowh, b.height)

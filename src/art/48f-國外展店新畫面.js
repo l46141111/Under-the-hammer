@@ -6,18 +6,13 @@ const XART={};
 function xaGet(k){
   const s=XART[k];if(s)return s.ok?s.im:null;
   const src=ART_ABROAD[k];if(!src)return null;
-  const t=XART[k]={im:{},ok:false},{$px:px={},...pic}=src,ks=Object.keys(pic);let n=0;
-  ks.forEach(p=>{const i=new Image();i.onload=()=>{t.im[p]=xaBig(i,px[p]||1);if(++n===ks.length){t.ok=true;if(SC.market)SC.market.bgKey='';}};i.src=pic[p];});
+  const t=XART[k]={im:{},ok:false},{_u:u={},...pic}=src,ks=Object.keys(pic);let n=0;
+  ks.forEach(p=>{const i=new Image();i.onload=()=>{t.im[p]=xaCv(i,u[p]||AR);if(++n===ks.length){t.ok=true;if(SC.market)SC.market.bgKey='';}};i.src=pic[p];});
   return null;
 }
-// 像素分三層（Wei 2026/12/28）：最後面的背景 1.5 倍、中間的攤位和櫃子 1.25 倍、前面的小東西 1 倍（半單位）。
-// 背景和中間的圖一塊只存一個像素，載入時放大到一單位 4 像素的畫布上；1.25 倍除不盡，先放大兩倍再縮回來，每一塊看起來才會一樣大。
-const XAR=4;
-function xaBig(i,px){
-  const k=px*XAR/2,q=k%1?2:1,n=(w,h)=>{const c=cvs(Math.ceil(w),Math.ceil(h)),x=c.getContext('2d');x.imageSmoothingEnabled=false;return[c,x];};
-  const[c,x]=n(i.width*k*q,i.height*k*q);x.drawImage(i,0,0,i.width*k*q,i.height*k*q);if(q===1)return arCv(c,XAR);
-  const[d,y]=n(c.width/q,c.height/q);y.imageSmoothingEnabled=true;y.drawImage(c,0,0,c.width/q,c.height/q);return arCv(d,XAR);
-}
+// 像素分三層（Wei 2026/12/28），粗細照 art/scenes/README.md 的共用規格：房子和遠景 1 格、攤位和櫃子 5/6 格、走道和最前面的東西 2/3 格，貨品維持半格。
+// 圖一塊存一個像素，u 是一格放幾塊；畫布一格 6 像素（AR3），三層都放得整齊。
+const xaCv=(i,u)=>{const c=cvs(i.width,i.height);c.getContext('2d').drawImage(i,0,0);return arCv(c,u);};
 const xaStand=(c,i,cx,b)=>c.drawImage(i,hq(cx-arW(i)/2),hq(b-arH(i)));   // 底邊中間對齊
 const xaAt=(c,i,x,y)=>c.drawImage(i,hq(x),hq(y));                        // 左上角
 const xaShadow=(c,cx,b,w)=>haPool(c,cx,b,w/2+2,2,'12,10,16',.12);
@@ -62,7 +57,7 @@ function xaPlate(c,txt,bg,col,cx,y){
 function xaHall(o,b,f,r,open,I){
   const W=o.W,pk=mkShowPk(r),R=I.hall,RW=arW(R);
   // 遠景：一張到底，不鏡射；畫面窄的時候每天看到的那一段不一樣
-  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*XAR,0,W*XAR,o.H*XAR,0,0,W,o.H);else b.drawImage(R,0,0,R.width,o.H*XAR,0,0,W,o.H);
+  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*R.__u,0,W*R.__u,o.H*R.__u,0,0,W,o.H);else b.drawImage(R,0,0,R.width,o.H*R.__u,0,0,W,o.H);
   // 今天來的攤商：洗牌，挑幾攤
   const all=XA_BOOTH.filter(q=>I[q.w]&&I[q.c]);for(let i=all.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[all[i],all[j]]=[all[j],all[i]];}
   const n=Math.max(2,Math.min(all.length,Math.round(W/100))),L=all.slice(0,n),used=new Set(),info=I.info;
@@ -90,7 +85,7 @@ function xaHall(o,b,f,r,open,I){
     if(p){const im=I[p],w2=arW(im);haPool(f,x+2+w2/2,CB+1,w2/2+2,2,'12,16,24',.3);xaStand(f,im,x+2+w2/2,CB+2);x+=w2+2;}
   });
   // 最前面：靠觀眾這邊的休息區，橄欖樹旁邊一張長椅
-  if(I.bench&&I.olive){const c=o.lay.front=cvs(W*XAR,o.H*XAR);arCtx(c,XAR);const x2=c.getContext('2d'),w=arW(I.olive),bw=arW(I.bench),tx=W-w/2-2,bx=W-w-bw/2+1;
+  if(I.bench&&I.olive){const c=o.lay.front=cvs(W*AR3,o.H*AR3);arCtx(c,AR3);const x2=c.getContext('2d'),w=arW(I.olive),bw=arW(I.bench),tx=W-w/2-2,bx=W-w-bw/2+1;
     haPool(x2,tx,122,w/2,2,'12,16,24',.35);haPool(x2,bx,122,bw/2+1,2,'12,16,24',.35);xaStand(x2,I.olive,tx,122.5);xaStand(x2,I.bench,bx,123);}
   o.outdoor=false;
 }
@@ -107,7 +102,7 @@ const XA_LOT=[
 ];
 function xaTent(o,b,f,r,open,I){
   const W=o.W,pk=mkShowPk(r),R=I.lot,RW=arW(R),sun='40,26,40';
-  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*XAR,0,W*XAR,o.H*XAR,0,0,W,o.H);else b.drawImage(R,0,0,R.width,o.H*XAR,0,0,W,o.H);
+  const off=Math.round(r()*Math.max(0,RW-W));if(W<=RW)b.drawImage(R,off*R.__u,0,W*R.__u,o.H*R.__u,0,0,W,o.H);else b.drawImage(R,0,0,R.width,o.H*R.__u,0,0,W,o.H);
   const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   // 有棚子的攤位，中間夾一攤露天的；每一攤帶一件自己的東西（賣晶洞的放晶洞、切瑪瑙的放切石機、貨卡旁邊是剛卸下來的原石）
   const big=mix(XA_LOT.filter(q=>q.w)),small=mix(XA_LOT.filter(q=>!q.w)),wOf=q=>(q.w?arW(I[q.w]):arW(I[q.c])+arW(I.sign)+1)+arW(I[q.by])+2,L=[];let sum=0;
@@ -124,7 +119,7 @@ function xaTent(o,b,f,r,open,I){
     x+=ww;const p=I[q.by],pw=arW(p);haPool(f,x+2+pw/2,CB+1,pw/2+2,2,sun,.32);xaStand(f,p,x+2+pw/2,CB+2);x+=pw+2;
   });
   // 最前面：停車場邊的仙人掌盆
-  {const c=o.lay.front=cvs(W*XAR,o.H*XAR);arCtx(c,XAR);const x2=c.getContext('2d'),q=I.cactus,w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,sun,.35);xaStand(x2,q,W-w/2-4,123);}
+  {const c=o.lay.front=cvs(W*AR3,o.H*AR3);arCtx(c,AR3);const x2=c.getContext('2d'),q=I.cactus,w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,sun,.35);xaStand(x2,q,W-w/2-4,123);}
   o.outdoor=true;
 }
 /* ---------- 四種店 ----------
@@ -144,7 +139,7 @@ const XA_STORE={
     glass:[.15,.33],win:[[.13,.11,.87,.985]],row:[['jar',5],['d',7],['a',1],['a',1],['chest',2],['b',4],['c',3],['wheel',5],['bask',5],['carpets',6],['teat',1]],above:{chest:'carpet'},front:null,hang:'lant'}
 };
 const xaStoreCfg=()=>XA_STORE[S.region]||XA_STORE.us;
-// 地毯：不是貼圖，照地板的透視一塊一塊畫（1.25 倍）。兩側的邊和地磚的縫收到同一個消失點 (vx, 20)，越靠近看越寬；
+// 地毯：不是貼圖，照地板的透視一塊一塊畫（中景的粗細）。兩側的邊和地磚的縫收到同一個消失點 (vx, 20)，越靠近看越寬；
 // 地磚量出來的比例：高度差 1/Y 每 .00123 是一塊磚深，寬 .27Y 是一塊磚寬。花紋用「地毯深度＝1」的座標算，寬窄螢幕花紋大小都一樣
 const XA_RUG={
   us:{c:['#4A2A20','#A34E33','#E3CDA0','#3F6F6C','#C98A45'],step:20,gap:.54,f:(x,y,c)=>{const d=Math.abs(x)*1.5+Math.abs(y);return d<.06?c[1]:d<.13?c[4]:d<.19?c[2]:d<.29?c[3]:d<.34?c[2]:null;},side:(x,y,c)=>{const d=Math.abs(x)*1.5+Math.abs(Math.abs(y)-.24);return d<.05?c[2]:d<.1?c[4]:null;}},
@@ -153,7 +148,7 @@ const XA_RUG={
   ma:{c:['#4A1E16','#B8452A','#EBC98A','#2F5570','#D9822F'],step:24,gap:.78,f:(x,y,c)=>{const d=Math.abs(x)*.9+Math.abs(y);return d<.06?c[4]:d<.12?c[3]:d<.16?c[2]:d<.24?c[1]:d<.28?c[2]:d<.33?c[4]:null;},side:(x,y,c)=>{const d=Math.abs(x)*.9+Math.abs(Math.abs(y)-.23);return d<.04?c[2]:d<.09?c[3]:d<.12?c[2]:null;}}
 };
 function xaRug(c,key,cx,w,vx){
-  const R=XA_RUG[key],[dk,red,cr,bl,or]=R.c,HZ=20,y0=94,y1=119.5,P=.625,Y0=y0-HZ,Y1=y1-HZ,D=(1/Y0-1/Y1)/.00123,L=w/(Y1*.27)/D,m0=(cx-vx)/((Y0+Y1)/2)/.27/D;
+  const R=XA_RUG[key],[dk,red,cr,bl,or]=R.c,HZ=20,y0=94,y1=119.5,P=5/6,Y0=y0-HZ,Y1=y1-HZ,D=(1/Y0-1/Y1)/.00123,L=w/(Y1*.27)/D,m0=(cx-vx)/((Y0+Y1)/2)/.27/D;
   const src=c.getImageData(0,0,c.canvas.width,c.canvas.height),ar=c.getTransform().a,sw=c.canvas.width,sd=src.data;
   // 地板的明暗也落在地毯上（窗光照得到的地方亮一點）
   const lum=(x,y)=>{let t=0,n=0;for(const dx of[-4,0,4])for(const dy of[-1.5,1.5]){const X=Math.max(0,Math.min(sw-1,Math.round((x+dx)*ar))),i=(Math.round(Math.min(123,y+dy)*ar)*sw+X)*4;t+=sd[i]*.3+sd[i+1]*.59+sd[i+2]*.11;n++;}return t/n;};
@@ -175,16 +170,16 @@ function xaRug(c,key,cx,w,vx){
     for(let i=0;i<N;i++){const p=at(i,Y);if(Math.abs(p)>L/2+.045)continue;const k=col(p,v);if(!k)continue;
       const l=lum(X0+i*P,y)/avg,q=l>1.22?.16:l>1.1?.08:l<.8?-.14:l<.92?-.07:0;put(i,j,q?shade(k,q):k);}}
   for(let i=0;i<N;i++)if(Math.abs(at(i,Y1))<=L/2)put(i,M,shade(dk,-.35));   // 毯子的厚度
-  c.drawImage(xaBig(t,1.25),X0,y0);
+  c.drawImage(arCv(t,1/P),X0,y0);
 }
 function xaStore(o,b,f,r,open,I){
   const W=o.W,H=o.H,C=xaStoreCfg(),M=MARKETS[mkKey()],L=STORE_LOOK[mkKey()]||STORE_LOOK[S.region]||STORE_LOOK.us,FB=85;
   const ids=M.pool.map(q=>q[0]).filter(id=>SPEC[id]&&!SPEC[id].big),pk=()=>ids[Math.floor(r()*ids.length)],best=ids.slice().sort((a,c)=>(SPEC[c].val||0)-(SPEC[a].val||0));
   const pool=(c,cx,y,w)=>haPool(c,cx,y,w/2+2,2,'12,8,4',.26);
-  const cu=arW(I.counter),cN=Math.max(1,Math.min(3,Math.round(W*.27/cu))),cw=cu*cN-(cN-1),cx0=hq(W-5-cw),dw=arW(I.door),dc=3+dw/2;
+  const cu=arW(I.counter),cN=Math.max(1,Math.min(3,Math.round(W*.268/cu))),cw=cu*cN-(cN-1),cx0=hq(W-5-cw),dw=arW(I.door),dc=3+dw/2;
   // 背景一張到底，不鏡射；移到窗戶剛好在櫃台上面的位置
   const RW=arW(I.room),k=Math.max(1,W/RW),sc=(C.sight[0]+C.sight[1])/2,off=Math.max(0,Math.min(RW-W/k,Math.round(sc-(W-5-cw/2)/k)));
-  b.drawImage(I.room,off*XAR,0,W/k*XAR,H*XAR,0,0,W,H);
+  b.drawImage(I.room,off*I.room.__u,0,W/k*I.room.__u,H*I.room.__u,0,0,W,H);
   const wl=(C.sight[0]-off)*k,wr=(C.sight[1]-off)*k;
   haPool(b,W*.5,40,W*.6,46,'40,32,28',.1);   // 牆往後退一點，櫃子才站得出來
   // 門
@@ -216,13 +211,13 @@ function xaStore(o,b,f,r,open,I){
   const tx=cx0+cw-4-arW(I.till)/2;xaStand(f,I.till,tx,cy+3);if(mat){pool(b,cx0-2-arW(mat)/2,87,arW(mat));xaStand(b,mat,cx0-2-arW(mat)/2,87);}else if(I.cards)xaStand(f,I.cards,cx0+3+arW(I.cards)/2,cy+2.5);
   // 地毯；最前面靠觀眾這邊的擺設
   {const rx=(A0+cx0)/2,vx=(RW/2-off)*k;xaRug(b,C.rug,rx,Math.min(W*.6,185),C.rug==='us'||C.rug==='uk'?(rx*2+vx)/3:vx);}   // 木地板沒有直的縫，斜得少一點；石板和磁磚地照磚縫的消失點
-  if(C.front&&I[C.front]&&open){const c=o.lay.front=cvs(W*XAR,H*XAR);arCtx(c,XAR);const x2=c.getContext('2d'),q=I[C.front],w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,'12,8,4',.3);xaStand(x2,q,W-w/2-4,123);}
+  if(C.front&&I[C.front]&&open){const c=o.lay.front=cvs(W*AR3,H*AR3);arCtx(c,AR3);const x2=c.getContext('2d'),q=I[C.front],w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,'12,8,4',.3);xaStand(x2,q,W-w/2-4,123);}
   o.lay.stalls.push({x:cx0,w:cw,cx:cx0+cw/2,vx:Math.round(cx0+cw/2),vy:Math.round(cy+6)});
   o.lay.shelf={x0:A0+4,x1:cx0-10};o.lay.door=dc;
   if(!open){
     // 燈關著：整間暗下來，只有門外是亮的；門上掛休息的牌子
     f.fillStyle='rgba(16,20,28,.46)';f.fillRect(0,0,W,H);
-    const dh=arH(I.door),dx=hq(dc-dw/2),dy=hq(FB-1-dh);for(const[a,t,z,u]of C.win){const x=hq(dx+a*dw),y=hq(dy+t*dh),w=hq((z-a)*dw),h=hq((u-t)*dh);f.drawImage(o.bg,x*o.ar,y*o.ar,w*o.ar,h*o.ar,x,y,w,h);}
+    const dh=arH(I.door),dx=hq(dc-dw/2),dy=hq(FB-1-dh);for(const[a,t,z,u]of C.win){const x=hq(dx+a*dw),y=hq(dy+t*dh),w=hq((z-a)*dw),h=hq((u-t)*dh);f.drawImage(o.bg,x*AR3,y*AR3,w*AR3,h*AR3,x,y,w,h);}
     xaPlate(f,{de:'GESCHLOSSEN',ma:'FERMÉ'}[S.region]||'CLOSED','#8E2F2F','#F4F1EA',dc,56);
   }
   o.outdoor=false;

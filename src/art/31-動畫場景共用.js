@@ -15,9 +15,8 @@ function scFit(o){
   const maxCssH=Math.min(innerHeight*.42,360);let s=Math.max(1,Math.floor(dev/240));
   while(s>1&&o.H*s/dpr>maxCssH)s--;s=arFixS(s,dpr);
   const W=Math.min(640,Math.floor(dev/s));
-  const ar=o.key==='market'&&mkKey()!=='tw'&&mkKey()!=='mm'?XAR:AR;   // 國外的展和店有 1.25、1.5 倍的像素，畫布要細一點
-  if(W!==o.W||s!==o.s||ar!==o.ar){o.W=W;o.s=s;o.ar=ar;o.cv.width=W*s;o.cv.height=o.H*s;o.cv.style.width=(W*s/dpr)+'px';o.cv.style.height=(o.H*s/dpr)+'px';
-    [o.off,o.bg,o.fg].forEach(c=>{c.width=W*ar;c.height=o.H*ar;arCtx(c,ar);});o.g=o.off.getContext('2d');o.bgKey='';o.cx.imageSmoothingEnabled=s%ar>0;}
+  if(W!==o.W||s!==o.s){o.W=W;o.s=s;o.cv.width=W*s;o.cv.height=o.H*s;o.cv.style.width=(W*s/dpr)+'px';o.cv.style.height=(o.H*s/dpr)+'px';
+    [o.off,o.bg,o.fg].forEach(c=>{c.width=W*AR3;c.height=o.H*AR3;arCtx(c,AR3);});o.g=o.off.getContext('2d');o.bgKey='';o.cx.imageSmoothingEnabled=s%AR3>0;o.cx.imageSmoothingQuality='medium';}
   return true;
 }
 function scShow(key,on){

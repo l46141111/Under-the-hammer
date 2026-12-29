@@ -75,6 +75,9 @@ function A32(w,h){
    舊的畫法照常畫（看起來一樣），新的細緻圖（32×32 標本、兩倍的人物）一個像素就是半格。
    有 __u 標記的畫布（細緻圖）用三個參數的 drawImage 畫時，自動縮成「單位」大小，對齊兩倍的畫布剛好一比一。 */
 const AR=2;
+/* 三層粗細（Wei 2026/12/28：背景 1.5、中景 1.25、前景 1）：場景的畫布一格是 6×6，背景一個像素塊 6、中景 5、前景 4、原本半格的標本 3，全是整數，每一塊才會一樣大；最後再縮到螢幕的大小。
+   圖存成「一個像素塊一個像素」，用 arCv(圖,1／1.2／1.5) 標記一格放幾塊，照單位座標 drawImage 就會是對的大小。 */
+const AR3=6;
 (()=>{const D=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(im,...a){if(a.length===2&&im&&im.__u>1)return D.call(this,im,a[0],a[1],im.width/im.__u,im.height/im.__u);return D.call(this,im,...a);};})();
 const arCv=(c,u)=>{c.__u=u||AR;return c;};
 // 標本的細緻圖（32×32），有快取

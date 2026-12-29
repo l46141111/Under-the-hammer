@@ -24,7 +24,7 @@
      80
     ]
    ],
-   "px": 1.5,
+   "px": 2,
    "px_bands": [
     0,
     26,
@@ -40,7 +40,8 @@
     0.8,
     0.75,
     0.6
-   ]
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/sheet.png",
@@ -50,7 +51,7 @@
     {
      "name": "door",
      "scale": 0.4407,
-     "px": 1.25
+     "layer": "back"
     },
     null,
     null,
@@ -58,7 +59,7 @@
      "name": "counter",
      "scale": 0.3721,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "till",
@@ -66,14 +67,16 @@
     },
     {
      "name": "cards",
-     "scale": 0.216
+     "scale": 0.216,
+     "layer": "mid"
     },
     null,
     null,
     null,
     {
      "name": "lamp",
-     "scale": 0.2906
+     "scale": 0.2906,
+     "layer": "mid"
     },
     null,
     null,
@@ -92,55 +95,61 @@
     {
      "name": "a",
      "scale": 0.1934,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "b",
      "scale": 0.1713,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "c",
      "scale": 0.1516,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "d",
      "scale": 0.176,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "pic",
-     "scale": 0.2273
+     "scale": 0.2273,
+     "layer": "mid"
     },
     {
      "name": "mirror",
-     "scale": 0.1913
+     "scale": 0.1913,
+     "layer": "mid"
     },
     {
      "name": "table",
      "scale": 0.1556,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "umb",
      "scale": 0.14,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "boots",
-     "scale": 0.1185
+     "scale": 0.1185,
+     "layer": "front"
     },
     {
      "name": "fire",
      "scale": 0.2321,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "pot",
      "scale": 0.1335,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     }
    ]
   }

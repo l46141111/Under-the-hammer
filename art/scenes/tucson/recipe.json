@@ -19,7 +19,7 @@
      98
     ]
    ],
-   "px": 1.5,
+   "px": 2,
    "px_bands": [
     0,
     150,
@@ -32,7 +32,8 @@
    "px_soft": [
     1,
     0.85
-   ]
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/stalls.png",
@@ -46,24 +47,24 @@
      "name": "s_canopy",
      "scale": 0.2546,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "s_van",
      "scale": 0.2654,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "s_truck",
      "scale": 0.2536,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "s_canvas",
      "scale": 0.2579,
-     "px": 1.25
+     "layer": "mid"
     }
    ]
   },
@@ -78,86 +79,94 @@
     {
      "name": "t_cloth",
      "scale": 0.1945,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "t_door",
      "scale": 0.2053,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "t_crate",
      "scale": 0.2024,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "t_drum",
      "scale": 0.193,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "t_glass",
      "scale": 0.2359,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "t_rug",
      "scale": 0.21,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "geode",
      "scale": 0.3072,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "split",
-     "scale": 0.195
+     "scale": 0.195,
+     "layer": "front"
     },
     {
      "name": "pallet",
      "scale": 0.2036,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "saw",
      "scale": 0.18,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "chair",
      "scale": 0.1842,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "sign",
      "scale": 0.4104,
      "spill": true,
-     "px": 1.25
+     "layer": "mid"
     },
     {
      "name": "cactus",
      "scale": 0.2511,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "copper",
      "scale": 0.1646,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "hats",
      "scale": 0.243,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     },
     {
      "name": "barrow",
      "scale": 0.1765,
-     "spill": true
+     "spill": true,
+     "layer": "front"
     }
    ]
   }

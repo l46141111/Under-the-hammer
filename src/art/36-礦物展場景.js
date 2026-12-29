@@ -209,7 +209,7 @@ function mkStoreShut(o,b,f,wx,ww,cx){
   const W=o.W,H=o.H;
   // 燈關著：整間暗下來，只有門外是亮的
   f.fillStyle='rgba(16,20,28,.42)';f.fillRect(0,0,W,H);
-  f.drawImage(o.bg,wx*o.ar,18*o.ar,ww*o.ar,60*o.ar,wx,18,ww,60);
+  f.drawImage(o.bg,wx*AR3,18*AR3,ww*AR3,60*AR3,wx,18,ww,60);
   // 招牌下面掛著休息的牌子
   const t=S.region==='de'?'GESCHLOSSEN':'CLOSED',tx=hallText(t,'#F4F1EA',12),x=Math.round(cx-tx.width/2)-4,y=33;
   hR(f,'#3A3430',x+6,y-3,1,3);hR(f,'#3A3430',x+tx.width+1,y-3,1,3);hR(f,'#8E2F2F',x,y,tx.width+8,13);hR(f,'#B04A3A',x,y,tx.width+8,1);f.drawImage(tx,x+4,y-1);

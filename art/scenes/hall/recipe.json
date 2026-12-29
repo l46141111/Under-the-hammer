@@ -6,13 +6,132 @@
    "file": "raw/room.png",
    "kind": "plate",
    "name": "room",
-   "w": 422,
+   "wide": {
+    "w": 1440,
+    "even": true,
+    "bands": [
+     0,
+     48,
+     192,
+     220,
+     336
+    ]
+   },
    "crop": [
     24,
     3,
     692,
     523
-   ]
+   ],
+   "w": 570,
+   "bands": [
+    [
+     0,
+     79,
+     48
+    ],
+    [
+     119,
+     288,
+     144
+    ],
+    [
+     288,
+     361,
+     28
+    ],
+    [
+     361,
+     497,
+     116
+    ]
+   ],
+   "px": 2,
+   "px_colors": [
+    9,
+    5,
+    7,
+    9
+   ],
+   "px_bands": [
+    0,
+    48,
+    192,
+    220,
+    336
+   ],
+   "sharp": 0.8,
+   "tile": [
+    {
+     "band": 0,
+     "pal": {
+      "p": "#94806a",
+      "q": "#7a6853",
+      "l": "#a8957a",
+      "w": "#c0ae90",
+      "k": "#22282a",
+      "t": "#4c4438",
+      "r": "#64543f",
+      "s": "#22382f",
+      "g": "#9a7638",
+      "y": "#c29a50",
+      "h": "#6e5228"
+     },
+     "grid": [
+      "pppppppp",
+      "pppppppp",
+      "qqqqqqqq",
+      "tttttttt",
+      "kkkkkkkk",
+      "kkkkkkkk",
+      "rrrrrrrr",
+      "qqqqqqqq",
+      "qqqqqqqq",
+      "pppppppp",
+      "llllllll",
+      "wwwwwwww",
+      "rrrrrrrr",
+      "rllwllrr",
+      "rlwwwlrq",
+      "rlwpwlrq",
+      "qrlllrqq",
+      "rrrrrrrr",
+      "llllllll",
+      "pppppppp",
+      "ssssssss",
+      "yyyyyyyy",
+      "hhhhhhhh",
+      "ssssssss"
+     ]
+    },
+    {
+     "band": 2,
+     "pal": {
+      "a": "#6f3f2a",
+      "b": "#5c3222",
+      "c": "#4c281b",
+      "d": "#371c14",
+      "h": "#8a5434"
+     },
+     "grid": [
+      "hhhhhhhhhhhhhhhhhhhhhhhh",
+      "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "dddddddddddddddddddddddd",
+      "bbbbbbbbbbbbbbbbbbbbbbbb",
+      "bbddddddddddddddddddddbb",
+      "bbdccccccccccccccccccabb",
+      "bbdcaaaaaaaaaaaaaaaacabb",
+      "bbdcabbbbbbbbbbbbbbdcabb",
+      "bbdcabbbbbbbbbbbbbbdcabb",
+      "bbdcabbbbbbbbbbbbbbdcabb",
+      "bbdcddddddddddddddddcabb",
+      "bbaaaaaaaaaaaaaaaaaaaabb",
+      "cccccccccccccccccccccccc",
+      "dddddddddddddddddddddddd"
+     ]
+    }
+   ],
+   "layer": "back"
   },
   {
    "file": "raw/sheet.png",
@@ -22,44 +141,115 @@
     {
      "name": "case",
      "scale": 0.631,
-     "glass": true
+     "glass": true,
+     "cut": [
+      30,
+      46
+     ],
+     "layer": "mid"
     },
+    null,
+    null,
     {
-     "name": "vitrine",
-     "scale": 0.55,
-     "glass": true
+     "name": "door",
+     "scale": 0.48,
+     "layer": "back"
     },
-    "platform",
-    "door",
     {
      "name": "bench",
-     "scale": 0.5
+     "scale": 0.4,
+     "layer": "front"
     },
-    "palm",
+    {
+     "name": "palm",
+     "scale": 0.52,
+     "green": true,
+     "layer": "mid",
+     "more": [
+      {
+       "name": "leaf",
+       "scale": 0.676,
+       "layer": "front",
+       "green": true
+      }
+     ]
+    },
     {
      "name": "rope",
-     "scale": 0.5
+     "scale": 0.4,
+     "layer": "front",
+     "plain": true
     },
-    "spot",
-    "walllamp",
+    {
+     "name": "spot",
+     "scale": 0.45,
+     "layer": "mid",
+     "plain": true
+    },
+    {
+     "name": "walllamp",
+     "scale": 0.5,
+     "layer": "mid",
+     "plain": true
+    },
     {
      "name": "umbrella",
-     "scale": 0.5
+     "scale": 0.34,
+     "layer": "mid"
     },
     {
      "name": "pic_section",
-     "scale": 0.5
+     "scale": 0.5,
+     "layer": "mid",
+     "more": [
+      {
+       "name": "pic_big",
+       "scale": 0.75,
+       "layer": "mid"
+      }
+     ]
     },
     {
      "name": "pic_crystal",
-     "scale": 0.5
+     "scale": 0.42,
+     "layer": "mid"
     },
     {
      "name": "pic_map",
-     "scale": 0.5
+     "scale": 0.45,
+     "layer": "mid"
     },
-    "arch"
-   ]
+    {
+     "name": "arch",
+     "scale": 0.56,
+     "layer": "back"
+    }
+   ],
+   "fringe": 3
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.42,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "vitrine",
+     "scale": 0.36,
+     "glass": true,
+     "layer": "front"
+    },
+    {
+     "name": "platform",
+     "scale": 0.515,
+     "h": 30,
+     "layer": "front"
+    }
+   ],
+   "fringe": 3
   }
  ],
  "pack": {
