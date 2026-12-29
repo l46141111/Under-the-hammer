@@ -26,8 +26,9 @@ const UNL={
   east:{ok:()=>dexCount()>=10,who:'zhou',btn:'好，我去東部看看',lines:()=>[
     '「圖鑑已經收了十種，進步很快嘛。」',
     '「想不想試試礦物？花蓮的三棧溪，河床上有玫瑰石和石榴子石；台東的都蘭山，熱液石英脈裡有玉髓，運氣好的話還有台灣藍寶。」',
+    '「化石也還有好地方。恆春西台地的頭溝、三溝、四溝，是十萬年前的潟湖。前幾年那副大鯨魚，就是從頭溝挖出來的。」',
     '「標本一多，一個人清修忙不過來吧？我有個學生在找工作，手很巧，日薪兩千。要的話，到標本工坊的「人手」那邊找他。」'],
-    done:'「移動」裡多了花蓮三棧溪和台東都蘭山；標本工坊可以雇用修復技師了。'},
+    done:'「移動」裡多了恆春的頭溝、三溝、四溝，還有花蓮三棧溪和台東都蘭山；標本工坊可以雇用修復技師了。'},
   abroad:{ok:()=>S.star>=2,who:'lin',btn:'謝謝林博士',lines:()=>[
     (S.npcMet||{}).lin?'「館長，又見面了。上次那件化石的研究還在進行，今天是為了別的事來的。」':'「館長你好，我是林博士，在大學的古生物研究室工作。周伯是我以前的老師，他說你這裡值得來看看。」',
     '「恭喜拿到兩顆星。這個等級的博物館，可以開始報名特展了：每一季的第 2 週和第 4 週是檔期，展品湊齊就能開幕，辦完贊助單位會撥款。」',
@@ -57,7 +58,7 @@ function unlMigrate(){
   if(S.stats.bought||S.mk&&S.region==='tw'&&S.stats.bought)u.market=true;
   if((S.shop||[]).length||(S.sales||[]).length)u.shop=true;
   if((S.cal||[]).length||S.ev&&(S.ev.type==='school'||S.ev.type==='press'))u.events=true;
-  if((S.techs||[]).length||S.techN||['sanzhan','dulan'].includes(S.site))u.east=true;
+  if((S.techs||[]).length||S.techN||['sanzhan','dulan','toukou','sankou','szekou'].includes(S.site))u.east=true;
   if(S.stats.abroad||S.exDone||S.ex||(S.plat||[]).length||(S.bigs||[]).length||S.dig)u.abroad=true;
   if((S.jnote||[]).length||S.region==='mm')u.jade=true;
   if(u.abroad)u.travel=true;
@@ -67,7 +68,7 @@ function unlMigrate(){
   if(u.travel){S.tools=Object.assign({},S.tools||{},{chisel:true});
     S.npcQ.push({d:{who:'zhou',lines:['「館長，好久不見。我是周伯，以前在地調所做野外調查的那個老頭子。」','「聽說你的博物館最近整修過了，現在展示廳裡看得到訪客走來走去，還有人會來拜託你找標本。」','「這支鑿子送你。碰到表面有化石紋路的岩塊，改用鑿子慢慢敲，比較不會把裡面的東西敲壞。」'],btns:[{t:'謝謝周伯',primary:true}]}});}
 }
-const SITE_UNL={dahan:null,shuinan:'travel',cailiao:'travel',sanzhan:'east',dulan:'east'};
+const SITE_UNL={dahan:null,shuinan:'travel',cailiao:'travel',sanzhan:'east',dulan:'east',toukou:'east',sankou:'east',szekou:'east'};
 function siteOpen(id){const s=SITES[id];if(!s)return false;if(s.region!=='tw')return unl('abroad');const k=SITE_UNL[id];return !k||unl(k);}
 function regionOpen(r){if(r==='tw')return true;if(r==='mm')return unl('jade');return unl('abroad');}
 const UNL_HINT={travel:'第一次放上展品之後開放',east:'圖鑑收集到 10 種之後開放',abroad:'博物館評鑑拿到 2 顆星之後開放',jade:'博物館評鑑拿到 3 顆星之後開放'};

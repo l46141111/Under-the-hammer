@@ -5,7 +5,7 @@
    605/715 角礫岩、火山角礫岩（有角的碎塊）、652 含化石的岩石（貝殼的弧形）、705 片岩（斜的波浪線）、732 石英（短的曲線）、733 礦石（交叉線）。
    每一種花紋都可以無縫拼接，同一層的岩塊拼起來是連續的（像剖面圖一樣），基本色還是原本岩石的顏色。 */
 const LITH_KIND={sand:'sand',hcsand:'xbed',silt:'silt',mud:'mud',hcmud:'mud',shale:'shale',wheeler:'shale',green:'oil',bvmarl:'marl',belmarl:'marl',
-  platten:'lime',plthick:'limeT',marble:'marble',shell:'shell',gravel:'cgl',shingle:'cgl',bonebed:'bone',hcbone:'bone',sthbone:'bone',schist:'schist',
+  platten:'lime',plthick:'limeT',marble:'marble',shell:'shell',gravel:'cgl',shingle:'cgl',bonebed:'bone',szsilt:'mud',szsand:'sand',hcbone:'bone',sthbone:'bone',schist:'schist',
   qvein:'quartz',volc:'vbx',cuvein:'ore',mn:'nod',clay:'clay',prairie:'soil',mudflow:'diam',plscree:'scree'};
 const litCache={};
 function litURI(rk){

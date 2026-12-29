@@ -122,6 +122,7 @@ function hallDrawPlant(c,T,L){
 function bigArtCanvas(id){
   if(HALL.bigC[id])return HALL.bigC[id];const d=SPEC[id],fg=d.fg,hi=d.hi;
   const pal={o:shade(fg,-.62),d:shade(fg,-.28),m:fg,l:shade(fg,.22),h:shade(fg,.5),a:hi,b:shade(hi,-.35),c:shade(hi,.3),w:'#ffffff',k:'#15110d',s:'#2A2D31',t:'#5A6068'};
+  if(bigFine(id))return HALL.bigC[id]=arCv(gridCanvas(BIGART[id].map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal));
   const g=BIGART[id],h=g.length,w=g[0].length,G=(x,y)=>(g[y]&&g[y][x])||'.',q=Array.from({length:h*2},()=>Array(w*2).fill('.'));
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const P=G(x,y),A=G(x,y-1),B=G(x+1,y),C=G(x-1,y),D=G(x,y+1);let e0=P,e1=P,e2=P,e3=P;
     if(C!==B&&A!==D){if(C===A)e0=A;if(A===B)e1=B;if(C===D)e2=C;if(D===B)e3=D;}
