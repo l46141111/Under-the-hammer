@@ -26,7 +26,7 @@ function shopBuild(o){
   o.draw2=shopDraw2;o.homeX=tx+32;o.door=0;o.pack=null;if(!o.orders)o.orders=[];
   // 館長：在書桌後面；正在出貨中換了畫面大小的話，直接當作已經打包好放到門邊
   let me=o.ppl.find(p=>p.P.me);
-  if(!me)me=scPerson(o,'adult',{P:pplMakeMe(),x:tx+32,y:76,st:'idle',dir:0,tx:tx+32,behind:true,staff:true,keep:true,speed:28});
+  if(!me)me=scPerson(o,'adult',{P:pplMakeMe(),x:tx+32,y:76,st:'idle',dir:0,tx:tx+32,behind:true,staff:true,keep:true,speed:17});
   else{if(me.job&&me.job.l){shopRelease(o,me.job.l);o.parcels=(o.parcels||0)+1;o.pDay=S.day;}Object.assign(me,{x:tx+32,y:76,tx:tx+32,ty:76,st:'idle',dir:0,job:null,carry:false,carryIt:null,atDoor:false,arrive:null,wait:null,next:null,behind:true});}
   o.me=me;shopSync(o);
   scCap(o,shopCapLine(),true);
@@ -63,7 +63,7 @@ function shopJob(o){
 }
 // 宅配司機：推門進來，把門邊的紙箱全部搬走，再從門出去
 function shopCourier(o){
-  const L=o.lay,c=scPerson(o,'adult',{P:shopCourierLook(),courier:true,x:L.dx+11,y:79,tx:L.dx+11,st:'idle',dir:0,speed:24});
+  const L=o.lay,c=scPerson(o,'adult',{P:shopCourierLook(),courier:true,x:L.dx+11,y:79,tx:L.dx+11,st:'idle',dir:0,speed:18});
   o.door=1;scCap(o,'宅配司機推門進來收件。',true);
   shopRoute(c,[[L.dx+11,88],[L.pile+2,88]],()=>{
     scWait(c,1,()=>{c.carry=true;c.carryN=Math.min(3,o.parcels||1);o.parcels=0;scSay(c,'note');scCap(o,`宅配司機把紙箱搬上車${c.carryN>1?`，一次搬了 ${c.carryN} 箱`:''}。`,true);
