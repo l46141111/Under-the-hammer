@@ -42,7 +42,8 @@ def icon(rgb, mask, size, colors, sat):
     px = f[al].astype(np.uint8); n = min(colors, len(np.unique(px, axis=0)))
     q = Image.fromarray(px[None]).quantize(n, Image.Quantize.MEDIANCUT, kmeans=4, dither=Image.Dither.NONE)
     pal = np.array(q.getpalette()[:n * 3], np.uint8).reshape(-1, 3); inner = np.full((H, W), -1); inner[al] = np.asarray(q)[0]
-    grid = np.full((size, size), -1); x, y = (size - W) // 2, (size - H) // 2; grid[y:y + H, x:x + W] = inner
+    grid = np.full((size, size), -1); x, y = (size - W) // 2, (size - H) // 2; x += int((size - W) % 2 and np.nonzero(inner >= 0)[1].mean() + .5 < W / 2)   # 差半格的時候，往重心的反方向放
+    grid[y:y + H, x:x + W] = inner
     return grid, pal
 
 def picture(grid, pal):

@@ -33,6 +33,7 @@ const WINGS=[
 // 特別計畫：不屬於任何一間展廳，捐進來的標本收在館藏庫房
 const SPECIAL={id:'sp',name:'特別計畫',short:'特別計畫',room:'館藏庫房',plan:()=>v80Book(),
   b:[{id:'sp_hc',name:'恆春的潟湖',d:'恆春西台地的四溝層，大約十萬年前是一座潟湖。頭溝、三溝、四溝各撿一點，就拼得出當時的樣子。',s:['tegil','murex','charyb','macroph','clio'],r:{m:10000}},
+     {id:'sp_hcs',name:'四溝層的螺和貝',d:'四溝層的貝類超過 250 種。這五種在論文或《台灣貝類化石誌》裡，都有四溝層的紀錄。',s:['turfil','tusk','bonnet','morum','amalda'],r:{m:10000}},
      {id:'sp_hcw',name:'頭溝的鬚鯨',d:'整副鬚鯨骨架。捐進來以後固定收在館藏庫房。',s:[{s:'big_hcwhale',big:true}],r:{m:30000,rep:5}},
      {id:'sp_fake',name:'仿品教材',d:'三件不同種類、已經確認是假的標本。拿來教訪客認識假貨長什麼樣子。',s:[{t:'fake',l:'確認過的仿品'},{t:'fake',l:'確認過的仿品'},{t:'fake',l:'確認過的仿品'}],dist:'id',r:{m:3000,rep:3}},
      {id:'sp_self',name:'親手挖的',d:'五件自己採集的標本，來自五個不同的產地。',s:[{t:'self',l:'自己採集'},{t:'self',l:'自己採集'},{t:'self',l:'自己採集'},{t:'self',l:'自己採集'},{t:'self',l:'自己採集'}],dist:'src',r:{m:8000}},

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""手畫的圖示：防震固定座整張、琥珀裡的小蟲。輸出洋紅底的原圖到 art/scenes/icons/raw/，再跑 icons.py。
+"""手畫的圖示：防震固定座整張、琥珀裡的小蟲、阿肯色石英的下端。輸出洋紅底的原圖到 art/scenes/icons/raw/，再跑 icons.py。
 用法：python tools/art/icon_hand.py
 防震固定座照土木的隔震做法：上下鋼板中間夾兩個積層橡膠隔震墊（黑橡膠和薄鋼板一層一層疊），再橫放一支油壓阻尼器。
 小蟲是雙翅目的蚊蚋（波羅的海琥珀裡最常見的一類）：小頭、拱起的胸、細長的腹、一對翅膀、六隻腳。"""
@@ -69,4 +69,18 @@ def amber():
             if c != '.': g[y0 + y, x0 + x] = rgb(GPAL[c])
     Image.fromarray(g).save(RAW / 'amber-hand.png')
 
-quake(); amber()
+def quartz():
+    """阿肯色石英：Gemini 那張（fix1.png 左半，一格 9 像素）下端是斷口，換成跟上端一樣的六面尖頂。
+    晶體是 45 度斜的，把上端對著晶體的長軸翻過去就是下端：(x, y) → (y + k, x - k)，稜線會剛好接上。"""
+    from icons import snap
+    a = snap(np.asarray(Image.open(RAW / 'fix1.png').convert('RGB').crop((0, 0, 576, 864))), 9)
+    fg = ~((a[..., 0] > 200) & (a[..., 1] < 90) & (a[..., 2] > 200)); ys, xs = np.nonzero(fg)
+    k = xs.min() - ys.min(); s = xs - ys; s0 = 2 * k   # 翻過去以後左邊界跟原本一樣
+    out = a.copy(); H, W = fg.shape; cut = s0 - (s.max() - 34)   # 尖頂加一小段柱面
+    yy, xx = np.mgrid[0:H, 0:W]; low = xx - yy < cut; sx, sy = yy + k, xx - k   # 反過來查：下端的 (x, y) 來自上端
+    ok = low & (sx >= 0) & (sx < W) & (sy >= 0) & (sy < H); out[low] = MAG; out[ok] = a[sy[ok], sx[ok]]
+    m = ok & ~((out[..., 0] > 200) & (out[..., 1] < 90) & (out[..., 2] > 200)); tip = m & (xx - yy < cut - 8)
+    f = out.astype(float); f[tip] = f[tip] * [.84, .89, .93]; out = np.clip(f, 0, 255).astype(np.uint8)   # 下端背光，暗一點
+    Image.fromarray(out).save(RAW / 'ark-quartz-hand.png')
+
+quake(); amber(); quartz()

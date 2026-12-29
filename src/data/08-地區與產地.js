@@ -15,7 +15,7 @@ const SITES={
     {name:'含化石砂岩',rk:'sand',hp:2,take:.9,con:[['crab',.18],['sanddollar',.15],['oyster',.1]]},
     {name:'泥質砂岩',rk:'mud',hp:2,take:.85,con:[['crab',.12],['sharktooth',.05],['snail',.12]]},
     {name:'貝殼碎屑層',rk:'shell',hp:2,take:.9,con:[['oyster',.35],['sharktooth',.04]]}]},
-  shuinan:{region:'tw',name:'新北 瑞芳 水湳洞',short:'瑞芳 水湳洞',strat:'南港層',age:'中新世中期，約 1500 萬年前',fare:400,rows:[
+  shuinan:{region:'tw',name:'新北 瑞芳 水湳洞',short:'瑞芳 水湳洞',strat:'南港層',age:'中新世中期，約 1500 萬年前',fare:400,warn:'這裡現在是地質公園。真的去玩時，化石看看就好，不要敲、也不要帶走。',rows:[
     {name:'頭帕海膽層',rk:'sand',hp:2,take:.85,con:[['cid_spine',.28],['cidaroid',.025]]},
     {name:'砂頁岩互層',rk:'shale',hp:1,take:.8,con:[['snail',.1],['trace',.08]]},
     {name:'心形海膽層',rk:'sand',hp:2,take:.85,con:[['heart_urchin',.25],['shell',.12]]},
@@ -29,20 +29,20 @@ const SITES={
     {name:'深層泥岩',rk:'mud',hp:3,take:.9,con:[['whale',.05],['urchin_tw',.08],['sharktooth',.05]]}]},
   toukou:{region:'tw',name:'屏東 恆春 頭溝',short:'恆春 頭溝',strat:'四溝層',age:'更新世晚期，約 14 萬–9 萬年前（定年還有爭議）',fare:2000,big:{id:'big_hcwhale',p:.08,need:60,ship:8000,rows:[3,4],once:true},rows:[
     {name:'溪床轉石',rk:'gravel',hp:1,take:.7,con:[['shell',.14],['hcdeer',.02]]},
-    {name:'泥質粉砂岩',rk:'szsilt',hp:1,take:.85,con:[['shell',.24],['clio',.06]]},
-    {name:'含貝殼粉砂岩',rk:'szsand',hp:2,take:.85,con:[['shell',.25],['snail',.18],['clio',.08]]},
-    {name:'泥岩層',rk:'mud',hp:2,take:.9,con:[['shell',.2],['clio',.12],['snail',.12]]},
-    {name:'深層泥岩',rk:'mud',hp:3,take:.9,con:[['clio',.14],['whale',.05],['shell',.2]]}]},
+    {name:'泥質粉砂岩',rk:'szsilt',hp:1,take:.85,con:[['shell',.2],['turfil',.14],['clio',.06]]},
+    {name:'含貝殼粉砂岩',rk:'szsand',hp:2,take:.85,con:[['turfil',.24],['shell',.14],['bonnet',.08],['clio',.08]]},
+    {name:'泥岩層',rk:'mud',hp:2,take:.9,con:[['turfil',.18],['shell',.12],['clio',.12],['bonnet',.05]]},
+    {name:'深層泥岩',rk:'mud',hp:3,take:.9,con:[['clio',.14],['turfil',.12],['shell',.1],['whale',.05]]}]},
   sankou:{region:'tw',name:'屏東 恆春 三溝',short:'恆春 三溝',strat:'四溝層',age:'更新世晚期，約 14 萬–9 萬年前（定年還有爭議）',fare:2000,rows:[
     {name:'溪床轉石',rk:'gravel',hp:1,take:.7,con:[['shell',.14],['hcdeer',.03]]},
-    {name:'局限潟湖泥質粉砂岩',rk:'szsilt',hp:1,take:.85,con:[['shell',.12],['clio',.02]]},
-    {name:'開放潟湖粉砂岩',rk:'szsand',hp:2,take:.85,con:[['shell',.25],['snail',.2],['clio',.1]]},
-    {name:'貝殼密集層',rk:'shell',hp:2,take:.9,con:[['shell',.35],['snail',.22],['clio',.06]]},
-    {name:'開放潟湖粉砂岩',rk:'szsand',hp:2,take:.9,con:[['clio',.18],['shell',.22],['snail',.14]]}]},
+    {name:'局限潟湖泥質粉砂岩',rk:'szsilt',hp:1,take:.85,con:[['turfil',.14],['shell',.08],['clio',.02]]},
+    {name:'開放潟湖粉砂岩',rk:'szsand',hp:2,take:.85,con:[['turfil',.25],['shell',.1],['clio',.1],['amalda',.08],['tusk',.08]]},
+    {name:'貝殼密集層',rk:'shell',hp:2,take:.9,con:[['turfil',.28],['shell',.14],['bonnet',.1],['amalda',.08],['clio',.05],['morum',.05]]},
+    {name:'開放潟湖粉砂岩',rk:'szsand',hp:2,take:.9,con:[['clio',.18],['turfil',.18],['tusk',.12],['amalda',.06]]}]},
   szekou:{region:'tw',name:'屏東 恆春 四溝',short:'恆春 四溝',strat:'四溝層',age:'更新世晚期，約 14 萬–9 萬年前（定年還有爭議）',fare:2000,rows:[
     {name:'溪床轉石',rk:'gravel',hp:1,take:.7,con:[['tegil',.14],['murex',.08],['hcdeer',.02]]},
     {name:'泥質粉砂岩',rk:'szsilt',hp:1,take:.85,con:[['tegil',.2],['macroph',.06]]},
-    {name:'含貝殼粉砂岩',rk:'szsand',hp:2,take:.85,con:[['murex',.2],['tegil',.2],['snail',.12]]},
+    {name:'含貝殼粉砂岩',rk:'szsand',hp:2,take:.85,con:[['tegil',.18],['murex',.17],['turfil',.14],['amalda',.06],['tusk',.06]]},
     {name:'含結核砂質泥岩',rk:'mud',hp:2,take:.9,con:[['charyb',.18],['macroph',.12],['murex',.08]]},
     {name:'含結核粉砂岩',rk:'szsand',hp:3,take:.9,con:[['charyb',.2],['macroph',.12],['pagrus',.012]]}]},
   sanzhan:{region:'tw',name:'花蓮 三棧溪',short:'花蓮 三棧溪',strat:'中央山脈東翼變質岩（河床轉石）',age:'變質岩',fare:1500,rows:[

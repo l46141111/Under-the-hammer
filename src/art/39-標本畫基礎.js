@@ -75,12 +75,23 @@ function A32(w,h){
    舊的畫法照常畫（看起來一樣），新的細緻圖（32×32 標本、兩倍的人物）一個像素就是半格。
    有 __u 標記的畫布（細緻圖）用三個參數的 drawImage 畫時，自動縮成「單位」大小，對齊兩倍的畫布剛好一比一。 */
 const AR=2;
+/* 三層粗細（Wei 2026/12/28：背景 1.5、中景 1.25、前景 1）：場景的畫布一格是 6×6，背景一個像素塊 6、中景 5、前景 4、原本半格的標本 3，全是整數，每一塊才會一樣大；最後再縮到螢幕的大小。
+   圖存成「一個像素塊一個像素」，用 arCv(圖,1／1.2／1.5) 標記一格放幾塊，照單位座標 drawImage 就會是對的大小。 */
+const AR3=6;
 (()=>{const D=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(im,...a){if(a.length===2&&im&&im.__u>1)return D.call(this,im,a[0],a[1],im.width/im.__u,im.height/im.__u);return D.call(this,im,...a);};})();
 const arCv=(c,u)=>{c.__u=u||AR;return c;};
 // 標本的細緻圖（32×32），有快取
 const specArtC={};
 function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];const ic=iconOfSpec(g,fg,hi);if(ic)return specArtC[k]=arCv(iconCanvas(ic,32));let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
   if(!c){const s=spriteCanvas(g,fg,hi);c=cvs(32,32);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,32,32);}return specArtC[k]=artPlace(arCv(c),true);}
+// 視覺置中：外框的中心和重心各算一半（一邊尖一邊重的石頭，只看外框會覺得偏）。回傳要往右移的比例，% 是圖的寬度
+const artOxC={};
+function artOx(g,fg,hi){
+  const k=g+fg+hi;if(k in artOxC)return artOxC[k];
+  const c=specArt(g,fg,hi),w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,r=0,s=0,n=0;
+  for(let i=0;i<w*h;i++)if(d[i*4+3]>40){const x=i%w;if(x<l)l=x;if(x>r)r=x;s+=x+.5;n++;}
+  return artOxC[k]=n?+((w/2-((l+r+1)/2+s/n)/2)/w*100).toFixed(1):0;
+}
 // 置中：量出真正有畫東西的範圍，再擺到畫布正中間。mid 是 false 時左右置中、底部貼齊（放在展示台、桌上用，才不會浮著）
 function artPlace(c,mid){
   const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,t=h,r=-1,b=-1;
@@ -90,7 +101,7 @@ function artPlace(c,mid){
   const o=cvs(w,h);o.getContext('2d').drawImage(c,dx,dy,w,h);if(c.__u)o.__u=c.__u;return o;
 }
 // 兩倍畫布的 context：之後一律用「單位」座標畫
-function arCtx(c){const x=c.getContext('2d');x.setTransform(AR,0,0,AR,0,0);x.imageSmoothingEnabled=false;return x;}
+function arCtx(c,k=AR){const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.imageSmoothingEnabled=false;return x;}
 // 低解析度的螢幕（devicePixelRatio < 2）上，每一格單位要是偶數個裝置像素，細緻圖的像素才會一樣大
 function arFixS(s,dpr){return dpr<2&&s>=2&&s%2?s-1:s;}
 
