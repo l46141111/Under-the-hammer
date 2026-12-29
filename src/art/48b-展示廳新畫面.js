@@ -30,12 +30,13 @@ function haBox(k){   // 圖一格放 u 個像素
     for(let x=l+1;x<r;x++){if(on(x,y)||y<top[x]||y>bot[x]||y>h*.76)continue;b.fillStyle=haK().back||'rgba(16,30,30,.55)';b.fillRect(x,y,1,1);
       const s=(x+y*.6)*2/u;g.fillStyle=edge(x)?'rgba(214,236,238,.4)':s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}}
   let sit=Math.round(h*.45);const cx=w>>1;while(sit<h&&!on(cx,sit))sit++;
+  const my=Math.round(h*.3);let gt=my,gl0=cx,gr=cx;while(gt>0&&!on(cx,gt-1))gt--;while(gl0>0&&!on(gl0-1,my))gl0--;while(gr<w-1&&!on(gr+1,my))gr++;   // 玻璃裡面的空間：標本左右、上面都要留空
   let l=cx,r=cx;const cy=Math.min(h-1,sit+2);while(l>0&&on(l-1,cy))l--;while(r<w-1&&on(r+1,cy))r++;   // 墊子的左右邊，標本要對準墊子中間
-  return C[k]={mx:(r-l<w*.8?(l+r+1)/2:w/2)/u,back:arCv(back,u),gl:arCv(gl,u),sit:(h-sit)/u};
+  return C[k]={mx:(r-l<w*.8?(l+r+1)/2:w/2)/u,back:arCv(back,u),gl:arCv(gl,u),sit:(h-sit)/u,fw:(gr-gl0+1)/u*.74,fh:(sit-gt)/u*.76};
 }
 function haShow(c,k,cx,b,I){   // 一個櫃子：暗底 → 光 → 櫃子 → 標本 → 玻璃
   const o=haBox(k),im=haIm(k),x=cx-arW(im)/2,y=b-arH(im);haPut2(c,o.back,x,y);haPool(c,cx,b-o.sit-7,8,10,'255,226,170',.1);haPut2(c,im,x,y);
-  const sp=hallSpec(I);if(sp){c.save();if(I.st==='frag')c.globalAlpha=.75;const m=haMid(sp);c.drawImage(sp,hq(x+o.mx-m.x),hq(b-o.sit+1-m.b));c.restore();if(I.st==='frag')hL(c,'#2B2420',cx-1,Math.round(b-o.sit-14),cx+1,Math.round(b-o.sit-4));}
+  const sp=I&&I.t==='spec'&&specFit(I.id,o.fw,o.fh);if(sp){c.save();if(I.st==='frag')c.globalAlpha=.75;c.drawImage(sp,hq(x+o.mx-arW(sp)/2),hq(b-o.sit+1-arH(sp)));c.restore();if(I.st==='frag')hL(c,'#2B2420',cx-1,Math.round(b-o.sit-14),cx+1,Math.round(b-o.sit-4));}
   haPut2(c,o.gl,x,y);return o;
 }
 const haPut2=(c,i,x,y)=>c.drawImage(i,hq(x),hq(y));
