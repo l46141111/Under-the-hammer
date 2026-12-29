@@ -51,7 +51,7 @@ function scDraw(o){
 // 一個人：走到 tx,ty；到了就照 todo 做下一件事
 function scPerson(o,kind,opt){
   const P=opt&&opt.P||pplMake(kind,opt&&opt.npc);
-  const p=Object.assign({P,kind,x:-10,y:104,dir:1,st:'walk',t:0,anim:0,delay:0,todo:[],speed:16+rnd()*6,bub:null,bt:0},opt||{});
+  const p=Object.assign({P,kind,x:-10,y:104,dir:1,st:'walk',t:0,anim:0,delay:0,todo:[],speed:pplPace(kind,P.acc.includes('cane')),bub:null,bt:0},opt||{});
   o.ppl.push(p);return p;
 }
 function scStep(o,p,dt){
