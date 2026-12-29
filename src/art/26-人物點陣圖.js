@@ -122,7 +122,7 @@ function hR(c,col,x,y,w,h){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y
 function hL(c,col,x0,y0,x1,y1){c.fillStyle=col;let dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1,e=dx+dy;for(let k=0;k<600;k++){c.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx;}if(e2<=dx){e+=dx;y0+=sy;}}}
 function gridCanvas(g,pal){const h=g.length,w=g[0].length,c=cvs(w,h),x=c.getContext('2d');for(let y=0;y<h;y++)for(let i=0;i<w;i++){const v=g[y][i];if(v==null)continue;x.fillStyle=(pal&&pal[v])||v;x.fillRect(i,y,1,1);}return c;}
 // bigArtCanvas：V80 改成兩倍（Scale2x），放在 V80 共用模組（mod_hall2）
-function upiCanvas(id){const d=UPI[id];if(!d)return null;const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);return gridCanvas(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);}
+function upiCanvas(id){const ic=iconTool(id,32);if(ic)return arCv(ic);const d=UPI[id];if(!d)return null;const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);return gridCanvas(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);}
 // 用遊戲的像素字型寫字，再把半透明的邊緣去掉，放大後才會清楚
 function hallText(txt,col,size){
   const key=txt+col+size;if(HALL.txtC[key])return HALL.txtC[key];
@@ -135,9 +135,14 @@ function hallText(txt,col,size){
 /* ---------- 版面：展示櫃、大型展台、獨立展示櫃、長椅、盆栽 ---------- */
 function hallLayout(W){
   const SRC=hallSrc(),n=SRC.cases.length,np=SRC.plat.length,T=hallTier(),L={W,T,wall:[],vit:[],plats:[],obs:[],deco:[],hits:[],bench:null,plant:{x:W-20}};
-  const x0=40,x1=W-30,span=x1-x0,nw=Math.max(1,Math.floor(span/30)),nWall=Math.min(n,nw),pitch=Math.min(110,span/Math.max(1,nWall));
-  const st=x0+(span-pitch*nWall)/2+(pitch-26)/2;
-  for(let k=0;k<nWall;k++){const x=Math.round(st+k*pitch);L.wall.push({ci:k,x});L.hits.push({ci:k,x0:x,y0:68,x1:x+26,y1:HCASE_B});}
+  const x0=35,x1=W-35,span=x1-x0,nw=Math.max(1,Math.floor(span/30));
+  // 一座大型展台而且兩邊放得下：展台正後方的牆不放展示櫃，骨架才不會跟後面的標本疊在一起；放不下的改成兩側地板上的獨立展示櫃
+  const side=Math.floor((span-PW-10)/2/30),floorN=2*Math.max(0,Math.floor((W/2-PW/2-56)/30)+1),split=np===1&&side>0&&n-side*2<=floorN;
+  const nWall=split?Math.min(n,side*2):Math.min(n,nw),pitch=Math.min(110,span/Math.max(1,nWall));
+  if(split){const nl=Math.ceil(nWall/2),sw=(span-PW-10)/2;L.wallGap=[W/2];
+    for(let k=0;k<nWall;k++){const l=k<nl,m=l?nl:nWall-nl,p2=Math.min(60,sw/m),q=l?k:k-nl,x=Math.round((l?x0:x1-sw)+(sw-p2*m)/2+q*p2+(p2-26)/2);L.wall.push({ci:k,x});L.hits.push({ci:k,x0:x,y0:68,x1:x+26,y1:HCASE_B});}}
+  else{const st=x0+(span-pitch*nWall)/2+(pitch-26)/2;
+    for(let k=0;k<nWall;k++){const x=Math.round(st+k*pitch);L.wall.push({ci:k,x});L.hits.push({ci:k,x0:x,y0:68,x1:x+26,y1:HCASE_B});}}
   // 大型展台：一座放中間，兩座分在左右
   const gap=PW+24;
   if(np===1)L.plats.push({pi:0,x:Math.round(W/2-PW/2)});
@@ -155,8 +160,8 @@ function hallLayout(W){
   // 長椅（三星以上）：找地板前排最大的空位
   if(T>=2){
     const occ=L.obs.map(o=>[o.x0,o.x1]).sort((a,b)=>a[0]-b[0]);let best=null,cur=40;
-    for(const[a,b]of occ.concat([[W-34,W]])){if(a-cur>=40&&(!best||a-cur>best[1]-best[0]))best=[cur,a];cur=Math.max(cur,b);}
-    if(best){const x=Math.round((best[0]+best[1])/2-14);L.bench={x};L.obs.push({x0:x-1,y0:150,x1:x+29,y1:157});}
+    for(const[a,b]of occ.concat([[W-40,W]])){if(a-cur>=40&&(!best||a-cur>best[1]-best[0]))best=[cur,a];cur=Math.max(cur,b);}
+    if(best){const x=Math.round((best[0]+best[1])/2-15);L.bench={x};L.obs.push({x0:x-1,y0:150,x1:x+29,y1:157});}
   }
   L.obs.push({x0:W-24,y0:108,x1:W-6,y1:118});
   return L;

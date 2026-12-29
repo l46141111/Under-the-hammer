@@ -40,26 +40,26 @@ function hallSrc(){
 function hallTheme(L){const T=HT[L.T],w=HALL.room!=='main'&&WING_BY[HALL.room];if(!w||!w.col)return T;return Object.assign({},T,{wall:w.col.wall,wallP:w.col.wallP});}
 function hallGhost(c,x,id){
   const B=HCASE_B;
-  if(id&&id!=='?'&&SPEC[id]){const d=SPEC[id],sp=specArt(d.g,'#9C9488','#B9B2A6');c.save();c.globalAlpha=.28;c.drawImage(sp,x+5,B-38);c.restore();}
+  if(id&&id!=='?'&&SPEC[id]){const d=SPEC[id],ic=iconOfSpec(d.g,d.fg,d.hi),sp=ic?arCv(iconCanvas(ic,32,true)):specArt(d.g,'#9C9488','#B9B2A6');c.save();c.globalAlpha=.28;c.drawImage(sp,x+5,B-38);c.restore();}
   else{hR(c,'rgba(255,255,255,.18)',x+11,B-34,4,1);hR(c,'rgba(255,255,255,.18)',x+14,B-33,1,3);hR(c,'rgba(255,255,255,.18)',x+12,B-30,2,1);hR(c,'rgba(255,255,255,.18)',x+12,B-28,2,1);}
   hR(c,'#F4EEE2',x+7,B-12,12,6);hR(c,'#B9AC92',x+9,B-10,8,1);hR(c,'#B9AC92',x+9,B-8,5,1);
 }
 // 牆上：展廳名稱的布條、每個計畫一塊小牌子；還沒開放的話，門口擺「整修中」
 function hallWingDeco(c,T,L,src){
   const w=src.wing,col=w.col.ban;
-  const tx=hallText(w.name,'#F6E7B4',12),bw=Math.max(tx.width+16,64),bx=Math.round(L.W/2-bw/2),by=14;
+  const tx=hallText(w.name,'#F6E7B4',12),bw=Math.max(tx.width+16,64),bx=hq(L.W/2-bw/2),by=14;
   hR(c,shade(T.rail,-.3),bx-2,by,bw+4,1);hR(c,col,bx,by+1,bw,20);hR(c,shade(col,.2),bx,by+1,bw,1);hR(c,shade(col,-.3),bx,by+20,bw,1);
-  hR(c,'#C9A24A',bx+2,by+3,bw-4,1);hR(c,'#C9A24A',bx+2,by+18,bw-4,1);c.drawImage(tx,Math.round(L.W/2-tx.width/2),by+4);
+  hR(c,'#C9A24A',bx+2,by+3,bw-4,1);hR(c,'#C9A24A',bx+2,by+18,bw-4,1);c.drawImage(tx,hq(L.W/2-tx.width/2),by+4.5);
   for(let k=0;k<bw;k+=3)hR(c,col,bx+k,by+21,2,2);
   src.groups.forEach(g=>{const a=L.wall.filter(o=>o.ci>=g.start&&o.ci<g.start+g.n);if(!a.length)return;
-    const x0=a[0].x,x1=a[a.length-1].x+26,cx=Math.round((x0+x1)/2),pitch=L.wall.length>1?L.wall[1].x-L.wall[0].x:30,room=x1-x0+Math.max(8,pitch-30);
+    const x0=a[0].x,x1=a[a.length-1].x+26,cx=(x0+x1)/2,pitch=L.wall.length>1?L.wall[1].x-L.wall[0].x:30,room=x1-x0+Math.max(8,pitch-30);
     let t=hallText(g.b.name,'#2B2420',12);if(t.width+6>room&&g.b.pl)t=hallText(g.b.pl,'#2B2420',12);const wd=t.width+6;
-    hR(c,'rgba(0,0,0,.18)',x0,63,x1-x0,1);
-    if(wd<=room){const px=Math.round(cx-wd/2),py=48;hR(c,'rgba(0,0,0,.25)',px+1,py+1,wd,14);hR(c,collDoneB(g.b)?'#EAD9A6':'#E4DDD0',px,py,wd,14);hR(c,shade(T.rail,-.2),px,py,wd,1);c.drawImage(t,px+3,py);}
+    if(!hallArtOn())hR(c,'rgba(0,0,0,.18)',x0,63,x1-x0,1);
+    if(wd<=room){const px=hq(cx-wd/2),py=hallArtOn()?43:48;hR(c,'rgba(0,0,0,.25)',px+1,py+1,wd,14);hR(c,collDoneB(g.b)?'#EAD9A6':'#E4DDD0',px,py,wd,14);hR(c,shade(T.rail,-.2),px,py,wd,1);c.drawImage(t,px+3,py+1);}
   });
   if(!wingOpen(w.id)){
     // 整修中：門口兩支三角錐和一塊牌子
-    const t=hallText('整修中','#2B2420',12),pw=t.width+6,sx=Math.max(0,17-Math.floor(pw/2)),sy=88;
+    const t=hallText('整修中','#2B2420',12),pw=t.width+6,sx=Math.max(0,(hallArtOn()?19:17)-Math.floor(pw/2)),sy=88;
     [sx+3,sx+pw-4].forEach(x=>{hR(c,'#6B4A2E',x,sy+14,1,16);hR(c,'rgba(0,0,0,.2)',x-1,sy+30,3,1);});
     hR(c,'#2B2420',sx,sy,pw,15);hR(c,'#E8C547',sx+1,sy+1,pw-2,13);c.drawImage(t,sx+3,sy);
     for(let x=sx;x<sx+pw;x+=4){hR(c,'#2B2420',x,sy+15,2,2);hR(c,'#E8C547',x+2,sy+15,2,2);}

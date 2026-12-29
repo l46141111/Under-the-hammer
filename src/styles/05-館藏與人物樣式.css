@@ -29,7 +29,7 @@
 .bslot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start;padding:6px 8px;border:2px solid var(--rule);background:var(--sheet)}
 .bslot.full{border-color:var(--ink)}
 .bslot .sw{width:44px;height:44px}
-.bslot .tile .nm,.bslot .tile .qd,.bslot .tile .chipb{display:none}
+.bslot .tile .qd,.bslot .tile .chipb{display:none}
 .bslot .sw.faint{opacity:.35;filter:grayscale(1)}
 .bslot .sw .unk{display:grid;place-items:center;width:44px;height:44px;border:2px dashed var(--rule);font-size:18px;color:var(--ink-soft)}
 .bslot b{display:block;font-size:16px;line-height:1.3}
