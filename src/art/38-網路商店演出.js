@@ -75,7 +75,8 @@ function shopDraw2(o,g){
   // 架上的標本
   const art=shopArtOn(),row=(k,n,y)=>art?Math.floor(k/n)*95/6+y+4:Math.floor(k/n)*18+y;   // 新的層架矮一點，層距 19 個中景像素塊
   const sh=o.shelf;if(sh)sh.sl.forEach((e,k)=>{if(!e)return;const d=SPEC[e.l.it.id];if(!d)return;
-    if(sh.big)g.drawImage(specArt(d.g,d.fg,d.hi),L.sx+4+(k%3)*19,row(k,3,23));else g.drawImage(sprMini(e.l.it.id),L.sx+(art?4:5)+(k%6)*9,row(k,6,31));});
+    // 照格子縮到放得下，左右置中，底部站在層板上
+    const q=sh.big?specFit(e.l.it.id,17,13,.06):specFit(e.l.it.id,8,8,.06);g.drawImage(q,hq((sh.big?L.sx+12+(k%3)*19:L.sx+(art?8:9)+(k%6)*9)-arW(q)/2),hq(row(k,sh.big?3:6,39))-arH(q));});
   // 螢幕：平常是網頁、有訂單就閃
   const mx=L.tx+4,my=57;if(art)shopScreen2(o,g);else if(L.flash>0&&Math.floor(L.flash*4)%2===0){hR(g,'#F4F1EA',mx,my,20,12);hQ(g,'#4F86C6',mx,my,20,1.5);mkE(g,mx+10,my+6.5,4,4,'#E0505A');hQ(g,'#FFFFFF',mx+9.5,my+4,1,3);hQ(g,'#FFFFFF',mx+9.5,my+7.5,1,1);}
   else{hR(g,'#EEF2F6',mx,my,20,12);hQ(g,'#4F86C6',mx,my,20,1.5);hQ(g,'#FFFFFF',mx+1,my+.5,3,.5);hQ(g,'#9FC4EE',mx+15,my+.5,4,.5);
