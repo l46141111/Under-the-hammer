@@ -93,6 +93,7 @@ function travel(region,site){
   if(region!=='tw'&&LINES[region])narrateOnce(region,LINES[region]);
   if(site==='sth')narrateOnce('sth',LINES.sth);
   if(site==='hellcreek')narrateOnce('hellcreek',LINES.hellcreek);
+  if(['toukou','sankou','szekou'].includes(site))narrateOnce(site,LINES[site]);
   if(region==='tw'&&prev!=='tw')narrate(LINES.home);
   setView(REG[region].mk?'market':'field');
   renderField();renderMarket();hud(now());save();
