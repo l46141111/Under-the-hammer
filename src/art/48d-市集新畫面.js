@@ -29,7 +29,8 @@ const maInkC=new Map();
 function maInk(t){let k=maInkC.get(t);if(k)return k;const w=t.width,h=t.height,d=t.getContext('2d').getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1);}
   k={x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0};maInkC.set(t,k);return k;}
-const maText=(c,t,cx,cy)=>{const k=maInk(t);c.drawImage(t,maQ(cx-k.x),maQ(cy-k.y));};
+// 字縮成 2/3（一筆是畫布的 4 個像素，仍然是整格），高 8 格，牌子高 14 格，上下左右才留得出邊；原本 12 格高，把牌子塞滿了
+const MA_TX=2/3,maText=(c,t,cx,cy,z=MA_TX)=>{const k=maInk(t);c.drawImage(t,maQ(cx-k.x*z),maQ(cy-k.y*z),t.width*z,t.height*z);},maTextW=t=>maInk(t).w*MA_TX;
 /* 攤子：桌子和貨是整攤一起畫的，照真的攤位各有各的陳列法（每一攤怎麼擺、為什麼，見兩個市集的 layout.md）。
    sg＝桌面以上（貨，半格），st＝桌子的前面（布、桌腳，中景的粗細），兩張同一個來源切開，直接上下接起來 */
 function maStall(c,I,k,cx,F){const t=I['st'+k];maStand(c,t,cx,F);maStand(c,I['sg'+k],cx,maQ(F-arH(t)));}
@@ -73,7 +74,7 @@ function mkTwArt(o,b,f,r,open){
       hQ(b,'rgba(24,30,36,.8)',gx,gy,36,gh);for(let u=0;u<36;u+=4)hQ(b,'#48525A',gx+u,gy,1,gh);for(let v=0;v<gh;v+=4)hQ(b,'#48525A',gx,gy+v,36,1);
       maStand(b,I.fr_grid,cx,F-3);plaque(top+7.25,37,['#E8B64A','#F6D27A','#8A5A22']);maText(b,hallText(T.sg,'#7A2A1E',12),cx,top+7.25);
     }else if(T.fr==='frame'){const top=F-3-arH(I.fr_steel);maStand(b,I.fr_steel,cx,F-3);maText(b,hallText(T.sg,'#F6DC98',12),cx,top+10);   // 字直接寫在紅布條上
-    }else{const t=hallText(T.sg,'#F6DC98',12),w=maInk(t).w+9;
+    }else{const t=hallText(T.sg,'#F6DC98',12),w=maTextW(t)+11;
       if(T.fr==='wood'){const top=F-3-arH(I.fr_wood);maStand(b,I.fr_wood,cx,F-3);plaque(top+11,w,['#6B4430','#8A5C3E','#3A241A']);maText(b,t,cx,top+11);}
       else{const cl=Math.round(cx-w/2)+3,cr=Math.round(cx+w/2)-4;hR(b,'#5E686F',cl,ty,1,8);hR(b,'#5E686F',cr,ty,1,8);plaque(ty+13.5,w,T.col);maText(b,t,cx,ty+13.5);}}
     maShadow(f,cx,F,24);maStall(f,I,T.k,cx,F);
@@ -92,8 +93,8 @@ function mkTwLotArt(o,b,f,r,pil){
   for(let i=0;i<n;i++){const cx=x0+i*sw+sw/2;if(pil.some(x=>Math.abs(cx-x)<24)){if(!wet&&r()<.5){const q=cx<W/2?cx-4:cx+4,v=r()<.4&&Math.abs(cx-W/2)<40?I.scooter:I.cone;maShadow(f,q,85,arW(v)*.45);maStand(f,v,q,86);}continue;}
     if(r()<(wet?.25:.75)){last=(last+1+Math.floor(r()*(cars.length-1)))%cars.length;const c=I[cars[last]];maShadow(f,cx,84,15);maStand(f,c,cx,85);}}
   // 橋墩上的停車場標誌
-  const px=Math.round(W*.5);hR(b,'#2F5EA8',px-6,26,12,14);hQ(b,'#6E96CE',px-6,26,12,.5);hQ(b,'#1E3E74',px-6,39.5,12,.5);maText(b,hallText('P','#F4F1EA',12),px,33);
-  const t=hallText('停車場','#2B2420',12),w=maInk(t).w+8,l=px-w/2;hQ(b,'#D9D3C2',l,42,w,14);hQ(b,'#F0EBDD',l,42,w,.5);hQ(b,'#8C8674',l,55.5,w,.5);maText(b,t,px,49);
+  const px=Math.round(W*.5);hR(b,'#2F5EA8',px-6,26,12,14);hQ(b,'#6E96CE',px-6,26,12,.5);hQ(b,'#1E3E74',px-6,39.5,12,.5);maText(b,hallText('P','#F4F1EA',12),px,33,1);
+  const t=hallText('停車場','#2B2420',12),w=maTextW(t)+10,l=px-w/2;hQ(b,'#D9D3C2',l,42,w,14);hQ(b,'#F0EBDD',l,42,w,.5);hQ(b,'#8C8674',l,55.5,w,.5);maText(b,t,px,49);
 }
 /* ---------- 曼德勒玉石市場 ---------- */
 function mkMmArt(o,b,f,r,open){
