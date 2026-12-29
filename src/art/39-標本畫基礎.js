@@ -100,6 +100,27 @@ function artPlace(c,mid){
   const dx=Math.floor((w-(r-l+1))/2)-l,dy=(mid?Math.floor((h-(b-t+1))/2)-t:h-1-b);if(!dx&&!dy)return c;
   const o=cvs(w,h);o.getContext('2d').drawImage(c,dx,dy,w,h);if(c.__u)o.__u=c.__u;return o;
 }
+/* 標本放進櫃子、層架用的尺寸（Wei 2026/12/29：「放進櫃子這種地方的時候 尺寸要調整 不會遮擋 不會突兀」）。
+   w、h 是可以放的寬高（單位）。先量真正有畫的範圍，超過才等比例縮小，原本就放得下的不動；有 48 格的圖就從 48 格縮，細節比較清楚。
+   回傳剛好裁到邊的圖：左右置中用 arW(圖)/2，底部就是圖的底。顏色只用原圖有的。dim 讓櫃子裡的標本暗一點（0 到 1），grey 是還沒收集到的剪影。 */
+const specFitC={};
+function specFit(id,w,h,dim=0,grey=false){
+  const k=[id,w.toFixed(1),h.toFixed(1),dim,grey?1:0].join();if(specFitC[k])return specFitC[k];const d=SPEC[id];if(!d)return null;
+  const ic=iconOfSpec(d.g,d.fg,d.hi),box=c=>{const D=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let l=c.width,t=c.height,r=-1,b=-1;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(D[(y*c.width+x)*4+3]>40){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;b=y;}return{D,l,t,w:r-l+1,h:b-t+1};};
+  const base=ic?iconCanvas(ic,32,grey):specArt(d.g,grey?'#9C9488':d.fg,grey?'#B9B2A6':d.hi),B0=box(base);if(B0.w<1)return null;
+  const q=Math.min(1,w*AR/B0.w,h*AR/B0.h),W=Math.max(1,Math.round(B0.w*q)),H=Math.max(1,Math.round(B0.h*q)),src=q<1&&ic&&ART_ICON[ic][48]?iconCanvas(ic,48,grey):base,B=src===base?B0:box(src),sw=src.width;
+  const o=cvs(W,H),x=o.getContext('2d'),im=x.createImageData(W,H),F=new Float32Array(W*H*4);
+  const pal=[...new Set(Array.from({length:B.D.length/4},(_,i)=>B.D[i*4+3]>200?B.D[i*4]<<16|B.D[i*4+1]<<8|B.D[i*4+2]:-1))].filter(v=>v>=0);
+  // 面積平均縮小，再把明暗邊界拉回來，最後換成原圖裡最接近的顏色；輪廓維持硬邊
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x0=B.l+i*B.w/W,x1=B.l+(i+1)*B.w/W,y0=B.t+j*B.h/H,y1=B.t+(j+1)*B.h/H;let r=0,g=0,b=0,a=0;
+    for(let v=Math.floor(y0);v<y1;v++)for(let u=Math.floor(x0);u<x1;u++){const s=(Math.min(u+1,x1)-Math.max(u,x0))*(Math.min(v+1,y1)-Math.max(v,y0)),p=(v*sw+u)*4,z=B.D[p+3]/255*s;if(z>0){r+=B.D[p]*z;g+=B.D[p+1]*z;b+=B.D[p+2]*z;a+=z;}}
+    const p=(j*W+i)*4;if(a>0){F[p]=r/a;F[p+1]=g/a;F[p+2]=b/a;}F[p+3]=a/((x1-x0)*(y1-y0));}
+  const on=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&F[(j*W+i)*4+3]>=.42;
+  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const p=(j*W+i)*4;if(!on(i,j))continue;const v=[0,0,0];for(let c=0;c<3;c++){let s=0,n=0;for(let y=-1;y<2;y++)for(let u=-1;u<2;u++)if(on(i+u,j+y)){s+=F[((j+y)*W+i+u)*4+c];n++;}v[c]=q<1?F[p+c]+(F[p+c]-s/n)*.55:F[p+c];}
+    let e=1e9,k=0;for(const a of pal){const z=((a>>16)-v[0])**2+((a>>8&255)-v[1])**2+((a&255)-v[2])**2;if(z<e){e=z;k=a;}}
+    im.data[p]=(k>>16)*(1-dim);im.data[p+1]=(k>>8&255)*(1-dim);im.data[p+2]=(k&255)*(1-dim);im.data[p+3]=255;}
+  x.putImageData(im,0,0);return specFitC[k]=arCv(o);
+}
 // 兩倍畫布的 context：之後一律用「單位」座標畫
 function arCtx(c,k=AR){const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.imageSmoothingEnabled=false;return x;}
 // 低解析度的螢幕（devicePixelRatio < 2）上，每一格單位要是偶數個裝置像素，細緻圖的像素才會一樣大
