@@ -1,12 +1,582 @@
 {
- "colors": 160,
+ "colors": 220,
  "bg": "#3C4146",
  "sources": [
   {
-   "file": "raw/concept.png",
+   "file": "raw/room.png",
    "kind": "plate",
-   "name": "concept",
-   "w": 520
+   "name": "room",
+   "w": 578,
+   "h": 248,
+   "px": 2,
+   "px_bands": [
+    0,
+    76,
+    164,
+    248
+   ],
+   "px_colors": [
+    12,
+    30,
+    9
+   ],
+   "bands": [
+    [
+     0,
+     181,
+     146
+    ],
+    [
+     181,
+     206,
+     20
+    ],
+    [
+     206,
+     299,
+     82
+    ]
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/room2.png",
+   "kind": "plate",
+   "name": "room2",
+   "w": 578,
+   "h": 248,
+   "px": 2,
+   "px_bands": [
+    0,
+    76,
+    164,
+    248
+   ],
+   "px_colors": [
+    12,
+    30,
+    9
+   ],
+   "bands": [
+    [
+     0,
+     181,
+     146
+    ],
+    [
+     181,
+     206,
+     20
+    ],
+    [
+     206,
+     299,
+     82
+    ]
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/stalls1-less.png",
+   "kind": "sheet",
+   "scale": 0.228,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st1",
+     "rows": [
+      [
+       200,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg1",
+       "rows": [
+        [
+         0,
+         200,
+         22.8
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st2",
+     "rows": [
+      [
+       193,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg2",
+       "rows": [
+        [
+         0,
+         193,
+         22.0
+        ]
+       ],
+       "clear": true
+      }
+     ]
+    },
+    {
+     "name": "st3",
+     "rows": [
+      [
+       173,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg3",
+       "rows": [
+        [
+         0,
+         173,
+         19.72
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st4",
+     "rows": [
+      [
+       158,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg4",
+       "rows": [
+        [
+         0,
+         158,
+         18.01
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/stalls2-less.png",
+   "kind": "sheet",
+   "scale": 0.1736,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st5",
+     "rows": [
+      [
+       319,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg5",
+       "rows": [
+        [
+         0,
+         319,
+         24
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st6",
+     "rows": [
+      [
+       270,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg6",
+       "rows": [
+        [
+         0,
+         270,
+         23.44
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/stalls3-less.png",
+   "kind": "sheet",
+   "scale": 0.1736,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st7",
+     "rows": [
+      [
+       266,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg7",
+       "rows": [
+        [
+         0,
+         266,
+         23.09
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st8",
+     "rows": [
+      [
+       265,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg8",
+       "rows": [
+        [
+         0,
+         265,
+         23.0
+        ]
+       ],
+       "clear": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/props2.png",
+   "kind": "sheet",
+   "scale": 0.536,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    {
+     "name": "pier",
+     "scale": 0.55,
+     "layer": "mid"
+    },
+    {
+     "name": "fr_steel",
+     "scale": 0.54,
+     "layer": "mid"
+    },
+    {
+     "name": "fr_wood",
+     "scale": 0.51,
+     "layer": "mid"
+    },
+    {
+     "name": "car_white",
+     "layer": "mid"
+    },
+    {
+     "name": "car_silver",
+     "layer": "mid"
+    },
+    {
+     "name": "car_navy",
+     "layer": "mid"
+    },
+    {
+     "name": "car_red",
+     "layer": "mid"
+    },
+    {
+     "name": "truck",
+     "layer": "mid"
+    }
+   ]
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.54,
+   "gap": 3,
+   "fringe": 3,
+   "names": [
+    null,
+    null,
+    {
+     "name": "tube",
+     "scale": 0.4,
+     "layer": "front"
+    },
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "stool",
+     "scale": 0.26,
+     "layer": "front"
+    },
+    {
+     "name": "stool2",
+     "scale": 0.25,
+     "layer": "front"
+    },
+    {
+     "name": "boxes",
+     "scale": 0.3,
+     "layer": "front"
+    },
+    {
+     "name": "scooter",
+     "scale": 0.36,
+     "layer": "front"
+    },
+    null,
+    {
+     "name": "cone",
+     "scale": 0.26,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "file": "raw/far.png",
+   "kind": "sheet",
+   "crop": [
+    0,
+    60,
+    697,
+    145
+   ],
+   "scale": 0.8,
+   "gap": 20,
+   "fringe": 3,
+   "names": [
+    {
+     "name": "far1",
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "file": "raw/far.png",
+   "kind": "sheet",
+   "crop": [
+    0,
+    230,
+    697,
+    315
+   ],
+   "scale": 0.8,
+   "gap": 20,
+   "fringe": 3,
+   "names": [
+    {
+     "name": "far2",
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "file": "raw/far.png",
+   "kind": "sheet",
+   "crop": [
+    0,
+    370,
+    697,
+    520
+   ],
+   "scale": 0.21,
+   "gap": 3,
+   "fringe": 3,
+   "names": [
+    {
+     "name": "p1",
+     "layer": "back"
+    },
+    {
+     "name": "p2",
+     "layer": "back"
+    },
+    {
+     "name": "p3",
+     "layer": "back"
+    },
+    {
+     "name": "p4",
+     "layer": "back"
+    },
+    {
+     "name": "p5",
+     "layer": "back"
+    },
+    {
+     "name": "p6",
+     "layer": "back"
+    },
+    {
+     "name": "p7",
+     "layer": "back"
+    },
+    {
+     "name": "p8",
+     "layer": "back"
+    },
+    {
+     "name": "p9",
+     "layer": "back"
+    },
+    {
+     "name": "p10",
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "file": "raw/side.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "gap": 3,
+   "fringe": 8,
+   "min": 900,
+   "names": [
+    null,
+    null,
+    {
+     "name": "fr_grid",
+     "scale": 0.6
+    },
+    null,
+    {
+     "name": "s_shelf",
+     "scale": 0.35,
+     "layer": "front"
+    },
+    {
+     "name": "s_cart",
+     "scale": 0.28,
+     "layer": "front"
+    },
+    {
+     "name": "s_tubs",
+     "scale": 0.25,
+     "layer": "front"
+    },
+    {
+     "name": "s_chair",
+     "scale": 0.28,
+     "layer": "front"
+    },
+    null,
+    {
+     "name": "s_cooler",
+     "scale": 0.24,
+     "layer": "front"
+    },
+    null,
+    null
+   ]
+  },
+  {
+   "file": "raw/side.png",
+   "kind": "sheet",
+   "crop": [
+    405,
+    315,
+    470,
+    470
+   ],
+   "scale": 0.27,
+   "gap": 3,
+   "fringe": 60,
+   "min": 900,
+   "names": [
+    {
+     "name": "s_fan",
+     "scale": 0.27,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.62,
+   "gap": 3,
+   "fringe": 3,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "n_boxes",
+     "scale": 0.6,
+     "layer": "front"
+    },
+    {
+     "name": "n_scooter",
+     "scale": 0.5,
+     "layer": "front"
+    },
+    null,
+    null
+   ]
   }
- ]
+ ],
+ "pack": {
+  "file": "src/assets/48c-建國玉市圖.js",
+  "name": "ART_MKTW"
+ }
 }

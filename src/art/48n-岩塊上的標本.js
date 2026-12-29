@@ -1,56 +1,69 @@
-/* ================= 岩塊表面：半埋的化石、礦物，和天然的節理 =================
-   Wei 2026/12/30：原本的小圖標很突兀、裂縫只有一種。改成用標本自己的圖，染上岩石的顏色、
-   有一部分還埋在岩石裡；節理有四種走法。畫布一格＝畫面一點，跟岩面的顆粒一樣大。
-   同一類的化石（例如各種牙齒）在岩塊上用同一張圖，提示跟以前一樣多，敲開才知道是哪一種。 */
+/* ================= 岩塊表面：露出一點點的化石、礦物，和天然的節理 =================
+   Wei 2026/12/30：小圖標「跟之前一樣小」，像德國的小魚那樣（約 22×10 格），「不是讓化石本身直接露出來，就算要露也不會這麼大塊」。
+   所以每一類另外畫一個 8 到 16 格寬的小樣子，顏色跟著岩石，有一部分還埋著。魚用小魚化石 Leptolepides 的圖。
+   畫布一格＝畫面一點，跟岩面的顆粒一樣大。同一類在岩塊上長得一樣，提示跟以前一樣多，敲開才知道是哪一種。 */
 const MOTW=44,MOTH=38,motifCache={},jointCache={};
 const motMix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
 const motRgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
-// 從不變的底圖取出標本：回傳 [x][y] 的顏色，或 null。turn：轉幾個直角
-function motifGrid(id,turn,flip){
-  const d=SPEC[id],s=specArt(d.g,d.fg,d.hi),n=s.width,c=cvs(n,n),x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingEnabled=false;
-  x.translate(n/2,n/2);x.rotate(turn*Math.PI/2);if(flip)x.scale(-1,1);x.drawImage(s,-n/2,-n/2,n,n);
-  const D=x.getImageData(0,0,n,n).data,g=[];let x0=n,y0=n,x1=0,y1=0;
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=(j*n+i)*4;if(D[q+3]>127){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j);}}
-  for(let j=y0;j<=y1;j++){const r=[];for(let i=x0;i<=x1;i++){const q=(j*n+i)*4;r.push(D[q+3]>127?[D[q],D[q+1],D[q+2]]:null);}g.push(r);}
-  return g;
-}
-// 沒有現成圖可用的兩種：樹枝石只留黑色的枝；台灣藍寶在野外是岩石裡一條藍色的脈，不是磨好的戒面
-function motifSpecial(id,rng){
-  // 同一層有好幾種骨頭（鹿角、臼齒、犀牛骨）：只露出一截斷骨，敲開才知道是哪一種
-  if(id==='_bone'){const W=32,H=24,g=Array.from({length:H},()=>Array(W).fill(null)),c=[176,150,112],up=rng()<.5?1:-1,put=(X,Y,q)=>{if(X>=0&&Y>=0&&X<W&&Y<H)g[Y][X]=q;};
-    for(let i=2;i<30;i++){const f=(i-2)/27,y=12+up*(f-.5)*11,r=f<.28?6.2-Math.abs(f-.13)*18:3.4+f*.9,e=i>26?(rng()*4|0):0;for(let q=-Math.ceil(r);q<=Math.ceil(r);q++){if(Math.abs(q)>r-e)continue;const k=q/r;put(i,Math.round(y+q),k<-.5?[226,206,168]:k<.25?c:k<.7?[140,114,80]:[88,68,46]);}
-      if(i>9&&i<25&&i%5<3)put(i,Math.round(y-1+(i%2)),[118,94,64]);}
-    [[28,-1],[28,0],[27,1],[28,2]].forEach(([i,q])=>put(i,Math.round(12+up*((i-2)/27-.5)*11)+q,[70,50,34]));return g;}
-  if(id==='dendrite'){const W=30,H=26,g=Array.from({length:H},()=>Array(W).fill(null)),K=[52,40,32];
-    const go=(x,y,a,l)=>{for(let s=0;s<l;s++){x+=Math.cos(a);y+=Math.sin(a);a+=(rng()-.5)*.35;const X=Math.round(x),Y=Math.round(y);if(X<0||Y<0||X>=W||Y>=H)return;g[Y][X]=K;if(s>1&&s%4===0&&l>3.5){const m=(l-s)*.45;if(m>1.5)go(x,y,a+(s%8?-.9:.9),m);}}};
-    go(5,25,-1.2,20);go(14,25,-1.55,24);go(24,25,-1.95,19);return g;}
-  if(id==='bluechal'){const W=36,H=20,g=Array.from({length:H},()=>Array(W).fill(null)),c=[86,160,204];let y=13,t=3;
-    for(let i=0;i<W;i++){y+=(rng()-.62)*1.1;t=Math.max(1,Math.min(5,t+(rng()-.5)*1.6));if(i<3||i>W-4)t=1;for(let q=-t;q<=t;q++){const Y=Math.round(y+q);if(Y<0||Y>=H)continue;const k=q/t;g[Y][i]=k<-.55?motMix(c,[214,238,244],.6):k<.2?motMix(c,[150,206,226],rng()*.5):motMix(c,[34,84,122],.35);}}
-    return g;}
-  return null;
+// 每一種小樣子：[寬, 高, (x,y,亂數)=>明暗 0 到 1，或 null（沒有東西）]。x、y 從中心算起
+const motDisc=(x,y,rx,ry)=>x*x/(rx*rx)+y*y/(ry*ry);
+const MOT={
+  shell:[13,9,(x,y)=>{const Y=y-4,d=motDisc(x,Y,6.6,8.4);if(d>1||Y>.6)return null;const an=Math.atan2(-Y+1.5,x);return d>.8?.25:Math.floor(an*5.2+99)%2?.86:.42;}],
+  scales:[12,9,(x,y)=>{let v=null;[[-3,-2],[2,-1],[-1,2.4]].forEach(([a,b],n)=>{const q=Math.abs(x-a)/3+Math.abs(y-b)/2.4;if(q<=1)v=q>.72?.12:y<b?.9-n*.08:.55;});return v;}],
+  urchin:[13,12,(x,y)=>{const d=motDisc(x,y,6.4,5.9);if(d>1)return null;if(d>.8)return y<0?.5:.22;const an=(Math.atan2(y,x)+Math.PI*2.5)%(Math.PI*.4);return d>.05&&d<.5&&Math.abs(an-Math.PI*.2)<.24?.24:.76-.18*d;}],
+  ammo:[13,12,(x,y)=>{const r=Math.hypot(x,y*1.06);if(r>6.3)return null;const s=(r/2.35-Math.atan2(y,x)/(Math.PI*2)+9)%1;return s<.3?.14:s<.62?.88:.55;}],
+  cone:[15,6,(x,y)=>{const h=.6+(x+7)*.17;if(Math.abs(y)>h)return null;return (Math.floor(x+20)%3)===0?.2:y<-h*.3?.92:y>h*.45?.36:.68;}],
+  tooth:[9,11,(x,y)=>{if(y<-3){const w=4.3;if(Math.abs(x)>w||y<-5.2+(Math.abs(x)<1.2?1.2:0))return null;return y<-4?.5:.34;}const h=(5.4-y)/8.4*4;if(Math.abs(x)>h)return null;return x<-h*.45?.96:x<h*.35?.78:.4;}],
+  belem:[15,4,(x,y)=>{const h=x>3?1.7*(1-(x-3)/5):1.7;if(Math.abs(y)>h)return null;return y<-.6?.94:y<.6?.7:.32;}],
+  tusk:[16,6,(x,y)=>{const c=(x*x)*.055-1.6,h=.5+(x+8)*.07;if(Math.abs(y-c)>h)return null;return y<c?.9:.46;}],
+  bone:[15,7,(x,y)=>{const e=x<-4.5?2.9-Math.abs(x+6)*.5:1.7;if(Math.abs(y)>e||(x<-6.4&&Math.abs(y)<.6))return null;if(x>6)return .12;return y<-e*.4?.92:y<e*.35?.68:.34;}],
+  plate:[11,8,(x,y)=>{const d=motDisc(x,y,5.4,4);if(d>1)return null;return d>.76?.24:(Math.floor(x+20)%3===0&&Math.floor(y+20)%2===0)?.24:.7;}],
+  spine:[15,3,(x,y)=>Math.abs(y)>(x<-5?1.4:1)?null:x<-6?.3:y<0?.94:y<1?.7:.36],
+  crab:[11,8,(x,y)=>{if(x>1.5){return Math.abs(y-.8)<=1.2&&x<5.5?(y<.8?.62:.26):null;}const d=motDisc(x+1.8,y,3.9,3.7);if(d>1||(x<-2&&Math.abs(y+.6-(x+2)*.15)<.75))return null;return d>.68?.24:y<-.5?.78:.5;}],
+  rim:[14,7,(x,y)=>{const d=motDisc(x,y-3.4,6.9,6.4);if(d>1||y>3)return null;return d>.72?.2:Math.abs(x)<.6?.28:d>.5?.72:.52;}],
+  trilo:[9,12,(x,y)=>{const d=motDisc(x,y,4.3,5.8);if(d>1)return null;if(Math.abs(Math.abs(x)-1.4)<.45)return .14;if(y<-2.6)return d>.72?.34:.72;return Math.floor(y+20)%2?.26:Math.abs(x)<1.4?.88:.62;}],
+  star:[13,11,(x,y)=>{const r=Math.hypot(x,y*1.12);if(r>6)return null;if(r<1.7)return .3;const an=(Math.atan2(y,x)+7+Math.sin(r)*.14)%(Math.PI*.4);return Math.abs(an-Math.PI*.2)<1/r?.28:null;}],
+  insect:[13,9,(x,y)=>{if(Math.abs(x)<.6)return .16;const Y=y+1.8;if(y<1&&Math.abs(Math.abs(Y)-.9-Math.abs(x)*.12)<.6&&Math.abs(x)<6)return .38;return null;}],
+  burrow:[15,7,(x,y)=>{const c=Math.sin(x*.42)*1.7;if(Math.abs(y-c)>1.5)return null;return y<c-.6?.86:y>c+.6?.22:Math.floor(x+20)%3===0?.38:.62;}],
+  crystal:[7,10,(x,y)=>{const w=y<-2?2.9*(y+5.2)/3.2:2.9;if(w<.2||Math.abs(x)>w)return null;return x<-1?.98:x<1?.74:.42;}],
+  cluster:[13,8,(x,y)=>{let v=null;[[-3.6,-1],[3.4,-.4],[0,-4]].forEach(([a,b])=>{const w=y<b+2?1.9*(y-b+.6)/2.6:1.9;if(w>.2&&y>=b&&Math.abs(x-a)<=w)v=x-a<-.5?.98:x-a<.6?.74:.38;});return v;}],
+  garnet:[7,7,(x,y)=>{if(Math.abs(x)+Math.abs(y)*.9>4.1||Math.abs(x)>3||Math.abs(y)>3)return null;return y<-1&&x<1?.95:x>1?.32:.62;}],
+  patch:[14,6,(x,y,r)=>{const d=motDisc(x,y+Math.sin(x*.9)*.8,6.8,2.7);if(d>.7+r()*.4)return null;return d>.62?.34:y<-.4?.9:.62;}],
+  vein:[17,6,(x,y)=>{const c=-x*.16+Math.sin(x*1.1)*.6,h=1.5*(1-Math.abs(x)/9.4)+.35;if(Math.abs(y-c)>h)return null;return y<c-.4?.92:y>c+.5?.34:.66;}],
+  leaf:[13,10,(x,y)=>{const X=Math.round(x),Y=Math.round(y);if(X===0&&Y>-4)return .1;if(Math.abs(X)<=5&&(Y+Math.abs(X)===2||Y+Math.abs(X)===-1||(X>0&&Y+X===4)))return (X*7+Y*3)%4?.1:null;return null;}]
+};
+// 標本對到哪一種小樣子：先看代號，再看大類
+const MOT_ID={turritella:'cone',turfil:'cone',murexl:'cone',clio:'cone',murex:'cone',belem:'belem',tusk:'tusk',garscale:'scales',trionyx:'plate',prionospine:'spine',mesolim:'rim',cluster:'cluster',garnet:'garnet',dendrite:'leaf'};
+const MOT_G={shell:'shell',urchin:'urchin',spiral:'ammo',tooth:'tooth',bone:'bone',crab:'crab',trilo:'trilo',star:'star',insect:'insect',burrow:'burrow',leaf:'leaf',crystal:'crystal',cluster:'cluster',blob:'patch'};
+// 小魚：直接取標本的圖，裁到有東西的範圍
+let motFish=null;
+function motFishGrid(){
+  if(motFish)return motFish;const d=SPEC.leptol,s=specArt(d.g,d.fg,d.hi),n=s.width,D=s.getContext('2d').getImageData(0,0,n,n).data,g=[];let x0=n,y0=n,x1=0,y1=0,lo=1,hi=0;
+  const L=q=>(D[q]*.3+D[q+1]*.59+D[q+2]*.11)/255;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const q=(j*n+i)*4;if(D[q+3]>127){x0=Math.min(x0,i);y0=Math.min(y0,j);x1=Math.max(x1,i);y1=Math.max(y1,j);lo=Math.min(lo,L(q));hi=Math.max(hi,L(q));}}
+  for(let j=y0;j<=y1;j++){const r=[];for(let i=x0;i<=x1;i++){const q=(j*n+i)*4;r.push(D[q+3]>127?(L(q)-lo)/Math.max(.12,hi-lo):null);}g.push(r);}
+  return motFish=g;
 }
 function motifURL(L,base,seed,lure){
-  let id=lure||richTop(L);const kind=SPEC[id].cat==='化石'?'f':'m';
-  if(id.startsWith('big_'))id='_bone';   // 大型化石：外面只看得到一截骨頭
-  else if(kind==='f'){const k=G2M[SPEC[id].g],same=L.con.map(e=>e[0]).filter(q=>SPEC[q].cat==='化石'&&G2M[SPEC[q].g]===k);if(same.length)id=k==='bone'&&same.length>1?'_bone':same[0];}
-  const key=id+base+seed;if(motifCache[key])return motifCache[key];
-  const rng=seedRng('mot'+seed),flat=id==='_bone'||['fish','insect','crab','star'].includes(G2M[SPEC[id].g]),grow=kind==='m',turn=grow?0:flat?0:rng()*4|0;
-  const g=motifSpecial(id,rng)||motifGrid(id,turn,rng()<.5),gh=g.length,gw=g[0].length,rock=hx(base),c=cvs(MOTW,MOTH),x=c.getContext('2d');
-  const ox=Math.round((MOTW-gw)*(.25+rng()*.5)),oy=Math.max(1,Math.min(MOTH-gh-1,Math.round((MOTH-gh)*(.2+rng()*.6)))),P=(i,j,col)=>{x.fillStyle=col;x.fillRect(ox+i,oy+j,1,1);};
-  // 還埋著的部分：一條不規則的斜線，過線的就看不到。樹枝石和礦脈本來就在表面，不埋
-  const open=id==='dendrite'||id==='bluechal',an=grow?Math.PI/2+(rng()-.5)*.5:rng()*Math.PI*2,cx=Math.cos(an),cy=Math.sin(an),lim=(Math.abs(cx)*gw+Math.abs(cy)*gh)/2*(grow?.62:.5),jag=Array.from({length:80},()=>rng()*3.4-1.7);
-  const at=(i,j)=>{if(i<0||j<0||i>=gw||j>=gh||!g[j][i])return null;if(open)return g[j][i];const u=i-gw/2,v=j-gh/2;return u*cx+v*cy>lim+jag[Math.floor(-u*cy+v*cx+40)&~1]?null:g[j][i];};
-  const lum=q=>(q[0]*.3+q[1]*.59+q[2]*.11)/255;let lo=1,hi=0;g.forEach(r=>r.forEach(q=>{if(q){const l=lum(q);lo=Math.min(lo,l);hi=Math.max(hi,l);}}));
-  // 標本四周清出來的淺坑：左上是暗的內壁，右下是受光的邊
-  if(!open)for(let j=-2;j<gh+2;j++)for(let i=-2;i<gw+2;i++){if(at(i,j))continue;const near=(a,b)=>at(i+a,j+b);
-    if(near(1,0)||near(0,1)||near(1,1))P(i,j,'rgba(24,16,10,.5)');else if(near(-1,0)||near(0,-1)||near(-1,-1))P(i,j,'rgba(255,246,224,.34)');
-    else if(near(2,0)||near(0,2)||near(2,1)||near(1,2)){if(rng()<.6)P(i,j,'rgba(24,16,10,.22)');}}
-  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const q=at(i,j);if(!q)continue;let col;
-    if(kind==='f'){const l=(lum(q)-lo)/Math.max(.12,hi-lo),dark=motMix(rock,[18,12,8],.66),lite=motMix(rock,[255,244,220],.36);col=motMix(motMix(dark,lite,l),q,.42);}
-    else col=motMix(q,rock,id==='dendrite'?.12:.14);
-    P(i,j,motRgb(col));}
-  // 還沾在標本上的幾粒岩屑
-  for(let k=0;k<(open?0:7);k++){const i=rng()*gw|0,j=rng()*gh|0;if(at(i,j)&&at(i+1,j)){P(i,j,motRgb(motMix(rock,[255,244,220],.12)));P(i+1,j,motRgb(motMix(rock,[20,14,10],.3)));}}
+  let id=lure||richTop(L);const f=SPEC[id].cat==='化石';let k=G2M[SPEC[id].g];
+  if(id.startsWith('big_'))k='bone';   // 大型化石：外面只看得到一截骨頭
+  else if(f){const same=L.con.map(e=>e[0]).filter(q=>SPEC[q].cat==='化石'&&G2M[SPEC[q].g]===k);if(same.length)id=same[0];if(k==='bone'&&same.length>1)id='';}   // 同一層有好幾種骨頭：只畫一截斷骨
+  const fish=k==='fish',nm=id==='bluechal'?'vein':(id&&!id.startsWith('big_')&&MOT_ID[SPEC[id].g])||MOT_G[k]||'patch',key=nm+(f?'':id)+(fish?'魚':'')+base+seed;if(motifCache[key])return motifCache[key];
+  const rng=seedRng('mot'+seed),flip=rng()<.5,up=!f||fish||['star','insect','leaf','rim'].includes(nm),turn=up?0:rng()*4|0;
+  // 先畫出整個小樣子，再翻面、轉向
+  let g;if(fish)g=motFishGrid();else{const[w,h,fn]=MOT[nm];g=Array.from({length:h},(_,j)=>Array.from({length:w},(_,i)=>fn(i-(w-1)/2,j-(h-1)/2,rng)));}
+  if(flip)g=g.map(r=>r.slice().reverse());for(let q=0;q<turn;q++)g=g[0].map((_,i)=>g.map(r=>r[i]).reverse());
+  const gh=g.length,gw=g[0].length,rock=hx(base),c=cvs(MOTW,MOTH),x=c.getContext('2d'),ox=Math.round(4+(MOTW-gw-8)*rng()),oy=Math.round(4+(MOTH-gh-8)*rng()),P=(i,j,col)=>{x.fillStyle=col;x.fillRect(ox+i,oy+j,1,1);};
+  // 還埋著的部分：過了這條不規則的線就看不到。礦物從下面埋，化石從任一邊；小魚、樹枝石和礦脈在層面上，整個看得到
+  const all=fish||nm==='leaf'||nm==='vein'||nm==='patch'||nm==='insect',an=f?rng()*Math.PI*2:Math.PI/2+(rng()-.5)*.6,cx=Math.cos(an),cy=Math.sin(an),lim0=(Math.abs(cx)*gw+Math.abs(cy)*gh)/2*(.3+rng()*.2),jag=Array.from({length:60},()=>rng()*2-1);
+  let lim=lim0;const tot=g.flat().filter(v=>v!=null).length,seen=()=>{let n=0;for(let j=0;j<gh;j++)for(let i=0;i<gw;i++)if(at(i,j)!=null)n++;return n;};
+  const at=(i,j)=>{if(i<0||j<0||i>=gw||j>=gh||g[j][i]==null)return null;if(all)return g[j][i];const u=i-(gw-1)/2,v=j-(gh-1)/2;return u*cx+v*cy>lim+jag[Math.floor(-u*cy+v*cx+30)]?null:g[j][i];};
+  while(!all&&seen()<tot*.6)lim+=.7;   // 至少露出六成，不然看不出是什麼
+  const flat=nm==='leaf'||nm==='vein',dark=motMix(rock,[18,12,8],.6),lite=motMix(rock,[255,244,220],fish?.36:.52),own=f?null:hx(id==='dendrite'?'#34281F':id==='bluechal'?'#56A0CC':SPEC[id].fg);
+  // 旁邊一圈暗的輪廓，跟小魚化石一樣清楚；露出來的那一側才有，埋著的那一側慢慢沒入岩石
+  if(!flat&&!fish)for(let j=-1;j<=gh;j++)for(let i=-1;i<=gw;i++){if(at(i,j)!=null)continue;const n=(a,b)=>at(i+a,j+b)!=null;if(n(1,0)||n(0,1)||n(-1,0)||n(0,-1)){const cut=i>=0&&j>=0&&i<gw&&j<gh&&g[j][i]!=null;P(i,j,cut?'rgba(24,16,10,.22)':'rgba(24,16,10,.6)');}else if(n(-1,-1))P(i,j,'rgba(255,246,224,.22)');}
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const v=at(i,j);if(v==null)continue;
+    P(i,j,motRgb(own?motMix(id==='dendrite'?own:motMix(motMix(own,[20,14,18],.5),motMix(own,[255,255,255],.45),v),rock,.14):motMix(dark,lite,v)));}
   return motifCache[key]=c.toDataURL();
 }
 // 節理：天然的裂縫，貫穿整塊岩石。四種：斜一條、反方向帶分岔、兩條錯開的平行縫、順著層理一階一階往下
