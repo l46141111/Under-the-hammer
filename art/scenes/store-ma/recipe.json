@@ -1,0 +1,200 @@
+{
+ "colors": 250,
+ "bg": "#C89A5C",
+ "sources": [
+  {
+   "file": "raw/room2.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 836,
+   "bands": [
+    [
+     30,
+     96,
+     26
+    ],
+    [
+     96,
+     520,
+     142
+    ],
+    [
+     520,
+     640,
+     80
+    ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    26,
+    126,
+    164,
+    168,
+    248
+   ],
+   "px_colors": [
+    6,
+    14,
+    4,
+    3,
+    7
+   ],
+   "px_soft": [
+    0.8,
+    0.85,
+    1,
+    1,
+    0.85
+   ],
+   "tile": [
+    {
+     "band": 2,
+     "pal": {
+      "D": "#35506E",
+      "L": "#B9B096",
+      "B": "#4A6B8C",
+      "W": "#BDB59E",
+      "T": "#6E98A0",
+      "g": "#8D978F"
+     },
+     "grid": [
+      "DDDDDDDD",
+      "LLLLLLLL",
+      "BBBgWWWg",
+      "BWBgWTWg",
+      "BBBgWWWg",
+      "gggggggg",
+      "WWWgBBBg",
+      "WTWgBWBg",
+      "WWWgBBBg",
+      "gggggggg",
+      "BBBgWWWg",
+      "BWBgWTWg",
+      "BBBgWWWg",
+      "gggggggg",
+      "WWWgBBBg",
+      "WTWgBWBg",
+      "WWWgBBBg",
+      "gggggggg",
+      "DDDDDDDD"
+     ]
+    }
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/sheet.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "names": [
+    {
+     "name": "door",
+     "scale": 0.3917,
+     "layer": "back"
+    },
+    null,
+    null,
+    {
+     "name": "counter",
+     "scale": 0.3547,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "till",
+     "scale": 0.2137
+    },
+    null,
+    null,
+    {
+     "name": "clock",
+     "scale": 0.3086,
+     "layer": "mid"
+    },
+    null,
+    {
+     "name": "lamp",
+     "scale": 0.2728,
+     "layer": "mid"
+    },
+    {
+     "name": "carpet",
+     "scale": 0.48,
+     "layer": "mid"
+    },
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "fringe": 3,
+   "gap": 6,
+   "min": 2000,
+   "names": [
+    {
+     "name": "a",
+     "scale": 0.1977,
+     "layer": "mid"
+    },
+    {
+     "name": "b",
+     "scale": 0.1867,
+     "layer": "mid"
+    },
+    {
+     "name": "c",
+     "scale": 0.1751,
+     "layer": "mid"
+    },
+    {
+     "name": "d",
+     "scale": 0.1762,
+     "layer": "mid"
+    },
+    {
+     "name": "lant",
+     "scale": 0.2447,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "chest",
+     "scale": 0.1359,
+     "layer": "front"
+    },
+    {
+     "name": "carpets",
+     "scale": 0.1558,
+     "layer": "front"
+    },
+    {
+     "name": "teat",
+     "scale": 0.1406,
+     "layer": "front"
+    },
+    {
+     "name": "jar",
+     "scale": 0.1821,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "wheel",
+     "scale": 0.1571,
+     "layer": "front"
+    },
+    {
+     "name": "bask",
+     "scale": 0.1314,
+     "spill": true,
+     "layer": "front"
+    }
+   ]
+  }
+ ]
+}

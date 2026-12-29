@@ -8,6 +8,7 @@ function dlgName(w,first){if(w==='me')return '館長（你）';if(!w)return '';c
 // 頭像：正面站姿放大，另外做眨眼、張嘴兩張
 function dlgPics(w){
   if(DLG.pics[w])return DLG.pics[w];
+  if(w==='me')return DLG.pics.me=dlgPicsMe();
   const P=w==='me'?pplMakeMe():pplMake(null,w),base=P.fr[0][1],k=4/(base.__u||1);
   const head=P.kid?(PPL_KHEAD[P.hs]||PPL_KHEAD.short):(PPL_HEAD[P.hs]||PPL_HEAD.short),F=pplFaceGeo(head);
   const skin=P.pal.s,shades=P.acc.includes('shades');
@@ -17,6 +18,16 @@ function dlgPics(w){
     if(mouth&&F.mouth){x.fillStyle='#5A1E22';x.fillRect(F.mouth.x-1,F.mouth.y,2,1);x.fillStyle='#A8484A';x.fillRect(F.mouth.x-1,F.mouth.y+1,2,1);}
     const o=cvs(c.width*k,c.height*k),g=o.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(c,0,0,o.width,o.height);return o;};
   return DLG.pics[w]={n:mk(false,false),b:mk(true,false),m:mk(false,true),bm:mk(true,true)};
+}
+// 館長（新圖比較高，只取上半身，跟其他人的頭像一樣高，換人說話時對話框才不會跳）
+function dlgPicsMe(){
+  const P=pplMakeMe(),b=P.fr[0][0],y0=1,h=P.face.top,W=30,x0=Math.round((b.width-W)/2);
+  const mk=(eye,mouth)=>{const o=cvs(W*2,h*2),g=o.getContext('2d');g.imageSmoothingEnabled=false;g.setTransform(2,0,0,2,-x0*2,-y0*2);g.drawImage(b,0,0,b.width,b.height,0,0,b.width,b.height);
+    const r=(c,x,y,w,q)=>{g.fillStyle=c;g.fillRect(x,y,w,q);};
+    if(eye)P.face.eyes.forEach(([x,y])=>{r(P.pal.s,x,y,1,2);r('#6A3E34',x-(x<18?1:0),y+1,2,1);});
+    if(mouth){const[x,y]=P.face.mouth;r('#5A1E22',x,y,2,1);r('#A8484A',x,y+1,2,1);}
+    return o;};
+  return{n:mk(false,false),b:mk(true,false),m:mk(false,true),bm:mk(true,true)};
 }
 function dlgDraw(){
   const w=DLG.cur,pic=E.npcPic;if(!pic)return;

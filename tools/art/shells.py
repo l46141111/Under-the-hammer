@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """恆春四溝層的螺和貝：Gemini 的圖（洋紅底，一格 9 像素）→ 48、32、16 三種大小，存成遊戲讀的 src/assets/48m-恆春貝類圖.js。
 用法：python tools/art/shells.py。特徵和提示詞在 art/scenes/fossils-hengchun/prompts.md。
-48 格放得下的直接用，不縮；要縮的時候每一格取佔最多的顏色，不混色。骨螺、象牙貝、江珧蛤、泥蚶的外形照真標本照片重畫（Gemini 的比例不對），江珧蛤的花紋沿用 Gemini。"""
+48 格放得下的直接用，不縮；要縮的時候每一格取佔最多的顏色，不混色。象牙貝照真標本照片重畫；骨螺、江珧蛤、泥蚶用 Gemini 的圖，照標本修比例和細節。"""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -34,14 +34,14 @@ def small(a, n, keep=.5):
 
 def main():
     pics = dict(zip(('turfil', 'bonnet', 'morum', '_'), cut('sheet1.png'))); pics.pop('_')
-    raw = dict(zip(('tusk', 'pinna', 'pecten', 'tegil'), cut('sheet2.png')))
+    mx = max(cut('murex.png'), key=lambda a: a.size); raw = dict(zip(('tusk', 'pinna', 'pecten', 'tegil'), cut('sheet2.png')))
     pics['bonnet'] = teeth(pics['bonnet'], 18, 16, 37); pics['morum'] = teeth(callus(pics['morum']), 16, 14, 37)
-    pics.update(tusk=tusk, pinna=lambda n: pinna(raw['pinna'], n), pecten=raw['pecten'], tegil=tegil, murexl=murex)
+    pics.update(tusk=tusk, pinna=pinna(raw['pinna']), pecten=raw['pecten'], tegil=tegil(raw['tegil']), murexl=lambda n, spines=True: murex(mx, n, spines))
     out = ROOT / 'out'; out.mkdir(exist_ok=True); data = {}; sheet = Image.new('RGB', (4 * 300 + 12, 2 * 400 + 12), '#878E8F')
     for i, (n, a) in enumerate(pics.items()):
         data[n] = {}
         for z in (48, 32, 16):
-            s = small(a, z) if not callable(a) else a(z) if z > 16 else small(a(48) if n != 'murexl' else murex(48, False), z, .34); g = icon(s, ~key_mask(s), z, 28 if z > 16 else 14, 1.05); data[n][z] = code(*g); p = picture(*g); p.save(out / f'{n}-{z}.png')
+            s = small(a, z) if not callable(a) else a(z) if z > 16 else small(a(48) if n != 'murexl' else murex(mx, 48, False), z, .34); g = icon(s, ~key_mask(s), z, 28 if z > 16 else 14, 1.05); data[n][z] = code(*g); p = picture(*g); p.save(out / f'{n}-{z}.png')
             b = p.resize((z * (6 if z == 48 else 2), z * (6 if z == 48 else 2)), Image.NEAREST); sheet.paste(b, (12 + i % 4 * 300 + {48: 0, 32: 40, 16: 160}[z], 12 + i // 4 * 400 + (0 if z == 48 else 300)), b)
     sheet.save(ROOT / 'contact.png')
     (TOP / 'src/assets/48m-恆春貝類圖.js').write_text('const ART_HC=' + json.dumps(data, separators=(',', ':')).replace('}},"', '}},\n"') + ';\n', 'utf8')
@@ -60,43 +60,41 @@ def rows(prof, k, y0, H):
     """輪廓表 (y, 左, 右) → 每一列的左右邊。"""
     p = np.array(prof, float); y = (np.arange(H) + .5) / k + y0; return np.interp(y, p[:, 0], p[:, 1]), np.interp(y, p[:, 0], p[:, 2])
 
-def murex(n, spines=True):
-    """長刺骨螺（NMR 58499）：水管溝占全長六成以上，刺只長在螺體和水管溝上半，下面三分之一是光的；殼口這側的刺比較長。"""
-    k, x0, y0 = n / 672, 85, 54; W, H = round(434 * k), n; o = np.full((H, W, 3), MAG, np.uint8)
-    spine = [[(300, 112), (341, 58)], [(345, 180), (395, 135), (454, 56)], [(360, 235), (420, 243), (517, 231)], [(345, 283), (427, 323)], [(280, 330), (422, 366)], [(278, 378), (427, 402)], [(272, 422), (394, 450)], [(270, 468), (368, 496)], [(268, 514), (317, 523)],
-             [(215, 108), (183, 78)], [(190, 150), (140, 100)], [(185, 190), (86, 181)], [(210, 232), (138, 249)], [(245, 290), (155, 302)], [(246, 327), (183, 337)], [(248, 364), (188, 370)], [(250, 398), (207, 401)]]
-    last = {}
-    for s in spine if spines else []:
-        side = s[0][0] > 260; tip = s[-1][1] * k
-        if tip > 13 * n / 48 and tip - last.get(side, -9) < 1.9: continue
-        last[side] = tip; pts = [((x - x0) * k, (y - y0) * k) for x, y in s]; tot = len(pts) - 1
-        for j, ((ax, ay), (bx, by)) in enumerate(zip(pts, pts[1:])):
-            L = max(1, int(max(abs(bx - ax), abs(by - ay)) * 2))
-            for t in range(L + 1):
-                x, y = min(W - 1, int(ax + (bx - ax) * t / L)), min(H - 1, max(0, int(ay + (by - ay) * t / L))); o[y, x] = SHADE if (j + t / L) / tot > .72 else np.array((217, 186, 150), np.uint8)
-    body = poly([(252, 54), (264, 80), (290, 95), (302, 120), (330, 152), (358, 175), (374, 215), (358, 252), (330, 285), (292, 312), (286, 330), (283, 420), (277, 530), (274, 610), (268, 726), (254, 726), (248, 610), (244, 420), (238, 300), (232, 252), (198, 218), (178, 190), (183, 155), (200, 130), (205, 105), (235, 88), (246, 70)], k, W, H, x0, y0)
-    cx, tip = int((252 - x0) * k), int(np.nonzero(body.any(1))[0][0])
-    if n >= 32: body[max(0, tip - 2):tip + 1, cx] = True   # 尖的殼頂
-    yy, xx = np.nonzero(body)
-    for y, x in zip(yy, xx):
-        px, py = (x + .5) / k + x0, (y + .5) / k + y0; c = MID if px < 300 else TAN
-        if px < 235 and py < 260: c = LIT
-        slope = py - (px - 250) * .22
-        if any(abs(slope - q) < 9 for q in (96, 130)): c = SHADE if px > 235 else TAN            # 縫合線
-        elif 135 < slope < 230 and px < 262 and int(slope / 21) % 2: c = TAN   # 螺肋
-        if ((px - 262) / 24) ** 2 + ((py - 225) / 62) ** 2 < 1: c = LIT        # 白色的內唇
-        if ((px - 303) / 31) ** 2 + ((py - 238) / 56) ** 2 < 1: c = SHADE if px > 300 else LINE
-        if py > 320: c = MID if px < 257 else LIT if px < 266 else TAN
-        o[y, x] = c
-    m = np.zeros((H + 2, W + 2), bool); m[1:-1, 1:-1] = body; edge = body & ~(m[:-2, 1:-1] & m[2:, 1:-1] & m[1:-1, :-2] & m[1:-1, 2:])
-    ys = (np.arange(H) + .5) / k + y0; edge[ys > 320] &= (np.arange(W) + .5) / k + x0 > 268   # 水管溝太細，只描右邊
-    o[edge] = LINE
-    c, top = int((262 - x0) * k), int(20 * n / 48)   # 水管溝：上半寬一點，下半一路細到底，右邊一條暗線
-    for y in range(top, H):
-        o[y][np.nonzero(body[y])[0]] = MAG; o[y, c] = LIT; o[y, c + 1] = SHADE
-        if y < H * .62: o[y, c - 1] = MID
-    o[H - 1, c] = SHADE; o[H - 1, c + 1] = MAG
-    return o
+def pack(a, h, w):
+    """縮成 h×w 格：每格取原圖那一塊裡佔最多的顏色，不混色，外圈描邊。"""
+    H, W = a.shape[:2]; fg = ~key_mask(a); o = np.full((h, w, 3), MAG, np.uint8); lum = a.astype(int).sum(-1)
+    for y in range(h):
+        for x in range(w):
+            ys, xs = slice(int(y * H / h), max(int(y * H / h) + 1, int((y + 1) * H / h))), slice(int(x * W / w), max(int(x * W / w) + 1, int((x + 1) * W / w))); m = fg[ys, xs]
+            if m.mean() < .5: continue
+            c = a[ys, xs][m].astype(int); k = c[c.sum(1) > 330]; c = k if len(k) >= len(c) * .4 else c; o[y, x] = c[abs(c - np.median(c, 0)).sum(1).argmin()]
+    return outline(o, ~key_mask(o))
+
+def murex(a, n, spines=True):
+    """長刺骨螺：螺體用 Gemini 畫的，縮到標本的比例；水管溝占全長六成以上；刺的位置照標本（NMR 58499），下面三分之一沒有刺。"""
+    q = n / 48; fg = ~key_mask(a); er = fg.copy()
+    for _ in range(3): p = np.pad(er, 1); er = p[1:-1, 1:-1] & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+    body = er
+    for _ in range(4): p = np.pad(body, 1); body = (p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]) & fg
+    body[47:] = False; ys, xs = np.nonzero(body); b = a.copy(); b[~body] = MAG; b = b[:47, xs.min():xs.max() + 1]
+    bh, bw = round(21 * q), round(17 * q); b = pack(b, bh, bw); o = np.full((n, n, 3), MAG, np.uint8); x0 = round(14 * q); c = x0 + round(bw * .47); m = ~key_mask(b); top = bh - round(2 * q)
+    LI, TI = np.array((240, 220, 188), np.uint8), np.array((150, 108, 86), np.uint8)
+    # (從哪裡長出來, 尖端)，48 格的座標
+    S = [((26, 7), (31, 0)), ((28, 11), (39, 2)), ((29, 14), (43, 13)), ((26, 18), (37, 21)), ((23, 21), (37, 24)), ((23, 24), (36, 27)), ((23, 27), (34, 30)), ((23, 30), (31, 32)),
+         ((18, 6), (13, 1)), ((15, 10), (7, 5)), ((14, 13), (4, 12)), ((20, 17), (8, 19)), ((21, 21), (11, 22)), ((21, 24), (13, 25)), ((21, 27), (15, 28)), ((21, 30), (18, 31))]
+    if n < 48: S = S[:3] + S[3:8:2] + S[8:11] + S[11::2]
+    for (ax, ay), (bx, by) in S if spines else []:
+        L = max(abs(bx - ax), abs(by - ay)); L = max(1, int(L * q))
+        for t in range(L + 1):
+            x, y = int((ax + (bx - ax) * t / L) * q), int((ay + (by - ay) * t / L) * q); o[min(n - 1, y), min(n - 1, x)] = TI if t >= L * .8 else LI
+            if n >= 48 and t < L * .45 and y + 1 < n and (o[y + 1, x] == MAG).all(): o[y + 1, x] = TI   # 靠近殼的地方粗一點
+    o[:bh, x0:x0 + bw][m] = b[m]
+    for y in range(top, n):                                                       # 水管溝：又長又直，越往下越細
+        f = (y - top) / (n - top); o[y, c] = LIT; o[y, c + 1] = TAN if f < .6 else SHADE
+        if n >= 48:
+            if f < .6: o[y, c - 1] = SHADE; o[y, c + 2] = SHADE
+        if y == n - 1: o[y, c] = SHADE; o[y, c + 1] = MAG
+    ys, xs = np.nonzero(~key_mask(o)); return o[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 
 def tusk(n):
     """大象牙貝（NMR 51007、75954）：很細長，長度約是粗端的十倍，只有一點點彎。"""
@@ -114,32 +112,23 @@ def tusk(n):
     for y, x in e: o[y, x] = LINE                                                 # 粗端的開口
     return o
 
-def pinna(a, n):
-    """雙色江珧蛤（NMR 3211）：長是寬的兩倍多，一邊幾乎直、另一邊鼓出來，寬的那頭斜斜截掉。花紋沿用 Gemini 的圖，逐列拉到標本的輪廓。"""
-    prof = [(90, 392, 418), (95, 376, 440), (105, 362, 446), (120, 355, 446), (140, 347, 444), (160, 336, 442), (175, 332, 440), (188, 333, 438), (196, 340, 436), (206, 350, 434), (220, 359, 430), (240, 367, 425), (260, 375, 419), (280, 381, 414), (300, 387, 409), (320, 392, 404), (331, 395, 401)]
-    k = (n - 2) / 241; H, W = n - 2, round(115 * k) + 1; l, r = rows(prof, k, 90, H); o = np.full((H, W, 3), MAG, np.uint8); m = np.zeros((H, W), bool); fg = ~key_mask(a)
-    for y in range(H):
-        sy = min(a.shape[0] - 2, 1 + int(y / H * (a.shape[0] - 2))); xs = np.nonzero(fg[sy])[0]; x1, x2 = xs[0] + 1, max(xs[0] + 1, xs[-1] - 1)
-        for x in range(W):
-            px = (x + .5) / k + 331.5
-            if l[y] - 1 <= px <= r[y] + 1: m[y, x] = True; o[y, x] = a[sy, int(round(x1 + (px - l[y]) / (r[y] - l[y]) * (x2 - x1))) if x2 > x1 else x1]
-    f = o[m].astype(float) * (.95, .87, .84); o[m] = np.clip(f, 0, 255).astype(np.uint8); return outline(o, m)
+def pinna(a):
+    """雙色江珧蛤：Gemini 的圖太寬短，照 UF 585225 改成長約是寬的兩倍：左右各收掉幾行，尖的那頭加長。花紋和顏色不動。"""
+    h, w = a.shape[:2]; keep = [x for x in range(w) if x not in (5, 9, 17, 21)]; a = a[:, keep]
+    ys = [y for y in range(h) for _ in range(2 if y in (18, 22, 26, 30, 33, 36) else 1)]; a = a[ys]; return outline(a.copy(), ~key_mask(a))
 
-def tegil(n):
-    """泥蚶（NMR 45636、UF 296899）：殼頂是寬圓的一大塊，兩旁露出直的鉸合線和肩角；約 19 條粗肋，肋上一顆顆突起。"""
-    prof = [(38, 268, 332), (44, 246, 350), (55, 228, 366), (72, 211, 382), (92, 199, 398), (110, 190, 408), (127, 183, 413), (128, 146, 452), (150, 122, 459), (180, 107, 470), (210, 97, 476), (250, 92, 479), (290, 109, 470), (320, 136, 446), (350, 181, 409), (370, 225, 366), (382, 268, 322)]
-    k = (n - 3) / 388; W, H = n - 3, round(345 * k); l, r = rows(prof, k, 38, H); o = np.full((H, W, 3), MAG, np.uint8); m = np.zeros((H, W), bool)
-    for y in range(H):
-        py = (y + .5) / k + 38; dome = py < 128
-        for x in range(W):
-            px = (x + .5) / k + 92
-            if not l[y] <= px <= r[y]: continue
-            m[y, x] = True; mid = 297; half = np.interp(py, (38, 128, 180, 250, 382), (105, 155, 185, 200, 215)); u = (px - mid) / half   # 肋從殼頂往下張開
-            g = (u * 9.5 + .5) % 1; rib = abs(g - .5) < .32; far = np.hypot((px - mid) * .8, py - 20) / 15; c = np.array((214, 185, 148), np.uint8) if u > .35 else MID
-            if not rib: c = np.array((176, 139, 110), np.uint8) if u > .3 else np.array((190, 154, 121), np.uint8)
-            elif int(far * 1.25 + int(u * 9.5 + 50) % 2 * 1.5) % 3 == 0: c = LIT if u < .55 else MID                      # 突起
-            if not dome and py < 175 and abs(px - mid) > np.interp(py, (128, 175), (118, 175)): c = SHADE if px > mid else TAN   # 肩角
-            o[y, x] = c
+def tegil(a):
+    """泥蚶：Gemini 的圖殼頂太尖。照 NMR 45636、UF 296899 把殼頂改寬圓，兩旁露出直的鉸合線和肩角；下半和花紋不動。"""
+    h, w = a.shape[:2]; fg = ~key_mask(a); o = np.full((h, w, 3), MAG, np.uint8); m = np.zeros((h, w), bool); c = 20.5
+    half = [4.5, 6.5, 8, 9, 10, 10.7, 11.3, 11.8]
+    for y in range(h):
+        xs = np.nonzero(fg[y])[0]; l, r = xs[0], xs[-1]
+        if y >= 14: o[y, l:r + 1] = a[y, l:r + 1]; m[y, l:r + 1] = True; continue
+        L, R = (c - half[y], c + half[y]) if y < 8 else (np.interp(y, (8, 14), (4.5, 1)), np.interp(y, (8, 14), (35, 38)))
+        for x in range(int(round(L)), int(round(R)) + 1):
+            if not 0 <= x < w: continue
+            m[y, x] = True; u = (x - L) / (R - L); sx = int(round(l + 1 + u * (r - l - 2))); o[y, x] = a[y, min(max(sx, l + 1), r - 1)]
+            if y >= 8 and abs(x - c) > 12.5 + (y - 8) * .9: o[y, x] = TAN if x < c else SHADE   # 肩角在殼頂的陰影裡
     return outline(o, m)
 
 def callus(a):

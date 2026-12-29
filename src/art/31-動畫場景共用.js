@@ -42,6 +42,7 @@ function scDraw(o){
   g.drawImage(o.fg,0,0,o.W,o.H);
   (o.draw2||(()=>{}))(o,g);
   o.ppl.filter(p=>!p.behind).sort((a,b)=>a.y-b.y).forEach(p=>hallDrawP(g,p));
+  if(o.lay&&o.lay.front)g.drawImage(o.lay.front,0,0,o.W,o.H);   // 最前面的擺設，蓋在人前面
   if(o.near)g.drawImage(o.near,0,0,o.W,o.H);   // 最前面的東西，擋在客人前面
   o.fx=o.fx.filter(f=>f.t>0);o.fx.forEach(f=>f.d(g,f));
   const pr=S?dayProg():0;if(pr>.75&&o.outdoor){g.fillStyle=`rgba(255,150,70,${Math.min(.14,(pr-.75)*.6)})`;g.fillRect(0,0,o.W,o.H);}
@@ -50,7 +51,7 @@ function scDraw(o){
 // 一個人：走到 tx,ty；到了就照 todo 做下一件事
 function scPerson(o,kind,opt){
   const P=opt&&opt.P||pplMake(kind,opt&&opt.npc);
-  const p=Object.assign({P,kind,x:-10,y:104,dir:1,st:'walk',t:0,anim:0,delay:0,todo:[],speed:16+rnd()*6,bub:null,bt:0},opt||{});
+  const p=Object.assign({P,kind,x:-10,y:104,dir:1,st:'walk',t:0,anim:0,delay:0,todo:[],speed:pplPace(kind,P.acc.includes('cane')),bub:null,bt:0},opt||{});
   o.ppl.push(p);return p;
 }
 function scStep(o,p,dt){
@@ -65,17 +66,7 @@ const scGo=(p,x,y,arrive)=>{p.tx=x;p.ty=y;p.st='walk';p.arrive=arrive||null;};
 const scWait=(p,s,next,look)=>{p.st=look?'look':'idle';p.t=0;p.wait=s;p.next=next;};
 const scSay=(p,b)=>{p.bub=b;p.bt=0;};
 function scCap(o,t,force){const n=performance.now();if(!force&&n-o.capAt<5000)return;o.capAt=n;const el=document.getElementById(o.key+'Cap');if(el)el.innerHTML=t;}
-// 館長：卡其色田野背心、後背包
-function pplMakeMe(){
-  if(SC.me)return SC.me;
-  const look=pplLook('adult');Object.assign(look,{hs:'short',body:'vest',legs:'pants',acc:['pack']});
-  Object.assign(look.pal,{H:'#2B2420',s:'#E8B48A',t:'#E7E2D6',V:'#9C8458',p:'#4A4E58'});look.pal.T=shade(look.pal.t,-.15);
-  const head=PPL_HEAD.short,body=PPL_BODY.vest,legs=PPL_LEGS.pants,fr={};
-  for(const d of[-1,0,1]){const hd=pplEyes(head,d,false),er=hd.findIndex(r=>r.includes('E')),ec=[];[...hd[er]].forEach((ch,i)=>{if(ch==='E')ec.push(i+1);});
-    fr[d]=legs.map(lg=>pplSprite([...hd,...body,...lg],look.pal,pplAcc(look,{eyeRow:er+1,eyeCols:ec,bodyRow:head.length+1},false)));}
-  const back=pplSprite([...pplBack(head,false),...pplBackBody(body,'V'),...legs[1]],look.pal,pplAcc(look,{eyeRow:0,eyeCols:[],bodyRow:head.length+1},true));
-  return SC.me=Object.assign(look,{fr,back,w:arW(fr[0][1]),h:arH(fr[0][1]),me:true});
-}
+// 館長 pplMakeMe()：2026/12/30 換新圖，在 art/55-新人物.js
 // 小圖示（加在對話泡泡裡）
 HICON.coin=["..yyy..",".yokoy.",".yokky.",".yykoy.",".yokoy.","..yyy.."];
 

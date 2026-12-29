@@ -18,6 +18,7 @@ function mkAmeth(c,x,yb,w,h,r){
   hR(c,'#2E2A28',x-1,yb-2,w+2,2);hR(c,'#2E2A28',x,yb,1,1);hR(c,'#2E2A28',x+w-1,yb,1,1);
 }
 function mkBgHall(o,b,f,r,open){
+  const xa=xaGet('munich');if(xa){xaHall(o,b,f,r,open,xa);return;}
   const W=o.W,H=o.H,pk=mkShowPk(r),SG=SHOW_SIGN.munich,TY=64;
   // 屋頂：深色的鋼構桁架、一排排的燈
   hR(b,'#2C323C',0,0,W,24);hR(b,'#4E5868',0,3,W,1);hR(b,'#4E5868',0,13,W,1);
@@ -73,6 +74,7 @@ function mkBgHall(o,b,f,r,open){
   o.outdoor=false;
 }
 function mkBgTent(o,b,f,r,open){
+  const xa=xaGet('tucson');if(xa){xaTent(o,b,f,r,open,xa);return;}
   const W=o.W,H=o.H,pk=mkShowPk(r),SG=SHOW_SIGN.tucson,TY=66;
   // 沙漠的天空、鋸齒狀的山
   ['#5C9CD8','#6AA6DE','#7AB0E2','#8CBCE8','#9EC8EC','#B2D4F0','#C4DEF2'].forEach((c,k)=>hR(b,c,0,k*5,W,5));

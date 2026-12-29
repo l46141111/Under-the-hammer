@@ -1,10 +1,10 @@
 /* ================= 圖示：Gemini 重繪的礦物、玉石、工具 =================
    圖在 assets/48k：ART_ICON[代號][大小]，p 是配色、r 是格子。礦物有 32 和 16（貨架），升級是 54，鎚子和鑿子另外有 32（工具列、展示廳），原始流程在 art/scenes/icons/。
-   恆春的螺和貝在 assets/48m（ART_HC），大小是 48、32、16，流程在 art/scenes/fossils-hengchun/；其他化石還是 40-標本畫法 的圖。沒有新圖的就用原本的。
+   恆春的螺和貝在 assets/48m（ART_HC），大小是 48、32、16，流程在 art/scenes/fossils-hengchun/；Gemini 重畫的 7 種化石在 assets/48n（ART_FOS），流程在 art/scenes/fossils/；其他化石還是 40-標本畫法 的圖。沒有新圖的就用原本的。
    畫的地方都是用「字形＋顏色」查圖，所以這裡先把每一種礦物的字形和顏色對到它的新圖。 */
 const ICON_CH='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-Object.assign(ART_ICON,ART_HC);
-const ICON_KEY={};for(const id in SPEC){const d=SPEC[id];if(ART_ICON[id]&&(d.cat!=='化石'||ART_HC[id]))ICON_KEY[d.g+d.fg+d.hi]=id;}
+Object.assign(ART_ICON,ART_HC,ART_FOS);
+const ICON_KEY={};for(const id in SPEC){const d=SPEC[id];if(ART_ICON[id]&&(d.cat!=='化石'||ART_HC[id]||ART_FOS[id]))ICON_KEY[d.g+d.fg+d.hi]=id;}
 const iconCv={};
 // 圖示的畫布。grey：還沒收到的標本，只看得出形狀
 function iconCanvas(id,n,grey){
@@ -19,10 +19,10 @@ const iconOfSpec=(g,fg,hi)=>ICON_KEY[g+fg+hi];
 // 「雇用」和「擴充」：同一張圖加上綠色的加號
 function iconPlus(c){const n=c.width,o=cvs(n,n),x=o.getContext('2d'),a=n-17;x.drawImage(c,0,0);const r=(col,i,j,w,h)=>{x.fillStyle=col;x.fillRect(a+i,a+j,w,h);};
   r('#173D22',0,5,17,7);r('#173D22',5,0,7,17);r('#4DB463',1,6,15,5);r('#4DB463',6,1,5,15);r('#9BE0A4',1,6,15,1);r('#9BE0A4',6,1,5,1);return o;}
-// 技師（tech、hire）先用原本的圖：人物正在整套重畫，等 Wei 點頭再接
 // 升級和工具的圖示：n 是 54（升級清單）或 32（工具列、展示廳）
 function iconTool(id,n){
   const k='tool/'+id+n;if(iconCv[k])return iconCv[k];
+  if((id==='tech'||id==='hire')&&n===54){const c=pplImg('tech','icon');return iconCv[k]=id==='hire'?iconPlus(c):c;}   // 技師：新人物的上半身
   if(!ART_ICON[id]||!ART_ICON[id][n])return null;
   let c=iconCanvas(id,n);if(id==='bench'||id==='slots')c=iconPlus(c);
   return iconCv[k]=c;

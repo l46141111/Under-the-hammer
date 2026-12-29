@@ -1,0 +1,165 @@
+{
+ "colors": 250,
+ "bg": "#C9BD9C",
+ "sources": [
+  {
+   "file": "raw/room2.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 836,
+   "bands": [
+    [
+     30,
+     124,
+     30
+    ],
+    [
+     124,
+     524,
+     138
+    ],
+    [
+     524,
+     640,
+     80
+    ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    30,
+    168,
+    248
+   ],
+   "px_colors": [
+    6,
+    14,
+    7
+   ],
+   "px_soft": [
+    0.8,
+    0.85,
+    0.85
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/sheet.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "names": [
+    {
+     "name": "door",
+     "scale": 0.4065,
+     "layer": "back"
+    },
+    null,
+    null,
+    {
+     "name": "counter",
+     "scale": 0.3666,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "till",
+     "scale": 0.18
+    },
+    {
+     "name": "cards",
+     "scale": 0.3173,
+     "layer": "mid"
+    },
+    null,
+    null,
+    {
+     "name": "books",
+     "scale": 0.3366,
+     "layer": "mid"
+    },
+    {
+     "name": "lamp",
+     "scale": 0.3667,
+     "layer": "mid"
+    },
+    null,
+    null,
+    {
+     "name": "plates",
+     "scale": 0.1905,
+     "layer": "mid"
+    },
+    null
+   ]
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "fringe": 3,
+   "gap": 6,
+   "min": 2000,
+   "names": [
+    {
+     "name": "a",
+     "scale": 0.2469,
+     "layer": "mid"
+    },
+    {
+     "name": "b",
+     "scale": 0.2345,
+     "layer": "mid"
+    },
+    {
+     "name": "c",
+     "scale": 0.2285,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "d",
+     "scale": 0.2184,
+     "layer": "mid"
+    },
+    {
+     "name": "pic",
+     "scale": 0.2057,
+     "layer": "mid"
+    },
+    {
+     "name": "sticks",
+     "scale": 0.1558,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "block",
+     "scale": 0.12,
+     "layer": "front"
+    },
+    {
+     "name": "stove",
+     "scale": 0.2275,
+     "layer": "mid"
+    },
+    {
+     "name": "barrow",
+     "scale": 0.1383,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "flower",
+     "scale": 0.1466,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "milk",
+     "scale": 0.1167,
+     "layer": "front"
+    }
+   ]
+  }
+ ]
+}
