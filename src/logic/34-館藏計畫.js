@@ -39,6 +39,7 @@ const SPECIAL={id:'sp',name:'特別計畫',short:'特別計畫',room:'館藏庫�
      {id:'sp_self',name:'親手挖的',d:'五件自己採集的標本，來自五個不同的產地。',s:[{t:'self',l:'自己採集'},{t:'self',l:'自己採集'},{t:'self',l:'自己採集'},{t:'self',l:'自己採集'},{t:'self',l:'自己採集'}],dist:'src',r:{m:8000}},
      {id:'sp_q90',name:'完美品相',d:'三件品相 90 以上的真品。',s:[{t:'q90',l:'品相 90 以上'},{t:'q90',l:'品相 90 以上'},{t:'q90',l:'品相 90 以上'}],r:{m:10000}},
      {id:'sp_glue',name:'修復師的驕傲',d:'一件清修時裂開、再用它自己的另一半黏回去的標本。修復痕跡看得出來，但這是誠實的修復。',s:[{t:'glued',l:'誠實黏回去的標本'}],r:{m:5000,xp:['prep',40]}}]};
+SPECIAL.b=SPECIAL.b.map(b=>({...b,s:b.s.filter(x=>!HOLD.includes(x.s||x))})).filter(b=>b.s.length);
 const PERKS={
   boots:{name:'外公的雨鞋',d:'在溪床上走得穩，每天體力 +2'},
   lens:{name:'外公的放大鏡',d:'在市集，比較有機會看出補過、拼過的地方'},
