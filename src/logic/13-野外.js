@@ -26,7 +26,7 @@ function renderField(){
       if(cell.broken){h+=`<button class="rock gone" type="button" data-i="${i}" disabled aria-label="已敲開" style="--c:${R.color};--p:${litURI(L.rk)}"></button>`;continue;}
       const hit=cell.max-cell.hp,lk=!exposed(i);
       const lu=cell.lure||richTop(L),mk=cell.rich&&lu?(SPEC[lu].cat==='化石'?'f':'m'):null,mo=mk?`<i class="motif${mk==='m'?' glint':''}" style="background-image:url(${motifURL(L,R.color,cell.ms,lu)})"></i>`:'';
-      h+=`<button class="rock${cell.joint&&!lk?' joint':''}${hit?' hit'+Math.min(hit,2):''}${lk?' lock':''}${mk?' rich':''}${cell.big?' bigc':''}" type="button" data-i="${i}"${lk?' aria-disabled="true"':''} style="--c:${R.color};--p:${litURI(L.rk)};--sh:${cell.sh}" aria-label="${L.name}${lk?'，還埋在裡面':''}${cell.big?'，露出一大塊骨頭':mk?(mk==='m'?'，有礦物閃光':'，有化石紋路'):''}，還要敲 ${cell.hp} 下${cell.joint?'，有節理':''}">${mo}</button>`;
+      h+=`<button class="rock${cell.joint&&!lk?' joint':''}${hit?' hit'+Math.min(hit,2):''}${lk?' lock':''}${mk?' rich':''}${cell.big?' bigc':''}" type="button" data-i="${i}"${lk?' aria-disabled="true"':''} style="--c:${R.color};--p:${litURI(L.rk)};--sh:${cell.sh}${cell.joint?`;--jointImg:url(${jointURL(cell.ms)})`:''}" aria-label="${L.name}${lk?'，還埋在裡面':''}${cell.big?'，露出一大塊骨頭':mk?(mk==='m'?'，有礦物閃光':'，有化石紋路'):''}，還要敲 ${cell.hp} 下${cell.joint?'，有節理':''}">${mo}</button>`;
     }
   });
   E.outcrop.innerHTML=h;litAlign();litWatch();renderFever();renderDig();renderTools();const tt=document.getElementById('tipTool');if(tt)tt.hidden=!(S.tools&&S.tools.chisel);

@@ -4,7 +4,7 @@
  "sources": [
   {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.25, "fringe": 8, "gap": 6, "names": [{"name": "prairie", "scale": 0.25, "trim": 5}, {"name": "bad2", "foot": 38, "scale": 0.27, "trim": 3}, {"name": "bad3", "foot": 38, "scale": 0.27, "trim": 3}, {"name": "flat", "scale": 0.296, "h": 26}, {"name": "juniper", "scale": 0.16, "trim": 2, "sat": 0.8, "tint": [78, 104, 70, 0.35]}]},
   {"file": "raw/sand.png", "kind": "sheet", "sharp": 60, "scale": 0.17, "fringe": 8, "gap": 8, "names": [null, {"name": "sand", "scale": 0.17}, null, null, null, null]},
-  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "gap": 8, "names": [{"name": "floor", "scale": 0.37, "foot": 22, "h": 54, "seam": 9}, null, {"name": "plaster", "scale": 0.13}, {"name": "grass1", "scale": 0.24, "straw": 1}, {"name": "grass2", "scale": 0.24, "straw": 1}, {"name": "grass3", "scale": 0.24, "straw": 1}]}
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "gap": 8, "names": [{"name": "floor", "scale": 0.37, "foot": 22, "h": 54, "seam": 6, "lip": 6, "wave": 45}, null, null, {"name": "grass1", "scale": 0.24, "straw": 1}, {"name": "grass2", "scale": 0.24, "straw": 1}, {"name": "grass3", "scale": 0.24, "straw": 1}]}
  ],
  "pack": {"file": "src/assets/48ia-野外圖-蒙大拿.js", "name": "ART_F_HELLCREEK"}
 }

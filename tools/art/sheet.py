@@ -229,7 +229,10 @@ def main():
                         v = (x + (y * 5 + x * 3) % 5 - 2) % W; g = np.nonzero(ok[y + 1:, v])[0]   # 左右錯開取色，才不會拉出直條
                         if len(g): rgb[y, x] = src[y + 1 + g[0], v]
             if isinstance(n, dict) and n.get('seam'):   # 底邊沿著石頭之間最暗的縫切，變成一顆顆石頭的邊，不是一條直線
+                if n.get('lip'): rgb = rgb[:-n['lip']]; al = al[:-n['lip']]   # lip：先整條切掉幾格，地面前緣只蓋住第一排岩塊一點點
                 q = n['seam']; lum = rgb[-q:].astype(int).sum(-1); cost = lum.astype(float); W = lum.shape[1]
+                if n.get('wave'):   # wave：照一條平緩起伏的線走，才不會一段切平、一段挖個大缺口
+                    rs = np.random.default_rng(len(name) * 7 + W); kx = np.arange(0, W + 24, 12); ln = np.interp(np.arange(W), kx, rs.uniform(.5, q - 1.2, len(kx))); cost += n['wave'] * np.abs(np.arange(q)[:, None] - ln[None])
                 for x in range(1, W):
                     pv = np.pad(cost[:, x - 1], 1, constant_values=1e9); cost[:, x] += np.minimum(np.minimum(pv[:-2] + 20, pv[1:-1]), pv[2:] + 20)
                 y = int(cost[:, -1].argmin()); al = al.copy()
