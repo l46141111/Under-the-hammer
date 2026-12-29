@@ -1,0 +1,299 @@
+{
+ "colors": 250,
+ "bg": "#5A6A78",
+ "sources": [
+  {
+   "file": "raw/hall.png",
+   "kind": "plate",
+   "name": "hall",
+   "w": 836,
+   "bands": [
+    [
+     110,
+     455,
+     148
+    ],
+    [
+     455,
+     640,
+     100
+    ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    148,
+    248
+   ],
+   "px_colors": [
+    28,
+    8
+   ],
+   "px_soft": [
+    0.85,
+    1
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/walls1.png",
+   "kind": "sheet",
+   "scale": 0.31,
+   "fringe": 4,
+   "gap": 6,
+   "names": [
+    {
+     "name": "w_alp",
+     "scale": 0.2768,
+     "layer": "mid"
+    },
+    {
+     "name": "w_agate",
+     "spill": true,
+     "scale": 0.2796,
+     "layer": "mid"
+    },
+    {
+     "name": "w_mine",
+     "scale": 0.2847,
+     "layer": "mid"
+    },
+    {
+     "name": "w_gem",
+     "scale": 0.2665,
+     "layer": "mid"
+    }
+   ]
+  },
+  {
+   "file": "raw/counters.png",
+   "kind": "sheet",
+   "scale": 0.26,
+   "fringe": 2,
+   "names": [
+    {
+     "name": "c_alp",
+     "spill": true,
+     "scale": 0.1964,
+     "layer": "mid"
+    },
+    {
+     "name": "c_cloth",
+     "scale": 0.1991,
+     "layer": "mid"
+    },
+    {
+     "name": "c_glass",
+     "scale": 0.2145,
+     "layer": "mid"
+    },
+    {
+     "name": "c_barrel",
+     "spill": true,
+     "scale": 0.2067,
+     "layer": "mid"
+    },
+    {
+     "name": "c_gem",
+     "scale": 0.2009,
+     "layer": "mid"
+    },
+    {
+     "name": "c_file",
+     "scale": 0.2009,
+     "layer": "mid"
+    },
+    {
+     "name": "c_flats",
+     "scale": 0.2043,
+     "layer": "mid"
+    },
+    {
+     "name": "c_rough",
+     "scale": 0.1649,
+     "layer": "mid"
+    }
+   ],
+   "min": 600
+  },
+  {
+   "file": "raw/walls2.png",
+   "kind": "sheet",
+   "scale": 0.31,
+   "fringe": 3,
+   "gap": 12,
+   "min": 3000,
+   "names": [
+    {
+     "name": "w_rough",
+     "scale": 0.2569,
+     "layer": "mid"
+    },
+    {
+     "name": "w_oak",
+     "scale": 0.264,
+     "layer": "mid"
+    },
+    {
+     "name": "w_book",
+     "scale": 0.2524,
+     "layer": "mid"
+    },
+    {
+     "name": "w_bead",
+     "scale": 0.2632,
+     "layer": "mid"
+    }
+   ]
+  },
+  {
+   "file": "raw/aisle.png",
+   "kind": "sheet",
+   "scale": 0.3,
+   "fringe": 3,
+   "gap": 4,
+   "min": 1500,
+   "names": [
+    {
+     "name": "geode",
+     "scale": 0.2333,
+     "layer": "mid"
+    },
+    {
+     "name": "citrine",
+     "scale": 0.1563
+    },
+    {
+     "name": "tower",
+     "scale": 0.282,
+     "layer": "mid"
+    },
+    {
+     "name": "dome",
+     "scale": 0.1833,
+     "layer": "front"
+    },
+    {
+     "name": "sluice",
+     "scale": 0.1758,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "pretzel",
+     "scale": 0.3013,
+     "layer": "mid"
+    },
+    {
+     "name": "cart",
+     "scale": 0.1827,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "info",
+     "scale": 0.2583,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "olive",
+     "scale": 0.2712,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "bench",
+     "scale": 0.1963,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "rope",
+     "scale": 0.1667,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "agate",
+     "scale": 0.1638,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "file": "raw/small.png",
+   "kind": "sheet",
+   "scale": 0.14,
+   "fringe": 3,
+   "gap": 10,
+   "min": 1500,
+   "names": [
+    {
+     "name": "smoky",
+     "scale": 0.096
+    },
+    {
+     "name": "fluorite",
+     "scale": 0.0867
+    },
+    {
+     "name": "pyrite",
+     "scale": 0.0867
+    },
+    {
+     "name": "tourmaline",
+     "scale": 0.0891
+    },
+    {
+     "name": "malachite",
+     "scale": 0.0867
+    },
+    {
+     "name": "azurite",
+     "scale": 0.0867
+    },
+    {
+     "name": "vanad",
+     "scale": 0.0821
+    },
+    {
+     "name": "eggs",
+     "scale": 0.0933
+    },
+    {
+     "name": "point",
+     "scale": 0.0933
+    },
+    {
+     "name": "sulphur",
+     "scale": 0.08
+    },
+    {
+     "name": "scope",
+     "scale": 0.1038
+    },
+    {
+     "name": "scale",
+     "scale": 0.0896
+    },
+    {
+     "name": "desk",
+     "scale": 0.1038
+    },
+    {
+     "name": "tray",
+     "scale": 0.0867
+    },
+    {
+     "name": "cash",
+     "scale": 0.0709
+    },
+    {
+     "name": "mug",
+     "scale": 0.0693
+    }
+   ]
+  }
+ ]
+}

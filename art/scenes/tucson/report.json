@@ -1,0 +1,113 @@
+{
+ "palette": 250,
+ "items": {
+  "lot": [
+   418,
+   124
+  ],
+  "s_canopy": [
+   77,
+   55
+  ],
+  "s_van": [
+   81,
+   47
+  ],
+  "s_truck": [
+   77,
+   51
+  ],
+  "s_canvas": [
+   82,
+   56
+  ],
+  "t_cloth": [
+   38,
+   19
+  ],
+  "t_door": [
+   40,
+   20
+  ],
+  "t_crate": [
+   40,
+   19
+  ],
+  "t_drum": [
+   38,
+   20
+  ],
+  "t_glass": [
+   38,
+   23
+  ],
+  "t_rug": [
+   44,
+   14
+  ],
+  "geode": [
+   18,
+   32
+  ],
+  "split": [
+   31,
+   19
+  ],
+  "pallet": [
+   30,
+   18
+  ],
+  "saw": [
+   24,
+   22
+  ],
+  "chair": [
+   27,
+   21
+  ],
+  "sign": [
+   33,
+   39
+  ],
+  "cactus": [
+   32,
+   30
+  ],
+  "copper": [
+   16,
+   18
+  ],
+  "hats": [
+   26,
+   34
+  ],
+  "barrow": [
+   26,
+   18
+  ]
+ },
+ "units": {
+  "lot": 1.0,
+  "s_canopy": 1.2,
+  "s_van": 1.2,
+  "s_truck": 1.2,
+  "s_canvas": 1.2,
+  "t_cloth": 1.2,
+  "t_door": 1.2,
+  "t_crate": 1.2,
+  "t_drum": 1.2,
+  "t_glass": 1.2,
+  "t_rug": 1.2,
+  "geode": 1.2,
+  "split": 1.5,
+  "pallet": 1.5,
+  "saw": 1.5,
+  "chair": 1.5,
+  "sign": 1.2,
+  "cactus": 1.5,
+  "copper": 1.5,
+  "hats": 1.5,
+  "barrow": 1.5
+ },
+ "warnings": []
+}

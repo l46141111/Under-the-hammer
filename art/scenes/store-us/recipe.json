@@ -1,0 +1,164 @@
+{
+ "colors": 250,
+ "bg": "#C9A870",
+ "sources": [
+  {
+   "file": "raw/room2.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 836,
+   "bands": [
+    [
+     50,
+     122,
+     26
+    ],
+    [
+     122,
+     475,
+     142
+    ],
+    [
+     475,
+     640,
+     80
+    ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    26,
+    168,
+    248
+   ],
+   "px_colors": [
+    6,
+    14,
+    7
+   ],
+   "px_soft": [
+    0.6,
+    0.7,
+    0.6
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/sheet.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "names": [
+    {
+     "name": "door",
+     "scale": 0.4013,
+     "layer": "back"
+    },
+    null,
+    null,
+    {
+     "name": "counter",
+     "scale": 0.3615,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "till",
+     "scale": 0.1986
+    },
+    {
+     "name": "cards",
+     "scale": 0.2782,
+     "layer": "mid"
+    },
+    null,
+    {
+     "name": "clock",
+     "scale": 0.3086,
+     "layer": "mid"
+    },
+    {
+     "name": "books",
+     "scale": 0.3578,
+     "layer": "mid"
+    },
+    {
+     "name": "lamp",
+     "scale": 0.3086,
+     "layer": "mid"
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "fringe": 3,
+   "gap": 6,
+   "min": 2000,
+   "names": [
+    {
+     "name": "a",
+     "scale": 0.2414,
+     "layer": "mid"
+    },
+    {
+     "name": "b",
+     "scale": 0.2189,
+     "layer": "mid"
+    },
+    {
+     "name": "c",
+     "scale": 0.2509,
+     "layer": "mid"
+    },
+    {
+     "name": "d",
+     "scale": 0.2114,
+     "layer": "mid"
+    },
+    {
+     "name": "barrel",
+     "scale": 0.122,
+     "layer": "front"
+    },
+    {
+     "name": "map",
+     "scale": 0.1788,
+     "layer": "mid"
+    },
+    {
+     "name": "ladder",
+     "scale": 0.2338,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "stove",
+     "scale": 0.2002,
+     "layer": "mid"
+    },
+    {
+     "name": "easel",
+     "scale": 0.1522,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "gum",
+     "scale": 0.1403,
+     "layer": "front"
+    },
+    {
+     "name": "crates",
+     "scale": 0.1894,
+     "spill": true,
+     "layer": "front"
+    }
+   ]
+  }
+ ]
+}
