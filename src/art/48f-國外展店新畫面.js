@@ -142,13 +142,13 @@ const xaStoreCfg=()=>XA_STORE[S.region]||XA_STORE.us;
 // 地毯：不是貼圖，照地板的透視一塊一塊畫（中景的粗細）。兩側的邊和地磚的縫收到同一個消失點 (vx, 20)，越靠近看越寬；
 // 地磚量出來的比例：高度差 1/Y 每 .00123 是一塊磚深，寬 .27Y 是一塊磚寬。花紋用「地毯深度＝1」的座標算，寬窄螢幕花紋大小都一樣
 const XA_RUG={
-  us:{c:['#4A2A20','#A34E33','#E3CDA0','#3F6F6C','#C98A45'],step:20,gap:.54,f:(x,y,c)=>{const d=Math.abs(x)*1.5+Math.abs(y);return d<.06?c[1]:d<.13?c[4]:d<.19?c[2]:d<.29?c[3]:d<.34?c[2]:null;},side:(x,y,c)=>{const d=Math.abs(x)*1.5+Math.abs(Math.abs(y)-.24);return d<.05?c[2]:d<.1?c[4]:null;}},
-  uk:{c:['#3B3A45','#7D4A48','#C9B48C','#4C5F70','#A88A62'],step:40,gap:1.5,f:(x,y,c)=>{const d=Math.hypot(x*.7,y);return d<.05?c[2]:d<.12?c[1]:d<.15?c[2]:d<.24?(Math.cos(Math.atan2(y,x*.7)*8)>.1?c[4]:c[3]):d<.27?c[2]:null;},side:(x,y,c)=>{const d=Math.hypot(x*.7,.36-Math.abs(y));return d<.2?c[3]:d<.235?c[2]:null;}},
-  de:{c:['#3E1A1C','#8A2A2C','#D9B98A','#4A2430','#B5543C'],step:32,gap:.4,f:(x,y,c)=>{const q=Math.abs(y)-.17,d=Math.abs(x)*.95+Math.abs(q);return d<.035?c[2]:d<.08?c[3]:d<.115?c[2]:d<.15?c[4]:null;},side:(x,y,c)=>Math.abs(x)+Math.abs(y)<.05?c[2]:null},
-  ma:{c:['#4A1E16','#B8452A','#EBC98A','#2F5570','#D9822F'],step:24,gap:.78,f:(x,y,c)=>{const d=Math.abs(x)*.9+Math.abs(y);return d<.06?c[4]:d<.12?c[3]:d<.16?c[2]:d<.24?c[1]:d<.28?c[2]:d<.33?c[4]:null;},side:(x,y,c)=>{const d=Math.abs(x)*.9+Math.abs(Math.abs(y)-.23);return d<.04?c[2]:d<.09?c[3]:d<.12?c[2]:null;}}
+  us:{w:.4,y:[97,114],c:['#4B352A','#7E5340','#B79E78','#5F6B62','#94704E'],step:20,gap:1.4,f:(x,y,c)=>{const d=Math.abs(x)*.8+Math.abs(y);return d<.06?c[2]:d<.13?c[1]:d<.17?c[2]:d<.26?c[3]:d<.29?c[4]:null;},side:(x,y,c)=>{const d=x*.8+(.36-Math.abs(y));return d<.17?c[4]:d<.2?c[2]:null;}},
+  uk:{w:.6,y:[94,119.5],c:['#3B3A45','#7D4A48','#C9B48C','#4C5F70','#A88A62'],step:40,gap:1.5,f:(x,y,c)=>{const d=Math.hypot(x*.7,y);return d<.05?c[2]:d<.12?c[1]:d<.15?c[2]:d<.24?(Math.cos(Math.atan2(y,x*.7)*8)>.1?c[4]:c[3]):d<.27?c[2]:null;},side:(x,y,c)=>{const d=Math.hypot(x*.7,.36-Math.abs(y));return d<.2?c[3]:d<.235?c[2]:null;}},
+  de:{w:.4,y:[97,114],c:['#4E3B38','#7C5049','#BFA984','#5C5A50','#97705A'],step:32,gap:.62,f:(x,y,c)=>{const d=Math.abs(x)*.9+Math.abs(y);return d<.05?c[2]:d<.13?c[3]:d<.16?c[2]:d<.22?c[4]:null;},side:(x,y,c)=>{const d=Math.abs(x)*.9+Math.abs(Math.abs(y)-.25);return d<.06?c[4]:null;}},
+  ma:{w:.4,y:[97,114],c:['#54352A','#8A5540','#C4A67C','#5F6E72','#A5734E'],step:24,gap:.8,f:(x,y,c)=>{const d=Math.abs(x)*.8+Math.abs(y);return d<.06?c[2]:d<.14?c[3]:d<.17?c[2]:d<.24?c[1]:d<.27?c[4]:null;},side:(x,y,c)=>{const d=Math.abs(x)*.8+Math.abs(Math.abs(y)-.24);return d<.05?c[3]:d<.08?c[2]:null;}}
 };
-function xaRug(c,key,cx,w,vx){
-  const R=XA_RUG[key],[dk,red,cr,bl,or]=R.c,HZ=20,y0=94,y1=119.5,P=5/6,Y0=y0-HZ,Y1=y1-HZ,D=(1/Y0-1/Y1)/.00123,L=w/(Y1*.27)/D,m0=(cx-vx)/((Y0+Y1)/2)/.27/D;
+function xaRug(c,key,cx,W,vx){
+  const R=XA_RUG[key],w=Math.min(W*R.w,W>300?185*R.w/.6:999),[dk,red,cr,bl,or]=R.c,HZ=20,[y0,y1]=R.y,P=5/6,Y0=y0-HZ,Y1=y1-HZ,D=(1/Y0-1/Y1)/.00123,L=w/(Y1*.27)/D,m0=(cx-vx)/((Y0+Y1)/2)/.27/D;
   const src=c.getImageData(0,0,c.canvas.width,c.canvas.height),ar=c.getTransform().a,sw=c.canvas.width,sd=src.data;
   // 地板的明暗也落在地毯上（窗光照得到的地方亮一點）
   const lum=(x,y)=>{let t=0,n=0;for(const dx of[-4,0,4])for(const dy of[-1.5,1.5]){const X=Math.max(0,Math.min(sw-1,Math.round((x+dx)*ar))),i=(Math.round(Math.min(123,y+dy)*ar)*sw+X)*4;t+=sd[i]*.3+sd[i+1]*.59+sd[i+2]*.11;n++;}return t/n;};
@@ -210,7 +210,7 @@ function xaStore(o,b,f,r,open,I){
   f.fillStyle='rgba(214,236,240,.16)';f.fillRect(cx0+3,hq(gT),cw-6,hq(gB-gT));for(let q=cx0+8;q<cx0+cw-10;q+=22)hQL(f,'rgba(255,255,255,.45)',q,gB-.5,q+5,gT+.5);
   const tx=cx0+cw-4-arW(I.till)/2;xaStand(f,I.till,tx,cy+3);if(mat){pool(b,cx0-2-arW(mat)/2,87,arW(mat));xaStand(b,mat,cx0-2-arW(mat)/2,87);}else if(I.cards)xaStand(f,I.cards,cx0+3+arW(I.cards)/2,cy+2.5);
   // 地毯；最前面靠觀眾這邊的擺設
-  {const rx=(A0+cx0)/2,vx=(RW/2-off)*k;xaRug(b,C.rug,rx,Math.min(W*.6,185),C.rug==='us'||C.rug==='uk'?(rx*2+vx)/3:vx);}   // 木地板沒有直的縫，斜得少一點；石板和磁磚地照磚縫的消失點
+  {const rx=(A0+cx0)/2,vx=(RW/2-off)*k;xaRug(b,C.rug,rx,W,C.rug==='us'||C.rug==='uk'?(rx*2+vx)/3:vx);}   // 木地板沒有直的縫，斜得少一點；石板和磁磚地照磚縫的消失點
   if(C.front&&I[C.front]&&open){const c=o.lay.front=cvs(W*AR3,H*AR3);arCtx(c,AR3);const x2=c.getContext('2d'),q=I[C.front],w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,'12,8,4',.3);xaStand(x2,q,W-w/2-4,123);}
   o.lay.stalls.push({x:cx0,w:cw,cx:cx0+cw/2,vx:Math.round(cx0+cw/2),vy:Math.round(cy+6)});
   o.lay.shelf={x0:A0+4,x1:cx0-10};o.lay.door=dc;
