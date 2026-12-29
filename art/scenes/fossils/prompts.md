@@ -4,8 +4,8 @@ Wei 2026/12/28：「你可以去監督 Gemini 畫化石了，一定要仔細符�
 
 - 標「推測」的是沒找到直接寫明的來源，照一般古生物知識畫，她可以挑。沒有標的都有來源。
 - 只畫會變成化石的部分：牙齒就是牙齒，不畫活的動物、不上活體的顏色。
-- 每件最多 30 個像素塊寬高，用 `tools/art/icons.py` 每格取一個顏色還原，不縮圖。
-- 核對時看還原後的 32×32，不是看 Gemini 的大圖：大圖有、縮小看不到的特徵，算沒有。
+- 每件最多 48 格，用 `tools/art/fossil_hand.py` 還原。
+- 核對時看還原後的 48×48，不是看 Gemini 的大圖：大圖有、縮小看不到的特徵，算沒有。
 
 ## 第一批的特徵
 
@@ -45,6 +45,18 @@ Exactly the same style, pixel size, lighting, magenta background and layout rule
 (3) One fossil molar of the straight-tusked elephant Palaeoloxodon, chewing surface seen obliquely from above so that a little of the side is visible, long and narrow, lying from left to right. Ten to twelve thin pale cream enamel loops cross the narrow width one behind another; each loop swells into a small diamond (lozenge) in the middle. Inside the loops dark brown dentine, between the loops mid-brown cement: three clearly different colours. Short broken roots below.
 (4) Fossil fish Diplomystus dentatus, complete brown skeleton pressed flat on a thin irregular slab of cream limestone, side view facing left. Mouth clearly turned UPWARDS, lower jaw steep. Deep rounded belly with a row of tiny scutes along its lower edge. One small dorsal fin at the middle of the back. The anal fin is very LONG and low: many short rays along the lower edge from behind the belly almost to the tail. Tail deeply forked, the lower lobe slightly longer. Backbone with fine ribs visible.
 
-## 核對
+## 核對（2026/12/29，7 種；靜蟹還沒畫）
 
-還沒畫。每件畫完，把上面每一條特徵寫「有」或「沒有」，沒有就在同一個對話要求重畫那一件。
+上面的提示詞是第一版，實際送的有改：加了「CHUNKY LOW RESOLUTION, very big square pixel blocks」，一張只放 2～4 件。看還原後的 48×48（不是 32：13 節胸節最少要 26 列，32 格放不下；工坊的格子在電腦和手機上大多是 48px，剛好一格一像素）。後製和手改在 `tools/art/fossil_hand.py`，跑完看 `contact.png`。
+
+| 代號 | Gemini 畫錯的 | 怎麼改 | 最後核對 |
+| --- | --- | --- | --- |
+| elrathia | 胸節只有 10 節、頰刺太長 | 重畫一次頰刺變短；胸節手動補 3 節 | 13 節（逐列數過）、頰刺短、尾甲小有凹口：有 |
+| star_urchin | 多一個孔（畫成別種沙錢），重畫還是 6 個 | 新對話改用「五角星對稱、最下面沒有孔」描述才對；手補 4 個生殖孔 | 五孔對五瓣、離花瓣近離邊緣遠、前側兩孔較短：有 |
+| mesolim | 活動刺糊在一起、石板是正方形 | 頭胸甲用 Gemini 的，後體、尾劍、石板手畫 | 頰刺到後體前五分之一、眼脊、兩側各 6 根刺：有 |
+| sharktooth | 第一次像彎鉤 | 重畫後對；縮小時手補鋸齒 | 寬三角、鋸齒、淺凹、V 形牙頸、牙根溝：有 |
+| deer | 第一次後支是彎的 | 重畫後對；手補瘤突 | 前支兩叉、後支長直、沒有眉枝：有 |
+| eleph | 第一次畫成鋸齒線 | 重畫後對，但有 84 格寬，縮小會糊，照它手畫 | 環封閉、中間菱形、三種顏色：有。**環只有 7 片，比真的少**，48 格放不下更多 |
+| diplomystus | 三次都嘴朝前、臀鰭太短 | 照它的顏色手畫 | 嘴朝上、肚子深、臀鰭長、稜鱗、尾鰭下葉略長：有。臀鰭畫 12 根鰭條，真的是 38～40 根 |
+
+對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/9d3e46e4b9552985 （sheet2-fine）、https://gemini.google.com/app/3de3f255cdffbf6d （sheet3）。還沒接進遊戲，等 Wei 看過對照圖。
