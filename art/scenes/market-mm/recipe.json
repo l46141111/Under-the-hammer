@@ -1,0 +1,638 @@
+{
+ "colors": 220,
+ "bg": "#8A7450",
+ "sources": [
+  {
+   "file": "raw/room.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 578,
+   "bands": [
+    [
+     0,
+     200,
+     146
+    ],
+    [
+     200,
+     228,
+     20
+    ],
+    [
+     228,
+     299,
+     82
+    ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    76,
+    152,
+    248
+   ],
+   "px_colors": [
+    24,
+    40,
+    12
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/room2.png",
+   "kind": "plate",
+   "name": "room2",
+   "w": 578,
+   "bands": [
+    [
+     0,
+     200,
+     146
+    ],
+    [
+     200,
+     228,
+     20
+    ],
+    [
+     228,
+     299,
+     82
+    ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    76,
+    152,
+    248
+   ],
+   "px_colors": [
+    24,
+    40,
+    12
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/stalls1-less.png",
+   "kind": "sheet",
+   "scale": 0.2136,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st1",
+     "rows": [
+      [
+       186,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg1",
+       "rows": [
+        [
+         0,
+         186,
+         19.86
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st2",
+     "rows": [
+      [
+       200,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg2",
+       "rows": [
+        [
+         0,
+         200,
+         21.36
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st3",
+     "rows": [
+      [
+       196,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg3",
+       "rows": [
+        [
+         0,
+         196,
+         20.93
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st4",
+     "rows": [
+      [
+       148,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg4",
+       "rows": [
+        [
+         0,
+         148,
+         15.81
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/stalls2-less.png",
+   "kind": "sheet",
+   "scale": 0.2136,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st5",
+     "rows": [
+      [
+       208,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg5",
+       "rows": [
+        [
+         0,
+         208,
+         22.21
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st6",
+     "rows": [
+      [
+       163,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg6",
+       "rows": [
+        [
+         0,
+         163,
+         17.41
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st7",
+     "rows": [
+      [
+       200,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg7",
+       "rows": [
+        [
+         0,
+         200,
+         21.36
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st8",
+     "rows": [
+      [
+       178,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg8",
+       "rows": [
+        [
+         0,
+         178,
+         19.01
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/tables3.png",
+   "kind": "sheet",
+   "scale": 0.393,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    {
+     "name": "table1",
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       38,
+       9
+      ],
+      [
+       38,
+       -1,
+       12.5
+      ]
+     ]
+    },
+    {
+     "name": "table2",
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       32,
+       9
+      ],
+      [
+       32,
+       -1,
+       12.5
+      ]
+     ]
+    },
+    {
+     "name": "table3",
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       37,
+       9
+      ],
+      [
+       37,
+       -1,
+       12.5
+      ]
+     ]
+    },
+    {
+     "name": "table4",
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       38,
+       9
+      ],
+      [
+       38,
+       -1,
+       12.5
+      ]
+     ]
+    },
+    {
+     "name": "table5",
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       41,
+       9
+      ],
+      [
+       41,
+       -1,
+       12.5
+      ]
+     ]
+    },
+    {
+     "name": "table6",
+     "layer": "mid",
+     "rows": [
+      [
+       0,
+       40,
+       9
+      ],
+      [
+       40,
+       -1,
+       12.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/shades.png",
+   "kind": "sheet",
+   "scale": 0.52,
+   "gap": 3,
+   "fringe": 3,
+   "min": 900,
+   "names": [
+    {
+     "name": "parasol_red",
+     "scale": 0.553,
+     "layer": "mid"
+    },
+    {
+     "name": "parasol_green",
+     "scale": 0.553,
+     "layer": "mid"
+    },
+    {
+     "name": "sh_blue",
+     "scale": 0.553,
+     "layer": "mid"
+    },
+    {
+     "name": "tarp_blue",
+     "layer": "mid"
+    },
+    {
+     "name": "tarp_orange",
+     "layer": "mid"
+    },
+    {
+     "name": "sh_patch",
+     "layer": "mid"
+    }
+   ]
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "gap": 3,
+   "fringe": 3,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "baskets",
+     "scale": 0.4,
+     "layer": "front"
+    },
+    {
+     "name": "sacks",
+     "scale": 0.36,
+     "layer": "front"
+    },
+    {
+     "name": "stool_red",
+     "scale": 0.32,
+     "layer": "front"
+    },
+    {
+     "name": "stool_blue",
+     "scale": 0.32,
+     "layer": "front"
+    },
+    {
+     "name": "grinder",
+     "scale": 0.46,
+     "layer": "front"
+    },
+    {
+     "name": "boulder",
+     "scale": 0.36,
+     "layer": "front"
+    },
+    {
+     "name": "covered",
+     "scale": 0.72,
+     "layer": "mid"
+    }
+   ]
+  },
+  {
+   "file": "raw/crowd.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "gap": 2,
+   "fringe": 3,
+   "names": [
+    {
+     "name": "p1",
+     "layer": "back"
+    },
+    {
+     "name": "p2",
+     "layer": "back"
+    },
+    {
+     "name": "p3",
+     "layer": "back"
+    },
+    {
+     "name": "p4",
+     "layer": "back"
+    },
+    {
+     "name": "p5",
+     "layer": "back"
+    },
+    {
+     "name": "p6",
+     "layer": "back"
+    },
+    {
+     "name": "p7",
+     "layer": "back"
+    },
+    {
+     "name": "p8",
+     "layer": "back"
+    },
+    {
+     "name": "p9",
+     "layer": "back"
+    },
+    {
+     "name": "p10",
+     "layer": "back"
+    },
+    {
+     "name": "p11",
+     "layer": "back"
+    },
+    {
+     "name": "p12",
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "file": "raw/side.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "gap": 3,
+   "fringe": 8,
+   "min": 900,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "s_pots",
+     "scale": 0.36,
+     "layer": "front"
+    },
+    {
+     "name": "s_lathe",
+     "scale": 0.38,
+     "layer": "front"
+    },
+    {
+     "name": "s_tea",
+     "scale": 0.4,
+     "layer": "front"
+    },
+    {
+     "name": "s_bike",
+     "scale": 0.38,
+     "layer": "front"
+    },
+    null,
+    {
+     "name": "s_rough",
+     "scale": 0.3,
+     "layer": "front"
+    },
+    {
+     "name": "s_barrow",
+     "scale": 0.36,
+     "layer": "front"
+    },
+    {
+     "name": "s_mats",
+     "scale": 0.28,
+     "layer": "front"
+    }
+   ]
+  },
+  {
+   "file": "raw/props.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "gap": 3,
+   "fringe": 3,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "n_sacks",
+     "scale": 0.72,
+     "layer": "front"
+    },
+    null,
+    null,
+    null,
+    {
+     "name": "n_boulder",
+     "scale": 0.66,
+     "layer": "front"
+    },
+    null
+   ]
+  },
+  {
+   "file": "raw/side.png",
+   "kind": "sheet",
+   "scale": 0.4,
+   "gap": 3,
+   "fringe": 8,
+   "min": 900,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "n_rough",
+     "scale": 0.62,
+     "layer": "front"
+    },
+    null,
+    null
+   ]
+  }
+ ],
+ "pack": {
+  "file": "src/assets/48c-曼德勒圖.js",
+  "name": "ART_MKMM"
+ }
+}
