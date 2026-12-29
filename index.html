@@ -1080,7 +1080,7 @@ const SITES={
     {name:'含化石砂岩',rk:'sand',hp:2,take:.9,con:[['crab',.18],['sanddollar',.15],['oyster',.1]]},
     {name:'泥質砂岩',rk:'mud',hp:2,take:.85,con:[['crab',.12],['sharktooth',.05],['snail',.12]]},
     {name:'貝殼碎屑層',rk:'shell',hp:2,take:.9,con:[['oyster',.35],['sharktooth',.04]]}]},
-  shuinan:{region:'tw',name:'新北 瑞芳 水湳洞',short:'瑞芳 水湳洞',strat:'南港層',age:'中新世中期，約 1500 萬年前',fare:400,rows:[
+  shuinan:{region:'tw',name:'新北 瑞芳 水湳洞',short:'瑞芳 水湳洞',strat:'南港層',age:'中新世中期，約 1500 萬年前',fare:400,warn:'這裡現在是地質公園。真的去玩時，化石看看就好，不要敲、也不要帶走。',rows:[
     {name:'頭帕海膽層',rk:'sand',hp:2,take:.85,con:[['cid_spine',.28],['cidaroid',.025]]},
     {name:'砂頁岩互層',rk:'shale',hp:1,take:.8,con:[['snail',.1],['trace',.08]]},
     {name:'心形海膽層',rk:'sand',hp:2,take:.85,con:[['heart_urchin',.25],['shell',.12]]},
@@ -3016,7 +3016,7 @@ function renderTravel(){
         const s=SITES[id],here=S.site===id,c=costTo(r,id),shut=siteShut(id);
         if(!siteOpen(id))return lockRow(s.name,UNL_HINT[SITE_UNL[id]]||'');
         const finds=[...new Set(s.rows.flatMap(L=>L.con.map(x=>SPEC[x[0]].name)))].join('、');
-        return `<div class="dest${here?' here':''}"><div><b>${s.name}</b><p>${s.strat} · ${s.age}</p><p>可能找到：${finds}</p>${s.big?`<p class="dhint">運氣好的話，可能挖到${SPEC[s.big.id].name}，不過要花好幾天。</p>`:''}${s.shut?`<p class="dhint">${shut?'現在是冬天，採石場休息中，':'冬天不開放，'}春天才會再開。</p>`:''}</div><button class="btn${here?'':' primary'}" type="button" data-go="${r}:${id}"${here||S.money<c||shut?' disabled':''}>${here?'目前在這裡':shut?'冬季休息':c?nt(c):'免費回台灣'}</button></div>`;
+        return `<div class="dest${here?' here':''}"><div><b>${s.name}</b><p>${s.strat} · ${s.age}</p><p>可能找到：${finds}</p>${s.big?`<p class="dhint">運氣好的話，可能挖到${SPEC[s.big.id].name}，不過要花好幾天。</p>`:''}${s.shut?`<p class="dhint">${shut?'現在是冬天，採石場休息中，':'冬天不開放，'}春天才會再開。</p>`:''}${s.warn?`<p class="dhint">${s.warn}</p>`:''}</div><button class="btn${here?'':' primary'}" type="button" data-go="${r}:${id}"${here||S.money<c||shut?' disabled':''}>${here?'目前在這裡':shut?'冬季休息':c?nt(c):'免費回台灣'}</button></div>`;
       }).join('');
     }
     const fare=r!==S.region&&RG.fare?`來回機票 ${nt(RG.fare)} · 住宿每天 ${nt(RG.stay)}`:r==='tw'&&S.region!=='tw'?'回程機票已經付過了，回台灣免費':r===S.region&&r!=='tw'&&!RG.mk?'境內移動只付車資':'';
