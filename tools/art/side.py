@@ -1,4 +1,4 @@
-"""玩家側面：六張 Gemini 草稿還原、統一顏色，組成站立一格＋走路八格（每格 46×60），輸出 art/scenes/people/player-side.png。在 repo 根目錄跑。"""
+"""玩家側面：Gemini 草稿還原、統一顏色，組成站立一格＋走路六格（每格 46×60），輸出 art/scenes/people/player-side.png。手幾乎不擺、步伐短（Wei：「走路感覺太用力了 特別是手部」）。在 repo 根目錄跑。"""
 import sys;sys.path.insert(0,'tools/art')
 from people import rest
 from PIL import Image
@@ -53,9 +53,9 @@ def comp(body,legs,dy):
     put(legs,0);put(body,dy);return o
 B={n:split(S[n]) for n in S}
 from people import outline
-fr=[comp(B['A'][0],B['A'][1],1),comp(B['P'][0],swap(B['B'][1]),1),comp(B['P'][0],B['P'][1],0),comp(B['C'][0],B['C'][1],0),
-    comp(B['D'][0],swap(B['D'][1]),1),comp(B['B'][0],B['B'][1],1),comp(B['P'][0],swap(B['P'][1]),0),comp(B['C'][0],swap(B['C'][1]),0)]
+N0=B['idle'][0]
+fr=[comp(N0,swap(B['B'][1]),1),comp(N0,B['P'][1],0),comp(N0,B['C'][1],0),comp(B['B'][0],B['B'][1],1),comp(N0,swap(B['P'][1]),0),comp(N0,swap(B['C'][1]),0)]
 idle=comp(*B['idle'],0)
 F=[outline(f,99) for f in [idle]+fr]
-sh=Image.new('RGBA',(46*9,60));[sh.alpha_composite(f,(46*k,0)) for k,f in enumerate(F)]
+sh=Image.new('RGBA',(46*7,60));[sh.alpha_composite(f,(46*k,0)) for k,f in enumerate(F)]
 sh.save('art/scenes/people/player-side.png')

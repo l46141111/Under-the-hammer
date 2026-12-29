@@ -7660,7 +7660,7 @@ const SPL_IMG={
    Wei：「那個敲開的動畫你直接全部重做吧，現在這樣太可怕了。」
    分鏡（2026/12/28 第三次改）：Wei 說從撬開、碎裂到露出標本「怪怪的 不太合理」，一束束的光很醜。前兩次的規矩照舊：發光後石頭不動、不畫手。
          石塊：鑿子從上面敲三下，裂縫先往下、再往兩邊分岔，石頭前面裂成四塊 → 工具收走，光只在裂縫裡 → 前面四塊鬆開，一塊一塊往前倒，
-         落在桌上、斷面朝上（上面留著標本的印子），就留在那裡。後半塊從頭到尾沒動過，標本本來就嵌在它的斷面上。
+         落在桌上、斷面朝上（上面留著標本的印子），就留在那裡。後半塊從頭到尾沒動過，標本本來就嵌在它的斷面上；石塊都落定以後，標本往上升到石頭上面，斷面留下它的印子，才不會被石塊擋住。
          石板（頁岩、片岩、板狀石灰岩）：從側面沿著層面敲開，上面那一片像翻書一樣掀起來，靠在後面的木擋板上；標本在翻起來的那一面，下面那片留著印子。
          稀有度只用顏色表示：裂縫裡的光、標本外圍一圈會呼吸的亮邊、幾顆小星星。沒有光束。
    畫面 112×106，全部用同一種大小的像素，跟標本圖一樣；不旋轉圖片、不用模糊的光。
@@ -7734,7 +7734,9 @@ function spFace(K,sprite){
   const bits=K.slab?[]:K.parts.map((f,k)=>{const D=f.getContext('2d').getImageData(0,0,W,H).data;let a=W,b=0,t=H,e=0;for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(D[(j*W+i)*4+3]){a=Math.min(a,i);b=Math.max(b,i);t=Math.min(t,j);e=Math.max(e,j);}
     const w=b-a+1,h=e-t+1,A1=cvs(w,h),B=cvs(w,h),u=B.getContext('2d');A1.getContext('2d').drawImage(f,-a,-t);u.translate(0,h);u.scale(1,-1);u.drawImage(A1,0,0);u.setTransform(1,0,0,1,0,0);u.globalCompositeOperation='source-in';u.drawImage(flip,-a,-(H-1-e));
     return{a:A1,b:B,e:solid(A1,shade(K.dk,-.12)),e2:solid(B,shade(K.dk,-.12)),i:a,j:t,w,h,dx:[-15,-4,12,6][k],fl:[95,92,95,88][k],at:[.24,.04,.34,.12][k]};});
-  return{c,imp,flip,bits,ring,W,H,sp,sx,sy,x0:K.x0,y0:K.slab?K.y0+3-H:K.y0};
+  // 石塊的標本最後要升到石頭上面，底邊剛好離開石頭，整件都看得到
+  let up=0;if(sp&&!K.slab){let t=32,b=0;const sd=sp.getContext('2d').getImageData(0,0,32,32).data;for(let j=0;j<32;j++)for(let i=0;i<32;i++)if(sd[(j*32+i)*4+3]>40){t=Math.min(t,j);b=Math.max(b,j);}up=Math.max(0,Math.min(sy+b+3,K.y0+sy+t-1));}
+  return{up,c,imp,flip,bits,ring,W,H,sp,sx,sy,x0:K.x0,y0:K.slab?K.y0+3-H:K.y0};
 }
 
 /* ---------- 鎚子和鑿子 ---------- */
@@ -7812,13 +7814,15 @@ function spDraw(){
       F.y0=hy+1-D;
     }else{
       // 後半塊就是原來的石頭，完全不動；標本本來就在它的斷面上
-      x.drawImage(F.c,F.x0,F.y0);if(F.sp)x.drawImage(F.sp,F.x0+F.sx,F.y0+F.sy);if(wh>0)tint(P.wf,wh,F.x0,F.y0,F.W,F.H);
+      x.drawImage(P.rise>0?F.imp:F.c,F.x0,F.y0);if(F.sp&&!P.rise)x.drawImage(F.sp,F.x0+F.sx,F.y0+F.sy);if(wh>0)tint(P.wf,wh,F.x0,F.y0,F.W,F.H);
     }
+    const sy=F.y0+F.sy-Math.round(P.rise*F.up);
+    if(P.rise>0)x.drawImage(F.sp,F.x0+F.sx,sy);
     // 稀有的：標本外圍一圈亮邊，三階慢慢呼吸
-    if(F.sp&&P.halo>0){const pul=RM?1:[.7,.85,1,.85][(P.f>>4)&3]*P.halo;F.ring.forEach(([i,j,r])=>spR(x,spRGBA(P.tier>=4?spCue('rainbow',Math.floor((i+j+(RM?0:P.f>>2))/7)):P.tier>=3?'#FFC24A':'#7BE0A0',(r===1?.95:.4)*pul),F.x0+F.sx+i,F.y0+F.sy+j));}
+    if(F.sp&&P.halo>0){const pul=RM?1:[.7,.85,1,.85][(P.f>>4)&3]*P.halo;F.ring.forEach(([i,j,r])=>spR(x,spRGBA(P.tier>=4?spCue('rainbow',Math.floor((i+j+(RM?0:P.f>>2))/7)):P.tier>=3?'#FFC24A':'#7BE0A0',(r===1?.95:.4)*pul),F.x0+F.sx+i,sy+j));}
     if(!K.slab)[...F.bits].sort((a,b)=>a.fl-b.fl).forEach(b=>{const u=clamp((o-.14-b.at)/.42,0,1);spFall(x,b,u*u*(1.6-.6*u),K,o>.04?1:0);if(u>=1&&!b.down){b.down=1;spDust(K.x0+b.i+b.dx+b.w/2,b.fl,6,b.w);spBits(K.x0+b.i+b.dx+b.w/2,b.fl-3,4,{v:.9,w:b.w});if(!ovFast)sfx.thud();}});
     // 標本上掃過一道反光、角落的星星
-    if(F.sp&&P.shine>0&&P.shine<1){const q=P.shine*70-6;for(let j=0;j<32;j++)for(let i=0;i<32;i++){const s=i+j*.5;if(s>=q&&s<q+3&&P.sm[j*32+i]){x.fillStyle='rgba(255,255,255,.6)';x.fillRect(F.x0+F.sx+i,F.y0+F.sy+j,1,1);}}}
+    if(F.sp&&P.shine>0&&P.shine<1){const q=P.shine*70-6;for(let j=0;j<32;j++)for(let i=0;i<32;i++){const s=i+j*.5;if(s>=q&&s<q+3&&P.sm[j*32+i]){x.fillStyle='rgba(255,255,255,.6)';x.fillRect(F.x0+F.sx+i,sy+j,1,1);}}}
     P.stars.forEach(s=>{const k=(P.f+s.ph)%60;if(k>20)return;const L=k<4||k>16?0:k<7||k>13?1:2;spR(x,'#FFFFFF',s.x,s.y);for(let q=1;q<=L;q++)[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>spR(x,q===2?s.c:'#FFFFFF',s.x+a*q,s.y+b*q));});
   }
   // 灰塵、碎屑
@@ -7837,55 +7841,59 @@ function spLoop(ts){
 }
 
 /* ---------- 整段演出 ---------- */
+const SP_SLOW=1.6;   // 整段放慢（Wei 2026/12/29：「整個過程太快了」）；改快慢只改這個數字
+const spTween=(ms,f,e)=>tween(ms*SP_SLOW,f,e),spWait=ms=>ovWait(ms*SP_SLOW);
 async function playSplit(r){
   if(ovBusy)return;ovOpen('剖開岩塊');ovBusy=true;
   E.ovArt.className='ovart stage4';E.ovArt.innerHTML='';const cv=cvs(SPW,SPH+SPT);E.ovArt.appendChild(cv);
   const dpr=window.devicePixelRatio||1,k=Math.max(1,Math.floor(E.ovArt.clientWidth*dpr/SPW));cv.style.width=SPW*k/dpr+'px';cv.style.height=(SPH+SPT)*k/dpr+'px';   // 整數倍放大，像素才會一樣大
   const d=r.hid?SPEC[r.hid]:null,K=spRock(r.rk),F=spFace(K,d?specArt(d.g,d.fg,d.hi):null),deg0=K.slab?-90:-180;
   const seam=K.slab?K.W-1:0;let tip=K.slab?[K.x0+K.W-1,K.y0+K.path[seam]]:[K.x0+K.path[2],K.y0];if(K.slab){let i=K.W-1;while(i>0&&!K.on(i,K.path[i]))i--;tip=[K.x0+i,K.y0+K.path[i]];}else{let j=0;while(j<K.H-1&&!K.on(K.path[j],j))j++;tip=[K.x0+K.path[j],K.y0+j+1];}
-  SP=A={alive:true,x:cv.getContext('2d'),f:0,acc:0,K,F,tier:r.tier,ps:[],stars:[],dy:-14,crack:0,open:0,flow:0,white:0,dim:0,glow:0,halo:0,set:false,cue:null,hit:0,shake:0,shine:0,smear:false,ham:0,hx:0,hy:0,deg:deg0,deg0,chis:{show:false,off:0,x:tip[0],y:tip[1],flat:K.slab}};
+  SP=A={alive:true,x:cv.getContext('2d'),f:0,acc:0,K,F,tier:r.tier,ps:[],stars:[],dy:-14,crack:0,open:0,flow:0,white:0,dim:0,glow:0,halo:0,rise:0,set:false,cue:null,hit:0,shake:0,shine:0,smear:false,ham:0,hx:0,hy:0,deg:deg0,deg0,chis:{show:false,off:0,x:tip[0],y:tip[1],flat:K.slab}};
   if(F.sp){const q=F.sp.getContext('2d').getImageData(0,0,32,32).data;SP.sm=Array.from({length:1024},(_,k2)=>q[k2*4+3]>40);}
   const P=SP,name=ROCK[r.rk].name;spDraw();requestAnimationFrame(spLoop);
   E.ovMsg.textContent=r.rich?(r.rich==='m'?`${name}，表面閃著礦物的光。`:`${name}，表面看得到化石的紋路。`):name;
   // 放上沙袋
-  await tween(240,t=>{P.dy=-14*(1-t);},easeIn);spDust(SP_CX-22,SP_BASE,4,8);spDust(SP_CX+22,SP_BASE,4,8);sfx.thud();
-  await ovWait(160);P.chis.show=true;await tween(260,t=>{P.ham=t;P.deg=deg0;P.chis[K.slab?'x':'y']=tip[K.slab?0:1]+(K.slab?1:-1)*Math.round(14*(1-t));},easeOut);
+  await spTween(240,t=>{P.dy=-14*(1-t);},easeIn);spDust(SP_CX-22,SP_BASE,4,8);spDust(SP_CX+22,SP_BASE,4,8);sfx.thud();
+  await spWait(160);P.chis.show=true;await spTween(260,t=>{P.ham=t;P.deg=deg0;P.chis[K.slab?'x':'y']=tip[K.slab?0:1]+(K.slab?1:-1)*Math.round(14*(1-t));},easeOut);
   // 敲三下：每一下先抬高、快速打下去、停一下；裂縫長一段，提示色往上跳一階
   const cue=pickW(CUE_TBL[r.tier]),steps=SP_STEP[cue],hot=cue==='red'||cue==='rainbow';
   for(let n=0;n<3;n++){
-    const up=[15,18,24][n];await tween([190,170,250][n],t=>{P.deg=deg0+Math.round(up*t/3)*3;P.hx=Math.round(t*(K.slab?3:2));P.hy=-Math.round(t*3);},easeOut);await ovWait([40,40,130][n]);
-    await tween(55,t=>{P.deg=deg0+Math.round(up*(1-t)/3)*3;P.hx=Math.round((1-t)*2);P.hy=-Math.round((1-t)*3);},easeIn);
-    P.deg=deg0;P.hx=P.hy=0;P.smear=true;P.hit=12;P.shake=[2,2,4][n];P.cue=steps[n];{const c0=P.crack,c1=[.3,.62,1][n];tween(140,t=>{P.crack=c0+(c1-c0)*t;});}P.chis[K.slab?'x':'y']+=K.slab?-1:1;
+    const up=[15,18,24][n];await spTween([190,170,250][n],t=>{P.deg=deg0+Math.round(up*t/3)*3;P.hx=Math.round(t*(K.slab?3:2));P.hy=-Math.round(t*3);},easeOut);await spWait([40,40,130][n]);
+    await spTween(55,t=>{P.deg=deg0+Math.round(up*(1-t)/3)*3;P.hx=Math.round((1-t)*2);P.hy=-Math.round((1-t)*3);},easeIn);
+    P.deg=deg0;P.hx=P.hy=0;P.smear=true;P.hit=12;P.shake=[2,2,4][n];P.cue=steps[n];{const c0=P.crack,c1=[.3,.62,1][n];spTween(140,t=>{P.crack=c0+(c1-c0)*t;});}P.chis[K.slab?'x':'y']+=K.slab?-1:1;
     sfx.hit();tone([1250,1400,1600][n],.07,'square',.035);if(n===2)noise(.16,.32,900);spBits(P.chis.x,P.chis.y,[5,7,12][n],{v:1.3});
     if(n===0||steps[n]!==steps[n-1]){E.ovCues.innerHTML=`<span class="cue c-${steps[n]}"></span>`;E.ovMsg.textContent=CUE_MSG[steps[n]];if(n&&!ovFast)tone(440+n*220,.12,'triangle',.07);}
-    await ovWait(70);P.smear=false;await tween(80,t=>{P.deg=deg0+Math.round(3*t)*3;});await ovWait([60,60,20][n]);
+    await spWait(70);P.smear=false;await spTween(80,t=>{P.deg=deg0+Math.round(3*t)*3;});await spWait([60,60,20][n]);
   }
   P.cue=cue;E.ovMsg.textContent=CUE_MSG[cue];
   // 鎚子和鑿子收走，安靜下來。從這裡開始石頭完全不動，只有光在變
-  P.shake=0;P.crack=1;const gray=P.gray=cue==='gray';await tween(240,t=>{P.ham=1-t;P.chis.off=t;},easeIn);P.ham=0;P.chis.show=false;await ovWait(120);
+  P.shake=0;P.crack=1;const gray=P.gray=cue==='gray';await spTween(240,t=>{P.ham=1-t;P.chis.off=t;},easeIn);P.ham=0;P.chis.show=false;await spWait(120);
   if(!gray){
     if(!ovFast)tone(hot?66:98,hot?1.7:.9,'sine',.09);
-    P.glow=.7;await tween(hot?620:360,t=>{P.flow=t;P.dim=t;});P.flow=1.2;
-    for(let n=0;n<(hot?2:0);n++){P.glow=1;if(!ovFast)tone(196+n*66,.16,'triangle',.08);await ovWait(170);P.glow=.7;await ovWait(150);}
-    P.glow=1;await ovWait(hot?260:120);
+    P.glow=.7;await spTween(hot?620:360,t=>{P.flow=t;P.dim=t;});P.flow=1.2;
+    for(let n=0;n<(hot?2:0);n++){P.glow=1;if(!ovFast)tone(196+n*66,.16,'triangle',.08);await spWait(170);P.glow=.7;await spWait(150);}
+    P.glow=1;await spWait(hot?260:120);
   }
   // 打開
   const tn=(im,col)=>{const c=cvs(im.width,im.height),y=c.getContext('2d');y.drawImage(im,0,0);y.globalCompositeOperation='source-in';y.fillStyle=col;y.fillRect(0,0,c.width,c.height);return c;},gl=mix(cue==='rainbow'?'#FFE9B0':spCue(cue),'#FFFFFF',.72);
   P.wf=tn(F.c,gl);F.edge=tn(F.c,shade(K.dk,-.35));P.white=gray?0:.75;sfx.brk();
   spBits(SP_CX,K.y0+K.H*.4,gray?6:9,{v:1,w:30});if(gray)spDust(SP_CX,SP_BASE-6,10,44);
-  if(K.slab){await tween(520,t=>{P.open=Math.max(.02,t);P.white=gray?0:.75*(1-t);},easeOut);P.set=true;spDust(SP_CX,F.y0+F.H,8,40);if(!ovFast)sfx.thud();}
-  else await tween(1200,t=>{P.open=Math.max(.02,t);P.white=gray?0:Math.max(0,.75-t*.9);},t=>t);
-  P.open=1;P.white=0;await ovWait(120);
+  if(K.slab){await spTween(520,t=>{P.open=Math.max(.02,t);P.white=gray?0:.75*(1-t);},easeOut);P.set=true;spDust(SP_CX,F.y0+F.H,8,40);if(!ovFast)sfx.thud();}
+  else await spTween(1500,t=>{P.open=Math.max(.02,t);P.white=gray?0:Math.max(0,.75-t*.9);},t=>t);
+  P.open=1;P.white=0;await spWait(120);
   if(d){
+    if(!K.slab){if(!ovFast)tone(330,.5,'triangle',.06,0,660);await spTween(620,t=>{P.rise=Math.max(.001,t);},t=>t*t*(3-2*t));P.rise=1;await spWait(60);}
+    const cy=F.y0+F.H/2-F.up;
     const sc=r.tier>=4?['#FFD23D','#4FA3FF','#FF4A3D','#3BD47A']:r.tier>=3?['#FFC24A','#FF8A4A']:r.tier>=2?['#9FF0C0']:['#FFF3C4'];
-    for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(F.y0+F.H/2+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
+    for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(cy+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
     fanfare(r.tier);E.ovBig.textContent=TNAME[r.tier]+'！';E.ovBig.className='ovbig t'+r.tier;
     E.ovMsg.textContent=d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
-    if(r.tier>=2)tween(320,t=>{P.halo=t;},easeOut);
-    tween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await tween(520,t=>{P.shine=t;});P.shine=0;
-  }else{tween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await ovWait(200);}
+    if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
+    spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
+  }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}
   if(r.batch&&r.batch.others.length){E.ovBatch.innerHTML=`<div class="obh">這次剖開 ${r.batch.n} 塊，其他收穫</div><ul>${r.batch.others.map(n=>`<li>${n}</li>`).join('')}</ul>`;E.ovBatch.hidden=false;}
-  await ovWait(250);
+  await spWait(250);
   ovBusy=false;ovFast=false;E.ovSkip.hidden=true;
   const left=S.grid.filter(it=>it&&it.t==='rock').length;
   lastFind=r.hid&&r.tier>=3?{id:r.hid,tier:r.tier,src:r.src,day:S.day}:null;
