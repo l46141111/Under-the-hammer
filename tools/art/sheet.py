@@ -192,10 +192,16 @@ def main():
             if isinstance(n, dict) and n.get('tint'): *c, q = n['tint']; sub = np.clip(sub * (1 - q) + np.array(c, np.float32) * q, 0, 255).astype(np.uint8)   # 往某個顏色靠：[紅, 綠, 藍, 比例]
             if isinstance(n, dict) and n.get('foot'): sub, m = sub[:-n['foot']], m[:-n['foot']]   # 底邊多出來的幾列原圖像素不要
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
+            for _ in range(n.get('thin', 0) if isinstance(n, dict) else 0): m = erode(m)   # 鐵窗、欄杆太密的時候把線修細
+            if isinstance(n, dict) and n.get('w'): k = n['w'] / sub.shape[1]; w, h = n['w'], max(1, round(sub.shape[0] * k))   # 直接指定寬度（像素），高度照比例
             if isinstance(n, dict) and n.get('h'): h = n['h']   # 要壓扁或拉高時直接指定高度（像素）
             if isinstance(n, dict) and n.get('layer'):   # 直接縮到那一層的粗細，一個像素塊存一個像素
                 q = LAYER[n['layer']] / 2; units[name] = LAYER[n['layer']]; w, h = max(1, round(sub.shape[1] * k * q)), max(1, round((n.get('h') or sub.shape[0] * k) * q))
-            rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
+            if isinstance(n, dict) and n.get('squash'):   # 桌面、層板要壓扁：[到原圖高度的幾成, 縮成幾列]，一段一段縮，寬度照 w；有 layer 時一列就是一個像素塊
+                y0 = 0; parts = []; src = sub if s.get('fringe') else despill(sub)
+                for f, bh in n['squash']: y1 = round(sub.shape[0] * f); parts.append(shrink(src[y0:y1], m[y0:y1].astype(np.float32), w, bh)); y0 = y1
+                rgb, al = np.vstack([q[0] for q in parts]), np.vstack([q[1] for q in parts])
+            else: rgb, al = shrink(sub if s.get('fringe') else despill(sub), m.astype(np.float32), w, h)
             if isinstance(n, dict) and n.get('glass'):   # 玻璃的部分挖空，遊戲裡再疊透明的反光
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
             if isinstance(n, dict) and n.get('warm'):   # 透明的水晶、燭光透出洋紅底：粉紅的地方改成暖白
