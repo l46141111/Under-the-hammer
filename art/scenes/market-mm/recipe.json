@@ -75,6 +75,210 @@
    "layer": "back"
   },
   {
+   "file": "raw/stalls1.png",
+   "kind": "sheet",
+   "scale": 0.2136,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st1",
+     "rows": [
+      [
+       186,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg1",
+       "rows": [
+        [
+         0,
+         186,
+         19.86
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st2",
+     "rows": [
+      [
+       200,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg2",
+       "rows": [
+        [
+         0,
+         200,
+         21.36
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st3",
+     "rows": [
+      [
+       196,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg3",
+       "rows": [
+        [
+         0,
+         196,
+         20.93
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st4",
+     "rows": [
+      [
+       148,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg4",
+       "rows": [
+        [
+         0,
+         148,
+         15.81
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/stalls2.png",
+   "kind": "sheet",
+   "scale": 0.2136,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st5",
+     "rows": [
+      [
+       208,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg5",
+       "rows": [
+        [
+         0,
+         208,
+         22.21
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st6",
+     "rows": [
+      [
+       163,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg6",
+       "rows": [
+        [
+         0,
+         163,
+         17.41
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st7",
+     "rows": [
+      [
+       200,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg7",
+       "rows": [
+        [
+         0,
+         200,
+         21.36
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st8",
+     "rows": [
+      [
+       178,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg8",
+       "rows": [
+        [
+         0,
+         178,
+         19.01
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "file": "raw/tables3.png",
    "kind": "sheet",
    "scale": 0.393,
@@ -323,31 +527,6 @@
    ]
   },
   {
-   "file": "raw/goods1.png",
-   "kind": "sheet",
-   "scale": 0.1658,
-   "gap": 3,
-   "fringe": 3,
-   "min": 900,
-   "names": [
-    "g_yellow",
-    "g_black",
-    "g_red",
-    "g_pile",
-    "g_lav",
-    "g_slices",
-    "g_bangle",
-    "g_cab",
-    "g_packet",
-    "g_bowl",
-    "g_scale",
-    "g_torch",
-    null,
-    "g_ledger",
-    "g_kettle"
-   ]
-  },
-  {
    "file": "raw/side.png",
    "kind": "sheet",
    "scale": 0.4,
@@ -395,48 +574,6 @@
      "scale": 0.28,
      "layer": "front"
     }
-   ]
-  },
-  {
-   "file": "raw/goods2.png",
-   "kind": "sheet",
-   "scale": 0.136,
-   "gap": 3,
-   "fringe": 3,
-   "min": 900,
-   "names": [
-    "h_green",
-    "h_white",
-    "h_long",
-    "h_betel",
-    "h_books",
-    "h_spray",
-    "h_tiffin",
-    "h_parcels",
-    "h_blank",
-    null,
-    null,
-    "h_flask",
-    "h_cash",
-    "h_chips",
-    null
-   ]
-  },
-  {
-   "file": "raw/goods2.png",
-   "kind": "sheet",
-   "crop": [
-    555,
-    222,
-    668,
-    302
-   ],
-   "scale": 0.136,
-   "gap": 14,
-   "fringe": 3,
-   "min": 900,
-   "names": [
-    "h_discs"
    ]
   },
   {

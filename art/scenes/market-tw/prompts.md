@@ -71,3 +71,8 @@ High-end 2D pixel art background, chunky pixel blocks: the WHOLE image is only 2
 2D pixel art sprite sheet, chunky pixel blocks, every block the same square size and clearly visible, hard edges, no anti-aliasing, no blur, no dithering. Aspect ratio 4:3, flat pure magenta #FF00FF background, wide gaps, nothing touching or cropped, no shadows, no people, no text. Six EMPTY vendor tables, 2 columns and 3 rows, each exactly 47 pixel blocks wide and about 21 blocks tall, front view seen slightly from above, table top clearly visible: burgundy cloth; white folding table with a short green cloth; navy cloth with a two-step riser; wooden counter with four drawers; grey folding table with a cream cloth and red runner; crates carrying a plank with a brown cloth.
 
 第二張：three stall frames, open below, each about 50 pixel blocks wide and 52 tall: steel pipe frame with a blank red banner; steel frame with a wire grid hung with bead necklaces and jade pendants under a blank yellow banner; wooden frame with a blank dark sign board and two small red lanterns.
+
+
+## 整攤一起畫（2026/12/29 生成）
+
+一張放兩攤（21:9）或四攤（4:3）。四攤的台灣第二張一直失敗，拆成一張兩攤就過了。開頭固定：Generate one image, same pixel art style and camera angle: TWO dressed vendor tables side by side on flat pure magenta #FF00FF, wide gap, nothing cropped, no people, no text. 接著一攤一句，寫桌布、什麼東西在哪個角落、哪裡高哪裡空，內容照 layout.md「每一攤怎麼陳列」。

@@ -77,95 +77,217 @@
    "layer": "back"
   },
   {
-   "file": "raw/tables3.png",
+   "file": "raw/stalls1.png",
    "kind": "sheet",
-   "scale": 0.393,
-   "gap": 3,
+   "scale": 0.228,
+   "gap": 6,
    "fringe": 3,
-   "min": 900,
+   "min": 3000,
    "names": [
     {
-     "name": "table1",
-     "layer": "mid",
+     "name": "st1",
      "rows": [
       [
-       0,
-       31,
-       9
-      ],
-      [
-       31,
+       200,
        -1,
-       12.5
+       10.5
       ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg1",
+       "rows": [
+        [
+         0,
+         200,
+         22.8
+        ]
+       ]
+      }
      ]
     },
     {
-     "name": "table2",
-     "layer": "mid",
+     "name": "st2",
      "rows": [
       [
-       0,
-       40,
-       9
-      ],
-      [
-       40,
+       193,
        -1,
-       12.5
+       10.5
       ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg2",
+       "rows": [
+        [
+         0,
+         193,
+         22.0
+        ]
+       ],
+       "clear": true
+      }
      ]
     },
     {
-     "name": "table3",
-     "layer": "mid"
-    },
-    {
-     "name": "table4",
-     "layer": "mid",
+     "name": "st3",
      "rows": [
       [
-       0,
-       35,
-       9
-      ],
-      [
-       35,
+       173,
        -1,
-       12.5
+       10.5
       ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg3",
+       "rows": [
+        [
+         0,
+         173,
+         19.72
+        ]
+       ]
+      }
      ]
     },
     {
-     "name": "table5",
-     "layer": "mid",
+     "name": "st4",
      "rows": [
       [
-       0,
-       31,
-       9
-      ],
-      [
-       31,
+       158,
        -1,
-       12.5
+       10.5
       ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg4",
+       "rows": [
+        [
+         0,
+         158,
+         18.01
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/stalls2.png",
+   "kind": "sheet",
+   "scale": 0.1736,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st5",
+     "rows": [
+      [
+       319,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg5",
+       "rows": [
+        [
+         0,
+         319,
+         24
+        ]
+       ]
+      }
      ]
     },
     {
-     "name": "table6",
-     "layer": "mid",
+     "name": "st6",
      "rows": [
       [
-       0,
-       31,
-       9
-      ],
-      [
-       31,
+       270,
        -1,
-       12.5
+       10.5
       ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg6",
+       "rows": [
+        [
+         0,
+         270,
+         23.44
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "file": "raw/stalls3.png",
+   "kind": "sheet",
+   "scale": 0.1736,
+   "gap": 6,
+   "fringe": 3,
+   "min": 3000,
+   "names": [
+    {
+     "name": "st7",
+     "rows": [
+      [
+       266,
+       -1,
+       10.5
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg7",
+       "rows": [
+        [
+         0,
+         266,
+         23.09
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "name": "st8",
+     "rows": [
+      [
+       265,
+       -1,
+       11
+      ]
+     ],
+     "layer": "mid",
+     "more": [
+      {
+       "name": "sg8",
+       "rows": [
+        [
+         0,
+         265,
+         23.0
+        ]
+       ],
+       "clear": true
+      }
      ]
     }
    ]
@@ -356,30 +478,6 @@
    ]
   },
   {
-   "file": "raw/goods1.png",
-   "kind": "sheet",
-   "scale": 0.1573,
-   "gap": 3,
-   "fringe": 3,
-   "min": 900,
-   "names": [
-    "g_case",
-    "g_glass",
-    "g_peg",
-    "g_bust",
-    "g_rack",
-    "g_boulder",
-    "g_slab",
-    "g_rose",
-    "g_blue",
-    "g_arag",
-    "g_seal",
-    "g_tea",
-    "g_amber",
-    "g_bin"
-   ]
-  },
-  {
    "file": "raw/side.png",
    "kind": "sheet",
    "scale": 0.4,
@@ -422,60 +520,6 @@
     },
     null,
     null
-   ]
-  },
-  {
-   "file": "raw/goods2.png",
-   "kind": "sheet",
-   "scale": 0.1275,
-   "gap": 3,
-   "fringe": 3,
-   "min": 900,
-   "names": [
-    {
-     "name": "h_lamp",
-     "scale": 0.1445
-    },
-    {
-     "name": "h_scale",
-     "scale": 0.119
-    },
-    null,
-    null,
-    "h_mirror",
-    "h_gift",
-    "h_card",
-    "h_gourd",
-    "h_rings",
-    "h_beads",
-    "h_news",
-    "h_flask",
-    {
-     "name": "h_chest",
-     "scale": 0.1445
-    },
-    null,
-    "h_cord"
-   ]
-  },
-  {
-   "file": "raw/goods2.png",
-   "kind": "sheet",
-   "crop": [
-    290,
-    72,
-    410,
-    175
-   ],
-   "scale": 0.1275,
-   "gap": 14,
-   "fringe": 3,
-   "min": 900,
-   "names": [
-    {
-     "name": "h_loupe",
-     "scale": 0.1105
-    }
    ]
   },
   {
