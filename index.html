@@ -8611,6 +8611,14 @@ const MOT={
   belem:[15,4,(x,y)=>{const h=x>3?1.7*(1-(x-3)/5):1.7;if(Math.abs(y)>h)return null;return y<-.6?.94:y<.6?.7:.32;}],
   tusk:[16,6,(x,y)=>{const c=(x*x)*.055-1.6,h=.5+(x+8)*.07;if(Math.abs(y-c)>h)return null;return y<c?.9:.46;}],
   bone:[15,7,(x,y)=>{const e=x<-4.5?2.9-Math.abs(x+6)*.5:1.7;if(Math.abs(y)>e||(x<-6.4&&Math.abs(y)<.6))return null;if(x>6)return .12;return y<-e*.4?.92:y<e*.35?.68:.34;}],
+  // 魚龍脊椎骨：圓盤，中間往內凹
+  disc:[11,11,(x,y)=>{const r=Math.hypot(x,y);if(r>5.3)return null;return r>4.2?.9:r>3?(x+y<0?.3:.62):r>1.2?(x+y<0?.16:.46):.08;}],
+  // 鯨的脊椎骨：圓的椎體，上面一根棘突，兩邊各一根橫突
+  vert:[17,13,(x,y)=>{const r=Math.hypot(x,y-2.4);if(r<=4.1)return r>3?.86:x+y<2?.42:.64;if(y<-1&&Math.abs(x)<=1.2)return x<0?.92:.5;if(Math.abs(y-1.6)<=1.1&&Math.abs(x)<=8)return y<1.4?.88:.42;return null;}],
+  // 鯨的耳骨：像捲起來的小貝殼，一側有開口
+  ear:[12,8,(x,y)=>{const d=motDisc(x,y,5.7,3.8);if(d>1)return null;if(y>.2&&y<1.6&&x>-3.2)return .08;return d>.72?(y<0?.7:.3):y<0?.95:.56;}],
+  // 四不像的鹿角：主枝加兩個分岔
+  antler:[17,13,(x,y)=>{const s=(ax,ay,bx,by,w)=>{const dx=bx-ax,dy=by-ay,k=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(x-ax-dx*k,y-ay-dy*k)<=w;};if(!(s(-7,5,-2,2,1.3)||s(-2,2,6,4,.95)||s(-2,2,1,-3,1.1)||s(1,-3,0,-6,.8)||s(1,-3,6,-5,.8)))return null;return (Math.round(x)+Math.round(y)*2)%5===0?.45:.86;}],
   plate:[11,8,(x,y)=>{const d=motDisc(x,y,5.4,4);if(d>1)return null;return d>.76?.24:(Math.floor(x+20)%3===0&&Math.floor(y+20)%2===0)?.24:.7;}],
   spine:[15,3,(x,y)=>Math.abs(y)>(x<-5?1.4:1)?null:x<-6?.3:y<0?.94:y<1?.7:.36],
   crab:[11,8,(x,y)=>{if(x>1.5){return Math.abs(y-.8)<=1.2&&x<5.5?(y<.8?.62:.26):null;}const d=motDisc(x+1.8,y,3.9,3.7);if(d>1||(x<-2&&Math.abs(y+.6-(x+2)*.15)<.75))return null;return d>.68?.24:y<-.5?.78:.5;}],
@@ -8627,7 +8635,7 @@ const MOT={
   leaf:[13,10,(x,y)=>{const X=Math.round(x),Y=Math.round(y);if(X===0&&Y>-4)return .1;if(Math.abs(X)<=5&&(Y+Math.abs(X)===2||Y+Math.abs(X)===-1||(X>0&&Y+X===4)))return (X*7+Y*3)%4?.1:null;return null;}]
 };
 // 標本對到哪一種小樣子：先看代號，再看大類
-const MOT_ID={turritella:'cone',turfil:'cone',murexl:'cone',clio:'cone',murex:'cone',belem:'belem',tusk:'tusk',garscale:'scales',trionyx:'plate',prionospine:'spine',mesolim:'rim',cluster:'cluster',garnet:'garnet',dendrite:'leaf'};
+const MOT_ID={turritella:'cone',turfil:'cone',murexl:'cone',clio:'cone',murex:'cone',belem:'belem',tusk:'tusk',garscale:'scales',trionyx:'plate',prionospine:'spine',ichthyo:'disc',whalevert:'vert',bulla:'ear',elaphurus:'antler',mesolim:'rim',cluster:'cluster',garnet:'garnet',dendrite:'leaf'};
 const MOT_G={shell:'shell',urchin:'urchin',spiral:'ammo',tooth:'tooth',bone:'bone',crab:'crab',trilo:'trilo',star:'star',insect:'insect',burrow:'burrow',leaf:'leaf',crystal:'crystal',cluster:'cluster',blob:'patch'};
 // 小魚：直接取標本的圖，裁到有東西的範圍
 let motFish=null;
