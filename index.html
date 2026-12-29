@@ -4042,11 +4042,13 @@ function hallPlan(kind,n){
 }
 
 /* ---------- 訪客 ---------- */
-const HSPEED={kid:26,student:23,you:26,old:14,prof:14,teacher:19,collector:16,reporter:21,guard:0};
+// 逛的速度（每秒幾個單位）：慢慢逛，每個人的步調都不同（Wei 2026/12/30：「走路還需要放慢」「每一個人逛的速度都不一樣」）
+const PPACE={me:11,adult:12.5,tourist:11.5,kid:16,student:14.5,you:16,old:8.5,prof:9,teacher:12.5,collector:10.5,reporter:13.5};
+const pplPace=(kind,cane)=>(cane?6.5:PPACE[kind]||12)*(.72+rnd()*.56);
 function hallSpawn(kind,o){
   if(!HALL.lay||!HALL.nav||hallShut())return null;
   const P=pplMake(kind,o&&o.npc),p=Object.assign({P,kind,x:17,y:110,dir:0,st:'walk',t:0,anim:0,path:[],goal:null,todo:[],bub:null,bt:0,delay:0,id:rnd()},o||{});
-  p.speed=HSPEED[o&&o.npc==='you'?'you':kind]||20;if(P.acc.includes('cane'))p.speed=11;
+  p.speed=pplPace(o&&o.npc==='you'?'you':kind,P.acc.includes('cane'));
   if(!p.todo.length&&!p.wait)p.todo=hallPlan(kind,['kid','student'].includes(kind)?rint(2,4):rint(1,3));
   p.path=[{x:17,y:116}];p.goal={x:17,y:116,enter:true};
   HALL.ppl.push(p);return p;
@@ -4149,7 +4151,7 @@ function hallSay(p,t){
 function hallDrawP(c,p){
   if(p.delay>0)return;
   const P=p.P,x=Math.round(p.x),y=Math.round(p.y),walk=p.st==='walk';
-  const fi=walk?[0,1,2,1][Math.floor(p.anim/.14)%4]:1,im=P.me?pplMeCel(p):p.st==='look'?P.back:P.fr[walk?p.dir:(p.staff?p.dir:0)][fi];
+  const fi=walk?[0,1,2,1][Math.floor(p.anim*(p.speed||12)*4/9)%4]:1,im=P.me?pplMeCel(p):p.st==='look'?P.back:P.fr[walk?p.dir:(p.staff?p.dir:0)][fi];
   const iw=arW(im),ih=arH(im),bob=!P.me&&walk&&fi!==1?1:0,top=y-ih+1-bob,left=x-Math.floor(iw/2);
   c.fillStyle='rgba(0,0,0,.22)';c.fillRect(left+2,y,iw-4,1);c.fillRect(left+3,y+1,iw-6,1);
   c.drawImage(im,left,top);
@@ -4642,7 +4644,7 @@ function scDraw(o){
 // 一個人：走到 tx,ty；到了就照 todo 做下一件事
 function scPerson(o,kind,opt){
   const P=opt&&opt.P||pplMake(kind,opt&&opt.npc);
-  const p=Object.assign({P,kind,x:-10,y:104,dir:1,st:'walk',t:0,anim:0,delay:0,todo:[],speed:16+rnd()*6,bub:null,bt:0},opt||{});
+  const p=Object.assign({P,kind,x:-10,y:104,dir:1,st:'walk',t:0,anim:0,delay:0,todo:[],speed:pplPace(kind,P.acc.includes('cane')),bub:null,bt:0},opt||{});
   o.ppl.push(p);return p;
 }
 function scStep(o,p,dt){
@@ -4782,7 +4784,7 @@ function mkShopper(o,me,pre){
   const p=scPerson(o,kind,me?{P:pplMakeMe()}:{});
   if(k==='mm'&&!me)mmLongyi(p);
   const lane=k==='store'?100+rnd()*10:96+rnd()*16;
-  p.x=k==='store'?L.door:(fromL?-10:W+10);p.y=lane;p.speed=me?18:14+rnd()*8;
+  p.x=k==='store'?L.door:(fromL?-10:W+10);p.y=lane;if(me)p.speed=PPACE.me;
   if(pre)p.x=k==='store'?L.shelf.x0+rnd()*(L.shelf.x1-L.shelf.x0):12+rnd()*(W-24);
   if(!L.open){scGo(p,fromL?W+12:-12,lane);p.leave=true;return p;}
   const stops=k==='store'?[{shelf:true},{shelf:true},{counter:true}].slice(rnd()<.4?1:0):Array.from({length:me?3:1+Math.floor(rnd()*2)},()=>pick(L.stalls));
@@ -5943,7 +5945,7 @@ function shopBuild(o){
   o.draw2=shopDraw2;o.homeX=tx+32;o.door=0;o.pack=null;if(!o.orders)o.orders=[];
   // 館長：在書桌後面；正在出貨中換了畫面大小的話，直接當作已經打包好放到門邊
   let me=o.ppl.find(p=>p.P.me);
-  if(!me)me=scPerson(o,'adult',{P:pplMakeMe(),x:tx+32,y:76,st:'idle',dir:0,tx:tx+32,behind:true,staff:true,keep:true,speed:28});
+  if(!me)me=scPerson(o,'adult',{P:pplMakeMe(),x:tx+32,y:76,st:'idle',dir:0,tx:tx+32,behind:true,staff:true,keep:true,speed:17});
   else{if(me.job&&me.job.l){shopRelease(o,me.job.l);o.parcels=(o.parcels||0)+1;o.pDay=S.day;}Object.assign(me,{x:tx+32,y:76,tx:tx+32,ty:76,st:'idle',dir:0,job:null,carry:false,carryIt:null,atDoor:false,arrive:null,wait:null,next:null,behind:true});}
   o.me=me;shopSync(o);
   scCap(o,shopCapLine(),true);
@@ -5980,7 +5982,7 @@ function shopJob(o){
 }
 // 宅配司機：推門進來，把門邊的紙箱全部搬走，再從門出去
 function shopCourier(o){
-  const L=o.lay,c=scPerson(o,'adult',{P:shopCourierLook(),courier:true,x:L.dx+11,y:79,tx:L.dx+11,st:'idle',dir:0,speed:24});
+  const L=o.lay,c=scPerson(o,'adult',{P:shopCourierLook(),courier:true,x:L.dx+11,y:79,tx:L.dx+11,st:'idle',dir:0,speed:18});
   o.door=1;scCap(o,'宅配司機推門進來收件。',true);
   shopRoute(c,[[L.dx+11,88],[L.pile+2,88]],()=>{
     scWait(c,1,()=>{c.carry=true;c.carryN=Math.min(3,o.parcels||1);o.parcels=0;scSay(c,'note');scCap(o,`宅配司機把紙箱搬上車${c.carryN>1?`，一次搬了 ${c.carryN} 箱`:''}。`,true);
@@ -8261,7 +8263,8 @@ const maInkC=new Map();
 function maInk(t){let k=maInkC.get(t);if(k)return k;const w=t.width,h=t.height,d=t.getContext('2d').getImageData(0,0,w,h).data;let x0=w,x1=0,y0=h,y1=0;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]){x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1);}
   k={x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0};maInkC.set(t,k);return k;}
-const maText=(c,t,cx,cy)=>{const k=maInk(t);c.drawImage(t,maQ(cx-k.x),maQ(cy-k.y));};
+// 字縮成 2/3（一筆是畫布的 4 個像素，仍然是整格），高 8 格，牌子高 14 格，上下左右才留得出邊；原本 12 格高，把牌子塞滿了
+const MA_TX=2/3,maText=(c,t,cx,cy,z=MA_TX)=>{const k=maInk(t);c.drawImage(t,maQ(cx-k.x*z),maQ(cy-k.y*z),t.width*z,t.height*z);},maTextW=t=>maInk(t).w*MA_TX;
 /* 攤子：桌子和貨是整攤一起畫的，照真的攤位各有各的陳列法（每一攤怎麼擺、為什麼，見兩個市集的 layout.md）。
    sg＝桌面以上（貨，半格），st＝桌子的前面（布、桌腳，中景的粗細），兩張同一個來源切開，直接上下接起來 */
 function maStall(c,I,k,cx,F){const t=I['st'+k];maStand(c,t,cx,F);maStand(c,I['sg'+k],cx,maQ(F-arH(t)));}
@@ -8305,7 +8308,7 @@ function mkTwArt(o,b,f,r,open){
       hQ(b,'rgba(24,30,36,.8)',gx,gy,36,gh);for(let u=0;u<36;u+=4)hQ(b,'#48525A',gx+u,gy,1,gh);for(let v=0;v<gh;v+=4)hQ(b,'#48525A',gx,gy+v,36,1);
       maStand(b,I.fr_grid,cx,F-3);plaque(top+7.25,37,['#E8B64A','#F6D27A','#8A5A22']);maText(b,hallText(T.sg,'#7A2A1E',12),cx,top+7.25);
     }else if(T.fr==='frame'){const top=F-3-arH(I.fr_steel);maStand(b,I.fr_steel,cx,F-3);maText(b,hallText(T.sg,'#F6DC98',12),cx,top+10);   // 字直接寫在紅布條上
-    }else{const t=hallText(T.sg,'#F6DC98',12),w=maInk(t).w+9;
+    }else{const t=hallText(T.sg,'#F6DC98',12),w=maTextW(t)+11;
       if(T.fr==='wood'){const top=F-3-arH(I.fr_wood);maStand(b,I.fr_wood,cx,F-3);plaque(top+11,w,['#6B4430','#8A5C3E','#3A241A']);maText(b,t,cx,top+11);}
       else{const cl=Math.round(cx-w/2)+3,cr=Math.round(cx+w/2)-4;hR(b,'#5E686F',cl,ty,1,8);hR(b,'#5E686F',cr,ty,1,8);plaque(ty+13.5,w,T.col);maText(b,t,cx,ty+13.5);}}
     maShadow(f,cx,F,24);maStall(f,I,T.k,cx,F);
@@ -8324,8 +8327,8 @@ function mkTwLotArt(o,b,f,r,pil){
   for(let i=0;i<n;i++){const cx=x0+i*sw+sw/2;if(pil.some(x=>Math.abs(cx-x)<24)){if(!wet&&r()<.5){const q=cx<W/2?cx-4:cx+4,v=r()<.4&&Math.abs(cx-W/2)<40?I.scooter:I.cone;maShadow(f,q,85,arW(v)*.45);maStand(f,v,q,86);}continue;}
     if(r()<(wet?.25:.75)){last=(last+1+Math.floor(r()*(cars.length-1)))%cars.length;const c=I[cars[last]];maShadow(f,cx,84,15);maStand(f,c,cx,85);}}
   // 橋墩上的停車場標誌
-  const px=Math.round(W*.5);hR(b,'#2F5EA8',px-6,26,12,14);hQ(b,'#6E96CE',px-6,26,12,.5);hQ(b,'#1E3E74',px-6,39.5,12,.5);maText(b,hallText('P','#F4F1EA',12),px,33);
-  const t=hallText('停車場','#2B2420',12),w=maInk(t).w+8,l=px-w/2;hQ(b,'#D9D3C2',l,42,w,14);hQ(b,'#F0EBDD',l,42,w,.5);hQ(b,'#8C8674',l,55.5,w,.5);maText(b,t,px,49);
+  const px=Math.round(W*.5);hR(b,'#2F5EA8',px-6,26,12,14);hQ(b,'#6E96CE',px-6,26,12,.5);hQ(b,'#1E3E74',px-6,39.5,12,.5);maText(b,hallText('P','#F4F1EA',12),px,33,1);
+  const t=hallText('停車場','#2B2420',12),w=maTextW(t)+10,l=px-w/2;hQ(b,'#D9D3C2',l,42,w,14);hQ(b,'#F0EBDD',l,42,w,.5);hQ(b,'#8C8674',l,55.5,w,.5);maText(b,t,px,49);
 }
 /* ---------- 曼德勒玉石市場 ---------- */
 function mkMmArt(o,b,f,r,open){

@@ -119,7 +119,7 @@ function mkShopper(o,me,pre){
   const p=scPerson(o,kind,me?{P:pplMakeMe()}:{});
   if(k==='mm'&&!me)mmLongyi(p);
   const lane=k==='store'?100+rnd()*10:96+rnd()*16;
-  p.x=k==='store'?L.door:(fromL?-10:W+10);p.y=lane;p.speed=me?18:14+rnd()*8;
+  p.x=k==='store'?L.door:(fromL?-10:W+10);p.y=lane;if(me)p.speed=PPACE.me;
   if(pre)p.x=k==='store'?L.shelf.x0+rnd()*(L.shelf.x1-L.shelf.x0):12+rnd()*(W-24);
   if(!L.open){scGo(p,fromL?W+12:-12,lane);p.leave=true;return p;}
   const stops=k==='store'?[{shelf:true},{shelf:true},{counter:true}].slice(rnd()<.4?1:0):Array.from({length:me?3:1+Math.floor(rnd()*2)},()=>pick(L.stalls));
