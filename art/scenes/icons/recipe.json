@@ -6,12 +6,12 @@
   {"file": "raw/stones3.png", "names": ["amethyst", "ruby", "spinel", "dendrite", "mbox"], "pitch": 9, "colors": 28, "sizes": [32, 16]},
   {"file": "raw/tools.png", "names": [null, "chisel", "kit", null, "torch", "map", "box"], "pitch": 4.5, "colors": 40, "sizes": [54, 32], "tidy": true},
   {"file": "raw/upgrades.png", "names": ["case", null, "bench", "slots", "photo", "seller", "plat", null], "pitch": 4.5, "colors": 40, "sizes": [54], "tidy": true, "glass": [14, 36, 52, 66]},
-  {"file": "raw/fix1.png", "names": ["ark_quartz"], "pitch": 9, "colors": 28, "sizes": [32, 16], "crop": [0, 0, 576, 864]},
   {"file": "raw/fix1.png", "names": ["rosestone"], "pitch": 13.5, "colors": 28, "sizes": [32, 16], "crop": [567, 0, 1152, 864]},
   {"file": "raw/fix2.png", "names": ["hammer"], "pitch": 9, "colors": 40, "sizes": [54, 32], "tidy": true, "crop": [576, 0, 1152, 864]},
   {"file": "raw/stones4.png", "names": [null, "jade_tw", "chalcedony"], "pitch": 9, "colors": 28, "sizes": [32, 16]},
   {"file": "raw/tools2.png", "names": ["uv", null], "pitch": 9, "crop": [0, 0, 1152, 675], "colors": 40, "sizes": [54, 32], "tidy": true},
   {"file": "raw/amber-hand.png", "names": ["amber"], "pitch": 1, "colors": 32, "sizes": [32, 16]},
-  {"file": "raw/quake-hand.png", "names": ["quake"], "pitch": 1, "colors": 40, "sizes": [54]}
+  {"file": "raw/quake-hand.png", "names": ["quake"], "pitch": 1, "colors": 40, "sizes": [54]},
+  {"file": "raw/ark-quartz-hand.png", "names": ["ark_quartz"], "pitch": 1, "colors": 28, "sizes": [32, 16]}
  ]
 }

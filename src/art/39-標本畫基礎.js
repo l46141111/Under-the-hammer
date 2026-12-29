@@ -84,6 +84,14 @@ const arCv=(c,u)=>{c.__u=u||AR;return c;};
 const specArtC={};
 function specArt(g,fg,hi){const k=g+fg+hi;if(specArtC[k])return specArtC[k];const ic=iconOfSpec(g,fg,hi);if(ic)return specArtC[k]=arCv(iconCanvas(ic,32));let c=null;try{if(SPR32[g])c=SPR32[g](fg,hi);}catch(e){c=null;}
   if(!c){const s=spriteCanvas(g,fg,hi);c=cvs(32,32);const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(s,0,0,32,32);}return specArtC[k]=artPlace(arCv(c),true);}
+// 視覺置中：外框的中心和重心各算一半（一邊尖一邊重的石頭，只看外框會覺得偏）。回傳要往右移的比例，% 是圖的寬度
+const artOxC={};
+function artOx(g,fg,hi){
+  const k=g+fg+hi;if(k in artOxC)return artOxC[k];
+  const c=specArt(g,fg,hi),w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,r=0,s=0,n=0;
+  for(let i=0;i<w*h;i++)if(d[i*4+3]>40){const x=i%w;if(x<l)l=x;if(x>r)r=x;s+=x+.5;n++;}
+  return artOxC[k]=n?+((w/2-((l+r+1)/2+s/n)/2)/w*100).toFixed(1):0;
+}
 // 置中：量出真正有畫東西的範圍，再擺到畫布正中間。mid 是 false 時左右置中、底部貼齊（放在展示台、桌上用，才不會浮著）
 function artPlace(c,mid){
   const w=c.width,h=c.height,d=c.getContext('2d').getImageData(0,0,w,h).data;let l=w,t=h,r=-1,b=-1;
