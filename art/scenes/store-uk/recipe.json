@@ -1,0 +1,157 @@
+{
+ "colors": 250,
+ "bg": "#B4C4C8",
+ "sources": [
+  {
+   "file": "raw/room2.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 836,
+   "bands": [
+    [
+     45,
+     111,
+     26
+    ],
+    [
+     111,
+     518,
+     142
+    ],
+    [
+     518,
+     640,
+     80
+    ]
+   ],
+   "px": 2,
+   "px_bands": [
+    0,
+    26,
+    168,
+    248
+   ],
+   "px_colors": [
+    6,
+    14,
+    7
+   ],
+   "px_soft": [
+    0.8,
+    0.75,
+    0.6
+   ],
+   "layer": "back"
+  },
+  {
+   "file": "raw/sheet.png",
+   "kind": "sheet",
+   "scale": 0.5,
+   "names": [
+    {
+     "name": "door",
+     "scale": 0.4407,
+     "layer": "back"
+    },
+    null,
+    null,
+    {
+     "name": "counter",
+     "scale": 0.3721,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "till",
+     "scale": 0.2057
+    },
+    {
+     "name": "cards",
+     "scale": 0.216,
+     "layer": "mid"
+    },
+    null,
+    null,
+    null,
+    {
+     "name": "lamp",
+     "scale": 0.2906,
+     "layer": "mid"
+    },
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "file": "raw/cases.png",
+   "kind": "sheet",
+   "scale": 0.25,
+   "fringe": 3,
+   "gap": 6,
+   "min": 2000,
+   "names": [
+    {
+     "name": "a",
+     "scale": 0.1934,
+     "layer": "mid"
+    },
+    {
+     "name": "b",
+     "scale": 0.1713,
+     "layer": "mid"
+    },
+    {
+     "name": "c",
+     "scale": 0.1516,
+     "layer": "mid"
+    },
+    {
+     "name": "d",
+     "scale": 0.176,
+     "spill": true,
+     "layer": "mid"
+    },
+    {
+     "name": "pic",
+     "scale": 0.2273,
+     "layer": "mid"
+    },
+    {
+     "name": "mirror",
+     "scale": 0.1913,
+     "layer": "mid"
+    },
+    {
+     "name": "table",
+     "scale": 0.1556,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "umb",
+     "scale": 0.14,
+     "spill": true,
+     "layer": "front"
+    },
+    {
+     "name": "boots",
+     "scale": 0.1185,
+     "layer": "front"
+    },
+    {
+     "name": "fire",
+     "scale": 0.2321,
+     "layer": "mid"
+    },
+    {
+     "name": "pot",
+     "scale": 0.1335,
+     "spill": true,
+     "layer": "front"
+    }
+   ]
+  }
+ ]
+}

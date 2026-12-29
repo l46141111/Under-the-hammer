@@ -55,6 +55,20 @@ def components(mask, gap):
         out.append((min(xs) * k + xx.min(), min(ys) * k + yy.min(), min(xs) * k + xx.max() + 1, min(ys) * k + yy.max() + 1))
     return out
 
+def own(m, k):
+    """別的部件伸進這個方框時，只留最大的那一塊。"""
+    h, w = m.shape; H, W = -(-h // k), -(-w // k); sm = np.pad(m, ((0, H * k - h), (0, W * k - w))).reshape(H, k, W, k).any((1, 3)); lab = np.zeros((H, W), int); best = (0, 0); n = 0
+    for y, x in zip(*np.nonzero(sm)):
+        if lab[y, x]: continue
+        n += 1; st = [(y, x)]; lab[y, x] = n; c = 0
+        while st:
+            cy, cx = st.pop(); c += 1
+            for ny in range(max(0, cy - 1), min(H, cy + 2)):
+                for nx in range(max(0, cx - 1), min(W, cx + 2)):
+                    if sm[ny, nx] and not lab[ny, nx]: lab[ny, nx] = n; st.append((ny, nx))
+        best = max(best, (c, n))
+    return m & np.repeat(np.repeat(lab == best[1], k, 0), k, 1)[:h, :w]
+
 def reading_order(boxes):
     """由上到下分排（中心落在那一排的高度範圍內就算同一排），排內由左到右。"""
     rows = []
@@ -184,6 +198,10 @@ def main():
             name, k = (n, scale) if isinstance(n, str) else (n['name'], n.get('scale', scale))
             q = s.get('inset', 0); b = (b[0] + q, b[1] + q, b[2] - q, b[3] - q)   # 方塊的岩面：四邊沾到底色的幾個像素不要
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
+            if isinstance(n, dict) and n.get('spill'): sub = defringe(sub, np.ones(sub.shape[:2], bool), 0)   # 葉子、欄杆這種縫很細的：整件都去紫（本來就沒有紫色的才能用）
+            if not q and any(o != b and o[0] < b[2] and b[0] < o[2] and o[1] < b[3] and b[1] < o[3] for o in boxes): m = own(m, s.get('gap', 4))
+            if isinstance(n, dict) and n.get('rows'):   # 直的方向分段拉長或壓扁：[原圖從第幾列, 到（-1 是最底）, 變成幾格高]，例如桌面拉深、桌腳縮短
+                ix = np.concatenate([np.linspace(y0, (y1 if y1 > 0 else len(sub)) - 1, max(1, round(u * 2 / k))).round().astype(int) for y0, y1, u in n['rows']]); sub, m = sub[ix], m[ix]
             if isinstance(n, dict) and n.get('slice'):   # slice：[從, 到, 斜度]，照斜的岩層切一段（寬度的比例；斜度＝每往上一個像素往右幾個像素）
                 c0, c1, lean = n['slice']; H, W = m.shape; X = np.arange(W)[None] - lean * (H - 1 - np.arange(H))[:, None]; m = m & (X >= c0 * W) & (X < c1 * W)
                 xs = np.nonzero(m.any(0))[0]; ys = np.nonzero(m.any(1))[0]; sub, m = sub[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
@@ -203,6 +221,8 @@ def main():
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
             if isinstance(n, dict) and n.get('warm'):   # 透明的水晶、燭光透出洋紅底：粉紅的地方改成暖白
                 f = rgb.astype(int); pink = f[..., 2] > f[..., 1] + 3; f[..., 1] = np.where(pink, np.maximum(f[..., 1], f[..., 0] * 84 // 100), f[..., 1]); f[..., 2] = np.where(pink, np.minimum(f[..., 2], f[..., 0] * 68 // 100), f[..., 2]); rgb = f.astype(np.uint8)
+            if isinstance(n, dict) and n.get('clear'):   # 玻璃櫃、玻璃罐透出洋紅底：淺的粉紫色改成淡藍灰的玻璃色
+                f = rgb.astype(int); bad = (np.minimum(f[..., 0], f[..., 2]) - f[..., 1] > 8) & (f[..., 2] > 90) & (f[..., 0] > 80) & (f[..., 2] - f[..., 0] < 60); v = f[..., 1]; f = np.where(bad[..., None], np.dstack([v * 96 // 100, np.minimum(v + 14, 255), np.minimum(v + 20, 255)]), f); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('green'):   # 葉子縫隙透出洋紅底：偏紫的地方改成暗綠
                 f = rgb.astype(int); bad = f[..., 2] > f[..., 1] - 4; f[..., 0] = np.where(bad, f[..., 1] * 7 // 10, f[..., 0]); f[..., 2] = np.where(bad, f[..., 1] * 6 // 10, f[..., 2]); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('cut'): y0, y1 = (round(v * (LAYER[n['layer']] / 2 if n.get('layer') else 1)) for v in n['cut']); rgb = np.delete(rgb, np.s_[y0:y1], 0); al = np.delete(al, np.s_[y0:y1], 0)   # 抽掉中間幾列（玻璃罩太高時）
@@ -240,7 +260,7 @@ def main():
         side = int(np.ceil(np.sqrt(len(px)))); buf = np.resize(px, (side * side, 3)).reshape(side, side, 3)
         q = Image.fromarray(buf).quantize(R.get('colors', 64), Image.Quantize.MEDIANCUT, kmeans=4); pal = np.array(q.getpalette()[:R.get('colors', 64) * 3], np.uint8).reshape(-1, 3)
         pal = np.unique(pal, axis=0); Image.fromarray(pal.reshape(1, -1, 3)).save(pal_file)
-    rep = {'palette': len(pal), 'items': {}, 'warnings': warn}; cells = []
+    rep = {'palette': len(pal), 'items': {}, 'units': units, 'warnings': warn}; cells = []
     for name, rgb, al in items:
         if len(pal) > 255: sys.exit('配色最多 255 色')
         d = ((rgb[:, :, None].astype(np.int32) - pal[None, None].astype(np.int32)) ** 2 * np.array([3, 4, 2])).sum(-1); idx = d.argmin(-1)

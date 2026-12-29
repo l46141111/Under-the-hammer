@@ -4,7 +4,7 @@ function mkKind(){const sh=yrShow();if(sh)return sh==='munich'?'hall':'tent';ret
 function mkBuild(o){
   const r=scRng(S.day*131+(S.region.charCodeAt(0)<<3)),open=mkOpen(),k=mkKind();
   o.outdoor=k!=='store'&&k!=='hall';o.lay={k,open,stalls:[]};
-  const b=o.bg.getContext('2d'),f=o.fg.getContext('2d');b.clearRect(0,0,o.W,o.H);f.clearRect(0,0,o.W,o.H);
+  const b=o.bg.getContext('2d'),f=o.fg.getContext('2d');b.clearRect(0,0,o.W,o.H);f.clearRect(0,0,o.W,o.H);o.near=null;
   if(k==='hall')mkBgHall(o,b,f,r,open);else if(k==='tent')mkBgTent(o,b,f,r,open);else if(k==='tw')mkBgTw(o,b,f,r,open);else if(k==='mm')mkBgMm(o,b,f,r,open);else mkBgStore(o,b,f,r,open);
   // 攤販、店員
   o.ppl=o.ppl.filter(p=>!p.staff);
@@ -31,6 +31,7 @@ const MK_TW_GOODS=[['bangle','#5FA86E'],['bangle','#8FCB9A'],['pend','#4E9A5E'],
 function mkText(c,txt,col,bg,x,y,size){const t=hallText(txt,col,size||12);if(bg){hR(c,bg,x-2,y-1,t.width+3,t.height);}c.drawImage(t,x,y);return t.width;}
 /* 建國假日玉市：高架橋下面，一排攤位、日光燈 */
 function mkBgTw(o,b,f,r,open){
+  if(mkArtOn('tw')){mkTwArt(o,b,f,r,open);return;}
   const W=o.W,H=o.H;
   // 高架橋底面和樑
   hR(b,'#7A7D7A',0,0,W,12);hR(b,'#6A6D6A',0,4,W,1);hR(b,'#5E615E',0,11,W,2);hR(b,'#8C8F8B',0,0,W,1);
@@ -118,7 +119,7 @@ function mkShopper(o,me,pre){
   const p=scPerson(o,kind,me?{P:pplMakeMe()}:{});
   if(k==='mm'&&!me)mmLongyi(p);
   const lane=k==='store'?100+rnd()*10:96+rnd()*16;
-  p.x=k==='store'?L.door:(fromL?-10:W+10);p.y=lane;p.speed=me?18:14+rnd()*8;
+  p.x=k==='store'?L.door:(fromL?-10:W+10);p.y=lane;if(me)p.speed=PPACE.me;
   if(pre)p.x=k==='store'?L.shelf.x0+rnd()*(L.shelf.x1-L.shelf.x0):12+rnd()*(W-24);
   if(!L.open){scGo(p,fromL?W+12:-12,lane);p.leave=true;return p;}
   const stops=k==='store'?[{shelf:true},{shelf:true},{counter:true}].slice(rnd()<.4?1:0):Array.from({length:me?3:1+Math.floor(rnd()*2)},()=>pick(L.stalls));
