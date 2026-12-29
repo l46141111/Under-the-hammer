@@ -31,7 +31,8 @@ function motifSpecial(id,rng){
 }
 function motifURL(L,base,seed,lure){
   let id=lure||richTop(L);const kind=SPEC[id].cat==='化石'?'f':'m';
-  if(kind==='f'){const k=G2M[SPEC[id].g],same=L.con.map(e=>e[0]).filter(q=>SPEC[q].cat==='化石'&&G2M[SPEC[q].g]===k);if(same.length)id=k==='bone'&&same.length>1?'_bone':same[0];}
+  if(id.startsWith('big_'))id='_bone';   // 大型化石：外面只看得到一截骨頭
+  else if(kind==='f'){const k=G2M[SPEC[id].g],same=L.con.map(e=>e[0]).filter(q=>SPEC[q].cat==='化石'&&G2M[SPEC[q].g]===k);if(same.length)id=k==='bone'&&same.length>1?'_bone':same[0];}
   const key=id+base+seed;if(motifCache[key])return motifCache[key];
   const rng=seedRng('mot'+seed),flat=id==='_bone'||['fish','insect','crab','star'].includes(G2M[SPEC[id].g]),grow=kind==='m',turn=grow?0:flat?0:rng()*4|0;
   const g=motifSpecial(id,rng)||motifGrid(id,turn,rng()<.5),gh=g.length,gw=g[0].length,rock=hx(base),c=cvs(MOTW,MOTH),x=c.getContext('2d');

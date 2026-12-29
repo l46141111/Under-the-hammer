@@ -1,9 +1,10 @@
 /* ================= 圖示：Gemini 重繪的礦物、玉石、工具 =================
    圖在 assets/48k：ART_ICON[代號][大小]，p 是配色、r 是格子。礦物有 32 和 16（貨架），升級是 54，鎚子和鑿子另外有 32（工具列、展示廳），原始流程在 art/scenes/icons/。
-   只換礦物、玉石和工具；化石還是 40-標本畫法 的圖。沒有新圖的就用原本的。
+   恆春的螺和貝在 assets/48m（ART_HC），大小是 48、32、16，流程在 art/scenes/fossils-hengchun/；其他化石還是 40-標本畫法 的圖。沒有新圖的就用原本的。
    畫的地方都是用「字形＋顏色」查圖，所以這裡先把每一種礦物的字形和顏色對到它的新圖。 */
 const ICON_CH='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const ICON_KEY={};for(const id in SPEC){const d=SPEC[id];if(ART_ICON[id]&&d.cat!=='化石')ICON_KEY[d.g+d.fg+d.hi]=id;}
+Object.assign(ART_ICON,ART_HC);
+const ICON_KEY={};for(const id in SPEC){const d=SPEC[id];if(ART_ICON[id]&&(d.cat!=='化石'||ART_HC[id]))ICON_KEY[d.g+d.fg+d.hi]=id;}
 const iconCv={};
 // 圖示的畫布。grey：還沒收到的標本，只看得出形狀
 function iconCanvas(id,n,grey){

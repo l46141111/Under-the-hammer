@@ -3,7 +3,7 @@
    動作和時間都不變（隨機數用的順序也和原本一樣）。 */
 const pxH=(x,i,j,c)=>{x.fillStyle=c;x.fillRect(Math.round(i*2)/2,Math.round(j*2)/2,.5,.5);};
 // 每種岩石長什麼樣子、怎麼裂：頁岩、泥灰岩、板狀石灰岩、片岩沿著層面（或葉理）裂開，上面那片掀開；其他的從敲的地方往下裂成兩半
-const RK_CLASS={sand:'sand',hcsand:'sand',silt:'sand',shell:'shell',bonebed:'bone',hcbone:'bone',sthbone:'bone',mud:'mud',hcmud:'mud',clay:'soil',prairie:'soil',
+const RK_CLASS={sand:'sand',hcsand:'sand',silt:'sand',shell:'shell',bonebed:'bone',hcbone:'bone',sthbone:'bone',mud:'mud',szsilt:'mud',szsand:'sand',hcmud:'mud',clay:'soil',prairie:'soil',
   gravel:'cobble',shingle:'cobble',marble:'xtal',qvein:'xtal',volc:'clast',mudflow:'clast',plscree:'clast',mn:'dark',cuvein:'vein',schist:'schist',
   shale:'lam',wheeler:'lam',green:'lam',platten:'lam',plthick:'lam',bvmarl:'lam',belmarl:'lam'};
 function buildRock(rk){
@@ -194,7 +194,7 @@ function stepParts(x){
   x.globalAlpha=1;
 }
 
-/* ---------- 野外岩壁：敲過的裂痕（節理、化石和礦物在 48m） ---------- */
+/* ---------- 野外岩壁：敲過的裂痕（節理、化石和礦物在 48n） ---------- */
 // 岩塊被敲過一下、兩下的裂痕：一像素寬的暗線，旁邊一道亮邊
 function fieldHits2(st){
   const W=32,H=28,K='#24170D',LT='#D8CCB4';

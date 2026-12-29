@@ -5,7 +5,7 @@ function newOutcrop(site){
   for(let r=0;r<5;r++)for(let c=0;c<6;c++){const L=rows[r],hp=L.hp,tot=L.con.reduce((a,e)=>a+e[1],0);
     cells.push({r,hp,max:hp,joint:rnd()<.18,broken:false,sh:(0.9+rnd()*0.16).toFixed(2),rich:tot>0&&rnd()<Math.min(.36,(.05+tot*.4)*modM('rich',site))?1:0,ms:rint(1,1e6)});
     const cl=cells[cells.length-1];if(cl.rich){cl.hid=roll(L.con.map(([id,q])=>[id,Math.min(.6,q*2.2*rareM(id,site))]));cl.lure=cl.hid||richTop(L);}}
-  const B=SITES[site].big;if(B&&!S.dig&&rnd()<B.p){const cl=cells[pick(B.rows)*6+rint(0,5)];cl.big=B.id;cl.rich=1;cl.lure=B.id;cl.hid=null;}
+  const B=SITES[site].big;if(B&&!S.dig&&!(B.once&&bigHad(B.id))&&rnd()<B.p){const cl=cells[pick(B.rows)*6+rint(0,5)];cl.big=B.id;cl.rich=1;cl.lure=B.id;cl.hid=null;}
   S.ocNo=(S.ocNo||0)+1; return {site,cells,no:S.ocNo,att:attitude()};
 }
 const rockEl=i=>E.outcrop.querySelector(`[data-i="${i}"]`);
@@ -34,7 +34,7 @@ function renderField(){
 let pend=[];
 function breakCell(i,viaJoint){
   const oc=S.outcrop,cell=oc.cells[i];cell.broken=true;cell.hp=0;S.stats.broken++;skXP('field',.25);
-  if(cell.big){const B=SITES[oc.site].big;if(!S.dig){S.dig={site:oc.site,id:cell.big,prog:0,need:B.need,ship:B.ship,d0:S.day};pend.push({i,t:'大型化石！',c:'bonus'});fanfare(3);narrate(LINES['find_'+cell.big]);}return;}
+  if(cell.big){const B=SITES[oc.site].big;if(!S.dig&&!(B.once&&bigHad(B.id))){S.dig={site:oc.site,id:cell.big,prog:0,need:B.need,ship:B.ship,d0:S.day};pend.push({i,t:'大型化石！',c:'bonus'});fanfare(3);narrate(LINES['find_'+cell.big]);}return;}
   const L=SITES[oc.site].rows[cell.r];
   const fv=S.fever>0;
   const bm=S.bonus||1;
