@@ -134,16 +134,49 @@ function xaTent(o,b,f,r,open,I){
    shelf：放遊戲標本的層板 [離頂多高, 左, 右]，都是佔整張圖的比例；沒寫的櫃子，圖裡已經有礦物。
    sight 窗在背景的左右（單位）；win 門的玻璃，關店時只有這裡是亮的；pipe 爐子的煙囪接到天花板；mat 放在櫃台左邊地上的明信片架。 */
 const XA_STORE={
-  us:{k:'store-us',col:'#7A5230',trim:'#6A4628',sight:[338,394],shelf:{a:[[.3,.12,.88],[.5,.12,.88],[.71,.12,.88],[.905,.12,.88]],c:[[.285,.14,.445],[.285,.55,.86],[.445,.14,.445],[.445,.55,.86],[.605,.14,.445],[.605,.55,.86],[.757,.14,.445],[.757,.55,.86]]},
+  us:{k:'store-us',rug:'us',col:'#7A5230',trim:'#6A4628',sight:[338,394],shelf:{a:[[.3,.12,.88],[.5,.12,.88],[.71,.12,.88],[.905,.12,.88]],c:[[.285,.14,.445],[.285,.55,.86],[.445,.14,.445],[.445,.55,.86],[.605,.14,.445],[.605,.55,.86],[.757,.14,.445],[.757,.55,.86]]},
     glass:[.15,.31],win:[[.147,.134,.431,.695],[.56,.134,.85,.695]],row:[['gum',3],['d',5],['c',1],['c',1],['stove',4],['b',2],['barrel',2],['ladder',8],['a',6],['easel',7]],above:{easel:'map'},mat:'cards',front:'crates',pipe:'stove'},
-  uk:{k:'store-uk',col:'#2F5E68',trim:'#3E5A6A',sight:[306,365],shelf:{a:[[.295,.18,.445],[.295,.565,.82],[.58,.18,.445],[.58,.565,.82],[.872,.18,.445],[.872,.565,.82]],b:[[.37,.2,.8],[.565,.14,.86],[.765,.14,.86],[.955,.2,.8]]},
+  uk:{k:'store-uk',rug:'uk',col:'#2F5E68',trim:'#3E5A6A',sight:[306,365],shelf:{a:[[.295,.18,.445],[.295,.565,.82],[.58,.18,.445],[.58,.565,.82],[.872,.18,.445],[.872,.565,.82]],b:[[.37,.2,.8],[.565,.14,.86],[.765,.14,.86],[.955,.2,.8]]},
     glass:[.14,.39],win:[[.093,.083,.435,.7],[.56,.083,.9,.7]],row:[['umb',1],['boots',4],['a',1],['a',1],['c',5],['table',4],['fire',2],['b',3],['pot',3],['d',7]],above:{umb:'mirror',fire:'pic'},front:null},
-  de:{k:'store-de',col:'#3E5236',trim:'#4A5A3A',sight:[279,366],shelf:{a:[[.325,.19,.445],[.325,.55,.805],[.497,.19,.445],[.497,.55,.805],[.7,.19,.445],[.7,.55,.805],[.855,.19,.445],[.855,.55,.805]],b:[[.277,.1,.9],[.433,.1,.9],[.575,.08,.92]]},
+  de:{k:'store-de',rug:'de',col:'#3E5236',trim:'#4A5A3A',sight:[279,366],shelf:{a:[[.325,.19,.445],[.325,.55,.805],[.497,.19,.445],[.497,.55,.805],[.7,.19,.445],[.7,.55,.805],[.855,.19,.445],[.855,.55,.805]],b:[[.277,.1,.9],[.433,.1,.9],[.575,.08,.92]]},
     glass:[.14,.36],win:[[.15,.085,.905,.195],[.144,.29,.44,.69],[.555,.29,.845,.69]],row:[['milk',3],['a',1],['a',1],['b',5],['stove',4],['c',2],['block',2],['barrow',6],['flower',6],['d',7]],above:{milk:'sticks',barrow:'pic'},mat:'cards',front:null,pipe:'stove'},
-  ma:{k:'store-ma',col:'#8A4A2A',trim:'#7A4A2C',sight:[326,372],shelf:{a:[[.36,.22,.78],[.53,.22,.78],[.71,.22,.78],[.885,.22,.78]],b:[[.275,.56,.78],[.47,.19,.47],[.47,.56,.78],[.68,.18,.77],[.895,.18,.77]]},
+  ma:{k:'store-ma',rug:'ma',col:'#8A4A2A',trim:'#7A4A2C',sight:[326,372],shelf:{a:[[.36,.22,.78],[.53,.22,.78],[.71,.22,.78],[.885,.22,.78]],b:[[.275,.56,.78],[.47,.19,.47],[.47,.56,.78],[.68,.18,.77],[.895,.18,.77]]},
     glass:[.15,.33],win:[[.13,.11,.87,.985]],row:[['jar',5],['d',7],['a',1],['a',1],['chest',2],['b',4],['c',3],['wheel',5],['bask',5],['carpets',6],['teat',1]],above:{chest:'carpet'},front:null,hang:'lant'}
 };
 const xaStoreCfg=()=>XA_STORE[S.region]||XA_STORE.us;
+// 地毯：不是貼圖，照地板的透視一塊一塊畫（1.25 倍）。兩側的邊和地磚的縫收到同一個消失點 (vx, 20)，越靠近看越寬；
+// 地磚量出來的比例：高度差 1/Y 每 .00123 是一塊磚深，寬 .27Y 是一塊磚寬。花紋用「地毯深度＝1」的座標算，寬窄螢幕花紋大小都一樣
+const XA_RUG={
+  us:{c:['#4A2A20','#A34E33','#E3CDA0','#3F6F6C','#C98A45'],step:20,gap:.54,f:(x,y,c)=>{const d=Math.abs(x)*1.5+Math.abs(y);return d<.06?c[1]:d<.13?c[4]:d<.19?c[2]:d<.29?c[3]:d<.34?c[2]:null;},side:(x,y,c)=>{const d=Math.abs(x)*1.5+Math.abs(Math.abs(y)-.24);return d<.05?c[2]:d<.1?c[4]:null;}},
+  uk:{c:['#3B3A45','#7D4A48','#C9B48C','#4C5F70','#A88A62'],step:40,gap:1.5,f:(x,y,c)=>{const d=Math.hypot(x*.7,y);return d<.05?c[2]:d<.12?c[1]:d<.15?c[2]:d<.24?(Math.cos(Math.atan2(y,x*.7)*8)>.1?c[4]:c[3]):d<.27?c[2]:null;},side:(x,y,c)=>{const d=Math.hypot(x*.7,.36-Math.abs(y));return d<.2?c[3]:d<.235?c[2]:null;}},
+  de:{c:['#3E1A1C','#8A2A2C','#D9B98A','#4A2430','#B5543C'],step:32,gap:.4,f:(x,y,c)=>{const q=Math.abs(y)-.17,d=Math.abs(x)*.95+Math.abs(q);return d<.035?c[2]:d<.08?c[3]:d<.115?c[2]:d<.15?c[4]:null;},side:(x,y,c)=>Math.abs(x)+Math.abs(y)<.05?c[2]:null},
+  ma:{c:['#4A1E16','#B8452A','#EBC98A','#2F5570','#D9822F'],step:24,gap:.78,f:(x,y,c)=>{const d=Math.abs(x)*.9+Math.abs(y);return d<.06?c[4]:d<.12?c[3]:d<.16?c[2]:d<.24?c[1]:d<.28?c[2]:d<.33?c[4]:null;},side:(x,y,c)=>{const d=Math.abs(x)*.9+Math.abs(Math.abs(y)-.23);return d<.04?c[2]:d<.09?c[3]:d<.12?c[2]:null;}}
+};
+function xaRug(c,key,cx,w,vx){
+  const R=XA_RUG[key],[dk,red,cr,bl,or]=R.c,HZ=20,y0=94,y1=119.5,P=.625,Y0=y0-HZ,Y1=y1-HZ,D=(1/Y0-1/Y1)/.00123,L=w/(Y1*.27)/D,m0=(cx-vx)/((Y0+Y1)/2)/.27/D;
+  const src=c.getImageData(0,0,c.canvas.width,c.canvas.height),ar=c.getTransform().a,sw=c.canvas.width,sd=src.data;
+  // 地板的明暗也落在地毯上（窗光照得到的地方亮一點）
+  const lum=(x,y)=>{let t=0,n=0;for(const dx of[-4,0,4])for(const dy of[-1.5,1.5]){const X=Math.max(0,Math.min(sw-1,Math.round((x+dx)*ar))),i=(Math.round(Math.min(123,y+dy)*ar)*sw+X)*4;t+=sd[i]*.3+sd[i+1]*.59+sd[i+2]*.11;n++;}return t/n;};
+  let avg=0,an=0;for(let x=4;x<sw/ar-4;x+=9)for(let y=y0+2;y<y1;y+=6){avg+=lum(x,y);an++;}avg/=an;
+  const n=Math.max(1,Math.round((L-.34)/R.gap)),st=(L-.34)/n,q=v=>(Math.floor(v*R.step)+.5)/R.step;
+  const col=(p,v)=>{   // p：-L/2 到 L/2，v：-.5（遠）到 .5（近）
+    const a=L/2-Math.abs(p),b=.5-Math.abs(v),e=Math.min(a,b);
+    if(a<0)return (Math.floor((v+.5)*28)&1)?null:cr;                                   // 兩頭的流蘇
+    if(e<.03)return dk;if(e<.05)return cr;
+    if(e<.14){const t=(b<=a?p:v)/.13,z=Math.abs(t-Math.round(t))*2,h=(e-.05)/.09;return h<1-z?or:bl;}   // 三角形花邊
+    if(e<.16)return cr;
+    const i=Math.max(0,Math.min(n-1,Math.floor((p+(L-.34)/2)/st))),x0=-(L-.34)/2+(i+.5)*st,x=p-x0;
+    const g=R.f(q(x),q(v),R.c);if(g)return g;
+    const xs=st/2-Math.abs(x);return R.side(q(xs),q(v),R.c)||red;};
+  const X0=Math.floor((cx-w*.75-30)/P)*P,N=Math.ceil((w*1.5+60)/P),M=Math.ceil((y1-y0)/P),t=cvs(N,M+1),g=t.getContext('2d');   // 一塊先畫成一個像素，再跟其他中間層的東西一樣放大
+  haPool(c,vx+m0*D*.27*Y1,y1+1,w/2+2,2,'12,8,4',.28);
+  const put=(i,j,k)=>{g.fillStyle=k;g.fillRect(i,j,1,1);},at=(i,Y)=>(X0+(i+.5)*P-vx)/(.27*Y)/D-m0;
+  for(let j=0;j<M;j++){const y=y0+(j+.5)*P,Y=Math.min(Y1,y-HZ),v=(1/Y0-1/Y)/(1/Y0-1/Y1)-.5;
+    for(let i=0;i<N;i++){const p=at(i,Y);if(Math.abs(p)>L/2+.045)continue;const k=col(p,v);if(!k)continue;
+      const l=lum(X0+i*P,y)/avg,q=l>1.22?.16:l>1.1?.08:l<.8?-.14:l<.92?-.07:0;put(i,j,q?shade(k,q):k);}}
+  for(let i=0;i<N;i++)if(Math.abs(at(i,Y1))<=L/2)put(i,M,shade(dk,-.35));   // 毯子的厚度
+  c.drawImage(xaBig(t,1.25),X0,y0);
+}
 function xaStore(o,b,f,r,open,I){
   const W=o.W,H=o.H,C=xaStoreCfg(),M=MARKETS[mkKey()],L=STORE_LOOK[mkKey()]||STORE_LOOK[S.region]||STORE_LOOK.us,FB=85;
   const ids=M.pool.map(q=>q[0]).filter(id=>SPEC[id]&&!SPEC[id].big),pk=()=>ids[Math.floor(r()*ids.length)],best=ids.slice().sort((a,c)=>(SPEC[c].val||0)-(SPEC[a].val||0));
@@ -182,14 +215,14 @@ function xaStore(o,b,f,r,open,I){
   f.fillStyle='rgba(214,236,240,.16)';f.fillRect(cx0+3,hq(gT),cw-6,hq(gB-gT));for(let q=cx0+8;q<cx0+cw-10;q+=22)hQL(f,'rgba(255,255,255,.45)',q,gB-.5,q+5,gT+.5);
   const tx=cx0+cw-4-arW(I.till)/2;xaStand(f,I.till,tx,cy+3);if(mat){pool(b,cx0-2-arW(mat)/2,87,arW(mat));xaStand(b,mat,cx0-2-arW(mat)/2,87);}else if(I.cards)xaStand(f,I.cards,cx0+3+arW(I.cards)/2,cy+2.5);
   // 地毯；最前面靠觀眾這邊的擺設
-  const rg=I.rug,rx=sx;hR(b,'rgba(12,8,4,.2)',rx-arW(rg)/2,97+arH(rg)-.5,arW(rg),1);xaAt(b,rg,rx-arW(rg)/2,97);
+  {const rx=(A0+cx0)/2,vx=(RW/2-off)*k;xaRug(b,C.rug,rx,Math.min(W*.6,185),C.rug==='us'||C.rug==='uk'?(rx*2+vx)/3:vx);}   // 木地板沒有直的縫，斜得少一點；石板和磁磚地照磚縫的消失點
   if(C.front&&I[C.front]&&open){const c=o.lay.front=cvs(W*XAR,H*XAR);arCtx(c,XAR);const x2=c.getContext('2d'),q=I[C.front],w=arW(q);haPool(x2,W-w/2-4,122,w/2+2,2,'12,8,4',.3);xaStand(x2,q,W-w/2-4,123);}
   o.lay.stalls.push({x:cx0,w:cw,cx:cx0+cw/2,vx:Math.round(cx0+cw/2),vy:Math.round(cy+6)});
   o.lay.shelf={x0:A0+4,x1:cx0-10};o.lay.door=dc;
   if(!open){
     // 燈關著：整間暗下來，只有門外是亮的；門上掛休息的牌子
     f.fillStyle='rgba(16,20,28,.46)';f.fillRect(0,0,W,H);
-    const dh=arH(I.door),dx=hq(dc-dw/2),dy=hq(FB-1-dh);for(const[a,t,z,u]of C.win){const x=hq(dx+a*dw),y=hq(dy+t*dh),w=hq((z-a)*dw),h=hq((u-t)*dh);f.drawImage(o.bg,x*AR,y*AR,w*AR,h*AR,x,y,w,h);}
+    const dh=arH(I.door),dx=hq(dc-dw/2),dy=hq(FB-1-dh);for(const[a,t,z,u]of C.win){const x=hq(dx+a*dw),y=hq(dy+t*dh),w=hq((z-a)*dw),h=hq((u-t)*dh);f.drawImage(o.bg,x*o.ar,y*o.ar,w*o.ar,h*o.ar,x,y,w,h);}
     xaPlate(f,{de:'GESCHLOSSEN',ma:'FERMÉ'}[S.region]||'CLOSED','#8E2F2F','#F4F1EA',dc,56);
   }
   o.outdoor=false;

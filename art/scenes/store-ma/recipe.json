@@ -126,11 +126,7 @@
      "scale": 0.48,
      "px": 1.25
     },
-    {
-     "name": "rug",
-     "scale": 0.5,
-     "px": 1.25
-    },
+    null,
     null,
     null
    ]

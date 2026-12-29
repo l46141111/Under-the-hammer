@@ -79,11 +79,7 @@
      "scale": 0.3667
     },
     null,
-    {
-     "name": "rug",
-     "scale": 0.5,
-     "px": 1.25
-    },
+    null,
     {
      "name": "plates",
      "scale": 0.1905
