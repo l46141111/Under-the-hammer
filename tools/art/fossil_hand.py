@@ -76,18 +76,19 @@ def horseshoe(a):
     o = slab(48, 38, (6, 4, 7, 5), 4); D, M, L, H, S = map(rgb, ('#6A3F1E', '#9A6C3C', '#B98548', '#D3A468', '#7D522B'))
     head = a[3:19, 4:30]; dark = head.astype(int).sum(-1) < 560   # 棕色的部分才搬
     o[2:18, 6:32][dark] = head[dark]; c = 6 + 12   # 中軸在第 18 欄
-    for y in range(17, 28):   # 後體：前面最寬，往後收成接近三角形
-        hw = min(9, 28 - y) if y > 17 else 8; hw = max(hw, 2)
+    for y, hw in enumerate((8, 9, 9, 8, 8, 7, 7, 6, 5, 4, 4, 3, 2), 17):   # 後體：前面最寬，往後收成接近三角形
         o[y, c - hw:c + hw + 1] = L; o[y, c + 1:c + hw + 1] = M; o[y, c - hw] = o[y, c + hw] = D
         if hw > 4: o[y, c - hw // 2 - 1] = S; o[y, c + hw // 2 + 1] = S   # 兩側的稜
         o[y, c] = H if y % 2 else L
-    for k in range(5):   # 活動刺 5 對（Lamsdell 2020），短、往後斜、貼著邊緣
-        y = 19 + 2 * k; q = min(9, 28 - y) + 1
-        for d in (-1, 1): o[y, c + d * q] = o[y + 1, c + d * (q if k == 0 else q + 1)] = D; o[y + 2, c + d * (q + 1)] = D
-    o[17, c - 7:c + 8] = D; o[28, c - 3] = o[28, c + 3] = o[27, c - 3] = o[27, c + 3] = D
-    o[28:42, c - 1] = D; o[28:45, c] = H; o[28:43, c + 1] = S; o[45:47, c] = D
-    for d in (-1, 1):   # 頰刺：伸到後體一半的地方
-        o[18:23, c + d * 13] = D; o[18:21, c + d * 12] = L; o[21, c + d * 12] = D
+    for k, q in enumerate((10, 9, 8, 7, 5, 4)):   # 活動刺 6 對，往後斜；最前面那根短，藏在頰刺旁邊
+        y = 18 + 2 * k
+        for d in (-1, 1):
+            o[y, c + d * q] = o[y + 1, c + d * (q + 1)] = D
+            if k: o[y + 2, c + d * (q + 1)] = D
+    o[17, c - 7:c + 8] = D; o[29, c - 3] = o[29, c + 3] = o[30, c - 3] = o[30, c + 3] = D   # 最後一對是固定的尖角，不是活動刺
+    o[30:42, c - 1] = D; o[30:45, c] = H; o[30:43, c + 1] = S; o[45:47, c] = D
+    for x, d in ((c - 12, 1), (c + 13, -1)):   # 頰刺：伸到後體一半的地方（頭胸甲寬 26 格，左右各貼著自己那一邊）
+        o[18:23, x] = D; o[18, x + d] = L; o[19:21, x + d] = L if d < 0 else o[19:21, x + d]
     return o
 
 

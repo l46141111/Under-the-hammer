@@ -18,7 +18,7 @@ Wei 2026/12/28：「你可以去監督 Gemini 畫化石了，一定要仔細符�
 | deer 四不像鹿角 | 一支角，側面 | 1 主幹離開角座一段距離才分成前後兩支。2 前支往上，頂端再分兩叉，下面有一個小叉。3 後支又長又直，幾乎平著往後伸，不再分。4 靠近角座沒有小的眉枝。5 表面有小瘤突 | [數位典藏：四不像鹿](https://catalog.digitalarchives.tw/item/00/6d/d8/e4.html)、[科博館](https://www.nmns.edu.tw/ch/research/specimen/featured/Collection-000293/)、[Tetrapod Zoology](https://www.scientificamerican.com/blog/tetrapod-zoology/the-seemingly-endless-weirdosity-of-the-milu/)。說的是四不像鹿屬或現生種，台灣種的差別沒找到 |
 | eleph 古菱齒象臼齒 | 一顆臼齒，咀嚼面，斜上方看得到一點側面 | 1 長而窄。2 十幾片橫的琺瑯質環，一片接一片。3 每一環的中間鼓成菱形。4 環裡是齒質，環和環之間是白堊質，三種顏色分得開（推測：象臼齒的一般構造） | [科博館淮河古菱齒象](https://www.nmns.edu.tw/en/our-research/featured/Collection-E00300/)（菱形）；[年齡與成長研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC8052959/)（第三臼齒最多 22 片）；[Palaeoloxodon](https://en.wikipedia.org/wiki/Palaeoloxodon)（齒冠窄） |
 | diplomystus 魚化石 | 整條魚的骨骼，側面，壓在米黃色石灰岩板上 | 1 嘴巴朝上。2 肚子深。3 臀鰭很長，38 到 40 根鰭條，幾乎到尾巴。4 尾鰭深叉，下葉略長。5 背鰭小，在背中間，腹鰭在它稍前方。6 腹緣一排稜鱗 | [NPS Fossil Butte](https://www.nps.gov/fobu/learn/nature/fossil-fish.htm)（嘴、肚子）；[Grande 的修訂](https://www.archive.org/download/revisionfossilg2728gran/revisionfossilg2728gran.pdf)（鰭、稜鱗）。「幾乎到尾巴」是推測 |
-| mesolim 鱟 | 整隻背面，頭朝上，壓在米黃色石灰岩板上 | 1 頭胸甲半圓形。2 頰刺往後，照片標本伸到後體約一半（引用的描述寫五分之一，兩邊不一樣，照照片畫）。3 兩道眼脊，中間一個錐形的心葉。4 後體梯形，兩側缺刻裡有短的活動刺，每邊 5 根（[Lamsdell 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720731/)；之前寫 6 是拿現生鱟推測，錯了）。5 尾劍長、中間有稜 | [Fossil Forum 引用的 Russell 等 2021 修訂特徵](https://www.thefossilforum.com/collections-database/arthropods/other-arthropods/mesolimulus-walchi-desmarest-1822-r2226/) |
+| mesolim 鱟 | 整隻背面，頭朝上，壓在米黃色石灰岩板上 | 1 頭胸甲半圓形。2 頰刺往後，照片標本伸到後體約一半（引用的描述寫五分之一，兩邊不一樣，照照片畫）。3 兩道眼脊，中間一個錐形的心葉。4 後體梯形，兩側缺刻裡有活動刺，每邊 6 根，最前面那根短（數標本照片；[Lamsdell 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720731/) 的屬徵寫 5 根，跟照片對不上，照照片畫）。5 尾劍長、中間有稜 | [Fossil Forum 引用的 Russell 等 2021 修訂特徵](https://www.thefossilforum.com/collections-database/arthropods/other-arthropods/mesolimulus-walchi-desmarest-1822-r2226/) |
 
 ## 遊戲現在的圖哪裡不對
 
@@ -58,7 +58,7 @@ Exactly the same style, pixel size, lighting, magenta background and layout rule
 | --- | --- | --- | --- | --- |
 | sharktooth | 寬三角、稍微斜、鋸齒粗，牙根厚而拱起。台灣標本圖版多半寬比高多一到三成 | sheet2-fine 的圖，高度縮成 41 格，鋸齒手補 | 標本的 V 形牙頸更深 | [台灣牛埔的真鯊牙，圖 9](https://pmc.ncbi.nlm.nih.gov/articles/PMC9588305/)（公牛鯊） |
 | deer | 沒有眉枝；主幹一段後分前後；後枝長直往後；前枝往上再分兩枝，有一個小叉 | sheet6 新畫 | 模型照現生種做的；台灣種完整的角沒找到照片，台灣的化石多半是斷的 | [科博館：帶鋸痕的四不像角化石](https://epub.nmns.edu.tw/j365-1/)（文字和右角模型） |
-| mesolim | 活動刺每邊 5 根，短、往後斜、貼著邊；後體前寬後窄 | 頭胸甲用 sheet1，其他手畫 | 尾劍比真的短，48 格放不下 | [Lamsdell 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720731/)、[索倫霍芬標本](https://en.wikipedia.org/wiki/Mesolimulus) |
+| mesolim | 活動刺每邊 6 根、往後斜，最前面那根短、藏在頰刺旁；最後靠近尾劍的一對是固定的尖角，不算。FossilEra 兩件 *M. walchi* 都數到 6（5.8 吋那件左右各 6；5.3 吋那件一側 6）；Wikipedia 那件清楚的只有 5，最前面那根看不清楚；後體前寬後窄 | 頭胸甲用 sheet1，其他手畫 | 尾劍比真的短，48 格放不下 | [Lamsdell 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7720731/)、[索倫霍芬標本](https://en.wikipedia.org/wiki/Mesolimulus)、[FossilEra 標本（搜尋頁）](https://www.google.com/search?udm=2&q=Mesolimulus+walchi+Solnhofen+fossilera+horseshoe+crab) |
 | star_urchin | 花瓣到半徑四成多；透孔長卵形，約在半徑五成半到七成五，外面有完整的殼 | sheet1 的外形，花瓣和透孔手畫 | 科博館那張只拍到中間，外圈比例量自水湳洞化石，那張沒寫種名 | [科博館 F034464](https://catalog.digitalarchives.tw/item/00/14/34/61.html)、[我們的島：水湳洞](https://ourisland.pts.org.tw/content/10865) |
 | eleph | 十幾片細密平行、彎曲的橫脊，不是一顆顆大菱形 | 手畫 11 片 | 中間的菱形 48 格看不出來 | [科博館「古菱齒象上顎雙臼齒」](https://www.google.com/search?udm=2&q=63.+古菱齒象上顎雙臼齒+nmns.edu.tw) |
 | elrathia | 頰刺貼著胸部往後，到第四節旁；胸部往後收窄 | sheet1 的圖手改，13 節 | | [Wikipedia 標本](https://en.wikipedia.org/wiki/Elrathia) |
