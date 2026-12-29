@@ -1,0 +1,356 @@
+{
+ "colors": 250,
+ "bg": "#6E7F78",
+ "sources": [
+  {
+   "file": "raw/room-grid.png",
+   "kind": "plate",
+   "name": "room",
+   "w": 1290,
+   "px": 2,
+   "sharp": 0,
+   "layer": "back"
+  },
+  {
+   "file": "raw/sky.png",
+   "kind": "sheet",
+   "scale": 0.156,
+   "trim": 6,
+   "names": [
+    {
+     "name": "sky_sun",
+     "layer": "back"
+    },
+    {
+     "name": "sky_cloud",
+     "layer": "back"
+    },
+    {
+     "name": "sky_rain",
+     "layer": "back"
+    },
+    {
+     "name": "sky_dusk",
+     "layer": "back"
+    }
+   ]
+  },
+  {
+   "file": "raw/furnA.png",
+   "kind": "sheet",
+   "scale": 0.3,
+   "names": [
+    {
+     "name": "rack",
+     "w": 124,
+     "squash": [
+      [
+       0.05,
+       3
+      ],
+      [
+       0.125,
+       2
+      ],
+      [
+       0.318,
+       16
+      ],
+      [
+       0.39,
+       3
+      ],
+      [
+       0.585,
+       16
+      ],
+      [
+       0.655,
+       3
+      ],
+      [
+       0.86,
+       16
+      ],
+      [
+       0.92,
+       1
+      ],
+      [
+       1,
+       3
+      ]
+     ],
+     "layer": "mid"
+    },
+    {
+     "name": "bookcase",
+     "w": 48,
+     "layer": "mid"
+    },
+    {
+     "name": "desk",
+     "w": 94,
+     "squash": [
+      [
+       0.17,
+       2
+      ],
+      [
+       0.215,
+       1
+      ],
+      [
+       1,
+       17
+      ]
+     ],
+     "layer": "mid"
+    },
+    {
+     "name": "bench",
+     "w": 66,
+     "squash": [
+      [
+       0.16,
+       2
+      ],
+      [
+       0.25,
+       1
+      ],
+      [
+       1,
+       15
+      ]
+     ],
+     "layer": "mid"
+    }
+   ]
+  },
+  {
+   "file": "raw/furnB.png",
+   "kind": "sheet",
+   "scale": 0.2,
+   "names": [
+    {
+     "name": "door",
+     "w": 48,
+     "h": 88,
+     "layer": "back"
+    },
+    {
+     "name": "door_open",
+     "w": 48,
+     "h": 88,
+     "layer": "back"
+    },
+    {
+     "name": "coat",
+     "w": 40,
+     "layer": "mid"
+    },
+    {
+     "name": "cabinet",
+     "w": 46,
+     "layer": "mid"
+    },
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "file": "raw/furnB.png",
+   "kind": "sheet",
+   "scale": 0.2,
+   "names": [
+    null,
+    null,
+    null,
+    null,
+    {
+     "name": "window",
+     "w": 72,
+     "h": 60,
+     "thin": 3,
+     "layer": "back",
+     "plain": true
+    },
+    {
+     "name": "curtain",
+     "w": 32,
+     "h": 62,
+     "layer": "mid"
+    },
+    {
+     "name": "rug",
+     "w": 112,
+     "h": 16,
+     "layer": "mid",
+     "plain": true
+    }
+   ],
+   "fringe": 5
+  },
+  {
+   "file": "raw/wall.png",
+   "kind": "sheet",
+   "fringe": 3,
+   "gap": 3,
+   "scale": 0.24,
+   "names": [
+    null,
+    null,
+    {
+     "name": "map",
+     "scale": 0.19,
+     "layer": "mid"
+    },
+    {
+     "name": "cork",
+     "scale": 0.165,
+     "layer": "mid"
+    },
+    {
+     "name": "wallshelf",
+     "scale": 0.15
+    },
+    {
+     "name": "clock",
+     "scale": 0.11
+    },
+    null,
+    {
+     "name": "pendant",
+     "scale": 0.19,
+     "layer": "mid"
+    },
+    {
+     "name": "photo1",
+     "scale": 0.2
+    },
+    {
+     "name": "photo2",
+     "scale": 0.2
+    },
+    {
+     "name": "photo3",
+     "scale": 0.2
+    }
+   ]
+  },
+  {
+   "file": "raw/desk.png",
+   "kind": "sheet",
+   "fringe": 3,
+   "scale": 0.13,
+   "names": [
+    {
+     "name": "monitor",
+     "scale": 0.15
+    },
+    {
+     "name": "lamp",
+     "scale": 0.1
+    },
+    {
+     "name": "microscope",
+     "scale": 0.095
+    },
+    {
+     "name": "tent",
+     "scale": 0.1
+    },
+    {
+     "name": "notebooks",
+     "scale": 0.075
+    },
+    {
+     "name": "mug",
+     "scale": 0.06
+    },
+    {
+     "name": "tape",
+     "scale": 0.075
+    },
+    {
+     "name": "scale",
+     "scale": 0.08
+    },
+    {
+     "name": "printer",
+     "scale": 0.08
+    },
+    {
+     "name": "keyboard",
+     "scale": 0.08
+    },
+    {
+     "name": "plant",
+     "scale": 0.13,
+     "layer": "mid"
+    },
+    {
+     "name": "trays",
+     "scale": 0.08
+    }
+   ]
+  },
+  {
+   "file": "raw/floor.png",
+   "kind": "sheet",
+   "scale": 0.2,
+   "fringe": 2,
+   "names": [
+    {
+     "name": "fan",
+     "w": 24,
+     "layer": "front"
+    },
+    {
+     "name": "bubble",
+     "w": 17,
+     "layer": "mid"
+    },
+    {
+     "name": "cartons",
+     "w": 32,
+     "h": 34,
+     "layer": "mid",
+     "plain": true
+    },
+    {
+     "name": "crate",
+     "w": 32,
+     "layer": "front"
+    },
+    {
+     "name": "basket",
+     "w": 18,
+     "layer": "mid"
+    },
+    {
+     "name": "parcel_sq",
+     "w": 19
+    },
+    {
+     "name": "parcel_flat",
+     "w": 26
+    },
+    {
+     "name": "parcel_tall",
+     "w": 15
+    },
+    {
+     "name": "box_open",
+     "w": 30
+    }
+   ]
+  }
+ ],
+ "pack": {
+  "file": "src/assets/48g-工作室圖.js",
+  "name": "ART_STUDIO"
+ }
+}
