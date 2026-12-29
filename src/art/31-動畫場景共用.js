@@ -43,6 +43,7 @@ function scDraw(o){
   (o.draw2||(()=>{}))(o,g);
   o.ppl.filter(p=>!p.behind).sort((a,b)=>a.y-b.y).forEach(p=>hallDrawP(g,p));
   if(o.lay&&o.lay.front)g.drawImage(o.lay.front,0,0,o.W,o.H);   // 最前面的擺設，蓋在人前面
+  if(o.near)g.drawImage(o.near,0,0,o.W,o.H);   // 最前面的東西，擋在客人前面
   o.fx=o.fx.filter(f=>f.t>0);o.fx.forEach(f=>f.d(g,f));
   const pr=S?dayProg():0;if(pr>.75&&o.outdoor){g.fillStyle=`rgba(255,150,70,${Math.min(.14,(pr-.75)*.6)})`;g.fillRect(0,0,o.W,o.H);}
   o.cx.clearRect(0,0,o.cv.width,o.cv.height);o.cx.drawImage(o.off,0,0,o.W*o.s,o.H*o.s);

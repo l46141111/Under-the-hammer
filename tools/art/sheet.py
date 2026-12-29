@@ -200,6 +200,8 @@ def main():
             sub, m = a[b[1]:b[3], b[0]:b[2]], core[b[1]:b[3], b[0]:b[2]]
             if isinstance(n, dict) and n.get('spill'): sub = defringe(sub, np.ones(sub.shape[:2], bool), 0)   # 葉子、欄杆這種縫很細的：整件都去紫（本來就沒有紫色的才能用）
             if not q and any(o != b and o[0] < b[2] and b[0] < o[2] and o[1] < b[3] and b[1] < o[3] for o in boxes): m = own(m, s.get('gap', 4))
+            if isinstance(n, dict) and n.get('rows'):   # 直的方向分段拉長或壓扁：[原圖從第幾列, 到（-1 是最底）, 變成幾格高]，例如桌面拉深、桌腳縮短
+                ix = np.concatenate([np.linspace(y0, (y1 if y1 > 0 else len(sub)) - 1, max(1, round(u * 2 / k))).round().astype(int) for y0, y1, u in n['rows']]); sub, m = sub[ix], m[ix]
             if isinstance(n, dict) and n.get('slice'):   # slice：[從, 到, 斜度]，照斜的岩層切一段（寬度的比例；斜度＝每往上一個像素往右幾個像素）
                 c0, c1, lean = n['slice']; H, W = m.shape; X = np.arange(W)[None] - lean * (H - 1 - np.arange(H))[:, None]; m = m & (X >= c0 * W) & (X < c1 * W)
                 xs = np.nonzero(m.any(0))[0]; ys = np.nonzero(m.any(1))[0]; sub, m = sub[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
@@ -219,6 +221,8 @@ def main():
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
             if isinstance(n, dict) and n.get('warm'):   # 透明的水晶、燭光透出洋紅底：粉紅的地方改成暖白
                 f = rgb.astype(int); pink = f[..., 2] > f[..., 1] + 3; f[..., 1] = np.where(pink, np.maximum(f[..., 1], f[..., 0] * 84 // 100), f[..., 1]); f[..., 2] = np.where(pink, np.minimum(f[..., 2], f[..., 0] * 68 // 100), f[..., 2]); rgb = f.astype(np.uint8)
+            if isinstance(n, dict) and n.get('clear'):   # 玻璃櫃、玻璃罐透出洋紅底：淺的粉紫色改成淡藍灰的玻璃色
+                f = rgb.astype(int); bad = (np.minimum(f[..., 0], f[..., 2]) - f[..., 1] > 8) & (f[..., 2] > 90) & (f[..., 0] > 80) & (f[..., 2] - f[..., 0] < 60); v = f[..., 1]; f = np.where(bad[..., None], np.dstack([v * 96 // 100, np.minimum(v + 14, 255), np.minimum(v + 20, 255)]), f); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('green'):   # 葉子縫隙透出洋紅底：偏紫的地方改成暗綠
                 f = rgb.astype(int); bad = f[..., 2] > f[..., 1] - 4; f[..., 0] = np.where(bad, f[..., 1] * 7 // 10, f[..., 0]); f[..., 2] = np.where(bad, f[..., 1] * 6 // 10, f[..., 2]); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('cut'): y0, y1 = (round(v * (LAYER[n['layer']] / 2 if n.get('layer') else 1)) for v in n['cut']); rgb = np.delete(rgb, np.s_[y0:y1], 0); al = np.delete(al, np.s_[y0:y1], 0)   # 抽掉中間幾列（玻璃罩太高時）
