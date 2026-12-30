@@ -52,10 +52,12 @@ def one(L, m, name, n):
     if inn.any():
         m0 = np.where(inn, v, v[inn].mean()); q = np.pad(m0, 1, 'edge'); near = sum(q[1 + a:H + 1 + a, 1 + b:W + 1 + b] for a in (-1, 0, 1) for b in (-1, 0, 1)) / 9
         v = m0 + (m0 - near) * .9; lo, hi = np.percentile(v[inn], 6), np.percentile(v[inn], 94); v = np.clip((v - lo) / max(hi - lo, .02), 0, 1)
+    if name == 'antler':   # 角枝細，只剩暗邊會像一截樹根：亮面整條提亮，下緣留一道暗
+        q = np.pad(c0, 1); low = c0 & ~q[2:, 1:-1]; v = np.where(low, .35, .6 + .4 * v)
     if name == 'urchin':   # 五片花瓣縮小後看不清楚，照原圖的位置描一次
         for j in range(H):
             for i in range(W):
-                x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y); d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5
+                x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y) * 16 / W; d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5
                 v[j, i] = .1 if 1.8 < r < 5.6 and abs(r * np.sin(d)) < .75 else .95 if x + y < -5 else .72 if x + y < 5 else .5
     if name == 'rose': v = np.where(fit((L < .3) * core * 1.) > .3, 0, .35 + .65 * v)   # 粉紅底上的黑色錳紋
     if name == 'trilo':   # 頭、胸、尾分開：中軸鼓起來，兩側的肋節往外下方斜，一節一道溝
@@ -76,7 +78,7 @@ def one(L, m, name, n):
     if name == 'lunule':   # 孔盾海膽：花瓣短，花瓣外面還有五個透孔（科博館標本 F034464）
         for j in range(H):
             for i in range(W):
-                x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y); d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5; e = abs(r * np.sin(d))
+                x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y) * 18 / W; d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5; e = abs(r * np.sin(d))
                 v[j, i] = 0 if 4.6 < r < 6.7 and e < .75 else .35 if .8 < r < 3.7 and e < .7 else .95 if x + y < -5 else .75 if x + y < 5 else .55
     return [''.join('.' if not ok[j, i] else str(int(round((2.4 + 6.6 * v[j, i] if name != 'rose' or v[j, i] else 0) if inn[j, i] else 1 if name != 'rose' else 0))) for i in range(W)) for j in range(H)]
 
@@ -89,6 +91,10 @@ for f, T in (('a.png', A), ('b.png', B), ('c.png', C)):
 L, m = grid('a.png'); out['lunule'] = one(L[:24, 64:96].copy(), m[:24, 64:96].copy(), 'lunule', 18)
 for d, f, k, n in OK:
     a = np.asarray(Image.open(ROOT / f'art/scenes/{d}/out/{f}-32.png').convert('RGBA')).astype(float); out[k] = one(a[..., :3] @ [.3, .59, .11] / 255, a[..., 3] > 127, k, n)
+# 兩種骨螺：刺只有一格寬，再縮就沒了，直接用 32 格那張（恆春，Wei 2026/12/30 放行）
+for k in ('murex', 'murexl'):
+    a = np.asarray(Image.open(ROOT / f'art/scenes/fossils-hengchun/out/{k}-32.png').convert('RGBA')).astype(float); m = a[..., 3] > 127; lu = a[..., :3] @ [.3, .59, .11]; lo, hi = np.percentile(lu[m], [4, 96])
+    ys, xs = np.where(m); out[k] = [''.join(str(int(round(1 + 8 * np.clip((lu[j, i] - lo) / (hi - lo), 0, 1)))) if m[j, i] else '.' for i in range(xs.min(), xs.max() + 1)) for j in range(ys.min(), ys.max() + 1)]
 # 鱟直接用 Wei 放行的那張化石圖縮小
 a = np.asarray(Image.open(ROOT / 'art/scenes/fossils/out/mesolim-32.png').convert('RGBA')).astype(float)
 a = a[1:29, 8:25]; lu = a[..., :3] @ [.3, .59, .11] / 255

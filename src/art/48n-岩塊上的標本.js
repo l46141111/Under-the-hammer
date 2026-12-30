@@ -7,11 +7,11 @@ const MOTW=44,MOTH=38,motifCache={},jointCache={};
 const motMix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
 const motRgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
 // 標本對到哪一種小樣子：先看代號，再看大類
-const MOT_ID={turritella:'turfil',turfil:'turfil',murexl:'cone',murex:'cone',bonnet:'bonnet',morum:'morum',clio:'tusk',belem:'belem',tusk:'tusk',crassostrea:'oyster',pecten:'pecten',pinna:'pinna',tegil:'tegil',shellhash:'tegil',garscale:'scales',trionyx:'plate',laganum:'urchin',astriclypeus:'lunule',moira:'heart',echinocardium:'heart',prionocidaris:'cidaris',prionospine:'spine',mesolim:'rim',cluster:'cluster',garnet:'garnet',rose:'rose',dendrite:'leaf',itagnostus:'agno',saccoc:'star',pentac:'crinoid',ichthyo:'disc',whalevert:'vert',bulla:'ear',elaphurus:'antler',hadrot:'lozenge',ceratot:'cera',deertooth:'molar'};
+const MOT_ID={turritella:'turfil',turfil:'turfil',murexl:'murexl',murex:'murex',bonnet:'bonnet',morum:'morum',clio:'tusk',belem:'belem',tusk:'tusk',crassostrea:'oyster',pecten:'pecten',pinna:'pinna',tegil:'tegil',shellhash:'tegil',garscale:'scales',trionyx:'plate',laganum:'urchin',astriclypeus:'lunule',moira:'heart',echinocardium:'heart',prionocidaris:'cidaris',prionospine:'spine',mesolim:'rim',cluster:'cluster',garnet:'garnet',rose:'rose',dendrite:'leaf',itagnostus:'agno',saccoc:'star',pentac:'crinoid',ichthyo:'disc',whalevert:'vert',bulla:'ear',elaphurus:'antler',hadrot:'lozenge',ceratot:'cera',deertooth:'molar'};
 const MOT_G={shell:'shell',urchin:'urchin',spiral:'ammo',tooth:'tooth',bone:'bone',crab:'crab',trilo:'trilo',star:'star',insect:'insect',burrow:'burrow',leaf:'leaf',crystal:'crystal',cluster:'cluster',blob:'nodule'};
 // 露出來多少；埋著的是哪一側（圖還沒轉之前的方向，x 往右、y 往下）。沒寫的隨便哪一側都認得出來
-const MOT_SHOW=.4,MOT_MORE={tooth:.62,fish:.55,trilo:.5},MOT_MID=['ammo','trilo','urchin','lunule','cidaris','star','cera','vert','rose','garnet','leaf'];   // 中間最好認的，洞開在中間偏一點；其他的露出一頭
-const MOT_BURY={tooth:[0,1],belem:[-1,0],turfil:[1,1],bone:[1,0],antler:[-.5,1],crinoid:[0,1],crystal:[0,1],cluster:[0,1],crab:[0,1],spine:[1,-1],vert:[1,1],ear:[0,1],lozenge:[0,1],cera:[0,1],molar:[0,1],insect:[.6,.8],fish:[1,.15],rim:[0,1],trilo:[.6,.8],scales:[1,1],pecten:[0,1],tegil:[0,1],pinna:[0,1],oyster:[1,-1],cone:[1,0],heart:[0,1],bonnet:[0,1],morum:[0,1]};
+const MOT_SHOW=.4,MOT_MORE={tooth:.62,fish:.58,trilo:.5,antler:.55,murex:.7,murexl:.7},MOT_MID=['ammo','trilo','urchin','lunule','cidaris','star','cera','vert','rose','garnet','leaf'];   // 中間最好認的，洞開在中間偏一點；其他的露出一頭
+const MOT_BURY={tooth:[0,1],belem:[-1,0],turfil:[1,1],bone:[1,0],antler:[-.5,1],crinoid:[0,1],crystal:[0,1],cluster:[0,1],crab:[0,1],spine:[1,-1],vert:[1,1],ear:[0,1],lozenge:[0,1],cera:[0,1],molar:[0,1],insect:[.6,.8],fish:[1,.15],rim:[0,1],trilo:[.6,.8],scales:[1,1],pecten:[0,1],tegil:[0,1],pinna:[0,1],oyster:[1,-1],cone:[1,0],heart:[0,1],murex:[0,1],murexl:[0,1],bonnet:[0,1],morum:[0,1]};
 // 小魚：直接取標本的圖，裁到有東西的範圍
 let motFish=null;
 function motFishGrid(){
@@ -30,7 +30,9 @@ function motifURL(L,base,seed,lure){
   // 先畫出整個小樣子，再翻面、轉向
   let g=fish?motFishGrid():MOT_ART[nm].split('/').map(r=>[...r].map(c=>c==='.'?null:c/9));
   // 小魚縮這麼小，眼睛和鰓蓋會糊掉，照原圖的位置（頭在左邊）點出來
-  if(fish){g=g.map(r=>r.slice());const h=g.length,ey=Math.round(h*.4),inn=(j,i)=>g[j]&&g[j][i]!=null;let ex=0;while(ex<g[0].length&&!inn(ey,ex))ex++;for(let j=0;j<h;j++)for(let i=0;i<g[0].length;i++)if(inn(j,i)){const a=i-ex-6+Math.abs(j-h/2)*.35;if(i>ex+1&&Math.abs(a)<.5)g[j][i]=.12;else if(a>1&&Math.round(a)%3===0&&inn(j-1,i)&&inn(j+1,i))g[j][i]=.32;else if(a<0&&inn(j-1,i))g[j][i]=Math.max(g[j][i],.5);}[[0,0],[1,0]].forEach(([a,b])=>{if(inn(ey+b,ex+2+a))g[ey+b][ex+2+a]=.02;});}
+  if(fish){g=g.map(r=>r.slice());const h=g.length,W=g[0].length,mid=h/2,inn=(j,i)=>!!g[j]&&g[j][i]!=null;let ey=0,ex=W;for(let i=0;i<W&&ex===W;i++)for(let j=0;j<h;j++)if(inn(j,i)){ex=i;ey=j-1;break;}
+    for(let j=0;j<h;j++)for(let i=ex;i<W;i++)if(inn(j,i)&&inn(j-1,i)&&inn(j+1,i)){const a=i-ex-6+Math.abs(j-mid)*.4;g[j][i]=Math.abs(a)<.55?.08:a<0?.72-(j>mid?.16:0):Math.abs(j-ey-1)<.5?.2:(Math.round(a+Math.abs(j-ey-1)*.6)%3===0?.36:j<ey+1?.86:.66);}   // 頭、鰓蓋、脊椎、往後斜的肋骨
+    for(const[a,b]of[[2,0],[3,0],[2,1],[3,1]])if(inn(ey+b,ex+a))g[ey+b][ex+a]=0;}
   // 大半埋在岩石裡（Wei 2026/12/30：「掩埋的感覺做得不夠好，太多部分露在外面」）：只露出 MOT_SHOW 那麼多。
   // 先決定哪一側埋著（留下最認得出來的那一側），再翻面、轉向
   const flat=nm==='leaf',H0=g.length,W0=g[0].length,bd=MOT_BURY[nm]||(a=>[Math.cos(a),Math.sin(a)])(rng()*Math.PI*2),L0=Math.hypot(bd[0],bd[1]),bx=bd[0]/L0,by=bd[1]/L0;
