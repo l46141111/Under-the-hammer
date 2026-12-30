@@ -36,12 +36,12 @@ def main():
     pics = dict(zip(('turfil', 'bonnet', 'morum', '_'), cut('sheet1.png'))); pics.pop('_')
     mx = max(cut('murex.png'), key=lambda a: a.size); raw = dict(zip(('tusk', 'pinna', 'pecten', 'tegil'), cut('sheet2.png')))
     pics['bonnet'] = teeth(pics['bonnet'], 18, 16, 37); pics['morum'] = teeth(callus(pics['morum']), 16, 14, 37)
-    pics.update(tusk=tusk, pinna=pinna(raw['pinna']), pecten=raw['pecten'], tegil=tegil(raw['tegil']), murexl=lambda n, spines=True: murex(mx, n, spines))
-    out = ROOT / 'out'; out.mkdir(exist_ok=True); data = {}; sheet = Image.new('RGB', (4 * 300 + 12, 2 * 400 + 12), '#878E8F')
+    pics.update(tusk=tusk, pinna=pinna(raw['pinna']), pecten=raw['pecten'], tegil=tegil(raw['tegil']), murexl=lambda n, spines=True: murex(mx, n, 'murexl', spines), murex=lambda n, spines=True: murex(mx, n, 'murex', spines))
+    out = ROOT / 'out'; out.mkdir(exist_ok=True); data = {}; sheet = Image.new('RGB', (4 * 300 + 12, 3 * 400 + 12), '#878E8F')
     for i, (n, a) in enumerate(pics.items()):
         data[n] = {}
         for z in (48, 32, 16):
-            s = small(a, z) if not callable(a) else a(z) if z > 16 else small(a(48) if n != 'murexl' else murex(mx, 48, False), z, .34); g = icon(s, ~key_mask(s), z, 28 if z > 16 else 14, 1.05); data[n][z] = code(*g); p = picture(*g); p.save(out / f'{n}-{z}.png')
+            s = small(a, z) if not callable(a) else a(z) if z > 16 else small(a(48), z, .34) if n not in MUREX else a(16); g = icon(s, ~key_mask(s), z, 28 if z > 16 else 14, 1.05); data[n][z] = code(*g); p = picture(*g); p.save(out / f'{n}-{z}.png')
             b = p.resize((z * (6 if z == 48 else 2), z * (6 if z == 48 else 2)), Image.NEAREST); sheet.paste(b, (12 + i % 4 * 300 + {48: 0, 32: 40, 16: 160}[z], 12 + i // 4 * 400 + (0 if z == 48 else 300)), b)
     sheet.save(ROOT / 'contact.png')
     (TOP / 'src/assets/48m-恆春貝類圖.js').write_text('const ART_HC=' + json.dumps(data, separators=(',', ':')).replace('}},"', '}},\n"') + ';\n', 'utf8')
@@ -70,31 +70,46 @@ def pack(a, h, w):
             c = a[ys, xs][m].astype(int); k = c[c.sum(1) > 330]; c = k if len(k) >= len(c) * .4 else c; o[y, x] = c[abs(c - np.median(c, 0)).sum(1).argmin()]
     return outline(o, ~key_mask(o))
 
-def murex(a, n, spines=True):
-    """長刺骨螺：螺體用 Gemini 畫的，縮到標本的比例；水管溝占全長六成以上；刺的位置照標本（NMR 58499），下面三分之一沒有刺。"""
-    q = n / 48; fg = ~key_mask(a); er = fg.copy()
+# 骨螺的刺：(根部, 中間往哪邊彎, 尖端, 根部多粗)，都是標本照片上的座標
+MUREX = {
+ # 長刺骨螺 M. tribulus：Wei 給的照片（螺宅，殼口面），主刺很長、根部粗、往上彎，長短交錯
+ 'murexl': dict(top=62, end=757, left=453, right=890, axis=621, body=(540, 752, 62, 335), canal=((335, 603, 662), (390, 605, 654), (510, 606, 638), (640, 604, 624), (757, 607, 621)), spines=[
+   ((720, 203), (792, 168), (843, 53), 34), ((744, 258), (830, 284), (890, 248), 32), ((700, 318), (742, 368), (817, 381), 26), ((655, 377), (692, 389), (731, 407), 20), ((640, 447), (700, 454), (760, 464), 20), ((636, 510), (680, 518), (722, 524), 18), ((630, 580), (662, 584), (690, 591), 14),
+   ((556, 158), (528, 122), (509, 64), 30), ((545, 208), (500, 214), (454, 196), 28), ((578, 248), (544, 274), (500, 294), 22), ((606, 346), (566, 346), (523, 348), 18), ((606, 398), (590, 400), (574, 407), 12), ((607, 455), (596, 456), (583, 462), 8), ((674, 142), (698, 112), (708, 64), 24)]),
+ # 鉤刺骨螺 M. aduncospinosus：NMR 53742，刺短、像鉤子，管子上的刺也短
+ 'murex': dict(top=62, end=712, left=132, right=468, axis=281, body=(176, 416, 62, 375), canal=((370, 250, 312), (430, 254, 303), (510, 260, 298), (600, 265, 290), (712, 270, 289)), spines=[
+   ((392, 252), (432, 243), (467, 226), 34), ((404, 318), (432, 336), (468, 341), 26), ((378, 342), (394, 362), (408, 378), 20), ((345, 366), (374, 402), (426, 427), 24), ((303, 430), (342, 440), (386, 446), 18), ((300, 475), (346, 483), (394, 492), 18), ((298, 522), (330, 530), (361, 539), 16), ((295, 574), (310, 577), (322, 583), 12),
+   ((326, 188), (354, 178), (366, 157), 26), ((188, 190), (150, 168), (141, 131), 30), ((190, 238), (156, 250), (132, 246), 24), ((212, 282), (192, 306), (168, 327), 24), ((222, 148), (194, 142), (184, 129), 20), ((246, 122), (236, 112), (230, 101), 14), ((254, 384), (230, 390), (207, 400), 16), ((256, 428), (238, 432), (221, 439), 14), ((260, 475), (246, 480), (233, 487), 12)]),
+}
+def murex(a, n, which, spines=True):
+    """螺體用 Gemini 畫的，縮到標本的比例；刺和水管溝照標本：根部粗、尖端細、微彎，水管溝末端沒有刺。"""
+    M = MUREX[which]; k = (n - 1) / (M['end'] - M['top']); W = int((M['right'] - M['left']) * k) + 2; X, Y = lambda x: (x - M['left']) * k + .5, lambda y: (y - M['top']) * k
+    fg = ~key_mask(a); er = fg.copy()
     for _ in range(3): p = np.pad(er, 1); er = p[1:-1, 1:-1] & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
     body = er
     for _ in range(4): p = np.pad(body, 1); body = (p[1:-1, 1:-1] | p[:-2, 1:-1] | p[2:, 1:-1] | p[1:-1, :-2] | p[1:-1, 2:]) & fg
     body[47:] = False; ys, xs = np.nonzero(body); b = a.copy(); b[~body] = MAG; b = b[:47, xs.min():xs.max() + 1]
-    bh, bw = round(21 * q), round(17 * q); b = pack(b, bh, bw); o = np.full((n, n, 3), MAG, np.uint8); x0 = round(14 * q); c = x0 + round(bw * .47); m = ~key_mask(b); top = bh - round(2 * q)
-    LI, TI = np.array((240, 220, 188), np.uint8), np.array((150, 108, 86), np.uint8)
-    # (從哪裡長出來, 尖端)，48 格的座標
-    S = [((26, 7), (31, 0)), ((28, 11), (39, 2)), ((29, 14), (43, 13)), ((26, 18), (37, 21)), ((23, 21), (37, 24)), ((23, 24), (36, 27)), ((23, 27), (34, 30)), ((23, 30), (31, 32)),
-         ((18, 6), (13, 1)), ((15, 10), (7, 5)), ((14, 13), (4, 12)), ((20, 17), (8, 19)), ((21, 21), (11, 22)), ((21, 24), (13, 25)), ((21, 27), (15, 28)), ((21, 30), (18, 31))]
-    if n < 48: S = S[:3] + S[3:8:2] + S[8:11] + S[11::2]
-    for (ax, ay), (bx, by) in S if spines else []:
-        L = max(abs(bx - ax), abs(by - ay)); L = max(1, int(L * q))
-        for t in range(L + 1):
-            x, y = int((ax + (bx - ax) * t / L) * q), int((ay + (by - ay) * t / L) * q); o[min(n - 1, y), min(n - 1, x)] = TI if t >= L * .8 else LI
-            if n >= 48 and t < L * .45 and y + 1 < n and (o[y + 1, x] == MAG).all(): o[y + 1, x] = TI   # 靠近殼的地方粗一點
-    o[:bh, x0:x0 + bw][m] = b[m]
-    for y in range(top, n):                                                       # 水管溝：又長又直，越往下越細
-        f = (y - top) / (n - top); o[y, c] = LIT; o[y, c + 1] = TAN if f < .6 else SHADE
-        if n >= 48:
-            if f < .6: o[y, c - 1] = SHADE; o[y, c + 2] = SHADE
-        if y == n - 1: o[y, c] = SHADE; o[y, c + 1] = MAG
-    ys, xs = np.nonzero(~key_mask(o)); return o[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+    bx, bx1, by, by1 = M['body']; bw, bh = round((bx1 - bx) * k), round((by1 - by) * k); b = pack(b, bh, bw); o = np.full((n, W, 3), MAG, np.uint8); m = ~key_mask(b); x0 = round(X(bx))
+    LI, MI, TI = (np.array(c, np.uint8) for c in ((244, 226, 196), (206, 170, 134), (146, 104, 82))); up = 8; yy, xx = (np.mgrid[0:n * up, 0:W * up] + .5) / up
+    for p0, p1, p2, w in M['spines'] if spines else []:
+        if n < 48 and np.hypot(p2[0] - p0[0], p2[1] - p0[1]) * k < 2: continue
+        t = np.linspace(0, 1, 40)[:, None]; c = (1 - t) ** 2 * np.array(p0) + 2 * t * (1 - t) * np.array(p1) + t * t * np.array(p2); c = np.stack([X(c[:, 0]), Y(c[:, 1])], 1); cov = np.zeros(yy.shape, bool)
+        for (cx, cy), f in zip(c, t[:, 0]): cov |= (xx - cx) ** 2 + (yy - cy) ** 2 < max(.3, w * k * .62 * (1 - f) ** .8) ** 2
+        hit = cov.reshape(n, up, W, up).mean((1, 3)) > .42
+        for cx, cy in c: hit[min(n - 1, max(0, int(cy))), min(W - 1, max(0, int(cx)))] = True      # 細的地方至少一格，不會斷
+        for y, x in zip(*np.nonzero(hit)):
+            f = ((c - (x + .5, y + .5)) ** 2).sum(1).argmin() / 39; low = f < .55 and not (y + 1 < n and hit[y + 1, x]) and y > 0 and hit[y - 1, x]
+            o[y, x] = TI if f > .86 or low else MI if f > .62 else LI
+    for y in range(n):                                                            # 水管溝：上面寬、往下收細，末端是光的
+        q = np.array(M['canal'], float); py = y / k + M['top']
+        if y < bh - 1: continue
+        l, r = X(np.interp(py, q[:, 0], q[:, 1])), X(np.interp(py, q[:, 0], q[:, 2])); l, r = round(l if n > 16 else X(M['axis']) - .5), max(round(l) + (2 if n > 16 else 1), round(r) if n > 16 else 0)
+        for x in range(l, min(r, W)): o[y, x] = TI if x == r - 1 or y == n - 1 else LI if x - l < (r - l) * .5 else MI
+        if r - l > 3: o[y, l] = TI
+    sp = ~key_mask(o); o[:bh, x0:x0 + bw][m] = b[m]
+    for y, x in zip(*np.nonzero(m)):                                               # 刺和水管溝是從殼上長出來的，根部不留邊線
+        if sp[y, x0 + x] and b[y, x].astype(int).sum() < 330: o[y, x0 + x] = LI
+    return o
 
 def tusk(n):
     """大象牙貝（NMR 51007、75954）：很細長，長度約是粗端的十倍，只有一點點彎。"""

@@ -112,7 +112,7 @@ const DEXG=[
   {r:'其他產地（市集買得到）',c:'礦物與寶石',ids:['amber','amethyst']}
 ];
 // 圖還在改、先不放進遊戲的標本：採不到、圖鑑和館藏計畫也看不到。改好、Wei 看過以後，把代號從這裡拿掉就會出現
-const HOLD=['murexl','big_hcwhale'];
+const HOLD=[];
 DEXG.forEach(g=>{g.ids=g.ids.filter(id=>!HOLD.includes(id));});
 Object.values(SITES).forEach(s=>{s.rows.forEach(r=>{r.con=r.con.filter(c=>!HOLD.includes(c[0]));});if(s.big&&HOLD.includes(s.big.id))delete s.big;});
 const DEX=DEXG.flatMap(g=>g.ids);
