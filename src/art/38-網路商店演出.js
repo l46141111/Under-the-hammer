@@ -123,7 +123,7 @@ function shopOrder(l){
   shopSync(o,l);
   const watch=o.on&&o.lay&&S.view==='shop'&&!document.hidden;
   if(!watch){shopRelease(o,l);o.parcels=(o.parcels||0)+1;o.pDay=S.day;return;}
-  o.orders.push({l,name:SPEC[l.it.id].name});
+  o.orders.push({l,name:dxN(l.it)});
   while(o.orders.length>4){const x=o.orders.shift();shopRelease(o,x.l);o.parcels=(o.parcels||0)+1;}
 }
 

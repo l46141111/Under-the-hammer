@@ -12,7 +12,7 @@ function listItem(i,k){
   const t=TIERS[k],price=shopPrice(shopBase(it),t),el=clamp(now()-S.dayStart,0,DAY);
   const l={it,price,tier:k,day:S.day};rollSale(l,1-el/DAY,el);S.shop.push(l);
   S.grid[i]=null;sel=null;listMode=null;sfx.take();
-  toast(`已上架：${SPEC[it.id].name}，${t.name} ${nt(price)}`);narrateOnce('eshop',LINES.eshop);
+  toast(`已上架：${dxN(it)}，${t.name} ${nt(price)}`);narrateOnce('eshop',LINES.eshop);
   renderGrid();renderInfo();renderShopAll();save();
 }
 function unlist(k){
@@ -23,11 +23,11 @@ function unlist(k){
 function sellListing(l,quiet){
   const k=S.shop.indexOf(l);if(k<0)return;S.shop.splice(k,1);
   const net=Math.round(l.price*(1-fee())),d=SPEC[l.it.id];S.stats.eSold=(S.stats.eSold||0)+1;S.money+=net;S.todayShop+=net;S.stats.earned+=net;
-  S.sales.push({name:d.name,net,day:S.day});if(S.sales.length>20)S.sales=S.sales.slice(-20);if(S.view!=='shop'){S.shopNew=true;}
-  if((l.it.fake||l.it.comp)&&l.it.cert!=='fake')S.claims.push({it:l.it,price:l.price,name:d.name});
-  else if(l.it.cert==='real'&&rnd()<.3){S.rep=clamp(S.rep+1,0,100);S.cardNotes.push({t:`買走「${d.name}」的人留了好評，口碑 +1。`,c:'good'});}
-  if(quiet)S.cardNotes.push({t:`網路商店賣出了「${d.name}」，入帳 ${nt(net)}（已扣手續費）。`,c:'good'});
-  else{sfx.coin();toast(`叮！網路商店賣出了「${d.name}」，入帳 <span class="g">${nt(net)}</span>（已扣 ${feeTxt()} 手續費）`);shopOrder(l);}
+  S.sales.push({name:dxN(l.it),net,day:S.day});if(S.sales.length>20)S.sales=S.sales.slice(-20);if(S.view!=='shop'){S.shopNew=true;}
+  if((l.it.fake||l.it.comp)&&l.it.cert!=='fake')S.claims.push({it:l.it,price:l.price,name:dxN(l.it)});
+  else if(l.it.cert==='real'&&rnd()<.3){S.rep=clamp(S.rep+1,0,100);S.cardNotes.push({t:`買走「${dxN(l.it)}」的人留了好評，口碑 +1。`,c:'good'});}
+  if(quiet)S.cardNotes.push({t:`網路商店賣出了「${dxN(l.it)}」，入帳 ${nt(net)}（已扣手續費）。`,c:'good'});
+  else{sfx.coin();toast(`叮！網路商店賣出了「${dxN(l.it)}」，入帳 <span class="g">${nt(net)}</span>（已扣 ${feeTxt()} 手續費）`);shopOrder(l);}
   renderShopAll();
 }
 function shopTick(t){const el=t-S.dayStart;S.shop.slice().forEach(l=>{if(l.at!=null&&el>=l.at)sellListing(l,false);});}
@@ -44,7 +44,7 @@ function renderShopPick(){
   if(!list.length){E.eshopPick.innerHTML='<p class="eshop-empty">工作台上沒有可以上架的標本。</p>';return;}
   E.eshopPick.innerHTML=`<div class="lots">${list.map(({it,i})=>{const d=SPEC[it.id],b=shopBase(it);
     const st=it.st==='raw'?'還沒處理':it.st==='frag'?'碎片':it.cert==='real'?'鑑定為真品':it.cert==='fake'?'已知是仿品':it.cert==='self'?'自己採集':'未鑑定';
-    return `<div class="lot pick"><div class="sw">${tileHTML(it)}</div><div><h4>${d.name}</h4><div class="tierline">${st}${it.st==='ok'||it.st==='frag'?` · 品相 ${it.q}`:''}</div><div class="tierbtns">${TIERS.map((t,k)=>`<button class="btn${k===1?' primary':''}" type="button" data-pick="${i}" data-tier="${k}"${full?' disabled':''}>${t.name} ${nt(shopPrice(b,t))}</button>`).join('')}</div></div></div>`;}).join('')}</div>`;
+    return `<div class="lot pick"><div class="sw">${tileHTML(it)}</div><div><h4>${dxN(it)}</h4><div class="tierline">${st}${it.st==='ok'||it.st==='frag'?` · 品相 ${it.q}`:''}</div><div class="tierbtns">${TIERS.map((t,k)=>`<button class="btn${k===1?' primary':''}" type="button" data-pick="${i}" data-tier="${k}"${full?' disabled':''}>${t.name} ${nt(shopPrice(b,t))}</button>`).join('')}</div></div></div>`;}).join('')}</div>`;
 }
 function renderSales(){
   if(!E.eshopLog)return;const L=S.sales.slice(-8).reverse();
@@ -56,7 +56,7 @@ function renderShopList(){
   E.eshopMeta.textContent=`上架 ${S.shop.length}/${shopCap()} 件 · 手續費 ${feeTxt()} · 可以在下面挑工作台上的標本上架。`;
   if(!S.shop.length){E.eshop.innerHTML='<p class="eshop-empty">還沒有上架任何東西。</p>';return;}
   E.eshop.innerHTML=`<div class="lots">${S.shop.map((l,k)=>{const d=SPEC[l.it.id],t=TIERS[l.tier],age=S.day-l.day;
-    return `<div class="lot"><div class="sw">${tileHTML(l.it)}</div><div><h4>${d.name}</h4><div class="tierline">${t.name} · 每天約 ${Math.round(saleP(l.tier)*100)}% 會賣出 · ${age?`上架 ${age} 天`:'今天上架'}</div><div class="buy"><span class="price">${nt(l.price)}</span><button class="btn" type="button" data-unlist="${k}">下架</button></div></div></div>`;}).join('')}</div>`;
+    return `<div class="lot"><div class="sw">${tileHTML(l.it)}</div><div><h4>${dxN(l.it)}</h4><div class="tierline">${t.name} · 每天約 ${Math.round(saleP(l.tier)*100)}% 會賣出 · ${age?`上架 ${age} 天`:'今天上架'}</div><div class="buy"><span class="price">${nt(l.price)}</span><button class="btn" type="button" data-unlist="${k}">下架</button></div></div></div>`;}).join('')}</div>`;
 }
 
 /* ================= 旅行 ================= */

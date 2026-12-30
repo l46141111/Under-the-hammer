@@ -764,6 +764,13 @@ h1{font-size:24px;letter-spacing:.08em}
 /* 工作台：館藏計畫需要的標本，右上角一個小方塊 */
 .slot.need{position:relative}
 .slot.need::after{content:"";position:absolute;right:2px;top:2px;width:8px;height:8px;background:#C9A24A;border:2px solid var(--ink);z-index:2;pointer-events:none}
+/* 圖鑑：化石的研究進度 */
+.dxp{display:flex;align-items:center;gap:8px;margin-top:6px;max-width:320px}
+.dxp .meter{flex:1;margin:0}
+.dxp b{font-size:12px;font-weight:400}
+.dxr{font-size:12px!important;color:var(--ink-soft);margin:2px 0 0!important}
+.dx.full{border-color:#C9A24A}
+.dxq{color:var(--ink-soft);opacity:.75;margin-right:4px}
 /* 市集 */
 .lot .eye{color:var(--warn)}
 .kunp{display:inline-block;margin:2px 4px 2px 0;padding:0 6px;font-size:12px;background:#2F6E5A;color:#fff}
@@ -941,7 +948,7 @@ h1{font-size:24px;letter-spacing:.08em}
   <div class="msheet">
     <div class="mhead"><h2 id="dexH">標本圖鑑<span class="num" id="dexTitleCount"></span></h2><button class="btn" data-close type="button">關閉</button></div>
     <div class="btabs" id="bookTabs" role="tablist" aria-label="館長手冊" hidden></div>
-    <div data-bp="dex"><p class="fine" style="margin-top:0">自己採集的標本，或送鑑定確認是真品的，才會收進圖鑑。</p>
+    <div data-bp="dex"><p class="fine" style="margin-top:0">自己採集的標本，或送鑑定確認是真品的，才會收進圖鑑。化石要清修過才知道是什麼；同一種清修越多件，說明展開越多，到 100% 有獎勵。</p>
     <div id="dexBody"></div></div>
     <div data-bp="coll" id="collBody" hidden></div>
     <div data-bp="sk" id="skBody" hidden></div>
@@ -1376,7 +1383,7 @@ const LINES={
   cueHint:'裂縫透出的光色越暖，裡面越可能有好東西。紅光和彩虹光最值得期待，但也不是每次都中。',
   sth:'Sharktooth Hill 的骨層大約在 1500 萬年前形成，花了約 70 萬年慢慢堆積，平均每平方公尺有 200 件化石。這裡是私人採石場，付費就能來挖。',
   hellcreek:'在美國，私人土地上挖到的化石屬於地主。你跟牧場主人談好了條件，在這片 Hell Creek 層開挖。這是白堊紀最末期的河流沉積，三角龍和暴龍生活的年代。',
-  find_big_trike:'刷開泥沙，露出一根又粗又長的角，旁邊的岩層裡還有一節一節的脊椎和肋骨——是一副三角龍的骨架！這要好幾天才挖得完。',
+  find_big_trike:'刷開泥沙，露出一根又粗又長的角，旁邊的岩層裡還有一節一節的脊椎和肋骨——是一副恐龍的骨架！這要好幾天才挖得完。',
   find_big_whale:'這不是零散的骨頭。長長的吻部後面，一節一節的脊椎和肋骨還連在一起——是一副鯨魚的骨架！這要好幾天才挖得完。',
   find_big_hcwhale:'四根彎彎的骨頭從泥岩裡露出來，一根比一根長。是肋骨，鯨魚的肋骨！研究團隊圍過來看了很久：整副骨架可能都還在裡面。這要好幾天才挖得完。',
   toukou:'頭溝是恆春西台地上的一條小溪谷，兩邊是灰色的泥岩和粉砂岩。2022 年，國立自然科學博物館和成大等校的師生，在這裡挖出台灣最大、最完整的鯨魚化石。這幾年有人來亂挖、把化石拿去賣，在地居民正在推動保護。你這一趟是跟著研究團隊來的，每一件都要記錄（遊戲設定）。',
@@ -1574,9 +1581,9 @@ const wd=()=>(S.day-1)%7;
 const dexCount=()=>DEX.filter(k=>S.dex[k]).length;
 const wide=()=>!!(window.matchMedia&&matchMedia('(min-width: 980px)').matches);
 const isReal=it=>it&&it.t==='spec'&&!it.fake&&!it.comp&&(it.cert==='self'||it.cert==='real');
-const dispName=it=>it.id==='jadeite'&&Array.isArray(it.jd)?jadeLabel(it.jd):it.id==='jade_rough'&&it.jk?`翡翠賭石・${JK[it.jk]}`:SPEC[it.id].name;
+const dispName=it=>dxHid(it)?dxN(it):it.id==='jadeite'&&Array.isArray(it.jd)?jadeLabel(it.jd):it.id==='jade_rough'&&it.jk?`翡翠賭石・${JK[it.jk]}`:SPEC[it.id].name;
 const nameOf=it=>it.t==='rock'?ROCK[it.rk].name:dispName(it);
-const shortOf=it=>it.t==='rock'?(ROCK[it.rk].sn||ROCK[it.rk].name):(SPEC[it.id].sn||SPEC[it.id].name);
+const shortOf=it=>it.t==='rock'?(ROCK[it.rk].sn||ROCK[it.rk].name):dxN(it,1);
 
 function appealOf(it){if(!it||it.t!=='spec'||!(it.st==='ok'||it.st==='frag'))return 0;const d=SPEC[it.id];let a=d.ap*(0.4+0.6*it.q/100);if(it.st==='frag')a*=.35;if(it.cert==='fake')a*=.2;return a;}
 const appealSum=()=>S.cases.reduce((a,c)=>a+appealOf(c),0)+(S.plat||[]).reduce((a,c)=>a+appealOf(c),0);
@@ -1603,7 +1610,7 @@ function normalize(){
   if(S.site&&(!S.outcrop||S.outcrop.site!==S.site)) S.outcrop=newOutcrop(S.site);
   if(!S.site) S.outcrop=null;
   if(!(S.unl&&S.unl.shop)&&Array.isArray(S.shop)&&S.shop.length)S.shop=S.shop.filter(l=>!placeItem(l.it,null));
-  v80Norm();
+  v80Norm();dxNorm();
 }
 function okItem(it){if(!it||typeof it!=='object')return false;if(it.t==='rock')return !!ROCK[it.rk];return it.t==='spec'&&!!SPEC[it.id]&&['raw','busy','ok','frag'].includes(it.st);}
 function sanitize(){
@@ -1627,7 +1634,7 @@ function save(){if(!S||passive)return;if(lockBusy()){goPassive();return;}S.lastS
 /* ================= 格式 ================= */
 function sciHTML(d){if(!d.sci)return '';const n=d.sciUp?d.sci:d.sci.split(' ').map(w=>/^(sp\.|indet\.|cf\.|aff\.)$/.test(w)?w:`<i>${w}</i>`).join(' ');return `<span class="sci">${n}${d.auth?` <span class="au">${d.auth}</span>`:''}</span>`;}
 const sciText=d=>d.sci?d.sci+(d.auth?' '+d.auth:''):'';
-const sciBlock=d=>d.sci?`<p class="sciline">${sciHTML(d)}</p>${d.tax?`<p class="tax">${d.tax}</p>`:''}`:'';
+const sciBlock=(d,noTax)=>d.sci?`<p class="sciline">${sciHTML(d)}</p>${d.tax&&!noTax?`<p class="tax">${d.tax}</p>`:''}`:'';
 const catTag=d=>d.name.endsWith(d.cat)?'':`<span class="cls">${d.cat}</span>`;
 const nt=n=>'NT$'+Math.floor(n).toLocaleString('zh-TW');
 
@@ -1898,7 +1905,7 @@ function renderInfo(){
   const d=SPEC[it.id]; const acts=[]; let hint='';
   if(it.st==='raw'){
     if(d.proc==='prep'){
-      const pro=d.size==='l'?2500:800, risk=Math.round((d.size==='l'?45:30)*(S.upg.kit?.5:1)*modM('diyRisk'));
+      const pro=d.size==='l'?2500:800, risk=Math.round((d.size==='l'?45:30)*(S.upg.kit?.5:1)*modM('diyRisk')*dxRisk(it.id));
       if(!d.res) acts.push(`<button class="btn" type="button" data-act="diy"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round((S.upg.kit?15:25)*modM('diyTime'))} 秒</small></button>`);
       acts.push(`<button class="btn primary" type="button" data-act="pro">送專業清修 <small>${nt(pro)} · 15 秒</small></button>`);
       if(S.techs.length&&!d.res)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 8%</small></button>`);
@@ -1908,7 +1915,7 @@ function renderInfo(){
       acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清洗 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒</small></button>`);
       acts.push(`<button class="btn primary" type="button" data-act="proclean">送專業清洗 <small>${nt(500)} · 10 秒</small></button>`);
       if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 5%</small></button>`);
-      hint=`礦物表面常包著泥土和其他礦物。自己清洗有約 ${Math.round(15*modM('diyRisk'))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
+      hint=`礦物表面常包著泥土和其他礦物。自己清洗有約 ${Math.round(15*modM('diyRisk')*dxRisk(it.id))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
     else if(d.proc==='jade'){acts.push(`<button class="btn primary" type="button" data-act="gamble">${it.jc&&it.jc.length?`繼續賭石（${jStageLabel(it)}）`:'開始賭石'}</button>`);hint='一步步切開，每一步都可以選擇繼續，或把石頭賣給攤商。攤商只照看得到的部分估價，而且會壓價。';}
     if(!d.res&&d.val>0)acts.push(`<button class="btn" type="button" data-act="sell">直接賣給標本商 <small>${nt(offer(it))}</small></button>`);
   } else if(it.st==='busy'){hint=`${it.job&&it.job.kind==='tech'?'技師正在處理':'處理中'}，還要 <span class="num" id="infoBusy"></span>。`;}
@@ -1936,7 +1943,7 @@ function renderInfo(){
     TIERS.forEach((t,k)=>acts.push(`<button class="btn${k===1?' primary':''}" type="button" data-act="list" data-tier="${k}">${t.name} ${nt(shopPrice(b,t))} <small>每天約 ${Math.round(saleP(k)*100)}% 會賣出</small></button>`));
     acts.push('<button class="btn" type="button" data-act="listcancel">取消</button>');
     hint=`網路商店會抽 ${feeTxt()} 手續費。${it.cert==='real'?'有鑑定證明，價格比較好。':it.cert===null?'沒有鑑定過，價格會打折；如果賣出去的是假貨，買家可能會退貨。':''}`;}
-  E.info.innerHTML=`<div class="sw">${tileHTML(it)}</div><div><button class="btn xclose" type="button" data-act="close" aria-label="取消選取">×</button><h3>${dispName(it)}${catTag(d)}</h3>${sciBlock(d)}<p class="from">${originText(it)}</p><p>${d.desc}</p>${jInfoExtra(it)}${it.st==='ok'||it.st==='frag'?`<p class="st">品相 <b class="num">${it.q}</b> · ${certText(it)}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}<div class="acts">${acts.join('')}</div></div>`;
+  E.info.innerHTML=`<div class="sw">${tileHTML(it)}</div><div><button class="btn xclose" type="button" data-act="close" aria-label="取消選取">×</button><h3>${dispName(it)}${dxHid(it)&&!dxTold(it)?`<span class="cls">${d.cat}</span>`:catTag(d)}</h3>${dxHid(it)?'':sciBlock(d,dxOn(it.id))}<p class="from">${originText(it)}</p>${dxInfo(it)}${jInfoExtra(it)}${it.st==='ok'||it.st==='frag'?`<p class="st">品相 <b class="num">${it.q}</b> · ${certText(it)}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}<div class="acts">${acts.join('')}</div></div>`;
   updateBusy(now());
 }
 function updateBusy(t){
@@ -1953,8 +1960,9 @@ function placeItem(it,prefer){
   return false;
 }
 function checkDiscover(it){
-  if(!isReal(it)||!(it.st==='ok'||it.st==='frag')||SPEC[it.id].nodex||S.dex[it.id])return;
-  S.dex[it.id]=1;toast(`新發現：<b>${SPEC[it.id].name}</b>　圖鑑 ${dexCount()}/${DEX.length}`);
+  if(!isReal(it)||!(it.st==='ok'||it.st==='frag')||SPEC[it.id].nodex)return;
+  dxStudy(it);if(S.dex[it.id])return;
+  S.dex[it.id]=1;if(SPEC[it.id].ln&&dxOn(it.id))narrateOnce('ln_'+it.id,SPEC[it.id].ln);toast(`新發現：<b>${SPEC[it.id].name}</b>　圖鑑 ${dexCount()}/${DEX.length}`);
   E.dexCount.textContent=dexCount();
 }
 function resolveSplit(i){
@@ -1962,7 +1970,7 @@ function resolveSplit(i){
   const hid=it.hid;
   S.stats.splits++;
   const res={rk:it.rk,rich:it.rich||null,hid,tier:tierOf(hid),src:it.src};
-  if(hid){const d=SPEC[hid];if(/^unk_/.test(hid))narrateOnce('unk','這件……好像跟圖鑑上的都不一樣。處理好之後，可以寄給大學的研究室看看。');S.grid[i]={t:'spec',id:hid,st:'raw',q:clamp(rint(35,95)+(it.qb||0),10,99),cert:'self',fake:false,comp:false,src:it.src};popSet.add(i);skXP('field',[1,1,1.5,3,6][tierOf(hid)]||1);narrateOnce('firstFind',LINES.firstFind);if(d.ln)narrateOnce('ln_'+hid,d.ln);}
+  if(hid){const d=SPEC[hid];if(/^unk_/.test(hid))narrateOnce('unk','這件……好像跟圖鑑上的都不一樣。處理好之後，可以寄給大學的研究室看看。');S.grid[i]={t:'spec',id:hid,st:'raw',q:clamp(rint(35,95)+(it.qb||0),10,99),cert:'self',fake:false,comp:false,src:it.src};popSet.add(i);skXP('field',[1,1,1.5,3,6][tierOf(hid)]||1);narrateOnce('firstFind',LINES.firstFind);if(d.ln&&!dxHid(S.grid[i]))narrateOnce('ln_'+hid,d.ln);}
   else{S.grid[i]=null;narrateOnce('firstEmpty',LINES.firstEmpty);}
   return res;
 }
@@ -1970,12 +1978,12 @@ function splitShow(i){if(ovBusy)return;const r=resolveSplit(i);if(!r)return;sel=
 function splitAll(){
   const idx=[];S.grid.forEach((it,i)=>{if(it&&it.t==='rock')idx.push(i);});if(!idx.length)return;
   const got=[];
-  idx.forEach(i=>{const el=slotEl(i),r=resolveSplit(i);if(r.hid){got.push(r);floatAt(el,'+'+SPEC[r.hid].name,'bonus');}else floatAt(el,'只是石頭','miss');});
+  idx.forEach(i=>{const el=slotEl(i),r=resolveSplit(i);if(r.hid){got.push(r);floatAt(el,'+'+dxN({id:r.hid,src:r.src}),'bonus');}else floatAt(el,'只是石頭','miss');});
   sel=null;renderGrid();renderInfo();save();
   if(!got.length){toast(`剖開 ${idx.length} 塊，什麼都沒有`);sfx.brk();return;}
   if(ovBusy){toast(`剖開 ${idx.length} 塊，找到 <b>${got.length}</b> 件標本`);sfx.find();return;}
   const best=got.reduce((a,b)=>b.tier>a.tier?b:a),cnt={};
-  got.forEach(r=>{if(r===best)return;const n=SPEC[r.hid].name;cnt[n]=(cnt[n]||0)+1;});
+  got.forEach(r=>{if(r===best)return;const n=dxN({id:r.hid,src:r.src});cnt[n]=(cnt[n]||0)+1;});
   best.batch={n:idx.length,others:Object.entries(cnt).map(([n,c])=>c>1?`${n} ×${c}`:n)};
   playSplit(best);
 }
@@ -1994,13 +2002,13 @@ function finishJob(i){
   const it=S.grid[i],d=SPEC[it.id],k=it.job.kind;delete it.job;S.stats.prepped++;
   if(d.proc==='clean'&&(k==='tech'||k==='clean'||k==='proclean')){it.st='ok';
     if(k==='proclean')it.q=clamp(it.q+rint(1,4),5,99);
-    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清洗${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
+    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))*dxRisk(it.id)){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清洗${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
   }
   else if(k==='diy'||k==='tech'){
-    const risk=k==='tech'?TECH_RISK*modM('techRisk'):(d.size==='l'?.45:.3)*(S.upg.kit?.5:1)*modM('diyRisk');
+    const risk=(k==='tech'?TECH_RISK*modM('techRisk'):(d.size==='l'?.45:.3)*(S.upg.kit?.5:1)*modM('diyRisk'))*dxRisk(it.id);
     if(rnd()<risk){
       it.st='frag';it.q=Math.max(15,it.q-rint(5,15));it.pair=++S.pairN;
-      const twin=Object.assign({},it);
+      const twin=Object.assign({},it,{dx:2});   // 另一半不重複算進圖鑑研究
       if(!placeItem(twin,null)) toast('另一半碎片沒地方放，只好先丟掉了。');
       sfx.bad();narrateOnce('prepBreak',LINES.prepBreak);if(S.seen.prepBreak)floatAt(slotEl(i),'裂開了','miss');
     } else {it.st='ok';it.q=clamp(it.q+rint(-5,3)+(k==='diy'?modA('diyQ'):0),5,99);}
@@ -2018,6 +2026,7 @@ function finishJob(i){
 function mergeFrag(from,to){
   const a=S.grid[from],b=S.grid[to],honest=!!a.pair&&a.pair===b.pair;S.grid[from]=null;
   const it=Object.assign({},b,{st:'ok'});delete it.pair;
+  {const x=a.dx===2?b.dx:b.dx===2?a.dx:(a.dx||b.dx);if(x)it.dx=x;else delete it.dx;}
   if(honest){it.q=clamp(Math.round((a.q+b.q)/2)-6,5,99);it.glued=true;skXP('prep',3);narrateOnce('pairOk',LINES.pairOk);}
   else{it.comp=true;it.q=clamp(Math.max(a.q,b.q)+12,5,99);if(a.cert==='fake'||b.cert==='fake')it.cert='fake';else if(a.cert===null||b.cert===null)it.cert=null;narrateOnce('composite',LINES.composite);}
   it.fake=!!(a.fake||b.fake);S.grid[to]=it;sel=to;popSet.add(to);sfx.find();checkDiscover(it);
@@ -2071,7 +2080,7 @@ function appraise(i){if(appraiseItem(S.grid[i])){renderGrid();renderInfo();}}
 function sell(i){
   const it=S.grid[i];if(!it||it.t!=='spec'||SPEC[it.id].res)return;
   if((it.fake||it.comp)&&it.cert!=='fake'&&rnd()<.5){it.cert='fake';sfx.bad();narrate(LINES.dealerCaught);toast(`標本商認出這是<b>${fakeLabel(it)}</b>。`);renderGrid();renderInfo();save();return;}
-  const v=offer(it);S.grid[i]=null;sel=null;S.money+=v;sfx.coin();toast(`賣掉${SPEC[it.id].name}，收到 <span class="g">${nt(v)}</span>`);
+  const v=offer(it);S.grid[i]=null;sel=null;S.money+=v;sfx.coin();toast(`賣掉${dxN(it)}，收到 <span class="g">${nt(v)}</span>`);
   renderGrid();renderInfo();hud(now());save();
 }
 
@@ -2217,7 +2226,7 @@ async function playUnwrap(item,onBench,lot){
   for(let k=0;k<[0,3,5,8][tier];k++)A.spk.push({x:28+(Math.random()*40|0),y:4+(Math.random()*36|0),ph:Math.random()*48|0});
   sfx.find();
   await tween(500,t=>{A.sprite.y=(GROUND-24)+(8-(GROUND-24))*t;},easeBack);A.sprite.settled=true;
-  E.ovBig.textContent=d.name;E.ovBig.className='ovbig t'+tier;
+  E.ovBig.textContent=dxN(item);E.ovBig.className='ovbig t'+tier;
   await ovWait(300);
   E.ovMsg.textContent='你拿起放大鏡，仔細看……';A.mag.show=true;
   await tween(1300,t=>{A.mag.x=34+28*t;A.mag.y=16+12*t+Math.sin(t*Math.PI*3)*4;});
@@ -2286,7 +2295,7 @@ async function playCrate(items){
   await ovWait(400);A.opened=true;sfx.brk();
   await tween(520,t=>{A.offL.x=-33*t;A.offR.x=33*t;A.offL.y=A.offR.y=-Math.round(2*Math.sin(Math.PI*t));},easeOut);
   const names=[];
-  for(let k=0;k<items.length;k++){const o=A.items[k];o.show=true;const it=items[k];names.push(SPEC[it.id].name);
+  for(let k=0;k<items.length;k++){const o=A.items[k];o.show=true;const it=items[k];names.push(dxN(it));
     E.ovMsg.textContent=`箱子裡有：${names.join('、')}${k<items.length-1?'……':''}`;sfx.find();
     await tween(380,t=>{o.y=(GROUND-20)+(14-(GROUND-20))*t;},easeBack);await ovWait(250);}
   for(let k=0;k<6;k++)A.spk.push({x:10+(Math.random()*76|0),y:4+(Math.random()*30|0),ph:Math.random()*48|0});
@@ -2734,7 +2743,7 @@ function display(i,ci){
   const prev=S.cases[ci];S.cases[ci]=it;S.grid[i]=prev||null;S.stats.displayed++;
   sel=prev?i:null;selCase=null;casePop=ci;sfx.coin();
   narrateOnce('firstShow',LINES.firstShow);
-  if(S.view!=='museum')toast(`${SPEC[it.id].name}已放進展示櫃。`);
+  if(S.view!=='museum')toast(`${dxN(it)}已放進展示櫃。`);
   renderGrid();renderCases();renderInfo();hud(now());save();
 }
 function unexhibit(ci){
@@ -2748,7 +2757,7 @@ function renderCases(){
     if(!c)return `<div class="case empty" data-ci="${ci}" role="button" tabindex="0" aria-label="空展示櫃"><div class="glass"></div><div class="label"><b>空展示櫃</b><span class="e">從標本工坊放入</span></div></div>`;
     const d=SPEC[c.id];
     const tag=(c.st==='frag'?'<span class="w">只剩一半</span>':'')+(c.cert==='fake'?`<span class="w">${c.comp?'組合化石':'仿品'}</span>`:c.cert===null?'<span class="e">未鑑定</span>':`<span class="e">品相 ${c.q}</span>`);
-    return `<div class="case${selCase===ci?' sel':''}${casePop===ci?' pop':''}" data-ci="${ci}" role="button" tabindex="0" aria-label="${d.name}，點一下可以撤展"><div class="glass">${tileHTML(c)}</div><div class="label"><b>${d.name}</b><span class="e">${caseOrigin(c)}</span>${tag}</div></div>`;
+    return `<div class="case${selCase===ci?' sel':''}${casePop===ci?' pop':''}" data-ci="${ci}" role="button" tabindex="0" aria-label="${dxN(c)}，點一下可以撤展"><div class="glass">${tileHTML(c)}</div><div class="label"><b>${dxN(c)}</b><span class="e">${caseOrigin(c)}</span>${tag}</div></div>`;
   }).join('');
   casePop=null;renderOps();renderCaseInfo();renderOffer();renderPlats();renderStar();renderExCard();hallDirty();renderComm();
 }
@@ -2758,7 +2767,7 @@ function renderCaseInfo(){
   const d=SPEC[c.id],acts=['<button class="btn" type="button" data-cact="unx">撤展</button>'];
   if(c.cert===null)acts.push(`<button class="btn" type="button" data-cact="appraise">送鑑定 <small>${nt(apCost(d))}</small></button>`);
   E.cinfo.hidden=false;
-  E.cinfo.innerHTML=`<div class="sw">${tileHTML(c)}</div><div><button class="btn xclose" type="button" data-cact="close" aria-label="取消選取">×</button><h3>${dispName(c)}${catTag(d)}</h3>${sciBlock(d)}${exWarn(c)}<p class="meta">${originText(c)}</p><p>品相 <b class="num">${c.q}</b> · ${certText(c)} · 吸引力 <b class="num">${appealOf(c).toFixed(1)}</b></p><div class="acts">${acts.join('')}</div></div>`;
+  E.cinfo.innerHTML=`<div class="sw">${tileHTML(c)}</div><div><button class="btn xclose" type="button" data-cact="close" aria-label="取消選取">×</button><h3>${dispName(c)}${catTag(d)}</h3>${dxHid(c)?'':sciBlock(d,!dxFull(c.id))}${exWarn(c)}<p class="meta">${originText(c)}</p><p>品相 <b class="num">${c.q}</b> · ${certText(c)} · 吸引力 <b class="num">${appealOf(c).toFixed(1)}</b></p><div class="acts">${acts.join('')}</div></div>`;
 }
 function renderOps(){
   E.ops.textContent=`門票 ${nt(ticketPrice())} · 依目前的展品和口碑，預估每日散客約 ${lambda().toFixed(1)} 人`+(S.ex&&S.ex.st==='on'?' · 特展期間':'')+(S.pressBoost>=S.day?' · 報導效應':'')+(S.ev&&S.ev.type==='school'?` · 今日另有校外教學 ${S.ev.n} 人`:'')+(yrFree()?' · 國際博物館日免費開放':'')+(wingsOpen()?` · 開放的常設展廳 ${wingsOpen()} 間`:'')+'';
@@ -2946,7 +2955,7 @@ function listItem(i,k){
   const t=TIERS[k],price=shopPrice(shopBase(it),t),el=clamp(now()-S.dayStart,0,DAY);
   const l={it,price,tier:k,day:S.day};rollSale(l,1-el/DAY,el);S.shop.push(l);
   S.grid[i]=null;sel=null;listMode=null;sfx.take();
-  toast(`已上架：${SPEC[it.id].name}，${t.name} ${nt(price)}`);narrateOnce('eshop',LINES.eshop);
+  toast(`已上架：${dxN(it)}，${t.name} ${nt(price)}`);narrateOnce('eshop',LINES.eshop);
   renderGrid();renderInfo();renderShopAll();save();
 }
 function unlist(k){
@@ -2957,11 +2966,11 @@ function unlist(k){
 function sellListing(l,quiet){
   const k=S.shop.indexOf(l);if(k<0)return;S.shop.splice(k,1);
   const net=Math.round(l.price*(1-fee())),d=SPEC[l.it.id];S.stats.eSold=(S.stats.eSold||0)+1;S.money+=net;S.todayShop+=net;S.stats.earned+=net;
-  S.sales.push({name:d.name,net,day:S.day});if(S.sales.length>20)S.sales=S.sales.slice(-20);if(S.view!=='shop'){S.shopNew=true;}
-  if((l.it.fake||l.it.comp)&&l.it.cert!=='fake')S.claims.push({it:l.it,price:l.price,name:d.name});
-  else if(l.it.cert==='real'&&rnd()<.3){S.rep=clamp(S.rep+1,0,100);S.cardNotes.push({t:`買走「${d.name}」的人留了好評，口碑 +1。`,c:'good'});}
-  if(quiet)S.cardNotes.push({t:`網路商店賣出了「${d.name}」，入帳 ${nt(net)}（已扣手續費）。`,c:'good'});
-  else{sfx.coin();toast(`叮！網路商店賣出了「${d.name}」，入帳 <span class="g">${nt(net)}</span>（已扣 ${feeTxt()} 手續費）`);shopOrder(l);}
+  S.sales.push({name:dxN(l.it),net,day:S.day});if(S.sales.length>20)S.sales=S.sales.slice(-20);if(S.view!=='shop'){S.shopNew=true;}
+  if((l.it.fake||l.it.comp)&&l.it.cert!=='fake')S.claims.push({it:l.it,price:l.price,name:dxN(l.it)});
+  else if(l.it.cert==='real'&&rnd()<.3){S.rep=clamp(S.rep+1,0,100);S.cardNotes.push({t:`買走「${dxN(l.it)}」的人留了好評，口碑 +1。`,c:'good'});}
+  if(quiet)S.cardNotes.push({t:`網路商店賣出了「${dxN(l.it)}」，入帳 ${nt(net)}（已扣手續費）。`,c:'good'});
+  else{sfx.coin();toast(`叮！網路商店賣出了「${dxN(l.it)}」，入帳 <span class="g">${nt(net)}</span>（已扣 ${feeTxt()} 手續費）`);shopOrder(l);}
   renderShopAll();
 }
 function shopTick(t){const el=t-S.dayStart;S.shop.slice().forEach(l=>{if(l.at!=null&&el>=l.at)sellListing(l,false);});}
@@ -2978,7 +2987,7 @@ function renderShopPick(){
   if(!list.length){E.eshopPick.innerHTML='<p class="eshop-empty">工作台上沒有可以上架的標本。</p>';return;}
   E.eshopPick.innerHTML=`<div class="lots">${list.map(({it,i})=>{const d=SPEC[it.id],b=shopBase(it);
     const st=it.st==='raw'?'還沒處理':it.st==='frag'?'碎片':it.cert==='real'?'鑑定為真品':it.cert==='fake'?'已知是仿品':it.cert==='self'?'自己採集':'未鑑定';
-    return `<div class="lot pick"><div class="sw">${tileHTML(it)}</div><div><h4>${d.name}</h4><div class="tierline">${st}${it.st==='ok'||it.st==='frag'?` · 品相 ${it.q}`:''}</div><div class="tierbtns">${TIERS.map((t,k)=>`<button class="btn${k===1?' primary':''}" type="button" data-pick="${i}" data-tier="${k}"${full?' disabled':''}>${t.name} ${nt(shopPrice(b,t))}</button>`).join('')}</div></div></div>`;}).join('')}</div>`;
+    return `<div class="lot pick"><div class="sw">${tileHTML(it)}</div><div><h4>${dxN(it)}</h4><div class="tierline">${st}${it.st==='ok'||it.st==='frag'?` · 品相 ${it.q}`:''}</div><div class="tierbtns">${TIERS.map((t,k)=>`<button class="btn${k===1?' primary':''}" type="button" data-pick="${i}" data-tier="${k}"${full?' disabled':''}>${t.name} ${nt(shopPrice(b,t))}</button>`).join('')}</div></div></div>`;}).join('')}</div>`;
 }
 function renderSales(){
   if(!E.eshopLog)return;const L=S.sales.slice(-8).reverse();
@@ -2990,7 +2999,7 @@ function renderShopList(){
   E.eshopMeta.textContent=`上架 ${S.shop.length}/${shopCap()} 件 · 手續費 ${feeTxt()} · 可以在下面挑工作台上的標本上架。`;
   if(!S.shop.length){E.eshop.innerHTML='<p class="eshop-empty">還沒有上架任何東西。</p>';return;}
   E.eshop.innerHTML=`<div class="lots">${S.shop.map((l,k)=>{const d=SPEC[l.it.id],t=TIERS[l.tier],age=S.day-l.day;
-    return `<div class="lot"><div class="sw">${tileHTML(l.it)}</div><div><h4>${d.name}</h4><div class="tierline">${t.name} · 每天約 ${Math.round(saleP(l.tier)*100)}% 會賣出 · ${age?`上架 ${age} 天`:'今天上架'}</div><div class="buy"><span class="price">${nt(l.price)}</span><button class="btn" type="button" data-unlist="${k}">下架</button></div></div></div>`;}).join('')}</div>`;
+    return `<div class="lot"><div class="sw">${tileHTML(l.it)}</div><div><h4>${dxN(l.it)}</h4><div class="tierline">${t.name} · 每天約 ${Math.round(saleP(l.tier)*100)}% 會賣出 · ${age?`上架 ${age} 天`:'今天上架'}</div><div class="buy"><span class="price">${nt(l.price)}</span><button class="btn" type="button" data-unlist="${k}">下架</button></div></div></div>`;}).join('')}</div>`;
 }
 
 /* ================= 旅行 ================= */
@@ -3185,7 +3194,7 @@ function payWages(){
 function techLine(id,t){
   const it=S.grid.find(x=>x&&x.st==='busy'&&x.job&&x.job.kind==='tech'&&x.job.tech===id);
   if(!it)return '閒置中，等工作台上有可以處理的標本。';
-  return `正在${SPEC[it.id].proc==='clean'?'清洗':'清修'}：${SPEC[it.id].name}，還要 ${Math.max(0,Math.ceil((it.job.until-t)/1000))} 秒`;
+  return `正在${SPEC[it.id].proc==='clean'?'清洗':'清修'}：${dxN(it)}，還要 ${Math.max(0,Math.ceil((it.job.until-t)/1000))} 秒`;
 }
 function renderStaff(){
   if(!E.staff)return;
@@ -3244,10 +3253,67 @@ function tickBody(){
 }
 
 /* ================= 圖鑑 ================= */
+/* 化石的研究進度（Wei 2026/12/30）：還沒開圖鑑的化石，名字和說明都是「？？？」；
+   清修完開圖鑑，同一種才顯示名字；同一種清修越多件，說明展開越多，100% 給獎勵。
+   一件標本只算一次：處理好、而且確定是真品（自己採的，或送鑑定）。自己修、交給技師、送專業都算。
+   S.dxn 每種研究過幾件、S.dxd 拿過 100% 獎勵的、S.dxo 舊存檔就開過圖鑑的（說明保持全部看得到）。 */
+const DXU='？？？',DX_NEED=[0,5,4,3,2],DX_PAY=[0,1000,2000,4000,8000];
+const dxOn=id=>{const d=SPEC[id];return !!d&&d.cat==='化石'&&!d.nodex;};
+const dxTold=it=>!SITES[it.src];                       // 別人賣的、送的：對方說了是什麼，只是還沒確認
+const dxHid=it=>dxOn(it.id)&&!S.dex[it.id]&&it.cert!=='fake';
+function dxN(it,short){const d=SPEC[it.id],n=(short&&d.sn)||d.name;return !dxHid(it)?n:dxTold(it)?n+'？':DXU;}
+const dxCache={};
+// 說明一句一段；分類也算一段，排在第一句後面，所以第一件清修完一定看得到一句說明
+function dxUnits(id){
+  if(dxCache[id])return dxCache[id];
+  const U=(SPEC[id].desc.match(/[^。；！？]+[。；！？]?[」）]*/g)||[]).map(t=>({t}));if(SPEC[id].tax)U.splice(1,0,{tax:SPEC[id].tax});return dxCache[id]=U;
+}
+const dxNeed=id=>SPEC[id].res||BIGART[id]?1:Math.min(DX_NEED[tierOf(id)],dxUnits(id).length);
+const dxCnt=id=>Math.min(dxNeed(id),(S.dxn||{})[id]||0);
+const dxPct=id=>Math.round(dxCnt(id)/dxNeed(id)*100);
+const dxFull=id=>!dxOn(id)||!!(S.dxo||{})[id]||dxCnt(id)>=dxNeed(id);
+const dxPerk=id=>!SPEC[id].res&&!BIGART[id];
+const dxRisk=id=>dxOn(id)&&dxPerk(id)&&(S.dxd||{})[id]?.5:1;
+const dxGift=id=>`補助 ${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?`，之後${SPEC[id].proc==='clean'?'清洗':'清修'}這種化石，弄壞的機率減半`:''}`;
+function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`「${SPEC[id].name}」的圖鑑說明 100%。${dxGift(id)}。`,c:'good'});}
+function dxStudy(it){
+  const id=it.id;if(!dxOn(id)||it.dx)return;it.dx=1;const a=dxCnt(id),need=dxNeed(id);S.dxn[id]=(S.dxn[id]||0)+1;
+  if(S.dxd[id]||a>=need)return;
+  if(dxCnt(id)>=need){dxPay(id);sfx.fever();toast(`「${SPEC[id].name}」的圖鑑說明 <b>100%</b>！${dxGift(id)}`);}
+  else if(a)toast(`「${SPEC[id].name}」的圖鑑說明 ${Math.round(a/need*100)}% → <b>${dxPct(id)}%</b>`);
+}
+// 說明文字：還沒展開的句子用「？？？」
+function dxText(id){
+  const U=dxUnits(id),n=dxFull(id)?U.length:Math.max(1,Math.floor(U.length*dxCnt(id)/dxNeed(id)));
+  let tax='',h='';U.forEach((u,k)=>{const on=k<n;if(u.tax!=null)tax=`<p class="tax">${on?u.tax:DXU}</p>`;else h+=on?u.t:`<span class="dxq">${DXU}</span>`;});
+  return `${tax}<p>${h}</p>`;
+}
+function dxBar(id){
+  const p=dxPct(id),left=dxNeed(id)-dxCnt(id);
+  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑說明 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div><p class="dxr">${p>=100?`研究完成${dxPerk(id)?`：${SPEC[id].proc==='clean'?'清洗':'清修'}這種化石，弄壞的機率減半`:''}`:`再處理 ${left} 件到 100%：${dxGift(id)}`}</p>`;
+}
+function dxInfo(it){
+  const d=SPEC[it.id];if(!dxOn(it.id))return `<p>${d.desc}</p>`;
+  if(S.dex[it.id])return dxText(it.id)+dxBar(it.id);
+  return `<p>${DXU}</p><p class="hint">${it.cert==='fake'?'這件是假的，沒辦法拿來研究。':dxTold(it)?(it.st==='raw'||it.st==='busy'?'別人是這麼說的，清修完才能確定。':'賣家是這麼說的。送鑑定確認是真品，才會開圖鑑。'):`還看不出是什麼。${d.proc==='clean'?'清洗':'清修'}完，圖鑑才會寫上名字和說明。`}</p>`;
+}
+function dxCard(id){
+  const d=SPEC[id];
+  if(!S.dex[id])return `<div class="dx"><div class="sw"><span class="unk">？</span></div><div><h4>${DXU}</h4><p>說明：${DXU}</p><p>線索：${d.find}</p></div></div>`;
+  return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
+}
+// 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，補到 100% 一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
+function dxNorm(){
+  const o=v=>v&&typeof v==='object'&&!Array.isArray(v),old=!o(S.dxn);
+  ['dxn','dxd','dxo'].forEach(k=>{if(!o(S[k]))S[k]={};});
+  if(!o(S.dex))S.dex={};if(!Array.isArray(S.cardNotes))S.cardNotes=[];
+  if(old)Object.keys(S.dex).forEach(id=>{if(!S.dex[id]||!dxOn(id))return;S.dxn[id]=1;S.dxo[id]=1;if(dxNeed(id)<=1)dxPay(id);});
+  Object.keys(S.dxn).forEach(id=>{const n=S.dxn[id];S.dxn[id]=typeof n==='number'&&isFinite(n)?Math.max(0,Math.floor(n)):0;});
+}
 function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
   E.dexBody.innerHTML=RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(id=>{
-    const d=SPEC[id],k=S.dex[id];
+    const d=SPEC[id],k=S.dex[id];if(dxOn(id))return dxCard(id);
     return `<div class="dx"><div class="sw">${k?tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'}):'<span class="unk">？</span>'}</div><div><h4>${k?d.name:'？？？'}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}<p>${k?d.desc:'線索：'+d.find}</p></div></div>`;
   }).join('')}</div>`).join('')}</div>`;}).join('');
   const nv=novList();if(nv.length)E.dexBody.innerHTML+=`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(id=>{const d=SPEC[id];return `<div class="dx"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:90,cert:'real'})}</div><div><h4>${d.name}</h4><p class="sciline">${sciHTML(d)}</p><p>${d.desc}</p></div></div>`;}).join('')}</div></div>`;
@@ -3438,7 +3504,7 @@ function renderDig(){
   if(!digHere()){el.hidden=true;el.innerHTML='';return;}
   const g=S.dig,d=SPEC[g.id],done=g.prog>=g.need,pct=Math.min(100,Math.round(g.prog/g.need*100));
   el.hidden=false;
-  el.innerHTML=`<div class="digh"><img class="digimg" src="${bigArtURL(g.id)}" alt="" style="--w:${bigW(g.id)}px"><div><b>發掘中：${d.name}</b><p>${done?'整副都清出來了，包上石膏就能運回去。':`骨頭還有一大半埋在岩層裡，大概再敲 ${g.need-g.prog} 鎚。一天挖不完也沒關係，進度會留著。`}</p></div></div><div class="digbar" role="progressbar" aria-valuemin="0" aria-valuemax="${g.need}" aria-valuenow="${g.prog}"><i style="width:${pct}%"></i></div><div class="digacts">${done?`<button class="btn primary" type="button" data-dig="ship"${S.money<g.ship?' disabled':''}>打石膏、${SITES[g.site].region==='tw'?'運回工坊':'運回台灣'}（${nt(g.ship)}）</button>`:`<button class="btn primary" type="button" data-dig="one">挖掘（1 體力）</button><button class="btn" type="button" data-dig="all">挖到體力用完</button>`}<button class="btn" type="button" data-dig="quit">放棄</button></div>`;
+  el.innerHTML=`<div class="digh"><img class="digimg" src="${bigArtURL(g.id)}" alt="" style="--w:${bigW(g.id)}px"><div><b>發掘中：${dxN({id:g.id,src:g.site})}</b><p>${done?'整副都清出來了，包上石膏就能運回去。':`骨頭還有一大半埋在岩層裡，大概再敲 ${g.need-g.prog} 鎚。一天挖不完也沒關係，進度會留著。`}</p></div></div><div class="digbar" role="progressbar" aria-valuemin="0" aria-valuemax="${g.need}" aria-valuenow="${g.prog}"><i style="width:${pct}%"></i></div><div class="digacts">${done?`<button class="btn primary" type="button" data-dig="ship"${S.money<g.ship?' disabled':''}>打石膏、${SITES[g.site].region==='tw'?'運回工坊':'運回台灣'}（${nt(g.ship)}）</button>`:`<button class="btn primary" type="button" data-dig="one">挖掘（1 體力）</button><button class="btn" type="button" data-dig="all">挖到體力用完</button>`}<button class="btn" type="button" data-dig="quit">放棄</button></div>`;
 }
 function digWork(all){
   if(!digHere())return;const blk=fieldBlocked();if(blk){sfx.deny();toast(blk);return;}
@@ -3451,7 +3517,7 @@ function digWork(all){
 function digShip(){
   const g=S.dig;if(!g||g.prog<g.need)return;if(S.money<g.ship){sfx.deny();toast(`經費不夠，需要 ${nt(g.ship)}。`);return;}
   S.money-=g.ship;S.todayCost+=g.ship;S.bigs.push({id:g.id,st:'jacket',src:g.site,day:S.day});S.dig=null;sfx.coin();
-  toast(`${SPEC[g.id].name}打好石膏，運回標本工坊了。`);narrateOnce('bigShip',LINES.bigShip);
+  toast(`${dxN({id:g.id,src:g.site})}打好石膏，運回標本工坊了。`);narrateOnce('bigShip',LINES.bigShip);
   renderDig();renderBig();hud(now());save();
 }
 function renderBig(){
@@ -3463,13 +3529,13 @@ function renderBig(){
     else if(b.st==='busy'&&b.paused){const c=BIG_PREP[b.id];st=`技師離開了，修復先停下來（還差大約 ${Math.max(.1,Math.ceil((b.left||0)/DAY*10)/10)} 天）。雇到新的技師，就會接著修。`;acts=`<button class="btn" type="button" data-big="pro:${k}"${S.money<c?' disabled':''}>改送專業修復室 <small>${nt(c)} · 3 天</small></button>`;}
     else if(b.st==='busy'){const left=Math.max(0,b.until-t);st=`${b.how==='pro'?'專業修復室':'技師'}修復中，還要大約 ${Math.max(.1,Math.ceil(left/DAY*10)/10)} 天`;}
     else{const free=S.plat.some(p=>!p);st=`修復完成 · 品相 ${b.q}`;acts=`<button class="btn primary" type="button" data-big="show:${k}"${free?'':' disabled'}>放上大型展台</button>${collFor(bigItem(b))?`<button class="btn" type="button" data-big="don:${k}">捐進館藏 <small>大型骨架</small></button>`:''}${d.res?'<span class="fine">研究合作的標本，不能販售。</span>':`<button class="btn" type="button" data-big="sell:${k}">賣給標本商 <small>${nt(bigOffer(b))}</small></button>`}`+(S.plat.length?(free?'':'<span class="fine">大型展台都擺滿了。</span>'):'<span class="fine">博物館還沒有大型展台。</span>');}
-    return `<div class="bigrow"><img class="bigimg" src="${bigArtURL(b.id)}" alt="" style="--w:${bigW(b.id)}px"><div><h4>${d.name}</h4>${sciBlock(d)}<p class="meta">${st}</p><div class="acts">${acts}</div></div></div>`;}).join('');
+    return `<div class="bigrow"><img class="bigimg" src="${bigArtURL(b.id)}" alt="" style="--w:${bigW(b.id)}px"><div><h4>${dxN(b)}</h4>${dxHid(b)?`<p>說明：${DXU}　修復完成之後才知道是什麼。</p>`:sciBlock(d)}<p class="meta">${st}</p><div class="acts">${acts}</div></div></div>`;}).join('');
 }
 function bigAct(a,k){
   const b=S.bigs[k];if(!b)return;
   if(a==='don'){const it=bigItem(b),dn=collFor(it);if(dn&&b.st==='ok')collDonate(dn.b.id,dn.k,{it,where:'big',ref:b});return;}
-  if(a==='pro'){const c=BIG_PREP[b.id];if((b.st!=='jacket'&&!b.paused)||S.money<c){sfx.deny();return;}S.money-=c;S.todayCost+=c;b.st='busy';b.how='pro';b.paused=false;delete b.left;b.until=now()+3*DAY;sfx.take();toast(`${SPEC[b.id].name}送去專業修復室了，大約 3 天。`);}
-  else if(a==='tech'){if(b.st!=='jacket'||!S.techs.length)return;b.st='busy';b.how='tech';b.until=now()+6*DAY;sfx.take();toast(`技師開始修復${SPEC[b.id].name}，大約 6 天。`);}
+  if(a==='pro'){const c=BIG_PREP[b.id];if((b.st!=='jacket'&&!b.paused)||S.money<c){sfx.deny();return;}S.money-=c;S.todayCost+=c;b.st='busy';b.how='pro';b.paused=false;delete b.left;b.until=now()+3*DAY;sfx.take();toast(`${dxN(b)}送去專業修復室了，大約 3 天。`);}
+  else if(a==='tech'){if(b.st!=='jacket'||!S.techs.length)return;b.st='busy';b.how='tech';b.until=now()+6*DAY;sfx.take();toast(`技師開始修復${dxN(b)}，大約 6 天。`);}
   else if(a==='show'){const p=S.plat.indexOf(null);if(p<0||b.st!=='ok')return;S.plat[p]={t:'spec',id:b.id,q:b.q,st:'ok',cert:'self',fake:false,comp:false,src:b.src};S.bigs.splice(k,1);sfx.take();toast(`${SPEC[b.id].name}上展台了！`);renderCases();}
   else if(a==='sell'){if(b.st!=='ok'||SPEC[b.id].res)return;const v=bigOffer(b);S.money+=v;S.stats.earned+=v;S.bigs.splice(k,1);sfx.coin();toast(`${SPEC[b.id].name}賣給標本商，收到 <span class="g">${nt(v)}</span>`);}
   renderBig();hud(now());save();
@@ -5903,7 +5969,7 @@ function shopOrder(l){
   shopSync(o,l);
   const watch=o.on&&o.lay&&S.view==='shop'&&!document.hidden;
   if(!watch){shopRelease(o,l);o.parcels=(o.parcels||0)+1;o.pDay=S.day;return;}
-  o.orders.push({l,name:SPEC[l.it.id].name});
+  o.orders.push({l,name:dxN(l.it)});
   while(o.orders.length>4){const x=o.orders.shift();shopRelease(o,x.l);o.parcels=(o.parcels||0)+1;}
 }
 
@@ -9160,7 +9226,8 @@ async function playSplit(r){
     const sc=r.tier>=4?['#FFD23D','#4FA3FF','#FF4A3D','#3BD47A']:r.tier>=3?['#FFC24A','#FF8A4A']:r.tier>=2?['#9FF0C0']:['#FFF3C4'];
     for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(cy+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
     fanfare(r.tier);E.ovBig.textContent=TNAME[r.tier]+'！';E.ovBig.className='ovbig t'+r.tier;
-    E.ovMsg.textContent=d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
+    const hid=dxHid({id:r.hid,src:r.src});
+    E.ovMsg.textContent=hid?`${DXU}　還看不出是什麼化石，${d.proc==='clean'?'清洗':'清修'}完才知道。`:d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
     if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
     spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
   }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}
@@ -9306,15 +9373,15 @@ function shareFindCanvas(f){
   const f2=sz=>`${sz}px PixelTC, "Noto Sans TC", sans-serif`;x.textBaseline='top';let y=110;const X=520;
   x.fillStyle='#98A5A4';x.font=f2(26);x.fillText('今天的大發現',X,y);y+=50;
   x.fillStyle=col;x.font=f2(64);x.fillText(TNAME[f.tier]+'！',X,y);y+=92;
-  x.fillStyle='#F2F1EC';x.font=f2(44);x.fillText(d.name,X,y);y+=60;
-  if(d.sci){x.fillStyle='#C9CDD2';x.font='italic 28px "Noto Sans TC", serif';x.fillText(d.sci+(d.auth?' '+d.auth:''),X,y);y+=50;}
+  x.fillStyle='#F2F1EC';x.font=f2(44);x.fillText(dxN(f),X,y);y+=60;
+  if(d.sci&&!dxHid(f)){x.fillStyle='#C9CDD2';x.font='italic 28px "Noto Sans TC", serif';x.fillText(d.sci+(d.auth?' '+d.auth:''),X,y);y+=50;}
   if(s){x.fillStyle='#98A5A4';x.font=f2(24);x.fillText(s.name,X,y);y+=36;x.fillText(s.age,X,y);}
   x.fillStyle='#98A5A4';x.font=f2(22);const u='Under the Hammer · l46141111.github.io/Under-the-hammer';x.fillText(u,W-40-x.measureText(u).width,H-40);
   return c;
 }
 async function shareFind(f){
   let c;try{c=shareFindCanvas(f);}catch(e){toast('分享圖做不出來。');return;}
-  shareShow(c,`我在 Under the Hammer 剖出了${TNAME[f.tier]}的${SPEC[f.id].name}！${SITE_URL}`,'分享這個發現',`find-${f.id}.png`);
+  shareShow(c,`我在 Under the Hammer 剖出了${TNAME[f.tier]}的${dxHid(f)?'化石，還不知道是什麼':SPEC[f.id].name}！${SITE_URL}`,'分享這個發現',`find-${f.id}.png`);
 }
 async function shareCard(){
   let c;try{c=shareCardCanvas();}catch(e){toast('分享圖做不出來。');return;}
