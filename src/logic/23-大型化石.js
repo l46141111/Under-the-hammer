@@ -40,7 +40,7 @@ function renderBig(){
     else if(b.st==='busy'&&b.paused){const c=BIG_PREP[b.id];st=`技師離開了，修復先停下來（還差大約 ${Math.max(.1,Math.ceil((b.left||0)/DAY*10)/10)} 天）。雇到新的技師，就會接著修。`;acts=`<button class="btn" type="button" data-big="pro:${k}"${S.money<c?' disabled':''}>改送專業修復室 <small>${nt(c)} · 3 天</small></button>`;}
     else if(b.st==='busy'){const left=Math.max(0,b.until-t);st=`${b.how==='pro'?'專業修復室':'技師'}修復中，還要大約 ${Math.max(.1,Math.ceil(left/DAY*10)/10)} 天`;}
     else{const free=S.plat.some(p=>!p);st=`修復完成 · 品相 ${b.q}`;acts=`<button class="btn primary" type="button" data-big="show:${k}"${free?'':' disabled'}>放上大型展台</button>${collFor(bigItem(b))?`<button class="btn" type="button" data-big="don:${k}">捐進館藏 <small>大型骨架</small></button>`:''}${d.res?'<span class="fine">研究合作的標本，不能販售。</span>':`<button class="btn" type="button" data-big="sell:${k}">賣給標本商 <small>${nt(bigOffer(b))}</small></button>`}`+(S.plat.length?(free?'':'<span class="fine">大型展台都擺滿了。</span>'):'<span class="fine">博物館還沒有大型展台。</span>');}
-    return `<div class="bigrow"><img class="bigimg" src="${bigArtURL(b.id)}" alt="" style="--w:${bigW(b.id)}px"><div><h4>${dxN(b)}</h4>${dxHid(b)?`<p>說明：${DXU}　修復完成之後才知道是什麼。</p>`:sciBlock(d)}<p class="meta">${st}</p><div class="acts">${acts}</div></div></div>`;}).join('');
+    return `<div class="bigrow"><img class="bigimg" src="${bigArtURL(b.id)}" alt="" style="--w:${bigW(b.id)}px"><div><h4>${dxN(b)}</h4>${dxHid(b)?'':sciBlock(d)}<p class="meta">${st}</p><div class="acts">${acts}</div></div></div>`;}).join('');
 }
 function bigAct(a,k){
   const b=S.bigs[k];if(!b)return;
