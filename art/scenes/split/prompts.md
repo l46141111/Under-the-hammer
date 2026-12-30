@@ -31,7 +31,7 @@ Three items in one row: (1) a small bulky parcel wrapped in old yellowed newspap
 
 2026/12/27 更新：剖開的演出由動畫那一串整段重寫（`src/art/54-剖開演出.js`，畫布 96×72，1 像素＝1 格）。粗顆粒的岩塊反而合用，不用重生。這裡只出背景牆、工作台和岩石外皮。`spwall-96x72.png` 是牆的試作，桌面上緣在 y=60。
 
-## 舞台背景（2026/12/30，等 Wei 看）
+## 舞台背景（2026/12/30，Wei 看過第二版說可以）
 
 - 只生一張：工具架、層架、吊燈、老虎鉗、工作台、沙袋（https://gemini.google.com/app/1c25fecacb8f15d3），原圖 `raw/stage-parts.png`，備份在專案檔案 `scenes-raw/split/`。提示詞照第 2 段，寫「grid only 144 blocks wide and 108 tall」，每件寫明幾塊寬、幾塊高。
 - 沙袋生出來是斜的，沒有用，改由 `stage.py` 照左右對稱畫。
