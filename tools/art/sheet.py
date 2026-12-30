@@ -242,6 +242,8 @@ def main():
                         if d and ok[y, x]: continue
                         v = (x + (y * 5 + x * 3) % 5 - 2) % W; g = np.nonzero(ok[y + 1:, v])[0]   # 左右錯開取色，才不會拉出直條
                         if len(g): rgb[y, x] = src[y + 1 + g[0], v]
+            if isinstance(n, dict) and n.get('empty'):   # 挖空：[左, 上, 右, 下] 幾塊，單位是做好的像素。例如玻璃櫃後面那一圈框，看起來會像兩層玻璃
+                for x0, y0, x1, y1 in n['empty']: al[y0:y1, x0:x1] = False
             if isinstance(n, dict) and n.get('seam'):   # 底邊沿著石頭之間最暗的縫切，變成一顆顆石頭的邊，不是一條直線
                 q = n['seam']; lum = rgb[-q:].astype(int).sum(-1); cost = lum.astype(float); W = lum.shape[1]
                 for x in range(1, W):

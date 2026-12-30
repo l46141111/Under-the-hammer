@@ -70,5 +70,24 @@
    22
   ]
  },
+ "units": {
+  "room": 1.0,
+  "case": 1.2,
+  "door": 1.0,
+  "bench": 1.5,
+  "palm": 1.2,
+  "leaf": 1.5,
+  "rope": 1.5,
+  "spot": 1.2,
+  "walllamp": 1.2,
+  "umbrella": 1.2,
+  "pic_section": 1.2,
+  "pic_big": 1.2,
+  "pic_crystal": 1.2,
+  "pic_map": 1.2,
+  "arch": 1.0,
+  "vitrine": 1.5,
+  "platform": 1.5
+ },
  "warnings": []
 }
