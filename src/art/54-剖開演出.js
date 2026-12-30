@@ -233,7 +233,7 @@ async function playSplit(r){
     E.ovMsg.innerHTML=hid?DXU+uic('brush','要清修'):d.name+(d.sci&&dxSci(r.hid)?`（${sciText(d)}）`:'')+(d.proc==='prep'?uic('brush','要清修'):d.proc==='cut'?'的原石，要切磨。':uic('brush','要清修'));
     if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
     spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
-  }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}
+  }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.innerHTML=r.pz?`${uic('puz')}碎片`:'只是石頭。';await spWait(200);}
   if(r.batch&&r.batch.others.length){E.ovBatch.innerHTML=`<div class="obh">這次剖開 ${r.batch.n} 塊，其他收穫</div><ul>${r.batch.others.map(n=>`<li>${n}</li>`).join('')}</ul>`;E.ovBatch.hidden=false;}
   await spWait(250);
   ovBusy=false;ovFast=false;E.ovSkip.hidden=true;
