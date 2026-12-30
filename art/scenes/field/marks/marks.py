@@ -9,14 +9,14 @@ from PIL import Image
 D = Path(__file__).parent; ROOT = D.parents[3]
 # 名字和長邊的格數（含框）。None 是不用的
 A = [['shell', 14], ['cone', 19], ['urchin', 16], ['ammo', 17], ['tooth', 13], ['belem', 17], ['tusk', 18], ['bone', 18],
-     ['antler', 19], ['vert', 19], ['ear', 14], ['disc', 14], ['fang', 14], ['molar', 12], ['scales', 16], ['plate', 14]]
+     ['antler', 19], ['vert', 19], ['ear', 14], ['disc', 14], None, ['molar', 12], ['scales', 16], ['plate', 14]]
 B = [['trilo', 15], ['agno', 12], ['crab', 17], None, ['insect', 18], ['crinoid', 16], ['star', 20], ['spine', 16],
-     ['burrow', 17], ['oyster', 15], ['crystal', 14], ['cluster', 15], ['garnet', 10], ['rose', 13], ['nodule', 14], ['vein', 15]]
+     ['burrow', 17], ['oyster', 15], ['crystal', 14], ['cluster', 15], ['garnet', 10], ['rose', 15], ['nodule', 14], ['vein', 15]]
 # 第三張照標本照片重畫，同名的蓋掉前面的
 C = [['crinoid', 18], ['ear', 17], ['scales', 18], ['cera', 16], ['burrow', 19], ['spine', 18], ['cidaris', 16], ['heart', 15],
-     ['crab', 23], ['vert', 21], ['molar', 15], ['insect', 24], ['lozenge', 18], ['leaf', 20], ['fang', 16], ['peg', 16]]
+     ['crab', 23], ['vert', 21], ['molar', 15], ['insect', 24], ['lozenge', 18], ['leaf', 20], None, None]
 # 已經對照過標本、Wei 放行的化石圖，直接縮小
-OK = [['fossils', 'deer', 'antler', 21], ['fossils', 'sharktooth', 'tooth', 15]] + [
+OK = [['fossils', 'deer', 'antler', 21], ['fossils', 'elrathia', 'trilo', 18], ['fossils', 'sharktooth', 'tooth', 15]] + [
     ['fossils-hengchun', k, k, n] for k, n in (('bonnet', 16), ('morum', 16), ('pecten', 16), ('pinna', 18), ('tegil', 15), ('turfil', 20), ('tusk', 18))]
 
 def grid(f):
@@ -51,13 +51,20 @@ def one(L, m, name, n):
             for i in range(W):
                 x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y); d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5
                 v[j, i] = .1 if 1.8 < r < 5.6 and abs(r * np.sin(d)) < .75 else .95 if x + y < -5 else .72 if x + y < 5 else .5
+    if name == 'rose': v = np.where(fit((L < .3) * core * 1.) > .3, 0, .35 + .65 * v)   # 粉紅底上的黑色錳紋
+    if name == 'trilo':   # 頭、胸、尾分開：胸節一深一淺，中軸兩側各一道溝
+        for j in range(H):
+            for i in range(W):
+                ax = abs(i - (W - 1) / 2); a = j / H
+                v[j, i] = (.15 if (j % 2) else .85) if .38 < a < .86 else .8 if a >= .86 else .95 if ax < W * .17 else .55
+                if abs(ax - W * .2) < .5 and a > .15: v[j, i] = .1
     if name == 'lozenge': v[:] = [[.95 if i == W // 2 else .1 if i == W // 2 + 1 else .66 if i < W // 2 else .45 for i in range(W)]] * H   # 中間一道直稜
     if name == 'lunule':   # 孔盾海膽：花瓣短，花瓣外面還有五個透孔（科博館標本 F034464）
         for j in range(H):
             for i in range(W):
                 x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y); d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5; e = abs(r * np.sin(d))
                 v[j, i] = 0 if 4.6 < r < 6.7 and e < .75 else .35 if .8 < r < 3.7 and e < .7 else .95 if x + y < -5 else .75 if x + y < 5 else .55
-    return [''.join('.' if not ok[j, i] else str(int(round(2.4 + 6.6 * v[j, i] if inn[j, i] else 1))) for i in range(W)) for j in range(H)]
+    return [''.join('.' if not ok[j, i] else str(int(round((2.4 + 6.6 * v[j, i] if name != 'rose' or v[j, i] else 0) if inn[j, i] else 1 if name != 'rose' else 0))) for i in range(W)) for j in range(H)]
 
 out = {}
 for f, T in (('a.png', A), ('b.png', B), ('c.png', C)):

@@ -31,14 +31,23 @@ A sheet of 16 tiny fossil icons for a premium 2D pixel art geology game, in a gr
 | 鹿臼齒 | 兩個高的稜瓣，尖的齒冠，短齒根 | 重畫 | [搜尋](https://www.google.com/search?udm=2&q=fossil+deer+molar+tooth+Cervus+Pleistocene+specimen) |
 | 豆娘 | 翅膀長、基部窄，腹部細長 | 重畫 | [搜尋](https://www.google.com/search?udm=2&q=Green+River+Formation+fossil+damselfly+Wyoming+specimen) |
 | 小海百合 Saccocoma | 中間很小，十條手臂，末端捲起來 | 符合 | [搜尋](https://www.google.com/search?udm=2&q=Saccocoma+tenella+Solnhofen+fossil+crinoid+specimen) |
-| 菊石 Promicroceras | 鬆捲，粗肋 | 符合。Asteroceras 和德國的菊石共用，這兩種沒有另外查 | [搜尋](https://www.google.com/search?udm=2&q=Promicroceras+planicosta+Charmouth+ammonite+specimen) |
+| 菊石 Promicroceras | 鬆捲，粗肋 | 符合。德國的菊石共用，那一種沒有另外查 | [搜尋](https://www.google.com/search?udm=2&q=Promicroceras+planicosta+Charmouth+ammonite+specimen) |
 | 魚龍脊椎 | 圓盤，中間深深凹下去 | 符合 | [搜尋](https://www.google.com/search?udm=2&q=ichthyosaur+vertebra+Lyme+Regis+fossil+specimen) |
 | 箭石 | 子彈形，一端尖 | 符合 | [搜尋](https://www.google.com/search?udm=2&q=Charmouth+belemnite+guard+fossil+Belemnite+Marl+specimen) |
 | 鱉甲碎片 | 有稜角的平片，滿滿小凹坑 | 符合 | [搜尋](https://www.google.com/search?udm=2&q=Hell+Creek+Trionychidae+soft+shell+turtle+shell+fragment+fossil) |
 | 牡蠣 | 長的水滴形，一層層的生長紋 | 符合 | [搜尋](https://www.google.com/search?udm=2&q=Crassostrea+gigas+fossil+oyster+shell+specimen+Pleistocene) |
 | 四不像鹿角、真鯊牙、鱟、貝和螺（鬘螺、楊桃螺、海扇蛤、江瑤蛤、泥蚶、小錐螺、象牙貝） | — | 直接縮小 Wei 放行的化石圖 | `art/scenes/fossils/prompts.md`、`art/scenes/fossils-hengchun/prompts.md` |
+| 玫瑰石 | 粉紅底，黑色錳紋和斑塊穿過去 | 補上黑色錳紋 | [搜尋](https://www.google.com/search?udm=2&q=花蓮+玫瑰石+原石+薔薇輝石+黑色錳) |
+| 台灣藍寶 | 藍綠色的礦脈或塊，外面是褐色圍岩 | 顏色從天藍改成藍綠 | [搜尋](https://www.google.com/search?udm=2&q=台灣藍寶+藍玉髓+原礦+都蘭山+礦脈) |
+| 玉髓 | 白到淺灰、不規則的塊，表面起伏 | 符合 | [搜尋](https://www.google.com/search?udm=2&q=都蘭山+玉髓+原石+白玉髓+火山角礫岩) |
+| 石榴子石 | 暗紅色、多面的圓粒，嵌在片岩裡 | 符合 | [搜尋](https://www.google.com/search?udm=2&q=garnet+crystal+in+schist+matrix+almandine+Taiwan+Hualien) |
+| 石英、晶簇 | 六方柱加錐尖；晶簇是好幾支從同一塊長出來 | 符合。下端埋在岩石裡 | [搜尋](https://www.google.com/search?udm=2&q=Mount+Ida+Arkansas+quartz+crystal+point+and+cluster+specimen) |
+| 樹枝石 | 從一個底點一直分叉，外形像一叢蕨 | 符合 | [搜尋](https://www.google.com/search?udm=2&q=Solnhofen+Eichstätt+limestone+manganese+dendrite+specimen) |
+| 菊石 Asteroceras | 鬆捲，粗肋 | 符合，跟 Promicroceras 共用 | [搜尋](https://www.google.com/search?udm=2&q=Asteroceras+obtusum+Charmouth+ammonite+specimen) |
+| 三葉蟲 | 頭寬、往後收窄，中軸比兩側窄 | 改用 Wei 放行的 Elrathia 圖縮小，胸節用深淺相間表示（畫不下 13 節）。Asaphiscus 和球接子共用 | `art/scenes/fossils/prompts.md` |
 | 高雅孔盾海膽 | 花瓣外面還有五個透孔 | 照放行的那張描 | 同上 |
 
-- 沒有另外查照片的：三葉蟲、暴龍牙、抹香鯨牙、骨螺、斷骨、樹枝石和礦物。
+- 骨螺：等恆春那一串的新圖 Wei 認可後，再照那張縮小。斷骨是刻意不指明哪一種。
+- 暴龍牙和抹香鯨牙一定跟別種牙在同一層，不會單獨露出來，沒有自己的小圖標。
 - 共用的：塔螺用小錐螺的圖，「貝類化石」用泥蚶，角錐翼足螺用象牙貝，白鯊類和巨齒鯊用真鯊牙。
 - 同一層同一大類的化石只露出其中一種的樣子，這是玩法（敲開才知道）。
