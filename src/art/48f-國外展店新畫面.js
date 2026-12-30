@@ -133,7 +133,7 @@ function xaTent(o,b,f,r,open,I){
     haPool(f,x0+cw/2,CB,cw/2+3,2.5,sun,.32);xaAt(f,c,x0,cy);
     if(open)xaSlots(f,pk,q,x0,cw,cy+q.top+.5);
     if(q.c==='t_glass'){f.fillStyle='rgba(226,240,240,.16)';f.fillRect(hq(x0+2),hq(cy+3),hq(cw-4),5);hQL(f,'rgba(255,255,255,.5)',x0+cw*.3,cy+8,x0+cw*.37,cy+3);}
-    o.lay.stalls.push({x:x0,w:cw,cx:x0+cw/2,vx:Math.round(x0+cw/2),vy:q.c==='t_rug'?75:Math.round(cy+6)});
+    o.lay.stalls.push({x:x0,w:cw,cx:x0+cw/2,vx:Math.round(x0+cw/2),vy:q.c==='t_rug'?75:Math.round(cy+6),floor:q.c==='t_rug'});
     x+=ww;const p=I[q.by],pw=arW(p);haPool(f,x+2+pw/2,CB+1,pw/2+2,2,sun,.32);xaStand(f,p,x+2+pw/2,CB+2);x+=pw+2;
   });
   // 最前面：停車場邊的仙人掌盆

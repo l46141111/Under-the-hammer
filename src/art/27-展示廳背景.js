@@ -249,16 +249,12 @@ function hallBubble(n){if(HBUB[n])return HBUB[n];const c=cvs(11,11),x=c.getConte
 function hallWho(p){
   const P=p.P;
   if(p.npc)return NPC[p.npc].name;
+  if(P.names)return pick(P.names);
   if(p.kind==='student')return pick(['一個戴黃帽子的小學生','校外教學的小朋友','一個小學生']);
   if(p.kind==='teacher')return '帶隊的老師';
   if(p.kind==='reporter')return '地方報的記者';
   if(p.kind==='collector')return '那位收藏家';
   if(p.kind==='prof')return '一位白髮的先生';
-  if(p.kind==='kid')return P.legs==='dress'||P.hs==='tails'?pick(['一個小女生','一個綁馬尾的小妹妹','一個小朋友']):pick(['一個小男生','一個小朋友','一個小弟弟']);
-  if(p.kind==='old')return P.legs==='skirt'||P.hs==='bun'?pick(['一位阿嬤','一位奶奶']):pick(['一位阿伯','一位阿公','一位老先生']);
-  if(p.kind==='tourist')return pick(['一位背著背包的遊客','一位觀光客','一位外地來的遊客']);
-  if(P.body==='suit')return pick(['一位穿西裝的先生','一位上班族']);
-  if(P.legs==='skirt'||P.hs==='bun'||P.hs==='long')return pick(['一位小姐','一位阿姨','一位媽媽','一位大學生']);
   return pick(['一位訪客','一位先生','一位大學生','一位爸爸','一位上班族']);
 }
 function hallSay(p,t){
@@ -285,17 +281,12 @@ function hallSay(p,t){
 /* ---------- 畫人 ---------- */
 function hallDrawP(c,p){
   if(p.delay>0)return;
-  const P=p.P,x=Math.round(p.x),y=Math.round(p.y),walk=p.st==='walk';
-  const fi=walk?[0,1,2,1][Math.floor(p.anim*(p.speed||12)*4/9)%4]:1,im=P.me?pplMeCel(p):p.st==='look'?P.back:P.fr[walk?p.dir:(p.staff?p.dir:0)][fi];
-  const iw=arW(im),ih=arH(im),bob=!P.me&&walk&&fi!==1?1:0,top=y-ih+1-bob,left=x-Math.floor(iw/2);
-  c.fillStyle='rgba(0,0,0,.22)';c.fillRect(left+2,y,iw-4,1);c.fillRect(left+3,y+1,iw-6,1);
+  const P=p.P,x=Math.round(p.x),y=Math.round(p.y),im=pplCel(p),iw=arW(im),top=y-arH(im)+1,left=x-Math.floor(iw/2),sw=P.kid?11:15,sx=x-Math.floor(sw/2);
+  c.fillStyle='rgba(0,0,0,.22)';c.fillRect(sx,y,sw,1);c.fillRect(sx+1,y+1,sw-2,1);
   c.drawImage(im,left,top);
-  const hand=top+(P.me?19:P.kid?13:17),rx=left+iw-2,lx=left+1;
-  if(P.acc.includes('cane')){hR(c,'#6B4A2E',lx-1,hand,1,y-hand+1);hR(c,'#6B4A2E',lx-1,hand,2,1);}
-  if(P.acc.includes('flag')){hR(c,'#6A4C35',rx,top-6,1,hand-top+7);hR(c,'#E0505A',rx+1,top-6,6,3);hR(c,'#E0505A',rx+1,top-3,4,1);hR(c,'#F4EEE2',rx+3,top-5,1,1);}
-  const hid=P.me&&im!==P.back&&P.wk.b.includes(im),fx=P.me&&P.wk[1].includes(im)?3:P.me&&P.wk[-1].includes(im)?-3:0;   // 館長背對著走：東西被身體擋住；側面走：東西在身體前面
+  const hand=top+P.hand,hid=im!==P.back&&P.wk.b.includes(im),fx=P.wk[1].includes(im)?3:P.wk[-1].includes(im)?-3:0;   // 背對著走：東西被身體擋住；側面走：東西在身體前面
   if(hid);else if(p.carryIt)c.drawImage(p.carryIt,x-4+fx,hand-4);
-  else if(p.carry){const nb=Math.max(1,Math.min(3,p.carryN||1));for(let k=0;k<nb;k++){const yy=hand-1-k*5,bx=x-4+fx;if(P.me){c.fillStyle='#2B1A18';c.fillRect(bx-.5,yy-.5,9,7);}hR(c,'#9C7A4A',bx,yy,8,6);hR(c,'#B8935E',bx,yy,8,1);hR(c,'#6E5232',bx+4,yy+1,1,5);}}
+  else if(p.carry){const nb=Math.max(1,Math.min(3,p.carryN||1));for(let k=0;k<nb;k++){const yy=hand-1-k*5,bx=x-4+fx;c.fillStyle='#2B1A18';c.fillRect(bx-.5,yy-.5,9,7);hR(c,'#9C7A4A',bx,yy,8,6);hR(c,'#B8935E',bx,yy,8,1);hR(c,'#6E5232',bx+4,yy+1,1,5);}}
   if(p.bub&&p.bub!=='done'){const k=hallBubble(p.bub),pop=p.bt<.12?1:0;c.drawImage(k,x-2,top-11+pop);}
 }
 function hallDraw(){

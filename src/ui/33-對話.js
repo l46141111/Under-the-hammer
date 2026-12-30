@@ -5,29 +5,19 @@ const DLG={on:false,who:null,lines:[],k:0,shown:0,anim:0,blink:0,mouth:0,first:f
 function dlgWho(l,def){return typeof l==='string'?def:(l.who===undefined?def:l.who);}
 function dlgText(l){return typeof l==='string'?l:l.t;}
 function dlgName(w,first){if(w==='me')return '館長（你）';if(!w)return '';const N=NPC[w];return first?N.first:N.name;}
-// 頭像：正面站姿放大，另外做眨眼、張嘴兩張
+// 頭像：正面站姿的上半身（46 列）放大兩倍，另外做眨眼、張嘴兩張；小孩個子矮，整個人都看得到。
+// 眼睛、嘴巴的位置是 40×60 原圖的格子；阿坤戴墨鏡，不眨眼
+const DLG_FACE={zhou:[[[17,14],[23,14]],[19,19,3]],kun:[[],[19,18,2]],lin:[[[16,14],[23,14]],[19,19,2]],you:[[[17,32],[23,32]],[19,36,2]],fan:[[[16,14],[23,14]],[19,18,2]]};
 function dlgPics(w){
   if(DLG.pics[w])return DLG.pics[w];
-  if(w==='me')return DLG.pics.me=dlgPicsMe();
-  const P=w==='me'?pplMakeMe():pplMake(null,w),base=P.fr[0][1],k=4/(base.__u||1);
-  const head=P.kid?(PPL_KHEAD[P.hs]||PPL_KHEAD.short):(PPL_HEAD[P.hs]||PPL_HEAD.short),F=pplFaceGeo(head);
-  const skin=P.pal.s,shades=P.acc.includes('shades');
-  // 眨眼：眼睛那塊塗成皮膚，下面留一條眼皮線；說話：嘴巴張開（上排深、下排紅）
-  const mk=(eye,mouth)=>{const c=cvs(base.width,base.height),x=c.getContext('2d');x.drawImage(base,0,0,base.width,base.height);
-    if(eye&&!shades)F.eyes.forEach(([ex,ey,h])=>{x.fillStyle=skin;x.fillRect(ex,ey,2,h);x.fillStyle=shade(skin,-.5);x.fillRect(ex,ey+h-2,2,1);});
-    if(mouth&&F.mouth){x.fillStyle='#5A1E22';x.fillRect(F.mouth.x-1,F.mouth.y,2,1);x.fillStyle='#A8484A';x.fillRect(F.mouth.x-1,F.mouth.y+1,2,1);}
-    const o=cvs(c.width*k,c.height*k),g=o.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(c,0,0,o.width,o.height);return o;};
-  return DLG.pics[w]={n:mk(false,false),b:mk(true,false),m:mk(false,true),bm:mk(true,true)};
-}
-// 館長（新圖比較高，只取上半身，跟其他人的頭像一樣高，換人說話時對話框才不會跳）
-function dlgPicsMe(){
-  const P=pplMakeMe(),b=P.fr[0][0],y0=1,h=P.face.top,W=30,x0=Math.round((b.width-W)/2);
+  const me=w==='me',P=me?pplMakeMe():pplMake(null,w),b=P.fr[0][0],cut=P.cut||0,F=me?[P.face.eyes,P.face.mouth.concat(2)]:DLG_FACE[w]||[[],[19,19,2]],W=30,h=46,x0=Math.round((b.width-W)/2);
+  const y0=P.kid?b.height-h:1,[mx,my,mw]=F[1],px=b.getContext('2d').getImageData(mx,my-cut-2,1,1).data,skin=`rgb(${px[0]},${px[1]},${px[2]})`;
   const mk=(eye,mouth)=>{const o=cvs(W*2,h*2),g=o.getContext('2d');g.imageSmoothingEnabled=false;g.setTransform(2,0,0,2,-x0*2,-y0*2);g.drawImage(b,0,0,b.width,b.height,0,0,b.width,b.height);
-    const r=(c,x,y,w,q)=>{g.fillStyle=c;g.fillRect(x,y,w,q);};
-    if(eye)P.face.eyes.forEach(([x,y])=>{r(P.pal.s,x,y,1,2);r('#6A3E34',x-(x<18?1:0),y+1,2,1);});
-    if(mouth){const[x,y]=P.face.mouth;r('#5A1E22',x,y,2,1);r('#A8484A',x,y+1,2,1);}
+    const r=(c,x,y,q,z)=>{g.fillStyle=c;g.fillRect(x,y-cut,q,z);};
+    if(eye)F[0].forEach(([x,y])=>{r(skin,x,y,1,2);r('#6A3E34',x-(x<19?1:0),y+1,2,1);});
+    if(mouth){r('#5A1E22',mx,my,mw,1);r('#A8484A',mx,my+1,mw,1);}
     return o;};
-  return{n:mk(false,false),b:mk(true,false),m:mk(false,true),bm:mk(true,true)};
+  return DLG.pics[w]={n:mk(false,false),b:mk(true,false),m:mk(false,true),bm:mk(true,true)};
 }
 function dlgDraw(){
   const w=DLG.cur,pic=E.npcPic;if(!pic)return;
