@@ -30,3 +30,10 @@ Three items in one row: (1) a small bulky parcel wrapped in old yellowed newspap
 - 還沒生：第 2 段工作間的東西（送出後遇到額度用完）、第 5 段包裹和舊紙箱。
 
 2026/12/27 更新：剖開的演出由動畫那一串整段重寫（`src/art/54-剖開演出.js`，畫布 96×72，1 像素＝1 格）。粗顆粒的岩塊反而合用，不用重生。這裡只出背景牆、工作台和岩石外皮。`spwall-96x72.png` 是牆的試作，桌面上緣在 y=60。
+
+## 舞台背景（2026/12/30，等 Wei 看）
+
+- 只生一張：工具架、層架、吊燈、老虎鉗、工作台、沙袋（https://gemini.google.com/app/1c25fecacb8f15d3），原圖 `raw/stage-parts.png`，備份在專案檔案 `scenes-raw/split/`。提示詞照第 2 段，寫「grid only 144 blocks wide and 108 tall」，每件寫明幾塊寬、幾塊高。
+- 沙袋生出來是斜的，沒有用，改由 `stage.py` 照左右對稱畫。
+- 牆、光、木板也由 `stage.py` 畫，整張排成 112×106 寫進 `src/assets/54a` 的 `wall`。改位置或明暗只動這個檔，再跑 `node tools/build.mjs`。
+- 構圖：正中間（x 27～85）只留牆和光；工具架、老虎鉗在左，層架在右，都壓暗、往畫面外延伸；燈和沙袋對正中央。燈光不畫成一束束。
