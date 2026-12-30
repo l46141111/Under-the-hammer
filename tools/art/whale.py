@@ -41,14 +41,13 @@ for x in (30, 88, 146):
 for x in range(16, 180):
     for y in (70, 71): put(x, y, 's')
 
-# 肋骨，照片的 x、下端 x、下端 y、往後鼓多少。前面第一根短而寬，中段最長、幾乎垂直，後面幾根往後彎
-RIB = [(1322, 1338, 322, 0), (1300, 1288, 366, 4), (1272, 1246, 384, 6), (1240, 1214, 386, 8), (1208, 1180, 384, 10), (1178, 1148, 380, 12), (1150, 1114, 374, 16), (1124, 1082, 366, 20), (1100, 1050, 358, 26), (1076, 1018, 346, 32), (1054, 990, 334, 36), (1032, 964, 322, 40), (1010, 940, 310, 42), (988, 920, 292, 42)]
-def rib(x0, x1, y1, b, dx=0, cut=0):
-    a = T(x0 - dx, at(AXIS, x0) + 14); e = T(x1 - dx, y1 - cut); c = T((x0 + x1) / 2 - dx - b * 1.6, 132 + (y1 - 132) * .42); return curve(a, c, e)
-for r in RIB: stroke(rib(*r, dx=14, cut=48), 'o')
-for k, r in enumerate(RIB):
-    p = rib(*r); stroke(p, 'md'); stroke(p[4:58], 'l')
-    if k == 0: stroke(p[60:], 'lmd')
+# 肋骨：Wei 圈的第二版，每側 14 根，中段最長，往後彎；對側的在縫裡，暗色
+def back(x): return 21 + (4.5 * ((x - 104) / 84) ** 2 if x > 104 else 1.2 * ((104 - x) / 56) ** 2)
+def rib(i, far):
+    x = 57 + i * 3.45 + (1.6 if far else 0); L = (15, 20, 24, 26, 27, 27.5, 27.5, 27, 26, 24.5, 22.5, 20, 17, 13)[i] - (5 if far else 0); b = i * .55 + (1 if far else 0); y = back(x)
+    return curve((x, y + 3), (x + 5 + b * .5, y + L * .5), (x + 1 + b, y + L))
+for i in range(14): stroke(rib(i, True), 'o')
+for i in range(14): p = rib(i, False); stroke(p, 'md'); stroke(p[:60], 'l')
 
 # 脊椎：一塊一塊分開，每節上面一片寬的棘突，腰椎兩側還有橫突（下面暗的那排）
 def vert(x, w):
@@ -95,11 +94,18 @@ for x, y in pts([(700, 272), (752, 298), (806, 326)]): put(x, y, 'o')
 # 前肢：很寬的扇形肩胛骨、短粗的肱骨、橈骨和尺骨、四根指頭，往後往下伸
 fill(pts([(195, 132), (214, 112), (250, 102), (300, 101), (345, 110), (364, 124), (352, 150), (354, 170), (336, 200), (312, 214), (276, 216), (252, 206), (236, 178), (216, 154)]), lambda x, y, e: 'h' if 'u' in e or 'l' in e else 'd' if 'r' in e or 'd' in e else 'l' if x - 67 < 11 - (y - 20) * .5 else 'm')
 stroke(seg(T(1245, 120), T(1262, 196)), 'd')                                  # 肩胛棘
-fill(pts([(312, 214), (322, 240), (300, 262), (258, 268), (244, 244), (262, 220)]), lambda x, y, e: 'h' if 'u' in e or 'l' in e else 'd' if 'd' in e or 'r' in e else 'l')
-stroke(seg(T(1158, 228), T(1008, 272)), 'hlmo'); stroke(seg(T(1166, 262), T(1022, 304)), 'lmdo')
-for a, c, b in (((98, 280), (52, 296), (4, 326)), ((100, 294), (52, 322), (6, 358)), ((108, 308), (70, 344), (28, 388)), ((118, 320), (96, 346), (74, 372))):
-    p = curve(T(a[0] + 900, a[1]), T(c[0] + 900, c[1]), T(b[0] + 900, b[1]), 40)
-    for i, q in enumerate(p): k = i % 10; put(q[0], q[1], 'o' if k == 9 else 'h'); put(q[0], q[1] + 1, 'o' if k == 9 else 'm')
+# 手：Wei 說用前一版的（張開的四根指頭）。從肩胛骨的關節接出來
+body = [r[:] for r in g]; g[:] = [['.'] * W for _ in range(H)]; DX, DY = 6, -4
+def mv(*q): return [(x + DX, y + DY) for x, y in q]
+fill(mv((68, 36.5), (72.5, 35.5), (78.5, 40.5), (76, 44), (70, 40.5)), lambda x, y, e: 'h' if 'u' in e else 'd' if 'd' in e else 'l')
+stroke(seg(*mv((78, 42), (88, 47))), 'hld'); stroke(seg(*mv((76, 45.5), (86, 51))), 'lmd')
+for x, y in mv((89, 48), (91, 50), (89, 51), (88, 53), (90, 53), (91, 52)): put(x, y, 'l'); put(x + 1, y, 'd')
+for f in (((92, 49), (99, 51), (104, 53.5)), ((92.5, 51), (101, 54), (109, 60)), ((91.5, 53), (98, 57.5), (104, 64)), ((89.5, 54.5), (92, 58), (95, 63))):
+    for i, q in enumerate(curve(*mv(*f), 40)): k = i % 11; put(q[0], q[1], 'o' if k == 10 else 'h' if k < 6 else 'l'); k != 10 and put(q[0], q[1] + 1, 'm')
+hand = g[:]; g[:] = body
+for y in range(H):
+    for x in range(W):
+        if hand[y][x] != '.': g[y][x] = hand[y][x]
 
 rows = [''.join(r) for r in g]
 if '--show' in sys.argv: print('\n'.join(rows)); sys.exit()
