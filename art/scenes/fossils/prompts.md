@@ -65,3 +65,18 @@ Exactly the same style, pixel size, lighting, magenta background and layout rule
 | diplomystus | 下頜陡、背鰭在中間、臀鰭往尾巴越來越短、尾鰭下葉較長 | 手畫 | 臀鰭 14 根，真的 38～40 根；稜鱗沒畫 | [Wikipedia 標本](https://en.wikipedia.org/wiki/Diplomystus) |
 
 對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/9d3e46e4b9552985 （sheet2-fine）、https://gemini.google.com/app/3d3d00e1cd0a0dec （sheet5：古菱齒象臼齒）、https://gemini.google.com/app/3ccadc632b4be902 （sheet6：鹿角）。Wei 12/30 看過放行，7 種都接進遊戲（`src/assets/48n-化石圖.js`，由 `tools/art/fossil_hand.py` 產生 48、32、16 三種大小）。
+
+## 第二批：大溪的四種（Wei 2026/12/31 放行，已接進遊戲）
+
+先看標本照片再寫提示詞。Gemini 送了兩次（四種同一張）：第一次像素太細、海膽邊緣太厚、背甲太小、牡蠣和塔螺太寬；第二次開新對話改寫，用這張（`raw/sheet7.png`，一格 9 像素）。
+
+| 代號 | 照標本定下的 | 現在的做法 | 還沒做到或不確定的 | 看的標本 |
+| --- | --- | --- | --- | --- |
+| sanddollar | 圓角五邊形；邊緣一圈隆起、內側淺溝、中間微凸；五片細長花瓣到半徑約三分之二，末端快閉合；沒有透孔 | Gemini 的輪廓，邊緣和花瓣手畫 | 標本是賣家和玩家標的大漢溪產，沒有館藏編號 | 圖片搜尋「大溪 餅乾海膽 化石 Laganum」：兩件大漢溪標本（程石化石小鋪，一件散的、一件帶母岩） |
+| oyster | 長是寬的兩倍多、往一邊彎、殼頂窄鈍；殼層像屋瓦一層疊一層，沒有放射肋 | Gemini 的圖拉長、照弧線平移、殼層加深 | 沒找到標明大溪產的完整標本，用的是法國的巨牡蠣化石和一件 38 公分的雙殼標本，只能代表這一類 | 圖片搜尋「大漢溪 牡蠣 化石 Crassostrea 巨牡蠣」：Rubble Rock and Gem（法國） |
+| snail | 高是寬的三倍左右，兩側平順；螺層多、近乎平的；縫線細，由左下往右上斜（右旋）；每層兩到三道隆起的螺肋；殼口在右下，圓角方形、淺色的唇 | 第二版（12/30）：全部用程式照標本重畫，不用 Gemini 的。第一版縫線斜的方向反了、殼口太方，Wei 說要重畫 | 螺層真的有二十層左右，48 格只畫得下約十層；大溪產的種類沒查到，照屬的樣子畫 | 佛羅里達博物館 [T. cookei UF 132838](https://neogeneatlas.net/species/turritella-cookei/)（上新世晚期）、[T. alumensis](https://neogeneatlas.net/species/turritella-alumensis/)（上新世晚期） |
+| crab | 背甲很大、寬約長的 1.4 倍，前面圓、往後收窄；兩道縱溝；表面細顆粒；兩螯收在前面、指尖深色；每邊 4 隻步足 | Gemini 的圖，縱溝和顆粒手補，長節加粗。第一版把螯往下移，切掉了腕節，看起來斷開（Wei 圈出來），已改回原位接好 | 原始描述（Lin, 1947）還是沒找到，照標本照片畫；螯的大小差別看照片不明顯，畫成一樣大 | [維基百科：台灣上新世標本](https://zh.wikipedia.org/wiki/顆粒靜蟹)（CC BY-SA 4.0，Hectonichus）；圖片搜尋「Galene granulifera 顆粒靜蟹」：石青 Fossil Studio 的結核標本、另一件側放的標本 |
+
+對話：https://gemini.google.com/app/2e39a2e4122f7c3a （第一次，沒用）、https://gemini.google.com/app/fa45a3564031fdde （sheet7）。
+
+第二次送的提示詞重點：VERY CHUNKY LOW RESOLUTION、32x32 grid、每件最多 30 格；螃蟹「CARAPACE IS HUGE … 1.4 times wider than long … WITHOUT any points or spikes … Two shallow lengthwise grooves … claws FOLDED TIGHT」；牡蠣「2.5 times as tall as wide … curved like a banana … overlap like roof tiles」；塔螺「VERY SLENDER straight-sided cone … SMALL round aperture」；海膽「softly rounded pentagon, thin low raised rim … no holes」。
