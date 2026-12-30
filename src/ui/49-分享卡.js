@@ -30,7 +30,7 @@ function shareFindCanvas(f){
   x.fillStyle='#98A5A4';x.font=f2(26);x.fillText('今天的大發現',X,y);y+=50;
   x.fillStyle=col;x.font=f2(64);x.fillText(TNAME[f.tier]+'！',X,y);y+=92;
   x.fillStyle='#F2F1EC';x.font=f2(44);x.fillText(dxN(f),X,y);y+=60;
-  if(d.sci&&!dxHid(f)){x.fillStyle='#C9CDD2';x.font='italic 28px "Noto Sans TC", serif';x.fillText(d.sci+(d.auth?' '+d.auth:''),X,y);y+=50;}
+  if(d.sci&&!dxHid(f)&&dxSci(f.id)){x.fillStyle='#C9CDD2';x.font='italic 28px "Noto Sans TC", serif';x.fillText(d.sci+(d.auth?' '+d.auth:''),X,y);y+=50;}
   if(s){x.fillStyle='#98A5A4';x.font=f2(24);x.fillText(s.name,X,y);y+=36;x.fillText(s.age,X,y);}
   x.fillStyle='#98A5A4';x.font=f2(22);const u='Under the Hammer · l46141111.github.io/Under-the-hammer';x.fillText(u,W-40-x.measureText(u).width,H-40);
   return c;

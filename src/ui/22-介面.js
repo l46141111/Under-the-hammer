@@ -31,6 +31,7 @@ function bind(){
   E.log.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advanceLog();}});
   E.outcrop.addEventListener('click',e=>{const b=e.target.closest('.rock');if(!b||b.disabled)return;ctx();strike(+b.dataset.i);});
   E.newOc.addEventListener('click',()=>{if(!S.site)return;if(S.ocLeft<=0){sfx.deny();toast('今天不能再換露頭了。');return;}S.ocLeft--;S.outcrop=newOutcrop(S.site);renderField();renderOcBtn();sfx.take();save();});
+  document.getElementById('lunchBtn').addEventListener('click',eatLunch);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-rest]');if(b&&!b.disabled)rest();});
   E.travelBtn.addEventListener('click',()=>{renderTravel();openModal(E.travelModal);});
   E.goMarket.addEventListener('click',()=>setView('market'));
@@ -95,6 +96,8 @@ function bind(){
     else if(a==='gamble'){jadeShow(sel);}
     else if(a==='show')display(sel,null);
     else if(a==='appraise')appraise(sel);
+    else if(a==='certuse')appraise(sel,true);
+    else if(a==='gluejob')startJob(sel,b.dataset.k,true);
     else if(a==='sell')sell(sel);
     else if(a==='totech'){const it=S.grid[sel];if(it){it.toTech=true;jobs(now());renderInfo();save();}}
     else startJob(sel,a);

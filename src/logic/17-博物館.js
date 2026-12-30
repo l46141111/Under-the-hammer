@@ -32,7 +32,7 @@ function renderCaseInfo(){
   const d=SPEC[c.id],acts=['<button class="btn" type="button" data-cact="unx">撤展</button>'];
   if(c.cert===null)acts.push(`<button class="btn" type="button" data-cact="appraise">送鑑定 <small>${nt(apCost(d))}</small></button>`);
   E.cinfo.hidden=false;
-  E.cinfo.innerHTML=`<div class="sw">${tileHTML(c)}</div><div><button class="btn xclose" type="button" data-cact="close" aria-label="取消選取">×</button><h3>${dispName(c)}${catTag(d)}</h3>${dxHid(c)?'':sciBlock(d,!dxFull(c.id))}${exWarn(c)}<p class="meta">${originText(c)}</p><p>品相 <b class="num">${c.q}</b> · ${certText(c)} · 吸引力 <b class="num">${appealOf(c).toFixed(1)}</b></p><div class="acts">${acts.join('')}</div></div>`;
+  E.cinfo.innerHTML=`<div class="sw">${tileHTML(c)}</div><div><button class="btn xclose" type="button" data-cact="close" aria-label="取消選取">×</button><h3>${dispName(c)}${catTag(d)}</h3>${dxHid(c)||!dxSci(c.id)?'':sciBlock(d)}${exWarn(c)}<p class="meta">${originText(c)}</p><p>品相 <b class="num">${c.q}</b> · ${certText(c)} · 吸引力 <b class="num">${appealOf(c).toFixed(1)}</b></p><div class="acts">${acts.join('')}</div></div>`;
 }
 function renderOps(){
   E.ops.textContent=`門票 ${nt(ticketPrice())} · 依目前的展品和口碑，預估每日散客約 ${lambda().toFixed(1)} 人`+(S.ex&&S.ex.st==='on'?' · 特展期間':'')+(S.pressBoost>=S.day?' · 報導效應':'')+(S.ev&&S.ev.type==='school'?` · 今日另有校外教學 ${S.ev.n} 人`:'')+(yrFree()?' · 國際博物館日免費開放':'')+(wingsOpen()?` · 開放的常設展廳 ${wingsOpen()} 間`:'')+'';
