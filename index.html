@@ -588,8 +588,8 @@ body{overflow-x:clip}
 @keyframes dayIn{from{opacity:0;transform:translateY(10px)}}
 .daydate{font-size:12px;color:var(--ink-soft);letter-spacing:.1em}
 .daycard h2{margin:0;font-family:var(--f-display);font-size:28px;line-height:1.2}
-.wxrow{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:2px solid var(--ink);background:var(--case)}
-.wxrow canvas{box-sizing:border-box;width:100px;height:100px;padding:10px;image-rendering:pixelated;background:#1B2A36}
+.wxrow{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border:2px solid var(--ink);background:var(--case)}
+.wxrow canvas{box-sizing:border-box;width:128px;height:128px;padding:4px;image-rendering:pixelated;background:#1B2A36}
 .wxrow b{font-size:20px}
 .wxrow p{margin:4px 0 0;font-size:16px}
 .daylist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:16px}
@@ -665,7 +665,7 @@ h1{font-size:24px;letter-spacing:.08em}
 /* 小手機：格子之間靠近一點，標籤和品相才放得下、不蓋到石頭 */
 @media (max-width:380px){.tray{gap:4px 3px}.tray .slot .tile{inset:3px 3px auto}.chipb{padding:0 1px;letter-spacing:0}.chipb~.qd{left:3px}}
 @media (max-width:365px){.tray .tile .g{width:42.667px;height:42.667px}}
-@media (max-width:340px){.tray .tile .g,.glass .tile .g{width:40px;height:40px}}
+@media (max-width:340px){.wxrow{grid-template-columns:88px minmax(0,1fr)}.wxrow canvas{width:88px;height:88px}.tray .tile .g,.glass .tile .g{width:40px;height:40px}}
 /* ===== V80：館長手冊、館藏計畫、展廳、人物、技能、外公的筆記 ===== */
 #dexBtn{position:relative}
 .bkdot{position:absolute;top:-5px;right:-5px;width:10px;height:10px;background:#E5533D;border:2px solid var(--sheet)}
