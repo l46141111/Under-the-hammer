@@ -22,9 +22,9 @@ const wd=()=>(S.day-1)%7;
 const dexCount=()=>DEX.filter(k=>S.dex[k]).length;
 const wide=()=>!!(window.matchMedia&&matchMedia('(min-width: 980px)').matches);
 const isReal=it=>it&&it.t==='spec'&&!it.fake&&!it.comp&&(it.cert==='self'||it.cert==='real');
-const dispName=it=>it.id==='jadeite'&&Array.isArray(it.jd)?jadeLabel(it.jd):it.id==='jade_rough'&&it.jk?`翡翠賭石・${JK[it.jk]}`:SPEC[it.id].name;
+const dispName=it=>dxHid(it)?dxN(it):it.id==='jadeite'&&Array.isArray(it.jd)?jadeLabel(it.jd):it.id==='jade_rough'&&it.jk?`翡翠賭石・${JK[it.jk]}`:SPEC[it.id].name;
 const nameOf=it=>it.t==='rock'?ROCK[it.rk].name:dispName(it);
-const shortOf=it=>it.t==='rock'?(ROCK[it.rk].sn||ROCK[it.rk].name):(SPEC[it.id].sn||SPEC[it.id].name);
+const shortOf=it=>it.t==='rock'?(ROCK[it.rk].sn||ROCK[it.rk].name):dxN(it,1);
 
 function appealOf(it){if(!it||it.t!=='spec'||!(it.st==='ok'||it.st==='frag'))return 0;const d=SPEC[it.id];let a=d.ap*(0.4+0.6*it.q/100);if(it.st==='frag')a*=.35;if(it.cert==='fake')a*=.2;return a;}
 const appealSum=()=>S.cases.reduce((a,c)=>a+appealOf(c),0)+(S.plat||[]).reduce((a,c)=>a+appealOf(c),0);
@@ -51,7 +51,7 @@ function normalize(){
   if(S.site&&(!S.outcrop||S.outcrop.site!==S.site)) S.outcrop=newOutcrop(S.site);
   if(!S.site) S.outcrop=null;
   if(!(S.unl&&S.unl.shop)&&Array.isArray(S.shop)&&S.shop.length)S.shop=S.shop.filter(l=>!placeItem(l.it,null));
-  v80Norm();
+  v80Norm();dxNorm();
 }
 function okItem(it){if(!it||typeof it!=='object')return false;if(it.t==='rock')return !!ROCK[it.rk];return it.t==='spec'&&!!SPEC[it.id]&&['raw','busy','ok','frag'].includes(it.st);}
 function sanitize(){
@@ -75,7 +75,7 @@ function save(){if(!S||passive)return;if(lockBusy()){goPassive();return;}S.lastS
 /* ================= 格式 ================= */
 function sciHTML(d){if(!d.sci)return '';const n=d.sciUp?d.sci:d.sci.split(' ').map(w=>/^(sp\.|indet\.|cf\.|aff\.)$/.test(w)?w:`<i>${w}</i>`).join(' ');return `<span class="sci">${n}${d.auth?` <span class="au">${d.auth}</span>`:''}</span>`;}
 const sciText=d=>d.sci?d.sci+(d.auth?' '+d.auth:''):'';
-const sciBlock=d=>d.sci?`<p class="sciline">${sciHTML(d)}</p>${d.tax?`<p class="tax">${d.tax}</p>`:''}`:'';
+const sciBlock=(d,noTax)=>d.sci?`<p class="sciline">${sciHTML(d)}</p>${d.tax&&!noTax?`<p class="tax">${d.tax}</p>`:''}`:'';
 const catTag=d=>d.name.endsWith(d.cat)?'':`<span class="cls">${d.cat}</span>`;
 const nt=n=>'NT$'+Math.floor(n).toLocaleString('zh-TW');
 
