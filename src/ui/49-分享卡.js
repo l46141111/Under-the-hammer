@@ -37,7 +37,7 @@ function shareFindCanvas(f){
 }
 async function shareFind(f){
   let c;try{c=shareFindCanvas(f);}catch(e){toast('分享圖做不出來。');return;}
-  shareShow(c,`我在 Under the Hammer 剖出了${TNAME[f.tier]}的${dxHid(f)?'化石，還不知道是什麼':SPEC[f.id].name}！${SITE_URL}`,'分享這個發現',`find-${f.id}.png`);
+  shareShow(c,`我在 Under the Hammer 剖出了${TNAME[f.tier]}的${dxHid(f)?'化石':SPEC[f.id].name}！${SITE_URL}`,'分享這個發現',`find-${f.id}.png`);
 }
 async function shareCard(){
   let c;try{c=shareCardCanvas();}catch(e){toast('分享圖做不出來。');return;}

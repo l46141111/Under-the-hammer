@@ -768,7 +768,6 @@ h1{font-size:24px;letter-spacing:.08em}
 .dxp{display:flex;align-items:center;gap:8px;margin-top:6px;max-width:320px}
 .dxp .meter{flex:1;margin:0}
 .dxp b{font-size:12px;font-weight:400}
-.dxr{font-size:12px!important;color:var(--ink-soft);margin:2px 0 0!important}
 .dx.full{border-color:#C9A24A}
 .dxq{color:var(--ink-soft);opacity:.75;margin-right:4px}
 /* 市集 */
@@ -948,7 +947,7 @@ h1{font-size:24px;letter-spacing:.08em}
   <div class="msheet">
     <div class="mhead"><h2 id="dexH">標本圖鑑<span class="num" id="dexTitleCount"></span></h2><button class="btn" data-close type="button">關閉</button></div>
     <div class="btabs" id="bookTabs" role="tablist" aria-label="館長手冊" hidden></div>
-    <div data-bp="dex"><p class="fine" style="margin-top:0">自己採集的標本，或送鑑定確認是真品的，才會收進圖鑑。化石要清修過才知道是什麼；同一種清修越多件，說明展開越多，到 100% 有獎勵。</p>
+    <div data-bp="dex"><p class="fine" style="margin-top:0">自己採集的標本，或送鑑定確認是真品的，才會收進圖鑑。</p>
     <div id="dexBody"></div></div>
     <div data-bp="coll" id="collBody" hidden></div>
     <div data-bp="sk" id="skBody" hidden></div>
@@ -3253,11 +3252,11 @@ function tickBody(){
 }
 
 /* ================= 圖鑑 ================= */
-/* 化石的研究進度（Wei 2026/12/30）：還沒開圖鑑的化石，名字和說明都是「？？？」；
+/* 化石的研究進度（Wei 2026/12/30）：還沒開圖鑑的化石，名字和說明都是一個「？」；
    清修完開圖鑑，同一種才顯示名字；同一種清修越多件，說明展開越多，100% 給獎勵。
    一件標本只算一次：處理好、而且確定是真品（自己採的，或送鑑定）。自己修、交給技師、送專業都算。
    S.dxn 每種研究過幾件、S.dxd 拿過 100% 獎勵的、S.dxo 舊存檔就開過圖鑑的（說明保持全部看得到）。 */
-const DXU='？？？',DX_NEED=[0,5,4,3,2],DX_PAY=[0,1000,2000,4000,8000];
+const DXU='？',DX_NEED=[0,5,4,3,2],DX_PAY=[0,1000,2000,4000,8000];
 const dxOn=id=>{const d=SPEC[id];return !!d&&d.cat==='化石'&&!d.nodex;};
 const dxTold=it=>!SITES[it.src];                       // 別人賣的、送的：對方說了是什麼，只是還沒確認
 const dxHid=it=>dxOn(it.id)&&!S.dex[it.id]&&it.cert!=='fake';
@@ -3274,32 +3273,32 @@ const dxPct=id=>Math.round(dxCnt(id)/dxNeed(id)*100);
 const dxFull=id=>!dxOn(id)||!!(S.dxo||{})[id]||dxCnt(id)>=dxNeed(id);
 const dxPerk=id=>!SPEC[id].res&&!BIGART[id];
 const dxRisk=id=>dxOn(id)&&dxPerk(id)&&(S.dxd||{})[id]?.5:1;
-const dxGift=id=>`補助 ${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?`，之後${SPEC[id].proc==='clean'?'清洗':'清修'}這種化石，弄壞的機率減半`:''}`;
-function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`「${SPEC[id].name}」的圖鑑說明 100%。${dxGift(id)}。`,c:'good'});}
+const dxGift=id=>`補助 ${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?'，弄壞的機率減半':''}`;
+function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`${SPEC[id].name}的圖鑑 100%：${dxGift(id)}。`,c:'good'});}
 function dxStudy(it){
   const id=it.id;if(!dxOn(id)||it.dx)return;it.dx=1;const a=dxCnt(id),need=dxNeed(id);S.dxn[id]=(S.dxn[id]||0)+1;
   if(S.dxd[id]||a>=need)return;
-  if(dxCnt(id)>=need){dxPay(id);sfx.fever();toast(`「${SPEC[id].name}」的圖鑑說明 <b>100%</b>！${dxGift(id)}`);}
-  else if(a)toast(`「${SPEC[id].name}」的圖鑑說明 ${Math.round(a/need*100)}% → <b>${dxPct(id)}%</b>`);
+  if(dxCnt(id)>=need){dxPay(id);sfx.fever();toast(`${SPEC[id].name} <b>100%</b>　${dxGift(id)}`);}
+  else if(a)toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>`);
 }
-// 說明文字：還沒展開的句子用「？？？」
+// 說明文字：還沒展開的部分，不管幾句都只放一個「？」
 function dxText(id){
   const U=dxUnits(id),n=dxFull(id)?U.length:Math.max(1,Math.floor(U.length*dxCnt(id)/dxNeed(id)));
-  let tax='',h='';U.forEach((u,k)=>{const on=k<n;if(u.tax!=null)tax=`<p class="tax">${on?u.tax:DXU}</p>`;else h+=on?u.t:`<span class="dxq">${DXU}</span>`;});
+  let tax='',h='';U.slice(0,n).forEach(u=>{if(u.tax!=null)tax=`<p class="tax">${u.tax}</p>`;else h+=u.t;});if(n<U.length)h+=`<span class="dxq">${DXU}</span>`;
   return `${tax}<p>${h}</p>`;
 }
 function dxBar(id){
-  const p=dxPct(id),left=dxNeed(id)-dxCnt(id);
-  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑說明 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div><p class="dxr">${p>=100?`研究完成${dxPerk(id)?`：${SPEC[id].proc==='clean'?'清洗':'清修'}這種化石，弄壞的機率減半`:''}`:`再處理 ${left} 件到 100%：${dxGift(id)}`}</p>`;
+  const p=dxPct(id);
+  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div>`;
 }
 function dxInfo(it){
   const d=SPEC[it.id];if(!dxOn(it.id))return `<p>${d.desc}</p>`;
   if(S.dex[it.id])return dxText(it.id)+dxBar(it.id);
-  return `<p>${DXU}</p><p class="hint">${it.cert==='fake'?'這件是假的，沒辦法拿來研究。':dxTold(it)?(it.st==='raw'||it.st==='busy'?'別人是這麼說的，清修完才能確定。':'賣家是這麼說的。送鑑定確認是真品，才會開圖鑑。'):`還看不出是什麼。${d.proc==='clean'?'清洗':'清修'}完，圖鑑才會寫上名字和說明。`}</p>`;
+  return `<p>${DXU}</p>`;
 }
 function dxCard(id){
   const d=SPEC[id];
-  if(!S.dex[id])return `<div class="dx"><div class="sw"><span class="unk">？</span></div><div><h4>${DXU}</h4><p>說明：${DXU}</p><p>線索：${d.find}</p></div></div>`;
+  if(!S.dex[id])return `<div class="dx"><div class="sw"><span class="unk">？</span></div><div><h4>${DXU}</h4><p>線索：${d.find}</p></div></div>`;
   return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
 }
 // 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，補到 100% 一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
@@ -3314,7 +3313,7 @@ function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
   E.dexBody.innerHTML=RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(id=>{
     const d=SPEC[id],k=S.dex[id];if(dxOn(id))return dxCard(id);
-    return `<div class="dx"><div class="sw">${k?tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'}):'<span class="unk">？</span>'}</div><div><h4>${k?d.name:'？？？'}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}<p>${k?d.desc:'線索：'+d.find}</p></div></div>`;
+    return `<div class="dx"><div class="sw">${k?tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'}):'<span class="unk">？</span>'}</div><div><h4>${k?d.name:DXU}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}<p>${k?d.desc:'線索：'+d.find}</p></div></div>`;
   }).join('')}</div>`).join('')}</div>`;}).join('');
   const nv=novList();if(nv.length)E.dexBody.innerHTML+=`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(id=>{const d=SPEC[id];return `<div class="dx"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:90,cert:'real'})}</div><div><h4>${d.name}</h4><p class="sciline">${sciHTML(d)}</p><p>${d.desc}</p></div></div>`;}).join('')}</div></div>`;
   E.dexTitleCount.textContent=`${dexCount()}/${DEX.length}`;E.dexTitleCount.hidden=v80Book();
@@ -3529,7 +3528,7 @@ function renderBig(){
     else if(b.st==='busy'&&b.paused){const c=BIG_PREP[b.id];st=`技師離開了，修復先停下來（還差大約 ${Math.max(.1,Math.ceil((b.left||0)/DAY*10)/10)} 天）。雇到新的技師，就會接著修。`;acts=`<button class="btn" type="button" data-big="pro:${k}"${S.money<c?' disabled':''}>改送專業修復室 <small>${nt(c)} · 3 天</small></button>`;}
     else if(b.st==='busy'){const left=Math.max(0,b.until-t);st=`${b.how==='pro'?'專業修復室':'技師'}修復中，還要大約 ${Math.max(.1,Math.ceil(left/DAY*10)/10)} 天`;}
     else{const free=S.plat.some(p=>!p);st=`修復完成 · 品相 ${b.q}`;acts=`<button class="btn primary" type="button" data-big="show:${k}"${free?'':' disabled'}>放上大型展台</button>${collFor(bigItem(b))?`<button class="btn" type="button" data-big="don:${k}">捐進館藏 <small>大型骨架</small></button>`:''}${d.res?'<span class="fine">研究合作的標本，不能販售。</span>':`<button class="btn" type="button" data-big="sell:${k}">賣給標本商 <small>${nt(bigOffer(b))}</small></button>`}`+(S.plat.length?(free?'':'<span class="fine">大型展台都擺滿了。</span>'):'<span class="fine">博物館還沒有大型展台。</span>');}
-    return `<div class="bigrow"><img class="bigimg" src="${bigArtURL(b.id)}" alt="" style="--w:${bigW(b.id)}px"><div><h4>${dxN(b)}</h4>${dxHid(b)?`<p>說明：${DXU}　修復完成之後才知道是什麼。</p>`:sciBlock(d)}<p class="meta">${st}</p><div class="acts">${acts}</div></div></div>`;}).join('');
+    return `<div class="bigrow"><img class="bigimg" src="${bigArtURL(b.id)}" alt="" style="--w:${bigW(b.id)}px"><div><h4>${dxN(b)}</h4>${dxHid(b)?'':sciBlock(d)}<p class="meta">${st}</p><div class="acts">${acts}</div></div></div>`;}).join('');
 }
 function bigAct(a,k){
   const b=S.bigs[k];if(!b)return;
@@ -9227,7 +9226,7 @@ async function playSplit(r){
     for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(cy+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
     fanfare(r.tier);E.ovBig.textContent=TNAME[r.tier]+'！';E.ovBig.className='ovbig t'+r.tier;
     const hid=dxHid({id:r.hid,src:r.src});
-    E.ovMsg.textContent=hid?`${DXU}　還看不出是什麼化石，${d.proc==='clean'?'清洗':'清修'}完才知道。`:d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
+    E.ovMsg.textContent=hid?`${DXU}　要${d.proc==='clean'?'清洗':'清修'}。`:d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
     if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
     spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
   }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}
@@ -9381,7 +9380,7 @@ function shareFindCanvas(f){
 }
 async function shareFind(f){
   let c;try{c=shareFindCanvas(f);}catch(e){toast('分享圖做不出來。');return;}
-  shareShow(c,`我在 Under the Hammer 剖出了${TNAME[f.tier]}的${dxHid(f)?'化石，還不知道是什麼':SPEC[f.id].name}！${SITE_URL}`,'分享這個發現',`find-${f.id}.png`);
+  shareShow(c,`我在 Under the Hammer 剖出了${TNAME[f.tier]}的${dxHid(f)?'化石':SPEC[f.id].name}！${SITE_URL}`,'分享這個發現',`find-${f.id}.png`);
 }
 async function shareCard(){
   let c;try{c=shareCardCanvas();}catch(e){toast('分享圖做不出來。');return;}
