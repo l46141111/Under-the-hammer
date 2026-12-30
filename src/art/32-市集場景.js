@@ -10,21 +10,11 @@ function mkBuild(o){
   o.ppl=o.ppl.filter(p=>!p.staff);
   if(open)o.lay.stalls.forEach((st,i)=>{if(st.noVendor)return;
     const npc=k==='tw'&&i===1&&S.npcMet&&S.npcMet.kun?'kun':null;
-    const p=scPerson(o,k==='mm'?'adult':pick(['adult','adult','old']),{npc,staff:true,behind:true,x:st.vx,y:st.vy,st:'idle',dir:0,tx:st.vx});
-    if(k==='mm')mmLongyi(p);st.vendor=p;});
+    const p=scPerson(o,k==='mm'?'adult':pick(['adult','adult','old']),{P:pplMake('adult',npc,true),npc,staff:true,behind:true,x:st.vx,y:st.vy+(st.floor?0:npc||k==='tent'?7:4),st:'idle',dir:0,tx:st.vx});
+    st.vendor=p;});
   o.spawnT=.6;o.meDone=false;
   if(open){const n=k==='store'?2:Math.min(6,2+Math.floor(o.lay.stalls.length/2)+(wd()>=5?2:0));for(let q=0;q<n;q++)mkShopper(o,false,true);}
   scCap(o,mkCapLine(o),true);
-}
-// 緬甸男生穿的籠基（長裙），用裙子的腳加上格子色
-function mmLongyi(p){
-  const L=p.P;if(L.kid)return;const pal=Object.assign({},L.pal,{D:pick(['#4A6A4A','#5A4A3A','#3E5A7A','#6A3A3A'])});
-  const head=PPL_HEAD[L.hs]||PPL_HEAD.short,body=PPL_BODY[['suit','coat'].includes(L.body)?'tee':L.body]||PPL_BODY.tee,legs=PPL_LEGS.skirt,fr={};
-  const lg2=legs.map(l=>l.map((row,y)=>y<2?row:row));
-  for(const d of[-1,0,1]){const hd=pplEyes(head,d,false),er=hd.findIndex(r=>r.includes('E')),ec=[];[...hd[er]].forEach((ch,i)=>{if(ch==='E')ec.push(i+1);});
-    fr[d]=lg2.map(lg=>pplSprite([...hd,...body,...lg],pal,pplAcc(L,{eyeRow:er+1,eyeCols:ec,bodyRow:head.length+1},false)));}
-  const back=pplSprite([...pplBack(head,L.hs==='bald'),...pplBackBody(body,'t'),...lg2[1]],pal,pplAcc(L,{eyeRow:0,eyeCols:[],bodyRow:head.length+1},true));
-  p.P=Object.assign({},L,{pal,fr,back});
 }
 const MK_TW_GOODS=[['bangle','#5FA86E'],['bangle','#8FCB9A'],['pend','#4E9A5E'],['pend','#E9E4D6'],['stone','#7A8A6A'],['stone','#8C7A5E'],['amber','#E0A23A'],['rose','#E39AA6'],['bead','#3E7A5A'],['blue','#4F9AC0']];
 // mkGood：V80 改成半格重畫，放在 V80 共用模組（mod_mk2）
@@ -99,7 +89,7 @@ const MK_LINES={
   mm:['{who}拿手電筒貼著皮殼照，想看裡面透不透。','{who}跟賣家用計算機比價錢。','{who}蹲下來看地上的大塊原石。'],
   store:['{who}拿起一塊菊石，翻過來看底下的標籤。','{who}在櫃台前問店員這塊是哪裡挖的。','{who}看著架上的晶洞看了很久。']
 };
-function mkWho(p){return p.P.me?'館長':p.npc==='kun'?'阿坤':p.P.kid?'一個小朋友':p.kind==='old'?'一位阿伯':pick(['一位客人','一位太太','一位先生','一個年輕人']);}
+function mkWho(p){return p.P.me?'館長':p.npc==='kun'?'阿坤':p.P.names?pick(p.P.names):pick(['一位客人','一位太太','一位先生','一個年輕人']);}
 function mkUpdate(o,dt){
   const L=o.lay;if(!L)return;
   o.ppl.forEach(p=>scStep(o,p,dt));
@@ -117,7 +107,6 @@ function mkShopper(o,me,pre){
   const L=o.lay,k=L.k,fromL=rnd()<.5,W=o.W;
   const kind=me?'adult':pick(k==='mm'?['adult','adult','adult','old']:['adult','adult','old','kid','tourist']);
   const p=scPerson(o,kind,me?{P:pplMakeMe()}:{});
-  if(k==='mm'&&!me)mmLongyi(p);
   const lane=k==='store'?100+rnd()*10:96+rnd()*16;
   p.x=k==='store'?L.door:(fromL?-10:W+10);p.y=lane;if(me)p.speed=PPACE.me;
   if(pre)p.x=k==='store'?L.shelf.x0+rnd()*(L.shelf.x1-L.shelf.x0):12+rnd()*(W-24);
