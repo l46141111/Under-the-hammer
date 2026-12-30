@@ -194,41 +194,15 @@ function stepParts(x){
   x.globalAlpha=1;
 }
 
-/* ---------- 野外岩壁：裂縫、節理、表面的化石紋路和礦物閃光，改成兩倍 ---------- */
-// 岩塊被敲過一下、兩下的裂痕，和天然的節理：一像素寬的暗線，旁邊一道亮邊
+/* ---------- 野外岩壁：敲過的裂痕（節理、化石和礦物在 48n） ---------- */
+// 岩塊被敲過一下、兩下的裂痕：一像素寬的暗線，旁邊一道亮邊
 function fieldHits2(st){
   const W=32,H=28,K='#24170D',LT='#D8CCB4';
   const mk=()=>Array.from({length:H},()=>Array(W).fill(null));
   const line=(g,pts,lit)=>{for(let k=0;k<pts.length-1;k++){let[a,b]=pts[k];const[c,d]=pts[k+1],n=Math.max(Math.abs(c-a),Math.abs(d-b))*2;for(let s=0;s<=n;s++){const X=Math.round(a+(c-a)*s/n),Y=Math.round(b+(d-b)*s/n);if(X>=0&&X<W&&Y>=0&&Y<H){g[Y][X]=K;if(lit&&X+1<W&&!g[Y][X+1])g[Y][X+1]=LT;}}}};
-  const J=mk();line(J,[[7,27],[10,21],[13,16],[15,11],[19,6],[22,0]],true);line(J,[[13,16],[16,17]],false);
   const H1=mk();line(H1,[[16,0],[16,4],[14,8],[15,12],[13,16],[14,20],[12,24],[13,27]],true);line(H1,[[14,8],[11,10]],false);line(H1,[[15,12],[18,14]],false);
   [[15,1],[17,1],[16,2]].forEach(([a,b])=>{if(!H1[b][a])H1[b][a]='#F2EAD8';});
   const H2=H1.map(r=>r.slice());line(H2,[[13,16],[8,15],[4,17],[0,16]],true);line(H2,[[14,8],[19,7],[23,9],[27,7],[31,9]],true);line(H2,[[8,15],[7,19]],false);line(H2,[[23,9],[24,13]],false);
-  st.setProperty('--jointImg',`url(${gridURL(J)})`);st.setProperty('--hit1Img',`url(${gridURL(H1)})`);st.setProperty('--hit2Img',`url(${gridURL(H2)})`);
-}
-// 富集層表面的化石紋路、礦物閃光：位置和原本一樣，形狀用 Scale2x 放大兩倍再上明暗
-function motifURL(L,base,seed,lure){
-  const id=lure||richTop(L),d=SPEC[id],kind=SPEC[id].cat==='化石'?'f':'m',key=id+base+seed;if(motifCache[key])return motifCache[key];
-  const W=24,H=21,c=cvs(W*2,H*2),x=c.getContext('2d'),rng=seedRng(String(seed)),grid=MOTIF[G2M[d.g]||'blob'];
-  const n=kind==='m'?2:1+(rng()<.35?1:0),used=[],P=(i,j,col)=>{x.fillStyle=col;x.fillRect(i,j,1,1);};
-  for(let k=0;k<n;k++){
-    const gh=grid.length,gw=grid[0].length;let ox,oy,tries=0;
-    do{ox=2+(rng()*Math.max(1,W-gw-3)|0);oy=2+(rng()*Math.max(1,H-gh-3)|0);tries++;}while(tries<12&&used.some(([a,b])=>Math.abs(a-ox)<gw+2&&Math.abs(b-oy)<gh+2));
-    used.push([ox,oy]);const flip=rng()<.5;
-    const on=(i,j)=>i>=0&&j>=0&&j<gh&&i<gw&&grid[j][flip?gw-1-i:i]==='#';
-    // Scale2x：斜的地方修圓
-    const g2=Array.from({length:gh*2},()=>Array(gw*2).fill(false));
-    for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const p=on(i,j),A=on(i,j-1),B=on(i+1,j),C=on(i-1,j),D=on(i,j+1);let e0=p,e1=p,e2=p,e3=p;
-      if(C!==B&&A!==D){if(C===A)e0=A;if(A===B)e1=B;if(C===D)e2=C;if(D===B)e3=D;}g2[j*2][i*2]=e0;g2[j*2][i*2+1]=e1;g2[j*2+1][i*2]=e2;g2[j*2+1][i*2+1]=e3;}
-    const o=(i,j)=>i>=0&&j>=0&&j<gh*2&&i<gw*2&&g2[j][i];
-    for(let j=-1;j<=gh*2;j++)for(let i=-1;i<=gw*2;i++){const X=ox*2+i,Y=oy*2+j;
-      if(o(i,j)){const up=!o(i,j-1),lf=!o(i-1,j),dn=!o(i,j+1),rt=!o(i+1,j);
-        if(kind==='f')P(X,Y,dn||rt?shade(base,-.62):up||lf?shade(base,-.32):shade(base,-.48));
-        else{const col=d.fg;P(X,Y,up?shade(col,.45):lf?shade(col,.2):rt||dn?shade(col,-.3):col);}}
-      else if(kind==='f'&&(o(i,j+1)||o(i+1,j)))P(X,Y,shade(base,.3));
-      else if(kind==='m'&&(o(i-1,j)||o(i+1,j)||o(i,j-1)||o(i,j+1)))P(X,Y,shade(base,-.55));}
-    if(kind==='m'){const sx=ox*2+gw,sy=oy*2-3;P(sx,sy,'#FFFFFF');P(sx-1,sy+1,'#FFFFFF');P(sx+1,sy+1,'#FFFFFF');P(sx,sy+2,'#FFFFFF');P(sx,sy+1,'#FFFFFF');P(sx-2,sy+1,'#E8F4FF');P(sx+2,sy+1,'#E8F4FF');P(sx,sy-1,'#E8F4FF');P(sx,sy+3,'#E8F4FF');}
-  }
-  return motifCache[key]=c.toDataURL();
+  st.setProperty('--hit1Img',`url(${gridURL(H1)})`);st.setProperty('--hit2Img',`url(${gridURL(H2)})`);
 }
 

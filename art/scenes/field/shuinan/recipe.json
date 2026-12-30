@@ -1,0 +1,11 @@
+{
+ "colors": 64,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.13, "fringe": 8, "gap": 6, "names": [{"name": "far1", "trim": 4, "scale": 0.13}, null, null]},
+  {"file": "raw/hill.png", "kind": "sheet", "sharp": 60, "scale": 0.15, "fringe": 8, "gap": 6, "names": [{"name": "hill", "scale": 0.15}]},
+  {"file": "raw/water.png", "kind": "sheet", "sharp": 60, "scale": 0.296, "fringe": 8, "gap": 6, "names": [{"name": "water", "scale": 0.296, "h": 33, "sat": 0.85}, null, null]},
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.19, "fringe": 8, "gap": 8, "names": [{"name": "bench", "scale": 0.37, "foot": 17, "h": 52, "seam": 6, "lip": 6, "wave": 45, "sat": 0.68, "gain": [0.97, 1, 0.98]}, {"name": "stack", "scale": 0.155, "sat": 0.68}, {"name": "stack2", "scale": 0.12, "sat": 0.68}, null, {"name": "wave1", "scale": 0.296, "h": 9, "more": [{"name": "wave2", "scale": 0.296, "h": 11}, {"name": "wave3", "scale": 0.296, "h": 7}]}, "sway1", "sway2", "sway3"]}
+ ],
+ "pack": {"file": "src/assets/48i2-野外圖-水湳洞.js", "name": "ART_F_SHUINAN"}
+}

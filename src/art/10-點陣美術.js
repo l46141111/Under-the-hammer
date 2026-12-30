@@ -75,29 +75,10 @@ const UPI={"hammer":{"r":["................",".aaaa...........","abbbbaaaaaaaa..
 const upiCache={};
 function upIcon(id){if(upiCache[id])return upiCache[id];const ic=iconTool(id,54);if(ic)return upiCache[id]=`<i class="upi" aria-hidden="true" style="background-image:url(${ic.toDataURL()})"></i>`;const d=UPI[id];if(!d)return '';const pal={};d.p.forEach((c,k)=>pal['abcdefghijklmnopqrstuvwxyzABCDEFGHIJ'[k]]=c);
   const url=gridURL(d.r.map(r=>[...r].map(ch=>ch==='.'?null:ch)),pal);return upiCache[id]=`<i class="upi" aria-hidden="true" style="background-image:url(${url})"></i>`;}
-/* 富集點：化石紋路與礦物閃光 */
-const MOTIF={
-  shell:['.#.#.#.','#######','#.#.#.#','.#####.','..###..'],
-  urchin:['.###.','#.#.#','##.##','#.#.#','.###.'],
-  spiral:['.###.','#...#','#.#.#','#..##','.##..'],
-  crab:['#.....#','.#...#.','.#####.','#.###.#'],
-  tooth:['#####','.###.','.###.','..#..'],
-  bone:['##...##','.#####.','##...##'],
-  burrow:['#....','.#...','..###','.#..#','#...#'],
-  trilo:['.###.','#####','#.#.#','#####','#.#.#','.###.'],
-  fish:['.##..#','######','.##..#'],
-  leaf:['...##','..###','.###.','###..','#....'],
-  crystal:['.#.','###','###','###','.#.'],
-  cluster:['.#..#.','###.##','###.##','######'],
-  blob:['.##.','####','####','.##.'],
-  star:['..#..','#####','.###.','.#.#.'],
-  insect:['#.....#','.#...#.','..###..','.#####.','..###..','...#...','...#...']
-};
+/* 露在岩塊表面的化石和礦物：分成幾大類，同一類在岩塊上長得一樣，敲開才知道是哪一種。畫法在 48n-岩塊上的標本 */
 const G2M={turfil:'spiral',tusk:'tooth',bonnet:'spiral',morum:'spiral',murexl:'spiral',pinna:'shell',pecten:'shell',charybdis:'crab',macroph:'crab',murex:'spiral',tegil:'shell',clio:'shell',deertooth:'tooth',pagrus:'fish',mystskull:'bone',promicro:'spiral',asteroc:'spiral',solnammo:'spiral',belem:'tooth',pentac:'star',ichthyo:'bone',saccoc:'star',leptol:'fish',dendrite:'leaf',mesolim:'crab',orthop:'bone',cplanus:'tooth',otodus:'tooth',aulotooth:'tooth',bulla:'bone',garscale:'shell',trionyx:'bone',hadrot:'tooth',ceratot:'tooth',trikeskull:'bone',auloskull:'bone',laganum:'urchin',galene:'crab',crassostrea:'shell',turritella:'spiral',shellhash:'shell',carch:'tooth',astriclypeus:'urchin',moira:'urchin',prionospine:'bone',prionocidaris:'urchin',thalass:'burrow',echinocardium:'urchin',elaphurus:'bone',palaeoloxodon:'bone',whalevert:'bone',rhinobone:'bone',elrathia:'trilo',asaphiscus:'trilo',itagnostus:'trilo',knightia:'fish',diplomystus:'fish',mioplosus:'fish',damsel:'insect',trexT:'tooth',flexicalymene:'trilo',aioloceras:'spiral',sand:'urchin',star:'urchin',heart:'urchin',cidaroid:'urchin',urchin:'urchin',spine:'bone',crab:'crab',oyster:'shell',shell:'shell',snail:'spiral',ammonite:'spiral',tooth:'tooth',trex:'tooth',antler:'bone',bone:'bone',molar:'bone',vert:'bone',trace:'burrow',trilobite:'trilo',agnostid:'trilo',fish:'fish',pred:'fish',leaf:'leaf',crystal:'crystal',cluster:'cluster',garnet:'crystal',facet:'crystal',geode:'cluster',cab:'blob',rose:'blob',banded:'blob',bangle:'blob',amber:'blob'};
 function richTop(L){let b=null,bp=-1;L.con.forEach(([id,p])=>{if(p>bp){bp=p;b=id;}});return b;}
 function richKind(L){const id=richTop(L);if(!id)return null;const c=SPEC[id].cat;return c==='化石'?'f':'m';}
-const motifCache={};
-// motifURL：V80 改成兩倍，放在 V80 共用模組（mod_stage2）
 /* 16×16 點陣岩性紋理 */
 const TEXK={sandstone:'dots',quartzite:'quartz',shale:'dash',mud:'dash2',soil:'soil',limemud:'shell',bone:'bone',marble:'vein',schist:'wave',mn:'speck',volc:'angular',cuvein:'cuvein',velvet:'velvet'};
 const texCache={};

@@ -1,0 +1,16 @@
+{
+ "colors": 160,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/1.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": [{"name": "rock_shale", "sat": 0.65}, "rock_marble", "rock_schist", {"name": "rock_bonebed", "sat": 0.8}]},
+  {"file": "raw/2.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": ["rock_mn", "rock_mn2", {"name": "rock_qvein", "gain": 0.9}, {"name": "rock_qvein2", "gain": 0.95}]},
+  {"file": "raw/3.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": ["rock_volc", "rock_volc2", "rock_cuvein", {"name": "rock_clay", "sat": 0.75}]},
+  {"file": "raw/4.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": ["rock_wheeler", "rock_wheeler2", "rock_green", "rock_green2"]},
+  {"file": "raw/5.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": [{"name": "rock_clay2", "sat": 0.8}, "rock_silt", "rock_silt2", "rock_sthbone"]},
+  {"file": "raw/6.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": ["rock_prairie", "rock_hcsand", "rock_hcmud", {"name": "rock_hcbone", "sat": 0.8}]},
+  {"file": "raw/7.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": [{"name": "rock_hcbone2", "sat": 0.8}, "rock_sthbone2", "rock_shingle", "rock_mudflow"]},
+  {"file": "raw/8.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": ["rock_bvmarl", "rock_bvmarl2", "rock_belmarl", "rock_plscree"]},
+  {"file": "raw/9.png", "kind": "sheet", "sharp": 60, "scale": 0.255, "inset": 5, "names": [{"name": "rock_platten", "gain": 0.94}, {"name": "rock_platten2", "gain": 0.94}, {"name": "rock_plthick", "gain": 0.92}, {"name": "rock_plthick2", "gain": 0.94}]}
+ ],
+ "pack": {"file": "src/assets/48i0-野外共用岩面.js", "name": "ART_F_ROCKS"}
+}

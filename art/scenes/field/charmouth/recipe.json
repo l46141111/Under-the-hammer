@@ -1,0 +1,10 @@
+{
+ "colors": 64,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.25, "fringe": 8, "gap": 6, "names": [{"name": "cape", "scale": 0.25, "trim": 4}, {"name": "cliff", "scale": 0.3, "trim": 4}, {"name": "water", "scale": 0.296, "h": 30}, {"name": "wet", "scale": 0.296, "h": 26}]},
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "gap": 8, "names": [null, null, null, {"name": "drift", "scale": 0.13}, null]},
+  {"file": "raw/gull.png", "kind": "sheet", "sharp": 60, "scale": 0.1, "fringe": 8, "gap": 8, "names": [{"name": "shingle", "scale": 0.37, "h": 46, "seam": 6, "lip": 6, "wave": 45}, null, "gull1", "gull2", "gull3", "gull4"]}
+ ],
+ "pack": {"file": "src/assets/48ib-野外圖-英國.js", "name": "ART_F_CHARMOUTH"}
+}

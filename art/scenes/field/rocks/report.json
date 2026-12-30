@@ -1,0 +1,150 @@
+{
+ "palette": 160,
+ "items": {
+  "rock_shale": [
+   277,
+   43
+  ],
+  "rock_marble": [
+   276,
+   44
+  ],
+  "rock_schist": [
+   277,
+   44
+  ],
+  "rock_bonebed": [
+   277,
+   44
+  ],
+  "rock_mn": [
+   276,
+   43
+  ],
+  "rock_mn2": [
+   276,
+   43
+  ],
+  "rock_qvein": [
+   277,
+   44
+  ],
+  "rock_qvein2": [
+   277,
+   43
+  ],
+  "rock_volc": [
+   276,
+   43
+  ],
+  "rock_volc2": [
+   276,
+   44
+  ],
+  "rock_cuvein": [
+   276,
+   44
+  ],
+  "rock_clay": [
+   277,
+   44
+  ],
+  "rock_wheeler": [
+   277,
+   43
+  ],
+  "rock_wheeler2": [
+   276,
+   43
+  ],
+  "rock_green": [
+   277,
+   44
+  ],
+  "rock_green2": [
+   277,
+   44
+  ],
+  "rock_clay2": [
+   277,
+   43
+  ],
+  "rock_silt": [
+   277,
+   44
+  ],
+  "rock_silt2": [
+   277,
+   44
+  ],
+  "rock_sthbone": [
+   277,
+   44
+  ],
+  "rock_prairie": [
+   277,
+   43
+  ],
+  "rock_hcsand": [
+   277,
+   44
+  ],
+  "rock_hcmud": [
+   277,
+   44
+  ],
+  "rock_hcbone": [
+   277,
+   44
+  ],
+  "rock_hcbone2": [
+   277,
+   44
+  ],
+  "rock_sthbone2": [
+   277,
+   44
+  ],
+  "rock_shingle": [
+   276,
+   44
+  ],
+  "rock_mudflow": [
+   276,
+   41
+  ],
+  "rock_bvmarl": [
+   277,
+   43
+  ],
+  "rock_bvmarl2": [
+   276,
+   43
+  ],
+  "rock_belmarl": [
+   276,
+   43
+  ],
+  "rock_plscree": [
+   277,
+   41
+  ],
+  "rock_platten": [
+   277,
+   44
+  ],
+  "rock_platten2": [
+   277,
+   44
+  ],
+  "rock_plthick": [
+   277,
+   44
+  ],
+  "rock_plthick2": [
+   277,
+   41
+  ]
+ },
+ "warnings": []
+}

@@ -1,0 +1,10 @@
+{
+ "colors": 64,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.25, "fringe": 8, "gap": 6, "names": [null, null, {"name": "hills", "scale": 0.25, "h": 36, "trim": 4}, {"name": "slope", "scale": 0.296, "trim": 4, "straw": 1}]},
+  {"file": "raw/cut.png", "kind": "sheet", "sharp": 60, "scale": 0.26, "fringe": 8, "gap": 8, "names": [null, null, null, null, {"name": "trench", "scale": 0.26, "trim": 3, "straw": 1}]},
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "gap": 8, "names": [{"name": "floor", "scale": 0.37, "foot": 20, "h": 50, "seam": 6, "lip": 6, "wave": 45}, null, null, null, null, {"name": "grass1", "scale": 0.24, "straw": 1}, {"name": "grass2", "scale": 0.24, "straw": 1}, {"name": "grass3", "scale": 0.24, "straw": 1}]}
+ ],
+ "pack": {"file": "src/assets/48i9-野外圖-加州.js", "name": "ART_F_STH"}
+}

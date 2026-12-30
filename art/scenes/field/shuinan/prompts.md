@@ -1,6 +1,6 @@
 # 瑞芳 水湳洞的構圖和提示詞
 
-2026/12/28 寫好，還沒生圖。規則和每個對話開頭要貼的畫風在 `../README.md`、`../prompts-共用.md`。
+2026/12/28 寫好，12/29 已生圖、接進遊戲（後製設定在各產地的 `recipe.json`），等 Wei 看。規則和每個對話開頭要貼的畫風在 `../README.md`、`../prompts-共用.md`。
 
 **畫面**：站在海邊的砂岩坪上往海看，左邊是綠色的尖山和岬角，右邊是開闊的海。
 
@@ -31,3 +31,11 @@ Two wide strips and one object. (1) a distant low sea headland, pale blue-grey, 
 ## 2 地面和近景（raw/near.png）
 
 (1) one wide strip of a wave-cut sandstone platform seen at a low angle: yellow-brown and ochre, wandering rusty iron lines, a few long cracks, small worn hollows, irregular top edge, straight bottom edge; (2) a large block of the same sandstone, about 1.7 metres high, undercut and hollowed in the middle, flat top; (3) a smaller lower block, different shape, same bedding direction as (2); (4) a shallow irregular tide pool with a rock rim; (5) to (7) one long thin line of white breaking foam, three animation frames, same width and position; (8) to (10) a low tuft of salt-tolerant grass, three wind frames with the same base.
+
+## 3 尖山和十三層遺址，重畫（raw/hill.png，2026/12/30）
+
+第 1 張裡的山不用了。照片：Google 圖片搜尋「十三層遺址 白天 全景 水湳洞」。在同一個對話送兩次，第二次補完整的山形。
+
+1. Exactly ONE item: a wide green hillside on the coast of northeast Taiwan seen from the sea. Left: a dark green pointed mountain. On the upper part of the broad lower hillside stands one long, low, roofless ruin of an old copper smelter: weathered pale grey concrete shell, two storeys, about 8 times longer than tall, regular row of dark window openings, broken top edge. Below it about 9 long, thin, uneven, nearly horizontal old retaining walls, broken grey-beige lines of different length, almost buried under green shrubs. NOT a staircase, NOT a pyramid. Behind: a bluer ridge with three uneven peaks. Flat bottom edge.
+2. Same hillside, change only the outline: one complete headland, both ends run down to thin low points, no vertical cut edges, about 3 times wider than tall.
+

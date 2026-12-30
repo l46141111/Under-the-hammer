@@ -116,20 +116,23 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .fascene{display:block;width:100%;position:relative;z-index:2;pointer-events:none;image-rendering:pixelated}
 .outcrop.fa{background:#3B342C}
 .outcrop.fa .rock{aspect-ratio:auto;padding:0 0 86%}
+.outcrop.fa .rock.top{padding-bottom:calc(86% + var(--lip,6px))}
+.outcrop.fa .rock.top .motif,.outcrop.fa .rock.top::before,.outcrop.fa .rock.top::after{top:var(--lip,6px)}
 .outcrop.fa .lyr{color:#F3EBDD;padding-top:2px;image-rendering:pixelated}
 .fascene[hidden],.outcrop.fa>.surface,.outcrop.fa>.lyr.hd{display:none}
 .surface{grid-column:2/-1;height:10px;background:var(--grassImg) left bottom/16px 8px repeat-x;border-bottom:2px solid var(--grass);image-rendering:pixelated}
 .lyr{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;font-size:11px;line-height:1.2;color:var(--ink-soft);padding-right:3px;min-width:0}
+.lyr b{font-weight:inherit;white-space:nowrap}
 .lyr.hd{justify-content:flex-end;font-size:10.5px;letter-spacing:.1em}
 .lyr small{font-size:7px;letter-spacing:1px;margin-top:2px}
 .rock{position:relative;aspect-ratio:1/.86;border:0;border-radius:2px;background-color:var(--c);background-image:var(--p);filter:brightness(var(--sh,1));box-shadow:inset 0 0 0 1px rgba(0,0,0,.14),inset 0 -4px 0 rgba(0,0,0,.16),inset 0 2px 0 rgba(255,255,255,.18);cursor:pointer;padding:0;touch-action:manipulation;transition:transform .08s;overflow:hidden}
 .rock:hover:not(:disabled){transform:translateY(-1px)}
 .rock:active:not(:disabled){transform:translateY(1px)}
-.rock.joint::before{content:"";position:absolute;inset:0;background:var(--jointImg) center/100% 100% no-repeat;image-rendering:pixelated}
+.rock.joint::before{content:"";position:absolute;inset:0;background:var(--jointImg) center/calc(60px*var(--fs,1)) auto no-repeat;image-rendering:pixelated}
 .rock.hit1::after,.rock.hit2::after{content:"";position:absolute;inset:0;background-repeat:no-repeat;background-size:100% 100%}
 .rock.hit1::after{background-image:var(--hit1Img);image-rendering:pixelated}
 .rock.hit2::after{background-image:var(--hit2Img);image-rendering:pixelated}
-.rock .motif{position:absolute;inset:0;background-size:100% 100%;image-rendering:pixelated;pointer-events:none}
+.rock .motif{position:absolute;inset:0;background-position:center;background-repeat:no-repeat;background-size:calc(44px*var(--fs,1)) auto;image-rendering:pixelated;pointer-events:none}
 .rock .motif.glint{animation:glint 2.6s steps(1) infinite}
 @keyframes glint{0%,70%{filter:none}72%,80%{filter:brightness(1.6)}82%{filter:none}}
 .rock.lock{filter:brightness(calc(var(--sh,1) * .84)) saturate(.8);cursor:not-allowed}

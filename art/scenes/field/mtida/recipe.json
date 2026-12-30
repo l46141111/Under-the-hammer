@@ -1,0 +1,9 @@
+{
+ "colors": 64,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.247, "fringe": 8, "leaf": true, "gap": 6, "names": [{"name": "ridge", "trim": 5, "scale": 0.25}, {"name": "trees", "trim": 3, "scale": 0.25, "h": 34}, null, null]},
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "gap": 8, "names": [{"name": "soil", "scale": 0.37, "foot": 14, "h": 62, "seam": 6, "lip": 6, "wave": 45, "sat": 0.8}, {"name": "cut", "scale": 0.24, "sat": 0.85}, {"name": "heap1", "scale": 0.25, "sat": 0.85}, null, null, {"name": "puddle", "scale": 0.2, "h": 11, "sat": 0.85}, {"name": "shovel", "scale": 0.17}]}
+ ],
+ "pack": {"file": "src/assets/48i8-野外圖-阿肯色.js", "name": "ART_F_MTIDA"}
+}

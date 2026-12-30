@@ -1,0 +1,9 @@
+{
+ "colors": 64,
+ "bg": "#9FC4D4",
+ "sources": [
+  {"file": "raw/far.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "leaf": "holes", "gap": 6, "names": [{"name": "peak", "trim": 4, "scale": 0.25}, {"name": "left", "trim": 4, "scale": 0.24}, {"name": "right", "trim": 4, "scale": 0.24}, {"name": "mist", "scale": 0.2, "h": 9}, {"name": "water", "scale": 0.296, "h": 26}]},
+  {"file": "raw/near.png", "kind": "sheet", "sharp": 60, "scale": 0.2, "fringe": 8, "gap": 8, "names": [{"name": "gravel", "scale": 0.37, "h": 54, "seam": 6, "lip": 6, "wave": 45, "gain": 0.95}, null, {"name": "schist", "scale": 0.11}, {"name": "marble2", "scale": 0.09}, null, {"name": "wood", "scale": 0.17}]}
+ ],
+ "pack": {"file": "src/assets/48i4-野外圖-三棧溪.js", "name": "ART_F_SANZHAN"}
+}

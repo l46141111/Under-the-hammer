@@ -206,6 +206,10 @@ def main():
                 c0, c1, lean = n['slice']; H, W = m.shape; X = np.arange(W)[None] - lean * (H - 1 - np.arange(H))[:, None]; m = m & (X >= c0 * W) & (X < c1 * W)
                 xs = np.nonzero(m.any(0))[0]; ys = np.nonzero(m.any(1))[0]; sub, m = sub[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1], m[ys[0]:ys[-1] + 1, xs[0]:xs[-1] + 1]
             if isinstance(n, dict) and n.get('gain'): sub = np.clip(sub * np.asarray(n['gain'], float), 0, 255).astype(np.uint8)   # 調亮或調暗
+            if isinstance(n, dict) and n.get('sat') is not None: g = sub.astype(np.float32).mean(-1, keepdims=True); sub = np.clip(g + (sub - g) * n['sat'], 0, 255).astype(np.uint8)   # 顏色太鮮豔時降低飽和度
+            if isinstance(n, dict) and n.get('tint'): *c, q = n['tint']; sub = np.clip(sub * (1 - q) + np.array(c, np.float32) * q, 0, 255).astype(np.uint8)   # 往某個顏色靠：[紅, 綠, 藍, 比例]
+            if isinstance(n, dict) and n.get('trim'): q = n['trim']; m = m & np.pad(m, ((q, 0), (0, 0)))[:-q]   # 上緣沾到底色的幾個原圖像素不要（遠山的稜線才不會有紅點）
+            if isinstance(n, dict) and n.get('foot'): sub, m = sub[:-n['foot']], m[:-n['foot']]   # 底邊多出來的幾列原圖像素不要
             w, h = max(1, round(sub.shape[1] * k)), max(1, round(sub.shape[0] * k))
             for _ in range(n.get('thin', 0) if isinstance(n, dict) else 0): m = erode(m)   # 鐵窗、欄杆太密的時候把線修細
             if isinstance(n, dict) and n.get('w'): k = n['w'] / sub.shape[1]; w, h = n['w'], max(1, round(sub.shape[0] * k))   # 直接指定寬度（像素），高度照比例
@@ -221,6 +225,8 @@ def main():
                 f = rgb.astype(int); al &= ~((f[..., 2] > 135) & (f[..., 2] - f[..., 0] > 12) & (f[..., 2] - f[..., 1] > 8)); al &= ~((f.min(-1) > 160) & (f[..., 2] >= f[..., 0] + 2) & (f[..., 2] >= f[..., 1] - 3) & (f.max(-1) - f.min(-1) < 55))
             if isinstance(n, dict) and n.get('warm'):   # 透明的水晶、燭光透出洋紅底：粉紅的地方改成暖白
                 f = rgb.astype(int); pink = f[..., 2] > f[..., 1] + 3; f[..., 1] = np.where(pink, np.maximum(f[..., 1], f[..., 0] * 84 // 100), f[..., 1]); f[..., 2] = np.where(pink, np.minimum(f[..., 2], f[..., 0] * 68 // 100), f[..., 2]); rgb = f.astype(np.uint8)
+            if isinstance(n, dict) and n.get('straw'):   # 枯草的細葉沾到洋紅底偏粉紅的地方，改回草黃色
+                f = rgb.astype(int); pink = (f[..., 2] * 100 > f[..., 1] * 70) & (f[..., 1] * 100 < f[..., 0] * 82); f[..., 1] = np.where(pink, f[..., 0] * 80 // 100, f[..., 1]); f[..., 2] = np.where(pink, f[..., 0] * 48 // 100, f[..., 2]); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('clear'):   # 玻璃櫃、玻璃罐透出洋紅底：淺的粉紫色改成淡藍灰的玻璃色
                 f = rgb.astype(int); bad = (np.minimum(f[..., 0], f[..., 2]) - f[..., 1] > 8) & (f[..., 2] > 90) & (f[..., 0] > 80) & (f[..., 2] - f[..., 0] < 60); v = f[..., 1]; f = np.where(bad[..., None], np.dstack([v * 96 // 100, np.minimum(v + 14, 255), np.minimum(v + 20, 255)]), f); rgb = f.astype(np.uint8)
             if isinstance(n, dict) and n.get('green'):   # 葉子縫隙透出洋紅底：偏紫的地方改成暗綠
@@ -245,7 +251,10 @@ def main():
             if isinstance(n, dict) and n.get('empty'):   # 挖空：[左, 上, 右, 下] 幾塊，單位是做好的像素。例如玻璃櫃後面那一圈框，看起來會像兩層玻璃
                 for x0, y0, x1, y1 in n['empty']: al[y0:y1, x0:x1] = False
             if isinstance(n, dict) and n.get('seam'):   # 底邊沿著石頭之間最暗的縫切，變成一顆顆石頭的邊，不是一條直線
+                if n.get('lip'): rgb = rgb[:-n['lip']]; al = al[:-n['lip']]   # lip：先整條切掉幾格，地面前緣只蓋住第一排岩塊一點點
                 q = n['seam']; lum = rgb[-q:].astype(int).sum(-1); cost = lum.astype(float); W = lum.shape[1]
+                if n.get('wave'):   # wave：照一條平緩起伏的線走，才不會一段切平、一段挖個大缺口
+                    rs = np.random.default_rng(len(name) * 7 + W); kx = np.arange(0, W + 24, 12); ln = np.interp(np.arange(W), kx, rs.uniform(.5, q - 1.2, len(kx))); cost += n['wave'] * np.abs(np.arange(q)[:, None] - ln[None])
                 for x in range(1, W):
                     pv = np.pad(cost[:, x - 1], 1, constant_values=1e9); cost[:, x] += np.minimum(np.minimum(pv[:-2] + 20, pv[1:-1]), pv[2:] + 20)
                 y = int(cost[:, -1].argmin()); al = al.copy()

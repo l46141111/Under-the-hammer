@@ -11,6 +11,9 @@ function newOutcrop(site){
 const rockEl=i=>E.outcrop.querySelector(`[data-i="${i}"]`);
 function neighbors(i){const r=Math.floor(i/6),c=i%6,o=[];if(r>0)o.push(i-6);if(r<4)o.push(i+6);if(c>0)o.push(i-1);if(c<5)o.push(i+1);return o;}
 function roll(list){let x=rnd();for(const[id,p]of list){if((x-=p)<0)return id;}return null;}
+// 岩層名稱太長要換行時，只在詞和詞中間斷（Wei 2026/12/30：「崩落的 泥灰岩」這種形式）。五個字以上的都要列在這裡，每段最多四個字
+const LYR_WORDS={};'含化石|砂岩 含結核|砂質|泥岩 含結核|粉砂岩 含貝殼|粉砂岩 含銅|熱液脈 大型|錳質|轉石 大理岩|卵石 局限|潟湖|泥質|粉砂岩 崩落的|泥灰岩 心形|海膽層 星盾|海膽層 頭帕|海膽層 板狀|石灰岩 泥質|粉砂岩 火山|角礫岩 熱液|石英脈 石英脈|深處 石英脈|轉石 砂頁岩|互層 箭石|泥灰岩|落石 貝殼|密集層 貝殼|碎屑層 貝類|碎屑層 較厚的|石板 較硬的|頁岩 開放|潟湖|粉砂岩'.split(' ').forEach(w=>{LYR_WORDS[w.replace(/\|/g,'')]=w.split('|');});
+const lyrName=n=>(LYR_WORDS[n]||n.split(/(?<= )/)).map(w=>`<b>${w}</b>`).join('<wbr>');
 function renderField(){
   if(!S.site){const K=(REG[S.region]&&REG[S.region].mk)||REG.mm.mk;E.siteName.textContent=K.title;E.siteMeta.textContent=K.meta;E.mmNoteText.textContent=K.note;E.fieldBody.hidden=true;E.mmNote.hidden=false;return;}
   E.fieldBody.hidden=false;E.mmNote.hidden=true;renderWx();
@@ -20,13 +23,13 @@ function renderField(){
   let h='<div class="lyr hd">岩層</div><div class="surface" aria-hidden="true"></div>';
   site.rows.forEach((L,r)=>{
     const R=ROCK[L.rk];
-    h+=`<div class="lyr"><span>${L.name}</span><small title="需要敲幾下">${'●'.repeat(L.hp)}</small></div>`;
+    h+=`<div class="lyr"><span>${lyrName(L.name)}</span><small title="需要敲幾下">${'●'.repeat(L.hp)}</small></div>`;
     for(let c=0;c<6;c++){
       const i=r*6+c,cell=oc.cells[i];
       if(cell.broken){h+=`<button class="rock gone" type="button" data-i="${i}" disabled aria-label="已敲開" style="--c:${R.color};--p:${litURI(L.rk)}"></button>`;continue;}
       const hit=cell.max-cell.hp,lk=!exposed(i);
       const lu=cell.lure||richTop(L),mk=cell.rich&&lu?(SPEC[lu].cat==='化石'?'f':'m'):null,mo=mk?`<i class="motif${mk==='m'?' glint':''}" style="background-image:url(${motifURL(L,R.color,cell.ms,lu)})"></i>`:'';
-      h+=`<button class="rock${cell.joint&&!lk?' joint':''}${hit?' hit'+Math.min(hit,2):''}${lk?' lock':''}${mk?' rich':''}${cell.big?' bigc':''}" type="button" data-i="${i}"${lk?' aria-disabled="true"':''} style="--c:${R.color};--p:${litURI(L.rk)};--sh:${cell.sh}" aria-label="${L.name}${lk?'，還埋在裡面':''}${cell.big?'，露出一大塊骨頭':mk?(mk==='m'?'，有礦物閃光':'，有化石紋路'):''}，還要敲 ${cell.hp} 下${cell.joint?'，有節理':''}">${mo}</button>`;
+      h+=`<button class="rock${cell.joint&&!lk?' joint':''}${hit?' hit'+Math.min(hit,2):''}${lk?' lock':''}${mk?' rich':''}${cell.big?' bigc':''}" type="button" data-i="${i}"${lk?' aria-disabled="true"':''} style="--c:${R.color};--p:${litURI(L.rk)};--sh:${cell.sh}${cell.joint?`;--jointImg:url(${jointURL(cell.ms)})`:''}" aria-label="${L.name}${lk?'，還埋在裡面':''}${cell.big?'，露出一大塊骨頭':mk?(mk==='m'?'，有礦物閃光':'，有化石紋路'):''}，還要敲 ${cell.hp} 下${cell.joint?'，有節理':''}">${mo}</button>`;
     }
   });
   E.outcrop.innerHTML=h;litAlign();litWatch();renderFever();renderDig();renderTools();const tt=document.getElementById('tipTool');if(tt)tt.hidden=!(S.tools&&S.tools.chisel);
