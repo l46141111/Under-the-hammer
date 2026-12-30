@@ -57,7 +57,7 @@ function hud(t){
   E.rep.textContent=Math.floor(S.rep);E.repBar.style.width=S.rep+'%';
   const sk='★'+S.star;if(E.starK.textContent!==sk)E.starK.textContent=sk;const cs=!calSoon();if(E.calDot.hidden!==cs)E.calDot.hidden=cs;
   const mx=S.stamCap||stamMax();E.stam.textContent=`${S.stam}/${mx}`;E.stamBar.style.width=(S.stam/mx*100)+'%';
-  E.stamStat.classList.toggle('out',S.stam<=0);
+  E.stamStat.classList.toggle('out',S.stam<=0);lunchBtn();
   const cr=canRest();document.querySelectorAll('[data-rest]').forEach(b=>{if(b.disabled===cr)b.disabled=!cr;});
 }
 function renderQuest(){
@@ -93,44 +93,64 @@ function tickBody(){
 }
 
 /* ================= 圖鑑 ================= */
-/* 化石的研究進度（Wei 2026/12/30）：還沒開圖鑑的化石，名字和說明都是一個「？」；
-   清修完開圖鑑，同一種才顯示名字；同一種清修越多件，說明展開越多，100% 給獎勵。
+/* 化石的研究進度（Wei 2026/12/30、12/31）：還沒開圖鑑的化石，名字和說明都是一個「？」。
+   清修完開圖鑑，一階一階慢慢開：第 1 階只有名字 → 第 2 階一句話說是什麼（加學名、分類）→ 之後 1～3 段細項。
+   每開一階給一點獎勵，全部開完給大的。大型骨架和犀牛不分階，1 件就全開。
    一件標本只算一次：處理好、而且確定是真品（自己採的，或送鑑定）。自己修、交給技師、送專業都算。
-   S.dxn 每種研究過幾件、S.dxd 拿過 100% 獎勵的、S.dxo 舊存檔就開過圖鑑的（說明保持全部看得到）。 */
-const DXU='？',DX_NEED=[0,5,4,3,2],DX_PAY=[0,1000,2000,4000,8000];
+   S.dxn 每種研究過幾件、S.dxr 領過第幾階的獎勵、S.dxd 全部開完的、S.dxo 說明保持全部看得到的（舊存檔就開過的）、S.aid 道具。 */
+const DXU='？',DX_PAY=[0,1000,2000,4000,8000],DX_TIP=[0,100,200,400,800];
+const DX_AT=[0,[1,2,4,6,8],[1,2,3,5,7],[1,2,3,4],[1,2,3]];   // 照稀有度：清修到第幾件，開第幾階
+const AID={glue:'加固膠',food:'便當',cert:'鑑定卡'},FOOD_ST=5;
 const dxOn=id=>{const d=SPEC[id];return !!d&&d.cat==='化石'&&!d.nodex;};
 const dxTold=it=>!SITES[it.src];                       // 別人賣的、送的：對方說了是什麼，只是還沒確認
 const dxHid=it=>dxOn(it.id)&&!S.dex[it.id]&&it.cert!=='fake';
 function dxN(it,short){const d=SPEC[it.id],n=(short&&d.sn)||d.name;return !dxHid(it)?n:dxTold(it)?n+'？':DXU;}
+const dxWhole=id=>!!(SPEC[id].res||BIGART[id]);         // 不分階的
 const dxCache={};
-// 說明一句一段；分類也算一段，排在第一句後面，所以第一件清修完一定看得到一句說明
-function dxUnits(id){
+// 細項：照句子切成 1～3 段，每段長度差不多；稀有的不容易再找到，段數少一點
+function dxSegs(id){
   if(dxCache[id])return dxCache[id];
-  const U=(SPEC[id].desc.match(/[^。；！？]+[。；！？]?[」）]*/g)||[]).map(t=>({t}));if(SPEC[id].tax)U.splice(1,0,{tax:SPEC[id].tax});return dxCache[id]=U;
+  const L=SPEC[id].desc.match(/[^。！？]+[。！？]?[」）]*/g)||[SPEC[id].desc],n=Math.min(L.length,DX_AT[tierOf(id)].length-2),tot=SPEC[id].desc.length,out=[];let cur='',used=0;
+  L.forEach((x,k)=>{cur+=x;used+=x.length;const need=n-out.length-1,rest=L.length-k-1;if(need>0&&rest>=need&&(rest===need||used>=tot*(out.length+1)/n*.85)){out.push(cur);cur='';}});
+  if(cur)out.push(cur);return dxCache[id]=out;
 }
-const dxNeed=id=>SPEC[id].res||BIGART[id]?1:Math.min(DX_NEED[tierOf(id)],dxUnits(id).length);
+const dxStages=id=>dxWhole(id)?1:2+dxSegs(id).length;
+const dxNeed=id=>dxWhole(id)?1:DX_AT[tierOf(id)][dxStages(id)-1];
 const dxCnt=id=>Math.min(dxNeed(id),(S.dxn||{})[id]||0);
+const dxStg=id=>dxWhole(id)?dxCnt(id):DX_AT[tierOf(id)].slice(0,dxStages(id)).filter(n=>n<=dxCnt(id)).length;   // 開到第幾階
 const dxPct=id=>Math.round(dxCnt(id)/dxNeed(id)*100);
 const dxFull=id=>!dxOn(id)||!!(S.dxo||{})[id]||dxCnt(id)>=dxNeed(id);
-const dxPerk=id=>!SPEC[id].res&&!BIGART[id];
+const dxSci=id=>dxFull(id)||dxWhole(id)||dxStg(id)>=2;   // 學名、分類看得到了沒
+const dxPerk=id=>!dxWhole(id);
 const dxRisk=id=>dxOn(id)&&dxPerk(id)&&(S.dxd||{})[id]?.5:1;
+const aidN=k=>(S.aid||{})[k]||0;
+const aidAdd=(k,n)=>{S.aid[k]=Math.max(0,aidN(k)+n);};
 const dxGift=id=>`補助 ${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?'，弄壞的機率減半':''}`;
 function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`${SPEC[id].name}的圖鑑 100%：${dxGift(id)}。`,c:'good'});}
+// 開到第 s 階（不是最後一階）的獎勵，回傳要顯示的字
+function dxTip(id,s){
+  const t=tierOf(id);if(s<=1){S.money+=DX_TIP[t];return `補助 ${nt(DX_TIP[t])}`;}
+  const k=s===2?(t>=3?'glue':'food'):s===3?'glue':'cert';aidAdd(k,1);return `${AID[k]} +1`;
+}
 function dxStudy(it){
-  const id=it.id;if(!dxOn(id)||it.dx)return;it.dx=1;const a=dxCnt(id),need=dxNeed(id);S.dxn[id]=(S.dxn[id]||0)+1;
-  if(S.dxd[id]||a>=need)return;
-  if(dxCnt(id)>=need){dxPay(id);sfx.fever();toast(`${SPEC[id].name} <b>100%</b>　${dxGift(id)}`);}
-  else if(a)toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>`);
+  const id=it.id;if(!dxOn(id)||it.dx)return;it.dx=1;const a=dxCnt(id);S.dxn[id]=(S.dxn[id]||0)+1;
+  if(S.dxd[id]||a>=dxNeed(id))return;
+  const s=dxStg(id),got=S.dxr[id]||0;
+  if(s>=dxStages(id)){S.dxr[id]=s;dxPay(id);sfx.fever();toast(`${SPEC[id].name} <b>100%</b>　${dxGift(id)}`);}
+  else if(s>got){S.dxr[id]=s;const g=dxTip(id,s);toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>　${g}`);}
+  else toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>`);
 }
-// 說明文字：還沒展開的部分，不管幾句都只放一個「？」
+// 說明文字：還沒開的部分，不管幾段都只放一個「？」
 function dxText(id){
-  const U=dxUnits(id),n=dxFull(id)?U.length:Math.max(1,Math.floor(U.length*dxCnt(id)/dxNeed(id)));
-  let tax='',h='';U.slice(0,n).forEach(u=>{if(u.tax!=null)tax=`<p class="tax">${u.tax}</p>`;else h+=u.t;});if(n<U.length)h+=`<span class="dxq">${DXU}</span>`;
-  return `${tax}<p>${h}</p>`;
+  const d=SPEC[id],G=dxSegs(id),full=dxFull(id),s=dxStg(id);if(dxWhole(id))return `${d.tax?`<p class="tax">${d.tax}</p>`:''}<p>${d.desc}</p>`;
+  const n=full?G.length:Math.max(0,s-2);
+  return (dxSci(id)?`${d.tax?`<p class="tax">${d.tax}</p>`:''}${n&&DX_DUP.has(id)?'':`<p>${DX_ONE[id]||''}</p>`}`:'')+G.slice(0,n).map(x=>`<p>${x}</p>`).join('')+(n<G.length?`<p class="dxq">${DXU}</p>`:'');
 }
+let dxDug=null;
 function dxBar(id){
-  const p=dxPct(id);
-  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div>`;
+  const p=dxPct(id);if(!dxDug)dxDug=new Set(Object.values(SITES).flatMap(s=>s.rows.flatMap(r=>r.con.map(c=>c[0]))));
+  const at=DX_AT[tierOf(id)],left=p>=100?0:at[dxStg(id)]-dxCnt(id);
+  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div>${left>0?`<p class="dxr">再${dxDug.has(id)?'清修':'鑑定'} ${left} 次，${(S.dxo||{})[id]?'有獎勵':'知道更多'}</p>`:''}`;
 }
 function dxInfo(it){
   const d=SPEC[it.id];if(!dxOn(it.id))return `<p>${d.desc}</p>`;
@@ -140,16 +160,21 @@ function dxInfo(it){
 function dxCard(id){
   const d=SPEC[id];
   if(!S.dex[id])return `<div class="dx"><div class="sw"><span class="unk">？</span></div><div><h4>${DXU}</h4><p>線索：${d.find}</p></div></div>`;
-  return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
+  return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci&&dxSci(id)?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
 }
-// 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，補到 100% 一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
+// 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，後面每一階一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
 function dxNorm(){
-  const o=v=>v&&typeof v==='object'&&!Array.isArray(v),old=!o(S.dxn);
-  ['dxn','dxd','dxo'].forEach(k=>{if(!o(S[k]))S[k]={};});
+  const o=v=>v&&typeof v==='object'&&!Array.isArray(v),old=!o(S.dxn),oldR=!o(S.dxr);
+  ['dxn','dxr','dxd','dxo','aid'].forEach(k=>{if(!o(S[k]))S[k]={};});
   if(!o(S.dex))S.dex={};if(!Array.isArray(S.cardNotes))S.cardNotes=[];
   if(old)Object.keys(S.dex).forEach(id=>{if(!S.dex[id]||!dxOn(id))return;S.dxn[id]=1;S.dxo[id]=1;if(dxNeed(id)<=1)dxPay(id);});
-  Object.keys(S.dxn).forEach(id=>{const n=S.dxn[id];S.dxn[id]=typeof n==='number'&&isFinite(n)?Math.max(0,Math.floor(n)):0;});
+  [S.dxn,S.dxr,S.aid].forEach(m=>Object.keys(m).forEach(id=>{const n=m[id];m[id]=typeof n==='number'&&isFinite(n)?Math.max(0,Math.floor(n)):0;}));
+  if(oldR)Object.keys(S.dxn).forEach(id=>{if(!dxOn(id))return;S.dxr[id]=dxStg(id);if(S.dxd[id])S.dxo[id]=1;});
 }
+// 便當：在野外吃，體力 +5，不會超過上限
+const stamCapN=()=>S.stamCap||stamMax();
+function eatLunch(){if(aidN('food')<1||S.stam>=stamCapN())return;aidAdd('food',-1);const n=Math.min(FOOD_ST,stamCapN()-S.stam);S.stam+=n;sfx.take();toast(`體力 +${n}`);hud(now());save();}
+function lunchBtn(){const b=document.getElementById('lunchBtn');if(!b)return;const n=aidN('food');if(b.hidden!==(n<1))b.hidden=n<1;if(n){const h=`吃便當 <small>體力 +${FOOD_ST} · 剩 ${n}</small>`;if(b.dataset.n!==String(n)){b.dataset.n=n;b.innerHTML=h;}const x=S.stam>=stamCapN();if(b.disabled!==x)b.disabled=x;}}
 function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
   E.dexBody.innerHTML=RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(id=>{

@@ -769,6 +769,7 @@ h1{font-size:24px;letter-spacing:.08em}
 .dxp{display:flex;align-items:center;gap:8px;margin-top:6px;max-width:320px}
 .dxp .meter{flex:1;margin:0}
 .dxp b{font-size:12px;font-weight:400}
+.dxr{font-size:12px!important;color:var(--ink-soft);margin:2px 0 0!important}
 .dx.full{border-color:#C9A24A}
 .dxq{color:var(--ink-soft);opacity:.75;margin-right:4px}
 /* 市集 */
@@ -855,7 +856,7 @@ h1{font-size:24px;letter-spacing:.08em}
             <li>敲到富集層，之後 8 鎚收穫變多</li>
             <li id="tipTool" hidden>有紋路的岩塊改用鑿子，比較不會敲壞</li>
           </ul>
-          <div class="factions"><span>標本箱 <b class="num" id="boxCountF">0/24</b></span><button class="btn" id="newOc" type="button">換一片露頭</button><button class="btn" type="button" data-rest>收工，休息到明天</button></div>
+          <div class="factions"><span>標本箱 <b class="num" id="boxCountF">0/24</b></span><button class="btn" id="newOc" type="button">換一片露頭</button><button class="btn" id="lunchBtn" type="button" hidden></button><button class="btn" type="button" data-rest>收工，休息到明天</button></div>
         </div>
       </div>
       <div class="notice" id="mmNote" hidden>
@@ -1324,6 +1325,10 @@ const HOLD=[];
 DEXG.forEach(g=>{g.ids=g.ids.filter(id=>!HOLD.includes(id));});
 Object.values(SITES).forEach(s=>{s.rows.forEach(r=>{r.con=r.con.filter(c=>!HOLD.includes(c[0]));});if(s.big&&HOLD.includes(s.big.id))delete s.big;});
 const DEX=DEXG.flatMap(g=>g.ids);
+// 圖鑑第 2 階：一句話說牠是什麼（內容照各標本的 tax 和 desc 寫，沒有另外加新的事實）
+const DX_ONE={sanddollar:'一種扁平的小型海膽。',crab:'一種已經滅絕的螃蟹。',oyster:'一種殼又厚又長的牡蠣。',snail:'一種殼像高塔的海螺。',shell:'好幾種雙殼貝的碎片混在一起。',sharktooth:'真鯊的牙齒。',star_urchin:'一種又大又扁的海膽，殼上有透孔。',heart_urchin:'一種鑽在泥沙裡生活的海膽。',cid_spine:'頭帕海膽身上掉下來的大棘刺。',cidaroid:'一種帶著大棘刺的海膽。',trace:'動物在海底留下的痕跡。',urchin_tw:'一種殼呈心形的海膽。',deer:'一種已經滅絕的鹿的角。',eleph:'一種古代大象的臼齒。',whale:'鬚鯨的一節脊椎骨。',charyb:'一種會游泳的螃蟹。',macroph:'一種眼柄很長、住在泥灘上的螃蟹。',murex:'一種長滿刺的海螺。',tegil:'一種殼很厚的蚶，現在還吃得到。',clio:'一種一輩子漂在海裡的小螺。',turfil:'一種殼又細又長的小海螺。',tusk:'一種殼像小象牙的軟體動物，不是螺也不是蛤。',bonnet:'一種殼圓圓鼓鼓、會吃別的螺的海螺。',morum:'一種殼面有格紋的海螺。',murexl:'一種刺特別細長的骨螺。',pinna:'一種大型的雙殼貝，像一把長扇子。',pecten:'一種扇貝。',hcdeer:'鹿的一顆牙齒。',pagrus:'一種真鯛，跟現在的嘉鱲是同一種。',elrathia:'一種很常見的三葉蟲。',peronopsis:'一種只有幾公釐大的節肢動物。',asaphiscus:'一種尾甲很大的三葉蟲。',knightia:'一種成群生活的小型鯡魚。',diplomystus:'一種嘴巴朝上的魚，跟鯡魚是親戚。',mioplosus:'一種會吃別的魚的掠食魚。',gr_insect:'一隻豆娘，翅膀還留著。',tri_ma:'一種摩洛哥產的三葉蟲。',ammonite:'一種有殼的頭足類，和烏賊、章魚是親戚。',trex:'暴龍的牙齒。',planus:'一種已經滅絕的白鯊的牙齒。',megalodon:'巨齒鯊的牙齒。',aulo_tooth:'一種小型抹香鯨的牙齒。',bulla:'鯨魚中耳外面的一塊骨頭。',gar:'雀鱔這種魚的鱗片。',turtle:'軟殼龜的一塊龜殼。',hadro:'鴨嘴龍的牙齒。',cera:'有角的恐龍（角龍類）的牙齒。',promicro:'一種很小的菊石。',asteroc:'一種侏羅紀早期的菊石。',belem:'烏賊的遠親，留下來的是身體後端的鞘。',pentac:'海百合，是海星和海膽的親戚，不是植物。',ichthyo:'魚龍的脊椎骨。魚龍是海裡的爬行動物。',saccoc:'一種沒有莖的小型海百合。',leptol:'一種小魚。',solnammo:'一種菊石，壓在石灰岩板裡。',mesolim:'一種鱟，和現在的鱟同一科。',orth:'一種直殼的鸚鵡螺類，切開磨光了。'};
+// 細項的第一段已經把那一句話講進去的：開到細項之後，那一句就收起來，不重複
+const DX_DUP=new Set('sanddollar crab oyster pecten charyb clio trace deer planus megalodon saccoc leptol pinna knightia mioplosus belem ichthyo'.split(' '));
 
 const MARKETS={
   tw:{name:'建國假日玉市',short:'建國玉市',where:'台北',days:[5,6],open:'週末開市',hrs:'只在週六、週日開市',pool:[
@@ -1918,10 +1923,11 @@ function renderInfo(){
       hint=`礦物表面常包著泥土和其他礦物。自己清修有約 ${Math.round(15*modM('diyRisk')*dxRisk(it.id))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
     else if(d.proc==='jade'){acts.push(`<button class="btn primary" type="button" data-act="gamble">${it.jc&&it.jc.length?`繼續賭石（${jStageLabel(it)}）`:'開始賭石'}</button>`);hint='一步步切開，每一步都可以選擇繼續，或把石頭賣給攤商。攤商只照看得到的部分估價，而且會壓價。';}
     if(!d.res&&d.val>0)acts.push(`<button class="btn" type="button" data-act="sell">直接賣給標本商 <small>${nt(offer(it))}</small></button>`);
+    if(aidN('glue')&&!d.res&&dxOn(it.id)&&(d.proc==='prep'||d.proc==='clean'))acts.splice(1,0,`<button class="btn" type="button" data-act="gluejob" data-k="${d.proc==='prep'?'diy':'clean'}"${diyBusy()?' disabled':''}>塗加固膠清修 <small>不會弄壞 · 剩 ${aidN('glue')}</small></button>`);
   } else if(it.st==='busy'){hint=`${it.job&&it.job.kind==='tech'?'技師正在處理':'處理中'}，還要 <span class="num" id="infoBusy"></span>。`;}
   else{
     acts.push(`<button class="btn primary" type="button" data-act="show">展示</button>`);
-    if(it.cert===null){const c=apCost(d);acts.push(`<button class="btn" type="button" data-act="appraise">送鑑定 <small>${nt(c)}</small></button>`);}
+    if(it.cert===null){const c=apCost(d);acts.push(`<button class="btn" type="button" data-act="appraise">送鑑定 <small>${nt(c)}</small></button>`);if(aidN('cert'))acts.push(`<button class="btn" type="button" data-act="certuse">用鑑定卡 <small>剩 ${aidN('cert')}</small></button>`);}
     if(!d.res) acts.push(`<button class="btn" type="button" data-act="sell">賣給標本商 <small>${nt(offer(it))}</small></button>`);
     if(it.st==='frag'){
       const pj=S.grid.findIndex((o,j)=>j!==sel&&canMerge(it,o)&&it.pair&&o.pair===it.pair);
@@ -1943,7 +1949,7 @@ function renderInfo(){
     TIERS.forEach((t,k)=>acts.push(`<button class="btn${k===1?' primary':''}" type="button" data-act="list" data-tier="${k}">${t.name} ${nt(shopPrice(b,t))} <small>每天約 ${Math.round(saleP(k)*100)}% 會賣出</small></button>`));
     acts.push('<button class="btn" type="button" data-act="listcancel">取消</button>');
     hint=`網路商店會抽 ${feeTxt()} 手續費。${it.cert==='real'?'有鑑定證明，價格比較好。':it.cert===null?'沒有鑑定過，價格會打折；如果賣出去的是假貨，買家可能會退貨。':''}`;}
-  E.info.innerHTML=`<div class="sw">${tileHTML(it)}</div><div><button class="btn xclose" type="button" data-act="close" aria-label="取消選取">×</button><h3>${dispName(it)}${dxHid(it)&&!dxTold(it)?`<span class="cls">${d.cat}</span>`:catTag(d)}</h3>${dxHid(it)?'':sciBlock(d,dxOn(it.id))}<p class="from">${originText(it)}</p>${dxInfo(it)}${jInfoExtra(it)}${it.st==='ok'||it.st==='frag'?`<p class="st">品相 <b class="num">${it.q}</b> · ${certText(it)}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}<div class="acts">${acts.join('')}</div></div>`;
+  E.info.innerHTML=`<div class="sw">${tileHTML(it)}</div><div><button class="btn xclose" type="button" data-act="close" aria-label="取消選取">×</button><h3>${dispName(it)}${dxHid(it)&&!dxTold(it)?`<span class="cls">${d.cat}</span>`:catTag(d)}</h3>${dxHid(it)||!dxSci(it.id)?'':sciBlock(d,dxOn(it.id))}<p class="from">${originText(it)}</p>${dxInfo(it)}${jInfoExtra(it)}${it.st==='ok'||it.st==='frag'?`<p class="st">品相 <b class="num">${it.q}</b> · ${certText(it)}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}<div class="acts">${acts.join('')}</div></div>`;
   updateBusy(now());
 }
 function updateBusy(t){
@@ -1987,7 +1993,8 @@ function splitAll(){
   best.batch={n:idx.length,others:Object.entries(cnt).map(([n,c])=>c>1?`${n} ×${c}`:n)};
   playSplit(best);
 }
-function startJob(i,kind){
+function startJob(i,kind,safe){
+  if(safe&&aidN('glue')<1)return;
   const it=S.grid[i];if(!it||it.t!=='spec'||it.st!=='raw')return;const d=SPEC[it.id];let cost=0,dur=0;
   if(kind==='diy'||kind==='clean'){if(diyBusy()){toast('你手上正在處理另一件，等它好了再開始下一件。');return;}dur=Math.round((kind==='clean'?15000:S.upg.kit?15000:25000)*modM('diyTime'));}
   else if(kind==='pro'){cost=d.size==='l'?2500:800;dur=15000;}
@@ -1995,17 +2002,17 @@ function startJob(i,kind){
   else if(kind==='proclean'){cost=500;dur=10000;}
   else if(kind==='jade'){cost=800;dur=10000;}
   if(S.money<cost){sfx.deny();toast(`經費不夠，需要 ${nt(cost)}。`);return;}
-  S.money-=cost;it.st='busy';it.job={kind,until:now()+dur,dur};sfx.take();
+  S.money-=cost;it.st='busy';it.job={kind,until:now()+dur,dur};if(safe){it.job.safe=1;aidAdd('glue',-1);}sfx.take();
   renderGrid();renderInfo();hud(now());save();
 }
 function finishJob(i){
-  const it=S.grid[i],d=SPEC[it.id],k=it.job.kind;delete it.job;S.stats.prepped++;
+  const it=S.grid[i],d=SPEC[it.id],k=it.job.kind,safe=it.job.safe?0:1;delete it.job;S.stats.prepped++;
   if(d.proc==='clean'&&(k==='tech'||k==='clean'||k==='proclean')){it.st='ok';
     if(k==='proclean')it.q=clamp(it.q+rint(1,4),5,99);
-    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))*dxRisk(it.id)){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清修${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
+    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))*dxRisk(it.id)*safe){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清修${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
   }
   else if(k==='diy'||k==='tech'){
-    const risk=(k==='tech'?TECH_RISK*modM('techRisk'):(d.size==='l'?.45:.3)*(S.upg.kit?.5:1)*modM('diyRisk'))*dxRisk(it.id);
+    const risk=(k==='tech'?TECH_RISK*modM('techRisk'):(d.size==='l'?.45:.3)*(S.upg.kit?.5:1)*modM('diyRisk'))*dxRisk(it.id)*safe;
     if(rnd()<risk){
       it.st='frag';it.q=Math.max(15,it.q-rint(5,15));it.pair=++S.pairN;
       const twin=Object.assign({},it,{dx:2});   // 另一半不重複算進圖鑑研究
@@ -2068,15 +2075,15 @@ function renderBox(){
   if(E.boxList){const cnt={};S.box.forEach(it=>{const n=shortOf(it);cnt[n]=(cnt[n]||0)+1;});const parts=Object.entries(cnt).map(([n,c])=>c>1?`${n} ×${c}`:n);
     E.boxList.innerHTML=parts.length?`<b>標本箱裡還有：</b>${parts.join('、')}。按「全部取出」放到工作台上。`:'標本箱是空的。野外敲下來的岩塊會先放在這裡。';}
 }
-function appraiseItem(it){
-  if(!it||it.t!=='spec'||it.cert!==null)return false;const c=apCost(SPEC[it.id]);
+function appraiseItem(it,free){
+  if(!it||it.t!=='spec'||it.cert!==null)return false;const c=free?0:apCost(SPEC[it.id]);if(free){if(aidN('cert')<1)return false;aidAdd('cert',-1);}
   if(S.money<c){sfx.deny();toast(`經費不夠，需要 ${nt(c)}。`);return false;}
   S.money-=c;S.stats.appraised++;skXP('eye',it.fake||it.comp?6:3);if(it.fake||it.comp)S.stats.fakeHit=(S.stats.fakeHit||0)+1;
   if(it.fake||it.comp){it.cert='fake';sfx.bad();toast(`鑑定結果：<b>${fakeLabel(it)}</b>`);narrateOnce('appraiseFake',LINES.appraiseFake);}
   else{it.cert='real';sfx.find();toast('鑑定結果：<b>真品</b>');checkDiscover(it);}
   hud(now());save();return true;
 }
-function appraise(i){if(appraiseItem(S.grid[i])){renderGrid();renderInfo();}}
+function appraise(i,free){if(appraiseItem(S.grid[i],free)){renderGrid();renderInfo();}}
 function sell(i){
   const it=S.grid[i];if(!it||it.t!=='spec'||SPEC[it.id].res)return;
   if((it.fake||it.comp)&&it.cert!=='fake'&&rnd()<.5){it.cert='fake';sfx.bad();narrate(LINES.dealerCaught);toast(`標本商認出這是<b>${fakeLabel(it)}</b>。`);renderGrid();renderInfo();save();return;}
@@ -2706,7 +2713,7 @@ function renderCaseInfo(){
   const d=SPEC[c.id],acts=['<button class="btn" type="button" data-cact="unx">撤展</button>'];
   if(c.cert===null)acts.push(`<button class="btn" type="button" data-cact="appraise">送鑑定 <small>${nt(apCost(d))}</small></button>`);
   E.cinfo.hidden=false;
-  E.cinfo.innerHTML=`<div class="sw">${tileHTML(c)}</div><div><button class="btn xclose" type="button" data-cact="close" aria-label="取消選取">×</button><h3>${dispName(c)}${catTag(d)}</h3>${dxHid(c)?'':sciBlock(d,!dxFull(c.id))}${exWarn(c)}<p class="meta">${originText(c)}</p><p>品相 <b class="num">${c.q}</b> · ${certText(c)} · 吸引力 <b class="num">${appealOf(c).toFixed(1)}</b></p><div class="acts">${acts.join('')}</div></div>`;
+  E.cinfo.innerHTML=`<div class="sw">${tileHTML(c)}</div><div><button class="btn xclose" type="button" data-cact="close" aria-label="取消選取">×</button><h3>${dispName(c)}${catTag(d)}</h3>${dxHid(c)||!dxSci(c.id)?'':sciBlock(d)}${exWarn(c)}<p class="meta">${originText(c)}</p><p>品相 <b class="num">${c.q}</b> · ${certText(c)} · 吸引力 <b class="num">${appealOf(c).toFixed(1)}</b></p><div class="acts">${acts.join('')}</div></div>`;
 }
 function renderOps(){
   E.ops.textContent=`門票 ${nt(ticketPrice())} · 依目前的展品和口碑，預估每日散客約 ${lambda().toFixed(1)} 人`+(S.ex&&S.ex.st==='on'?' · 特展期間':'')+(S.pressBoost>=S.day?' · 報導效應':'')+(S.ev&&S.ev.type==='school'?` · 今日另有校外教學 ${S.ev.n} 人`:'')+(yrFree()?' · 國際博物館日免費開放':'')+(wingsOpen()?` · 開放的常設展廳 ${wingsOpen()} 間`:'')+'';
@@ -3156,7 +3163,7 @@ function hud(t){
   E.rep.textContent=Math.floor(S.rep);E.repBar.style.width=S.rep+'%';
   const sk='★'+S.star;if(E.starK.textContent!==sk)E.starK.textContent=sk;const cs=!calSoon();if(E.calDot.hidden!==cs)E.calDot.hidden=cs;
   const mx=S.stamCap||stamMax();E.stam.textContent=`${S.stam}/${mx}`;E.stamBar.style.width=(S.stam/mx*100)+'%';
-  E.stamStat.classList.toggle('out',S.stam<=0);
+  E.stamStat.classList.toggle('out',S.stam<=0);lunchBtn();
   const cr=canRest();document.querySelectorAll('[data-rest]').forEach(b=>{if(b.disabled===cr)b.disabled=!cr;});
 }
 function renderQuest(){
@@ -3192,44 +3199,64 @@ function tickBody(){
 }
 
 /* ================= 圖鑑 ================= */
-/* 化石的研究進度（Wei 2026/12/30）：還沒開圖鑑的化石，名字和說明都是一個「？」；
-   清修完開圖鑑，同一種才顯示名字；同一種清修越多件，說明展開越多，100% 給獎勵。
+/* 化石的研究進度（Wei 2026/12/30、12/31）：還沒開圖鑑的化石，名字和說明都是一個「？」。
+   清修完開圖鑑，一階一階慢慢開：第 1 階只有名字 → 第 2 階一句話說是什麼（加學名、分類）→ 之後 1～3 段細項。
+   每開一階給一點獎勵，全部開完給大的。大型骨架和犀牛不分階，1 件就全開。
    一件標本只算一次：處理好、而且確定是真品（自己採的，或送鑑定）。自己修、交給技師、送專業都算。
-   S.dxn 每種研究過幾件、S.dxd 拿過 100% 獎勵的、S.dxo 舊存檔就開過圖鑑的（說明保持全部看得到）。 */
-const DXU='？',DX_NEED=[0,5,4,3,2],DX_PAY=[0,1000,2000,4000,8000];
+   S.dxn 每種研究過幾件、S.dxr 領過第幾階的獎勵、S.dxd 全部開完的、S.dxo 說明保持全部看得到的（舊存檔就開過的）、S.aid 道具。 */
+const DXU='？',DX_PAY=[0,1000,2000,4000,8000],DX_TIP=[0,100,200,400,800];
+const DX_AT=[0,[1,2,4,6,8],[1,2,3,5,7],[1,2,3,4],[1,2,3]];   // 照稀有度：清修到第幾件，開第幾階
+const AID={glue:'加固膠',food:'便當',cert:'鑑定卡'},FOOD_ST=5;
 const dxOn=id=>{const d=SPEC[id];return !!d&&d.cat==='化石'&&!d.nodex;};
 const dxTold=it=>!SITES[it.src];                       // 別人賣的、送的：對方說了是什麼，只是還沒確認
 const dxHid=it=>dxOn(it.id)&&!S.dex[it.id]&&it.cert!=='fake';
 function dxN(it,short){const d=SPEC[it.id],n=(short&&d.sn)||d.name;return !dxHid(it)?n:dxTold(it)?n+'？':DXU;}
+const dxWhole=id=>!!(SPEC[id].res||BIGART[id]);         // 不分階的
 const dxCache={};
-// 說明一句一段；分類也算一段，排在第一句後面，所以第一件清修完一定看得到一句說明
-function dxUnits(id){
+// 細項：照句子切成 1～3 段，每段長度差不多；稀有的不容易再找到，段數少一點
+function dxSegs(id){
   if(dxCache[id])return dxCache[id];
-  const U=(SPEC[id].desc.match(/[^。；！？]+[。；！？]?[」）]*/g)||[]).map(t=>({t}));if(SPEC[id].tax)U.splice(1,0,{tax:SPEC[id].tax});return dxCache[id]=U;
+  const L=SPEC[id].desc.match(/[^。！？]+[。！？]?[」）]*/g)||[SPEC[id].desc],n=Math.min(L.length,DX_AT[tierOf(id)].length-2),tot=SPEC[id].desc.length,out=[];let cur='',used=0;
+  L.forEach((x,k)=>{cur+=x;used+=x.length;const need=n-out.length-1,rest=L.length-k-1;if(need>0&&rest>=need&&(rest===need||used>=tot*(out.length+1)/n*.85)){out.push(cur);cur='';}});
+  if(cur)out.push(cur);return dxCache[id]=out;
 }
-const dxNeed=id=>SPEC[id].res||BIGART[id]?1:Math.min(DX_NEED[tierOf(id)],dxUnits(id).length);
+const dxStages=id=>dxWhole(id)?1:2+dxSegs(id).length;
+const dxNeed=id=>dxWhole(id)?1:DX_AT[tierOf(id)][dxStages(id)-1];
 const dxCnt=id=>Math.min(dxNeed(id),(S.dxn||{})[id]||0);
+const dxStg=id=>dxWhole(id)?dxCnt(id):DX_AT[tierOf(id)].slice(0,dxStages(id)).filter(n=>n<=dxCnt(id)).length;   // 開到第幾階
 const dxPct=id=>Math.round(dxCnt(id)/dxNeed(id)*100);
 const dxFull=id=>!dxOn(id)||!!(S.dxo||{})[id]||dxCnt(id)>=dxNeed(id);
-const dxPerk=id=>!SPEC[id].res&&!BIGART[id];
+const dxSci=id=>dxFull(id)||dxWhole(id)||dxStg(id)>=2;   // 學名、分類看得到了沒
+const dxPerk=id=>!dxWhole(id);
 const dxRisk=id=>dxOn(id)&&dxPerk(id)&&(S.dxd||{})[id]?.5:1;
+const aidN=k=>(S.aid||{})[k]||0;
+const aidAdd=(k,n)=>{S.aid[k]=Math.max(0,aidN(k)+n);};
 const dxGift=id=>`補助 ${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?'，弄壞的機率減半':''}`;
 function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`${SPEC[id].name}的圖鑑 100%：${dxGift(id)}。`,c:'good'});}
+// 開到第 s 階（不是最後一階）的獎勵，回傳要顯示的字
+function dxTip(id,s){
+  const t=tierOf(id);if(s<=1){S.money+=DX_TIP[t];return `補助 ${nt(DX_TIP[t])}`;}
+  const k=s===2?(t>=3?'glue':'food'):s===3?'glue':'cert';aidAdd(k,1);return `${AID[k]} +1`;
+}
 function dxStudy(it){
-  const id=it.id;if(!dxOn(id)||it.dx)return;it.dx=1;const a=dxCnt(id),need=dxNeed(id);S.dxn[id]=(S.dxn[id]||0)+1;
-  if(S.dxd[id]||a>=need)return;
-  if(dxCnt(id)>=need){dxPay(id);sfx.fever();toast(`${SPEC[id].name} <b>100%</b>　${dxGift(id)}`);}
-  else if(a)toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>`);
+  const id=it.id;if(!dxOn(id)||it.dx)return;it.dx=1;const a=dxCnt(id);S.dxn[id]=(S.dxn[id]||0)+1;
+  if(S.dxd[id]||a>=dxNeed(id))return;
+  const s=dxStg(id),got=S.dxr[id]||0;
+  if(s>=dxStages(id)){S.dxr[id]=s;dxPay(id);sfx.fever();toast(`${SPEC[id].name} <b>100%</b>　${dxGift(id)}`);}
+  else if(s>got){S.dxr[id]=s;const g=dxTip(id,s);toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>　${g}`);}
+  else toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>`);
 }
-// 說明文字：還沒展開的部分，不管幾句都只放一個「？」
+// 說明文字：還沒開的部分，不管幾段都只放一個「？」
 function dxText(id){
-  const U=dxUnits(id),n=dxFull(id)?U.length:Math.max(1,Math.floor(U.length*dxCnt(id)/dxNeed(id)));
-  let tax='',h='';U.slice(0,n).forEach(u=>{if(u.tax!=null)tax=`<p class="tax">${u.tax}</p>`;else h+=u.t;});if(n<U.length)h+=`<span class="dxq">${DXU}</span>`;
-  return `${tax}<p>${h}</p>`;
+  const d=SPEC[id],G=dxSegs(id),full=dxFull(id),s=dxStg(id);if(dxWhole(id))return `${d.tax?`<p class="tax">${d.tax}</p>`:''}<p>${d.desc}</p>`;
+  const n=full?G.length:Math.max(0,s-2);
+  return (dxSci(id)?`${d.tax?`<p class="tax">${d.tax}</p>`:''}${n&&DX_DUP.has(id)?'':`<p>${DX_ONE[id]||''}</p>`}`:'')+G.slice(0,n).map(x=>`<p>${x}</p>`).join('')+(n<G.length?`<p class="dxq">${DXU}</p>`:'');
 }
+let dxDug=null;
 function dxBar(id){
-  const p=dxPct(id);
-  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div>`;
+  const p=dxPct(id);if(!dxDug)dxDug=new Set(Object.values(SITES).flatMap(s=>s.rows.flatMap(r=>r.con.map(c=>c[0]))));
+  const at=DX_AT[tierOf(id)],left=p>=100?0:at[dxStg(id)]-dxCnt(id);
+  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div>${left>0?`<p class="dxr">再${dxDug.has(id)?'清修':'鑑定'} ${left} 次，${(S.dxo||{})[id]?'有獎勵':'知道更多'}</p>`:''}`;
 }
 function dxInfo(it){
   const d=SPEC[it.id];if(!dxOn(it.id))return `<p>${d.desc}</p>`;
@@ -3239,16 +3266,21 @@ function dxInfo(it){
 function dxCard(id){
   const d=SPEC[id];
   if(!S.dex[id])return `<div class="dx"><div class="sw"><span class="unk">？</span></div><div><h4>${DXU}</h4><p>線索：${d.find}</p></div></div>`;
-  return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
+  return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci&&dxSci(id)?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
 }
-// 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，補到 100% 一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
+// 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，後面每一階一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
 function dxNorm(){
-  const o=v=>v&&typeof v==='object'&&!Array.isArray(v),old=!o(S.dxn);
-  ['dxn','dxd','dxo'].forEach(k=>{if(!o(S[k]))S[k]={};});
+  const o=v=>v&&typeof v==='object'&&!Array.isArray(v),old=!o(S.dxn),oldR=!o(S.dxr);
+  ['dxn','dxr','dxd','dxo','aid'].forEach(k=>{if(!o(S[k]))S[k]={};});
   if(!o(S.dex))S.dex={};if(!Array.isArray(S.cardNotes))S.cardNotes=[];
   if(old)Object.keys(S.dex).forEach(id=>{if(!S.dex[id]||!dxOn(id))return;S.dxn[id]=1;S.dxo[id]=1;if(dxNeed(id)<=1)dxPay(id);});
-  Object.keys(S.dxn).forEach(id=>{const n=S.dxn[id];S.dxn[id]=typeof n==='number'&&isFinite(n)?Math.max(0,Math.floor(n)):0;});
+  [S.dxn,S.dxr,S.aid].forEach(m=>Object.keys(m).forEach(id=>{const n=m[id];m[id]=typeof n==='number'&&isFinite(n)?Math.max(0,Math.floor(n)):0;}));
+  if(oldR)Object.keys(S.dxn).forEach(id=>{if(!dxOn(id))return;S.dxr[id]=dxStg(id);if(S.dxd[id])S.dxo[id]=1;});
 }
+// 便當：在野外吃，體力 +5，不會超過上限
+const stamCapN=()=>S.stamCap||stamMax();
+function eatLunch(){if(aidN('food')<1||S.stam>=stamCapN())return;aidAdd('food',-1);const n=Math.min(FOOD_ST,stamCapN()-S.stam);S.stam+=n;sfx.take();toast(`體力 +${n}`);hud(now());save();}
+function lunchBtn(){const b=document.getElementById('lunchBtn');if(!b)return;const n=aidN('food');if(b.hidden!==(n<1))b.hidden=n<1;if(n){const h=`吃便當 <small>體力 +${FOOD_ST} · 剩 ${n}</small>`;if(b.dataset.n!==String(n)){b.dataset.n=n;b.innerHTML=h;}const x=S.stam>=stamCapN();if(b.disabled!==x)b.disabled=x;}}
 function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
   E.dexBody.innerHTML=RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(id=>{
@@ -3295,6 +3327,7 @@ function bind(){
   E.log.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advanceLog();}});
   E.outcrop.addEventListener('click',e=>{const b=e.target.closest('.rock');if(!b||b.disabled)return;ctx();strike(+b.dataset.i);});
   E.newOc.addEventListener('click',()=>{if(!S.site)return;if(S.ocLeft<=0){sfx.deny();toast('今天不能再換露頭了。');return;}S.ocLeft--;S.outcrop=newOutcrop(S.site);renderField();renderOcBtn();sfx.take();save();});
+  document.getElementById('lunchBtn').addEventListener('click',eatLunch);
   document.addEventListener('click',e=>{const b=e.target.closest('[data-rest]');if(b&&!b.disabled)rest();});
   E.travelBtn.addEventListener('click',()=>{renderTravel();openModal(E.travelModal);});
   E.goMarket.addEventListener('click',()=>setView('market'));
@@ -3359,6 +3392,8 @@ function bind(){
     else if(a==='gamble'){jadeShow(sel);}
     else if(a==='show')display(sel,null);
     else if(a==='appraise')appraise(sel);
+    else if(a==='certuse')appraise(sel,true);
+    else if(a==='gluejob')startJob(sel,b.dataset.k,true);
     else if(a==='sell')sell(sel);
     else if(a==='totech'){const it=S.grid[sel];if(it){it.toTech=true;jobs(now());renderInfo();save();}}
     else startJob(sel,a);
@@ -9277,7 +9312,7 @@ async function playSplit(r){
     for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(cy+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
     fanfare(r.tier);E.ovBig.textContent=TNAME[r.tier]+'！';E.ovBig.className='ovbig t'+r.tier;
     const hid=dxHid({id:r.hid,src:r.src});
-    E.ovMsg.textContent=hid?`${DXU}　要清修。`:d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清修。');
+    E.ovMsg.textContent=hid?`${DXU}　要清修。`:d.name+(d.sci&&dxSci(r.hid)?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清修。');
     if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
     spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
   }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}
@@ -9517,7 +9552,7 @@ function shareFindCanvas(f){
   x.fillStyle='#98A5A4';x.font=f2(26);x.fillText('今天的大發現',X,y);y+=50;
   x.fillStyle=col;x.font=f2(64);x.fillText(TNAME[f.tier]+'！',X,y);y+=92;
   x.fillStyle='#F2F1EC';x.font=f2(44);x.fillText(dxN(f),X,y);y+=60;
-  if(d.sci&&!dxHid(f)){x.fillStyle='#C9CDD2';x.font='italic 28px "Noto Sans TC", serif';x.fillText(d.sci+(d.auth?' '+d.auth:''),X,y);y+=50;}
+  if(d.sci&&!dxHid(f)&&dxSci(f.id)){x.fillStyle='#C9CDD2';x.font='italic 28px "Noto Sans TC", serif';x.fillText(d.sci+(d.auth?' '+d.auth:''),X,y);y+=50;}
   if(s){x.fillStyle='#98A5A4';x.font=f2(24);x.fillText(s.name,X,y);y+=36;x.fillText(s.age,X,y);}
   x.fillStyle='#98A5A4';x.font=f2(22);const u='Under the Hammer · l46141111.github.io/Under-the-hammer';x.fillText(u,W-40-x.measureText(u).width,H-40);
   return c;

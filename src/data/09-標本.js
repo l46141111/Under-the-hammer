@@ -116,6 +116,10 @@ const HOLD=[];
 DEXG.forEach(g=>{g.ids=g.ids.filter(id=>!HOLD.includes(id));});
 Object.values(SITES).forEach(s=>{s.rows.forEach(r=>{r.con=r.con.filter(c=>!HOLD.includes(c[0]));});if(s.big&&HOLD.includes(s.big.id))delete s.big;});
 const DEX=DEXG.flatMap(g=>g.ids);
+// 圖鑑第 2 階：一句話說牠是什麼（內容照各標本的 tax 和 desc 寫，沒有另外加新的事實）
+const DX_ONE={sanddollar:'一種扁平的小型海膽。',crab:'一種已經滅絕的螃蟹。',oyster:'一種殼又厚又長的牡蠣。',snail:'一種殼像高塔的海螺。',shell:'好幾種雙殼貝的碎片混在一起。',sharktooth:'真鯊的牙齒。',star_urchin:'一種又大又扁的海膽，殼上有透孔。',heart_urchin:'一種鑽在泥沙裡生活的海膽。',cid_spine:'頭帕海膽身上掉下來的大棘刺。',cidaroid:'一種帶著大棘刺的海膽。',trace:'動物在海底留下的痕跡。',urchin_tw:'一種殼呈心形的海膽。',deer:'一種已經滅絕的鹿的角。',eleph:'一種古代大象的臼齒。',whale:'鬚鯨的一節脊椎骨。',charyb:'一種會游泳的螃蟹。',macroph:'一種眼柄很長、住在泥灘上的螃蟹。',murex:'一種長滿刺的海螺。',tegil:'一種殼很厚的蚶，現在還吃得到。',clio:'一種一輩子漂在海裡的小螺。',turfil:'一種殼又細又長的小海螺。',tusk:'一種殼像小象牙的軟體動物，不是螺也不是蛤。',bonnet:'一種殼圓圓鼓鼓、會吃別的螺的海螺。',morum:'一種殼面有格紋的海螺。',murexl:'一種刺特別細長的骨螺。',pinna:'一種大型的雙殼貝，像一把長扇子。',pecten:'一種扇貝。',hcdeer:'鹿的一顆牙齒。',pagrus:'一種真鯛，跟現在的嘉鱲是同一種。',elrathia:'一種很常見的三葉蟲。',peronopsis:'一種只有幾公釐大的節肢動物。',asaphiscus:'一種尾甲很大的三葉蟲。',knightia:'一種成群生活的小型鯡魚。',diplomystus:'一種嘴巴朝上的魚，跟鯡魚是親戚。',mioplosus:'一種會吃別的魚的掠食魚。',gr_insect:'一隻豆娘，翅膀還留著。',tri_ma:'一種摩洛哥產的三葉蟲。',ammonite:'一種有殼的頭足類，和烏賊、章魚是親戚。',trex:'暴龍的牙齒。',planus:'一種已經滅絕的白鯊的牙齒。',megalodon:'巨齒鯊的牙齒。',aulo_tooth:'一種小型抹香鯨的牙齒。',bulla:'鯨魚中耳外面的一塊骨頭。',gar:'雀鱔這種魚的鱗片。',turtle:'軟殼龜的一塊龜殼。',hadro:'鴨嘴龍的牙齒。',cera:'有角的恐龍（角龍類）的牙齒。',promicro:'一種很小的菊石。',asteroc:'一種侏羅紀早期的菊石。',belem:'烏賊的遠親，留下來的是身體後端的鞘。',pentac:'海百合，是海星和海膽的親戚，不是植物。',ichthyo:'魚龍的脊椎骨。魚龍是海裡的爬行動物。',saccoc:'一種沒有莖的小型海百合。',leptol:'一種小魚。',solnammo:'一種菊石，壓在石灰岩板裡。',mesolim:'一種鱟，和現在的鱟同一科。',orth:'一種直殼的鸚鵡螺類，切開磨光了。'};
+// 細項的第一段已經把那一句話講進去的：開到細項之後，那一句就收起來，不重複
+const DX_DUP=new Set('sanddollar crab oyster pecten charyb clio trace deer planus megalodon saccoc leptol pinna knightia mioplosus belem ichthyo'.split(' '));
 
 const MARKETS={
   tw:{name:'建國假日玉市',short:'建國玉市',where:'台北',days:[5,6],open:'週末開市',hrs:'只在週六、週日開市',pool:[
