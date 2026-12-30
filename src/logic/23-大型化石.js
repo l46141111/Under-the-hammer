@@ -15,7 +15,7 @@ function renderDig(){
   if(!digHere()){el.hidden=true;el.innerHTML='';return;}
   const g=S.dig,d=SPEC[g.id],done=g.prog>=g.need,pct=Math.min(100,Math.round(g.prog/g.need*100));
   el.hidden=false;
-  el.innerHTML=`<div class="digh"><img class="digimg" src="${bigArtURL(g.id)}" alt="" style="--w:${bigW(g.id)}px"><div><b>發掘中：${d.name}</b><p>${done?'整副都清出來了，包上石膏就能運回去。':`骨頭還有一大半埋在岩層裡，大概再敲 ${g.need-g.prog} 鎚。一天挖不完也沒關係，進度會留著。`}</p></div></div><div class="digbar" role="progressbar" aria-valuemin="0" aria-valuemax="${g.need}" aria-valuenow="${g.prog}"><i style="width:${pct}%"></i></div><div class="digacts">${done?`<button class="btn primary" type="button" data-dig="ship"${S.money<g.ship?' disabled':''}>打石膏、${SITES[g.site].region==='tw'?'運回工坊':'運回台灣'}（${nt(g.ship)}）</button>`:`<button class="btn primary" type="button" data-dig="one">挖掘（1 體力）</button><button class="btn" type="button" data-dig="all">挖到體力用完</button>`}<button class="btn" type="button" data-dig="quit">放棄</button></div>`;
+  el.innerHTML=`<div class="digh"><img class="digimg" src="${bigArtURL(g.id)}" alt="" style="--w:${bigW(g.id)}px"><div><b>發掘中：${dxN({id:g.id,src:g.site})}</b><p>${done?'整副都清出來了，包上石膏就能運回去。':`骨頭還有一大半埋在岩層裡，大概再敲 ${g.need-g.prog} 鎚。一天挖不完也沒關係，進度會留著。`}</p></div></div><div class="digbar" role="progressbar" aria-valuemin="0" aria-valuemax="${g.need}" aria-valuenow="${g.prog}"><i style="width:${pct}%"></i></div><div class="digacts">${done?`<button class="btn primary" type="button" data-dig="ship"${S.money<g.ship?' disabled':''}>打石膏、${SITES[g.site].region==='tw'?'運回工坊':'運回台灣'}（${nt(g.ship)}）</button>`:`<button class="btn primary" type="button" data-dig="one">挖掘（1 體力）</button><button class="btn" type="button" data-dig="all">挖到體力用完</button>`}<button class="btn" type="button" data-dig="quit">放棄</button></div>`;
 }
 function digWork(all){
   if(!digHere())return;const blk=fieldBlocked();if(blk){sfx.deny();toast(blk);return;}
@@ -28,7 +28,7 @@ function digWork(all){
 function digShip(){
   const g=S.dig;if(!g||g.prog<g.need)return;if(S.money<g.ship){sfx.deny();toast(`經費不夠，需要 ${nt(g.ship)}。`);return;}
   S.money-=g.ship;S.todayCost+=g.ship;S.bigs.push({id:g.id,st:'jacket',src:g.site,day:S.day});S.dig=null;sfx.coin();
-  toast(`${SPEC[g.id].name}打好石膏，運回標本工坊了。`);narrateOnce('bigShip',LINES.bigShip);
+  toast(`${dxN({id:g.id,src:g.site})}打好石膏，運回標本工坊了。`);narrateOnce('bigShip',LINES.bigShip);
   renderDig();renderBig();hud(now());save();
 }
 function renderBig(){
@@ -40,13 +40,13 @@ function renderBig(){
     else if(b.st==='busy'&&b.paused){const c=BIG_PREP[b.id];st=`技師離開了，修復先停下來（還差大約 ${Math.max(.1,Math.ceil((b.left||0)/DAY*10)/10)} 天）。雇到新的技師，就會接著修。`;acts=`<button class="btn" type="button" data-big="pro:${k}"${S.money<c?' disabled':''}>改送專業修復室 <small>${nt(c)} · 3 天</small></button>`;}
     else if(b.st==='busy'){const left=Math.max(0,b.until-t);st=`${b.how==='pro'?'專業修復室':'技師'}修復中，還要大約 ${Math.max(.1,Math.ceil(left/DAY*10)/10)} 天`;}
     else{const free=S.plat.some(p=>!p);st=`修復完成 · 品相 ${b.q}`;acts=`<button class="btn primary" type="button" data-big="show:${k}"${free?'':' disabled'}>放上大型展台</button>${collFor(bigItem(b))?`<button class="btn" type="button" data-big="don:${k}">捐進館藏 <small>大型骨架</small></button>`:''}${d.res?'<span class="fine">研究合作的標本，不能販售。</span>':`<button class="btn" type="button" data-big="sell:${k}">賣給標本商 <small>${nt(bigOffer(b))}</small></button>`}`+(S.plat.length?(free?'':'<span class="fine">大型展台都擺滿了。</span>'):'<span class="fine">博物館還沒有大型展台。</span>');}
-    return `<div class="bigrow"><img class="bigimg" src="${bigArtURL(b.id)}" alt="" style="--w:${bigW(b.id)}px"><div><h4>${d.name}</h4>${sciBlock(d)}<p class="meta">${st}</p><div class="acts">${acts}</div></div></div>`;}).join('');
+    return `<div class="bigrow"><img class="bigimg" src="${bigArtURL(b.id)}" alt="" style="--w:${bigW(b.id)}px"><div><h4>${dxN(b)}</h4>${dxHid(b)?'':sciBlock(d)}<p class="meta">${st}</p><div class="acts">${acts}</div></div></div>`;}).join('');
 }
 function bigAct(a,k){
   const b=S.bigs[k];if(!b)return;
   if(a==='don'){const it=bigItem(b),dn=collFor(it);if(dn&&b.st==='ok')collDonate(dn.b.id,dn.k,{it,where:'big',ref:b});return;}
-  if(a==='pro'){const c=BIG_PREP[b.id];if((b.st!=='jacket'&&!b.paused)||S.money<c){sfx.deny();return;}S.money-=c;S.todayCost+=c;b.st='busy';b.how='pro';b.paused=false;delete b.left;b.until=now()+3*DAY;sfx.take();toast(`${SPEC[b.id].name}送去專業修復室了，大約 3 天。`);}
-  else if(a==='tech'){if(b.st!=='jacket'||!S.techs.length)return;b.st='busy';b.how='tech';b.until=now()+6*DAY;sfx.take();toast(`技師開始修復${SPEC[b.id].name}，大約 6 天。`);}
+  if(a==='pro'){const c=BIG_PREP[b.id];if((b.st!=='jacket'&&!b.paused)||S.money<c){sfx.deny();return;}S.money-=c;S.todayCost+=c;b.st='busy';b.how='pro';b.paused=false;delete b.left;b.until=now()+3*DAY;sfx.take();toast(`${dxN(b)}送去專業修復室了，大約 3 天。`);}
+  else if(a==='tech'){if(b.st!=='jacket'||!S.techs.length)return;b.st='busy';b.how='tech';b.until=now()+6*DAY;sfx.take();toast(`技師開始修復${dxN(b)}，大約 6 天。`);}
   else if(a==='show'){const p=S.plat.indexOf(null);if(p<0||b.st!=='ok')return;S.plat[p]={t:'spec',id:b.id,q:b.q,st:'ok',cert:'self',fake:false,comp:false,src:b.src};S.bigs.splice(k,1);sfx.take();toast(`${SPEC[b.id].name}上展台了！`);renderCases();}
   else if(a==='sell'){if(b.st!=='ok'||SPEC[b.id].res)return;const v=bigOffer(b);S.money+=v;S.stats.earned+=v;S.bigs.splice(k,1);sfx.coin();toast(`${SPEC[b.id].name}賣給標本商，收到 <span class="g">${nt(v)}</span>`);}
   renderBig();hud(now());save();

@@ -101,19 +101,11 @@ function spChisel(x,tx,ty,flat){
   flat?spR(x,'#1A1512',tx+L,ty-2,1,5):spR(x,'#1A1512',tx-2,ty-L,5,1);
 }
 
-/* ---------- 背景：牆、燈、工作台、沙袋（之後換圖，改這一個函式就好） ---------- */
+/* ---------- 背景：牆、燈、工作台、沙袋 ----------
+   一整張圖（112×106），由 art/scenes/split/stage.py 排好；桌面從 y 71 開始，沙袋在 x 26～85、y 75～85。牆上和桌上不擺東西（Wei：「後面加太多不必要的素材了」）。 */
 function spBg(){
-  if(spBg.c)return spBg.c;const c=cvs(SPW,SPH+SPT),x=c.getContext('2d');spR(x,'#1C2422',0,0,SPW,SPH+SPT);if(SPI.im.wall){x.drawImage(SPI.im.wall,0,0,SPW,SPT,0,SPT,SPW,-SPT);x.drawImage(SPI.im.wall,0,SPT);}x.translate(0,SPT);
-  // 工作台：從稍微高一點的地方往下看，桌面有深度，碎塊才有地方落；最下面是桌子的前緣
-  spR(x,'#3A281A',0,71,SPW,1);spR(x,'#6B4827',0,72,SPW,6);spR(x,'#7A5530',0,78,SPW,8);spR(x,'#87602F',0,86,SPW,6);spR(x,'#A87C48',0,92,SPW,1);spR(x,'#4E331C',0,93,SPW,3);
-  for(const j of[77,85])spR(x,'#54381F',0,j,SPW,1);
-  for(let i=0;i<SPW;i++){const h=hHash(i,3);if(h>.7)spR(x,'#5F4122',i,73+(h*90|0)%4,3+(h*30|0)%5);if(h<.25)spR(x,'#694825',i,79+(h*60|0)%5,4+(h*40|0)%6);if(h>.4&&h<.6)spR(x,'#765229',i,87+(h*80|0)%4,4+(h*30|0)%6);}
-  // 沙袋：正中間，中央被壓下去一點
-  for(let i=0;i<60;i++){const u=(i-29.5)/30,t=SP_BASE-4+Math.round(1.6*(1-Math.min(1,u*u*2.4)))+(Math.abs(u)>.9?2:0),b=SP_BASE+6-(Math.abs(u)>.93?2:0);for(let j=t;j<=b;j++)spR(x,j===t?'#D8C79A':j===b?'#5A4A30':j>b-3?'#8C7850':(i*3+j*2)%7===0?'#A38E62':'#B7A273',26+i,j);spR(x,'#4A3320',26+i,b+1);}
-  for(const i of[27,83])spR(x,'#6B5A38',i,SP_BASE,1,4);
-  // 燈罩
-  x.translate(0,-SPT);spR(x,'#15191A',55,0,2,2);for(let j=0;j<5;j++){const w=5+j*2;spR(x,'#1A1512',SP_CX-w-1,2+j,w*2+2);spR(x,j===4?'#5E7F6E':'#2F5A4A',SP_CX-w,2+j,w*2);spR(x,'#4F8A74',SP_CX-w,2+j,2);}spR(x,'#FFF3C4',SP_CX-7,7,14);
-  return SPI.im.wall?spBg.c=c:c;
+  if(SPI.im.wall)return SPI.im.wall;if(spBg.c)return spBg.c;const x=(spBg.c=cvs(SPW,SPH+SPT)).getContext('2d');   // 圖還沒載入時先用三塊顏色
+  spR(x,'#253433',0,0,SPW,SPT+71);spR(x,'#7A5530',0,SPT+71,SPW,25);spR(x,'#B7A273',26,SPT+76,60,10);return spBg.c;
 }
 // 前面的碎塊往前倒：u=0 還在原位，u=1 平躺在桌上、斷面朝上。只縮放高度，不旋轉圖片
 function spFall(x,b,u,K,loose){
@@ -237,7 +229,8 @@ async function playSplit(r){
     const sc=r.tier>=4?['#FFD23D','#4FA3FF','#FF4A3D','#3BD47A']:r.tier>=3?['#FFC24A','#FF8A4A']:r.tier>=2?['#9FF0C0']:['#FFF3C4'];
     for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(cy+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
     fanfare(r.tier);E.ovBig.textContent=TNAME[r.tier]+'！';E.ovBig.className='ovbig t'+r.tier;
-    E.ovMsg.textContent=d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
+    const hid=dxHid({id:r.hid,src:r.src});
+    E.ovMsg.textContent=hid?`${DXU}　要${d.proc==='clean'?'清洗':'清修'}。`:d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
     if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
     spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
   }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}
