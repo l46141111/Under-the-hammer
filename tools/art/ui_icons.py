@@ -106,7 +106,24 @@ def move():   # 四個方向的箭頭：拖著搬
 def turn():   # 轉一圈的箭頭：點一下轉
     s = P(); s.d.arc([3, 3, 16, 16], 20, 300, fill='#f2b93b', width=3); s.g('#f2b93b', (11, 1), (17, 5), (11, 9)); return s.edge()
 
-ALL = {k: globals()[k] for k in 'brush coin food glue cert medal crack bolt pin loupe bag puz move turn'.split()}
+def gavel():   # 拍賣木槌和底座
+    s = P(); s.r('#a9683a', 3, 1, 8, 10); s.r('#c98a52', 3, 1, 3, 10); s.r('#8a5230', 10, 1, 1, 10); s.r('#f2b93b', 3, 3, 8, 1); s.r('#f2b93b', 3, 8, 8, 1); s.r('#8a5230', 11, 4, 7, 3); s.r('#c98a52', 11, 4, 7, 1)
+    s.r('#7a4526', 1, 14, 13, 3); s.r('#a9683a', 1, 14, 13, 1); return s.edge()
+
+def plus():
+    s = P(); s.r('#4db463', 8, 3, 4, 14); s.r('#4db463', 3, 8, 14, 4); s.r('#9be0a4', 8, 3, 1, 5); s.r('#9be0a4', 3, 8, 6, 1); return s.edge('#173d22')
+
+def paddle():   # 舉牌
+    s = P(); x = 5
+    s.r('#b87845', x + 4, 12, 2, 6); s.r('#2f63b8', x, 2, 10, 10); s.r('#6e9be6', x, 2, 10, 1); s.r('#ffffff', x + 4, 4, 2, 6); s.r('#ffffff', x + 3, 5, 1, 1); return s.edge()
+
+def jump():   # 跳價：連三級往上
+    s = P()
+    for k, c in enumerate(('#ffe08a', '#f2b93b', '#d9962a')):
+        for t in range(2): s.l(c, 3, 8 + k * 5 - t, 9, 2 + k * 5 - t); s.l(c, 10, 2 + k * 5 - t, 16, 8 + k * 5 - t)
+    return s.edge()
+
+ALL = {k: globals()[k] for k in 'brush coin food glue cert medal crack bolt pin loupe bag puz move turn gavel plus paddle jump'.split()}
 def main():
     out = {}; ims = []
     for k, f in ALL.items():

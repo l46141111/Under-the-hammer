@@ -73,7 +73,7 @@ function pzCommit(sc){
   if(!ok||!sc){PZ=null;closeModal(E.pzModal);return;}
   P.end=true;E.pzSkip.disabled=E.pzGlue.disabled=true;
   P.ps.forEach(p=>{p.r=0;p.x=P.ox+p.l;p.y=P.oy+p.t;});pzDraw();   // 黏好：一道光掃過去
-  const x=E.pzCv.getContext('2d'),art=pzArt(P.a.id),n=art.width;let f=0;const go=()=>{if(PZ!==P)return;pzDraw();const w=cvs(n,n),z=w.getContext('2d');z.fillStyle='#FFF8DC';for(let j=0;j<n;j++)z.fillRect(Math.round(f*(n*1.6)-j*.5),j,5,1);z.globalCompositeOperation='destination-in';z.drawImage(art,0,0);x.globalAlpha=.8;x.drawImage(w,P.ox,P.oy);x.globalAlpha=1;f+=1/22;if(f<1&&!RM)setTimeout(go,33);else setTimeout(()=>{if(PZ===P){PZ=null;closeModal(E.pzModal);}},350);};go();
+  const x=E.pzCv.getContext('2d'),art=pzArt(P.a.id),n=art.width;let f=0;const go=()=>{if(PZ!==P)return;pzDraw();const w=cvs(n,n),z=w.getContext('2d');z.fillStyle='#FFF8DC';for(let j=0;j<n;j++)z.fillRect(Math.round(f*(n*1.6)-j*.5),j,5,1);z.globalCompositeOperation='destination-in';z.drawImage(art,0,0,n,n);x.globalAlpha=.8;x.drawImage(w,P.ox,P.oy);x.globalAlpha=1;f+=1/22;if(f<1&&!RM)setTimeout(go,33);else setTimeout(()=>{if(PZ===P){PZ=null;closeModal(E.pzModal);}},350);};go();
 }
 // 真的黏起來。中途標本被賣掉、搬走就不做
 function pzDone(a,b,sc){

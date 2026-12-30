@@ -2,7 +2,7 @@
 let S=null, sel=null, selCase=null, casePop=null, lastT=0, lastSave=0, drag=null, inTick=false, overEl=null, resetArm=0, booted=false;
 const popSet=new Set();
 const E={};
-['app','bagBtn','bagCount','bagModal','bagBody','pzModal','pzCv','pzSkip','pzGlue','column','fx','ghost','toasts','money','dayK','todayV','dayWx','dayClock','dayTime','rep','repBar','stam','stamBar','stamNext','stamStat','badge','mkDot','calBtn','log','logText','logMore','logSr','where','questText','questReward','siteName','siteMeta','travelBtn','fieldBody','mmNote','mmNoteText','goMarket','bugModal','bugBtn','pauseBug','bugMsg','bugContact','bugHp','bugSave','bugSend','bugStatus','outcrop','boxCountF','newOc','boxCount','takeAll','splitAll','tray','info','mkName','mkMeta','mkBody','boxList','benchCount','staff','wxBar','wxClosed','bulkBtn','staffWage','dayLen','dayLenTxt','eshopPick','eshopLog','shopDot','sortBar','eshop','eshopMeta','offer','musDot','dayov','dayDate','dayH','wxIcon','wxName','wxDesc','dayList','dayEv','dayGo','ops','cases','cinfo','ov','ovTitle','ovCues','ovArt','ovBig','ovMsg','ovBatch','shareBtn','shareModal','shareImg','shareTxt','shareDl','shareCopy','npcModal','npcH','npcT','npcPic','npcTx','npcActs','ovActs','ovSkip','feverTag','ofwrap','visitor','yday','shop','dexBtn','dexCount','setBtn','dexModal','dexBody','jnoteModal','jnoteBody','dayRem','digPanel','bigBox','plats','starCard','exCard','calModal','calBody','calDot','calStat','starK','pauseBtn','pauseov','pauseInfo','pauseGo','pauseSave','lockov','lockTake','slots','autoSaveTxt','expBtn','impBtn','xpanel','dexTitleCount','travelModal','travelBody','setModal','soundBtn','resetBtn'].forEach(id=>E[id]=document.getElementById(id));
+['app','bagBtn','bagCount','bagModal','bagBody','aucBox','auModal','auCv','auPips','auInfo','auActs','pzModal','pzCv','pzSkip','pzGlue','column','fx','ghost','toasts','money','dayK','todayV','dayWx','dayClock','dayTime','rep','repBar','stam','stamBar','stamNext','stamStat','badge','mkDot','calBtn','log','logText','logMore','logSr','where','questText','questReward','siteName','siteMeta','travelBtn','fieldBody','mmNote','mmNoteText','goMarket','bugModal','bugBtn','pauseBug','bugMsg','bugContact','bugHp','bugSave','bugSend','bugStatus','outcrop','boxCountF','newOc','boxCount','takeAll','splitAll','tray','info','mkName','mkMeta','mkBody','boxList','benchCount','staff','wxBar','wxClosed','bulkBtn','staffWage','dayLen','dayLenTxt','eshopPick','eshopLog','shopDot','sortBar','eshop','eshopMeta','offer','musDot','dayov','dayDate','dayH','wxIcon','wxName','wxDesc','dayList','dayEv','dayGo','ops','cases','cinfo','ov','ovTitle','ovCues','ovArt','ovBig','ovMsg','ovBatch','shareBtn','shareModal','shareImg','shareTxt','shareDl','shareCopy','npcModal','npcH','npcT','npcPic','npcTx','npcActs','ovActs','ovSkip','feverTag','ofwrap','visitor','yday','shop','dexBtn','dexCount','setBtn','dexModal','dexBody','jnoteModal','jnoteBody','dayRem','digPanel','bigBox','plats','starCard','exCard','calModal','calBody','calDot','calStat','starK','pauseBtn','pauseov','pauseInfo','pauseGo','pauseSave','lockov','lockTake','slots','autoSaveTxt','expBtn','impBtn','xpanel','dexTitleCount','travelModal','travelBody','setModal','soundBtn','resetBtn'].forEach(id=>E[id]=document.getElementById(id));
 
 function fresh(){const t=Date.now();return{v:2,money:5000,stam:20,ocLeft:OC_BASE,box:[],grid:Array(25).fill(null),cases:[null,null,null],
   upg:{hammer:0,case:0,box:0,map:0,kit:0,uv:0,torch:0,plat:0,quake:0,bench:0,slots:0,photo:0,seller:0},jnote:[],dex:{},seen:{},quest:0,region:'tw',site:'dahan',outcrop:null,ocNo:0,
@@ -26,11 +26,15 @@ const dispName=it=>dxHid(it)?dxN(it):it.id==='jadeite'&&Array.isArray(it.jd)?jad
 const nameOf=it=>it.t==='rock'?ROCK[it.rk].name:dispName(it);
 const shortOf=it=>it.t==='rock'?(ROCK[it.rk].sn||ROCK[it.rk].name):dxN(it,1);
 
-function appealOf(it){if(!it||it.t!=='spec'||!(it.st==='ok'||it.st==='frag'))return 0;const d=SPEC[it.id];let a=d.ap*(0.4+0.6*it.q/100);if(it.st==='frag')a*=.35;if(it.cert==='fake')a*=.2;return a;}
+// 極品：品相 95 以上的真品（大型骨架、翡翠另外算）。吸引力 1.5 倍、行情 1.6 倍
+const TOPQ=95,isTop=it=>isReal(it)&&it.st==='ok'&&it.q>=TOPQ&&!SPEC[it.id].cv&&!SPEC[it.id].res&&SPEC[it.id].proc!=='big';
+// 處理時加的品相：原本不是極品的，最多到 94
+const qUp=(q,n)=>clamp(q+n,5,q>=TOPQ?99:TOPQ-1);
+function appealOf(it){if(!it||it.t!=='spec'||!(it.st==='ok'||it.st==='frag'))return 0;const d=SPEC[it.id];let a=d.ap*(0.4+0.6*it.q/100);if(isTop(it))a*=1.5;if(it.st==='frag')a*=.35;if(it.cert==='fake')a*=.2;return a;}
 const appealSum=()=>S.cases.reduce((a,c)=>a+appealOf(c),0)+(S.plat||[]).reduce((a,c)=>a+appealOf(c),0);
 const speciesShown=()=>new Set(S.cases.concat(S.plat||[]).filter(c=>c&&c.cert!=='fake').map(c=>c.id)).size;
 function lambda(){const A=appealSum()+wingAppeal();return(A>0?0.6+0.5*A:0.15)*(0.5+S.rep/20)*exBoost()*(S.pressBoost>=S.day?1.25:1)*modM('vis')*yrVis();}
-function valOf(it){const d=SPEC[it.id];if(!d.val)return 0;let v=d.cv?d.val*Math.pow(it.q/100,d.cv):d.val*(0.3+0.7*it.q/100);if(it.st==='frag')v*=.3;if(it.st==='raw'||it.st==='busy')v*=.6;return v;}
+function valOf(it){const d=SPEC[it.id];if(!d.val)return 0;let v=d.cv?d.val*Math.pow(it.q/100,d.cv):d.val*(0.3+0.7*it.q/100)*(isTop(it)?1.6:1);if(it.st==='frag')v*=.3;if(it.st==='raw'||it.st==='busy')v*=.6;return v;}
 function offer(it){if(SPEC[it.id].res)return 0;const v=valOf(it);if(it.cert==='fake')return Math.max(10,Math.round(v*.05/10)*10);if(it.cert===null)return Math.round(v*.4/10)*10;return Math.round(v*.7/10)*10;}
 function fakeLabel(it){if(it.comp)return '組合化石';if(it.id==='jadeite'&&it.treat)return it.treat==='B'?'B 貨（酸洗注膠）':'C 貨（染色）';return SPEC[it.id].fl||'仿品';}
 
@@ -51,7 +55,7 @@ function normalize(){
   if(S.site&&(!S.outcrop||S.outcrop.site!==S.site)) S.outcrop=newOutcrop(S.site);
   if(!S.site) S.outcrop=null;
   if(!(S.unl&&S.unl.shop)&&Array.isArray(S.shop)&&S.shop.length)S.shop=S.shop.filter(l=>!placeItem(l.it,null));
-  v80Norm();dxNorm();
+  v80Norm();dxNorm();aucNorm();
 }
 function okItem(it){if(!it||typeof it!=='object')return false;if(it.t==='rock')return !!ROCK[it.rk];return it.t==='spec'&&!!SPEC[it.id]&&['raw','busy','ok','frag'].includes(it.st);}
 function sanitize(){

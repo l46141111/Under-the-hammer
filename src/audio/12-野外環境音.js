@@ -114,7 +114,7 @@ function tileHTML(it){
   if(it.id==='mbox'){const d=SPEC.mbox;return `<div class="tile dk" style="--c:${d.bg};--p:${texURI('velvet',d.bg)}">${glyph(d.g,d.fg,d.hi)}<span class="chipb">封箱</span></div>`;}
   if(it.t==='rock'){const r=ROCK[it.rk],dk=isDark(r.color);return `<div class="tile lith${dk?' dk':''}" style="--c:${r.color};--p:${litURI(it.rk)}">${it.rich?`<span class="chipb o">${it.rich==='m'?'晶光':'化石紋'}</span>`:''}</div>`;}
   const d=SPEC[it.id], dk=isDark(d.bg);
-  let cls='tile'+(dk?' dk':'')+(it.st==='raw'?' raw':'')+(it.st==='frag'?' frag'+(it.pz?' pz':''):'');
+  let cls='tile'+(dk?' dk':'')+(it.st==='raw'?' raw':'')+(it.st==='frag'?' frag'+(it.pz?' pz':''):'')+(isTop(it)?' top':'');
   let over='', chip='', q='';
   if(it.st==='raw'){
     if(d.proc==='prep') over=`<span class="matrix" style="background-image:${texURI(d.mp||'mud',d.bg)}"></span>`;
