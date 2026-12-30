@@ -7618,13 +7618,16 @@ function haBox(k){   // 圖一格放 u 個像素
   const C=HART[hallTier()].box;if(C[k])return C[k];const im=haIm(k),u=im.__u,w=im.width,h=im.height,d=im.getContext('2d').getImageData(0,0,w,h).data,on=(x,y)=>d[(y*w+x)*4+3]>0;
   const back=cvs(w,h),gl=cvs(w,h),b=back.getContext('2d'),g=gl.getContext('2d'),top=Array(w).fill(h),bot=Array(w).fill(-1);
   for(let x=0;x<w;x++)for(let y=0;y<h;y++)if(on(x,y)){if(y<top[x])top[x]=y;bot[x]=y;}
-  for(let y=0;y<h;y++){let l=w,r=-1;for(let x=0;x<w;x++)if(on(x,y)){if(x<l)l=x;r=x;}
-    if(r<w*.7||l>w*.3){l=2;r=w-3;}   // 沒有邊框的玻璃罩：只有上蓋和底座，中間整片都是玻璃
+  const span=y=>{let l=w,r=-1;for(let x=0;x<w;x++)if(on(x,y)){if(x<l)l=x;r=x;}return[l,r];},my=Math.round(h*.3),bare=span(my)[1]<0;   // 沒有邊框的玻璃罩：圖裡只有上蓋和底座，玻璃要自己畫
+  let y0=0,y1=h;if(bare){y0=my;while(span(y0-1)[1]<0)y0--;y1=my;while(y1<h&&span(y1)[1]-span(y1)[0]<w*.85)y1++;}   // 從上蓋一路接到底座的檯面，墊子也罩在裡面
+  for(let y=0;y<h;y++){let[l,r]=span(y);
+    if(bare&&y>=y0&&y<y1){for(let x=1;x<w-1;x++){if(!on(x,y)){b.fillStyle=haK().back||'rgba(16,30,30,.55)';b.fillRect(x,y,1,1);}
+      const s=(x+y*.6)*2/u,e=x===1||x===w-2;g.fillStyle=e?((y+x)%11<4?'#A7B5B0':'#87948F'):s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}continue;}
     const edge=x=>x===l+1||x===r-1;
     for(let x=l+1;x<r;x++){if(on(x,y)||y<top[x]||y>bot[x]||y>h*.76)continue;b.fillStyle=haK().back||'rgba(16,30,30,.55)';b.fillRect(x,y,1,1);
       const s=(x+y*.6)*2/u;g.fillStyle=edge(x)?'rgba(214,236,238,.4)':s%46<3?'rgba(255,255,255,.26)':s%46>5&&s%46<7?'rgba(255,255,255,.16)':'rgba(200,232,236,.06)';g.fillRect(x,y,1,1);}}
   let sit=Math.round(h*.45);const cx=w>>1;while(sit<h&&!on(cx,sit))sit++;
-  const my=Math.round(h*.3);let gt=my,gl0=cx,gr=cx;while(gt>0&&!on(cx,gt-1))gt--;while(gl0>0&&!on(gl0-1,my))gl0--;while(gr<w-1&&!on(gr+1,my))gr++;   // 玻璃裡面的空間：標本左右、上面都要留空
+  let gt=my,gl0=cx,gr=cx;while(gt>0&&!on(cx,gt-1))gt--;while(gl0>0&&!on(gl0-1,my))gl0--;while(gr<w-1&&!on(gr+1,my))gr++;   // 玻璃裡面的空間：標本左右、上面都要留空
   let l=cx,r=cx;const cy=Math.min(h-1,sit+2);while(l>0&&on(l-1,cy))l--;while(r<w-1&&on(r+1,cy))r++;   // 墊子的左右邊，標本要對準墊子中間
   return C[k]={mx:(r-l<w*.8?(l+r+1)/2:w/2)/u,back:arCv(back,u),gl:arCv(gl,u),sit:(h-sit)/u,fw:(gr-gl0+1)/u*.74,fh:(sit-gt)/u*.76};
 }
