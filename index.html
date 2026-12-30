@@ -4565,7 +4565,7 @@ function mkBuild(o){
   o.ppl=o.ppl.filter(p=>!p.staff);
   if(open)o.lay.stalls.forEach((st,i)=>{if(st.noVendor)return;
     const npc=k==='tw'&&i===1&&S.npcMet&&S.npcMet.kun?'kun':null;
-    const p=scPerson(o,k==='mm'?'adult':pick(['adult','adult','old']),{P:pplMake('adult',npc,true),npc,staff:true,behind:true,x:st.vx,y:st.vy+(st.floor?0:4),st:'idle',dir:0,tx:st.vx});
+    const p=scPerson(o,k==='mm'?'adult':pick(['adult','adult','old']),{P:pplMake('adult',npc,true),npc,staff:true,behind:true,x:st.vx,y:st.vy+(st.floor?0:npc||k==='tent'?7:4),st:'idle',dir:0,tx:st.vx});
     st.vendor=p;});
   o.spawnT=.6;o.meDone=false;
   if(open){const n=k==='store'?2:Math.min(6,2+Math.floor(o.lay.stalls.length/2)+(wd()>=5?2:0));for(let q=0;q<n;q++)mkShopper(o,false,true);}
@@ -8881,7 +8881,7 @@ function pplPick(kind,staff){
   if(mm&&(kind==='adult'||kind==='old'))L=['mm1','mm2','mm3'];
   else if(staff)L=tw?['auntie','uncle','granny','auntie','uncle','hoodie']:({de:['de','prof','coat'],us:['us','de','hoodie'],uk:['uk','prof','coat'],ma:['hoodie','girl22','dress']})[S.region]||['de','us','uk'];
   else if(!L)L=tw?(win?['uk','coat','hoodie','auntie','dress','coat']:['girl22','hoodie','dress','hoodie','girl22','auntie','uncle']):win?['uk','coat','de','us','coat','uk']:['de','us','uk','girl22','hoodie','dress'];
-  const n=new Set(L).size,f=L.filter(w=>!pplLast.slice(-Math.min(3,n-1)).includes(w)||n===1),w=pick(f.length?f:L);pplLast.push(w);if(pplLast.length>6)pplLast.shift();return w;
+  const n=new Set(L).size,here=((S&&S.view==='market'?SC.market&&SC.market.ppl:S&&S.view==='museum'?HALL.ppl:null)||[]).map(p=>p.P.who),f=L.filter(w=>!pplLast.slice(-Math.min(3,n-1)).includes(w)||n===1),g=f.filter(w=>!here.includes(w)),w=pick(g.length&&kind!=='student'?g:f.length?f:L);pplLast.push(w);if(pplLast.length>6)pplLast.shift();return w;
 }
 const pplHsl=(r,g,b)=>{r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;if(!d)return[0,0,l];const s=d/(1-Math.abs(2*l-1)),h=M===r?((g-b)/d+6)%6:M===g?(b-r)/d+2:(r-g)/d+4;return[h*60,s,l];};
 const pplRgb=(h,s,l)=>{h=(h+360)%360;const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs(h/60%2-1)),m=l-c/2,q=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];return q.map(v=>Math.round((v+m)*255));};
@@ -8908,11 +8908,11 @@ function pplBuild(who,vi){
   const key=who+(vi||0);if(pplC[key])return pplC[key];
   const O=PPL_WHO[who],z=O.z,d=O.d||5,y0=PPL_FOOT-z,top=PPL_ALL[who][1][1]-1,cut=Math.max(0,Math.min(top,PPL_ALL[who][2][1]-1,PPL_ALL[who][3][1]-1)-1)&~1,F=pplRaw(who,0,vi),D=pplRaw(who,1,vi),B=pplRaw(who,2,vi),far=pplRaw(who,1,vi,.72);
   const done=(c,legs)=>{const o=cvs(40,60-cut);pplLine(c,legs);o.getContext('2d').drawImage(c,0,-cut);return arCv(o);};
-  const cane=(g,x,y,up)=>{g.fillStyle='#8A5A30';g.fillRect(x,y,2,PPL_FOOT-y-up);g.fillStyle='#6A4024';g.fillRect(x+1,y,1,PPL_FOOT-y-up);g.fillRect(x,PPL_FOOT-2-up,2,2);g.fillStyle='#8A5A30';g.fillRect(x-2,y,3,2);};
-  const still=(im,k)=>{const c=cvs(40,60),g=c.getContext('2d');g.drawImage(im,0,0);if(O.cane&&k===2)cane(g,31,43,0);if(O.cane&&k===1)cane(g,20,42,0);return done(c,k===1?99:41);};
+  const cane=(g,x,y,up)=>{g.fillStyle='#A36440';g.fillRect(x,y,2,PPL_FOOT-y-up);g.fillStyle='#864937';g.fillRect(x+1,y,1,PPL_FOOT-y-up);g.fillRect(x,PPL_FOOT-2-up,2,2);g.fillStyle='#A36440';g.fillRect(x-2,y,3,2);};
+  const still=(im,k)=>{const c=cvs(40,60),g=c.getContext('2d');g.drawImage(im,0,0);if(O.cane&&k===2)cane(g,30,42,0);if(O.cane&&k===1)cane(g,20,42,0);return done(c,k===1?99:41);};
   // 正面、背面：兩隻腳輪流抬
   const step=(im,l,dy,k)=>{const c=cvs(40,60),g=c.getContext('2d'),q=Math.min(z,12),h=PPL_FOOT-q;
-    [0,1].forEach(s=>{const up=l===s?2:0;g.drawImage(im,s*20,h,20,q,s*20,h-up,20,q);});g.drawImage(im,0,0,40,h,0,dy,40,h);if(O.cane&&k===2)cane(g,31,43+dy,l===1?2:0);return done(c,41);};
+    [0,1].forEach(s=>{const up=l===s?2:0;g.drawImage(im,s*20,h,20,q,s*20,h-up,20,q);});g.drawImage(im,0,0,40,h,0,dy,40,h);if(O.cane&&k===2)cane(g,30,42+dy,l===1?2:0);return done(c,41);};
   const six=(im,k)=>{const a=[step(im,0,0,k),step(im,2,1,k),step(im,1,0,k)];return[0,0,1,2,2,1].map(i=>a[i]);};
   // 側面：腳每一列照高度往前後推，鞋子整塊推
   const OFF=[1,.36,-.36,-1,-.36,.36],UP=[0,0,0,0,2,1],HIP=Math.max(z,17);
