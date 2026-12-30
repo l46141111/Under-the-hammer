@@ -1365,7 +1365,7 @@ const LINES={
   firstShow:'第一件展品。一位路過的阿伯走進來，看了三秒鐘，又走了出去。這是個開始。',
   firstVisitor:'第一位買票的訪客。她在展示櫃前站了很久，走之前說會再來。',
   refuseRock:'這只是一塊石頭。沒有人會專程來看它。先把它剖開吧。',
-  refuseRaw:'它還沒處理好，清修、切磨或清洗過後，才上得了展示櫃。',
+  refuseRaw:'它還沒處理好，清修或切磨過後，才上得了展示櫃。',
   firstMarket:'市集很熱鬧。每個攤位都說自己的東西是真的。',
   appraiseFake:'學費。下次在市集要看得更仔細一點。',
   tired:'手臂好痠，今天的體力用完了，要到明天早上才會恢復。剩下的時間，可以去標本工坊整理標本，或乾脆收工回家。',
@@ -1772,7 +1772,7 @@ function tileHTML(it){
   let over='', chip='', q='';
   if(it.st==='raw'){
     if(d.proc==='prep') over=`<span class="matrix" style="background-image:${texURI(d.mp||'mud',d.bg)}"></span>`;
-    chip=`<span class="chipb">${d.proc==='prep'?'未清修':d.proc==='clean'?'未清洗':d.proc==='jade'?jStageLabel(it):'原石'}</span>`;
+    chip=`<span class="chipb">${d.proc==='prep'?'未清修':d.proc==='clean'?'未清修':d.proc==='jade'?jStageLabel(it):'原石'}</span>`;
   } else if(it.st==='busy'){over='<span class="prog"></span><span class="ct"></span>';chip=`<span class="chipb">${it.job&&it.job.kind==='tech'?'技師':'處理中'}</span>`;}
   else{
     if(it.cert==='fake') chip=`<span class="chipb w">${it.comp?'組合':'仿品'}</span>`;
@@ -1906,10 +1906,10 @@ function renderInfo(){
       hint=d.res?'這件太重要了，只能交給專業修復。':`自己清修有約 ${risk}% 的機率把它弄裂${diyBusy()?'；你手上現在有別的標本在修':''}。`+(S.techs.length&&!d.res&&tierOf(it.id)>=3&&!it.toTech?'稀有標本不會自動交給技師。':'');
     } else if(d.proc==='cut'){acts.push(`<button class="btn primary" type="button" data-act="cut">送切磨 <small>${nt(cutCost(d))} · 20 秒</small></button>`);hint='原石要切開打磨，才看得出它真正的樣子。';}
     else if(d.proc==='clean'){
-      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清洗 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒</small></button>`);
-      acts.push(`<button class="btn primary" type="button" data-act="proclean">送專業清洗 <small>${nt(500)} · 10 秒</small></button>`);
+      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒</small></button>`);
+      acts.push(`<button class="btn primary" type="button" data-act="proclean">送專業清修 <small>${nt(500)} · 10 秒</small></button>`);
       if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 5%</small></button>`);
-      hint=`礦物表面常包著泥土和其他礦物。自己清洗有約 ${Math.round(15*modM('diyRisk'))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
+      hint=`礦物表面常包著泥土和其他礦物。自己清修有約 ${Math.round(15*modM('diyRisk'))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
     else if(d.proc==='jade'){acts.push(`<button class="btn primary" type="button" data-act="gamble">${it.jc&&it.jc.length?`繼續賭石（${jStageLabel(it)}）`:'開始賭石'}</button>`);hint='一步步切開，每一步都可以選擇繼續，或把石頭賣給攤商。攤商只照看得到的部分估價，而且會壓價。';}
     if(!d.res&&d.val>0)acts.push(`<button class="btn" type="button" data-act="sell">直接賣給標本商 <small>${nt(offer(it))}</small></button>`);
   } else if(it.st==='busy'){hint=`${it.job&&it.job.kind==='tech'?'技師正在處理':'處理中'}，還要 <span class="num" id="infoBusy"></span>。`;}
@@ -1995,7 +1995,7 @@ function finishJob(i){
   const it=S.grid[i],d=SPEC[it.id],k=it.job.kind;delete it.job;S.stats.prepped++;
   if(d.proc==='clean'&&(k==='tech'||k==='clean'||k==='proclean')){it.st='ok';
     if(k==='proclean')it.q=clamp(it.q+rint(1,4),5,99);
-    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清洗${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
+    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清修${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
   }
   else if(k==='diy'||k==='tech'){
     const risk=k==='tech'?TECH_RISK*modM('techRisk'):(d.size==='l'?.45:.3)*(S.upg.kit?.5:1)*modM('diyRisk');
@@ -3186,13 +3186,13 @@ function payWages(){
 function techLine(id,t){
   const it=S.grid.find(x=>x&&x.st==='busy'&&x.job&&x.job.kind==='tech'&&x.job.tech===id);
   if(!it)return '閒置中，等工作台上有可以處理的標本。';
-  return `正在${SPEC[it.id].proc==='clean'?'清洗':'清修'}：${SPEC[it.id].name}，還要 ${Math.max(0,Math.ceil((it.job.until-t)/1000))} 秒`;
+  return `正在清修：${SPEC[it.id].name}，還要 ${Math.max(0,Math.ceil((it.job.until-t)/1000))} 秒`;
 }
 function renderStaff(){
   if(!E.staff)return;
   if(E.staffWage){const stay=S.techs.filter(tc=>!tc.leave).length;E.staffWage.hidden=!stay;E.staffWage.textContent=`技師日薪共 ${nt(WAGE*stay)}，每天早上從經費扣除。`;}const t=now();
   let h=S.techs.map((tc,k)=>`<div class="up">${upIcon('tech')}<div><b>修復技師 ${k+1}${tc.leave?'<small class="lastday">今天是最後一天</small>':''}</b><div class="d" data-tk="${tc.id}">${techLine(tc.id,t)}</div></div><button class="btn" type="button" data-fire="${tc.id}">${tc.leave?'請他留下':'解雇'}</button></div>`).join('');
-  if(S.techs.filter(tc=>!tc.leave).length<TECH_MAX)h+=`<div class="up">${upIcon('hire')}<div><b>雇用修復技師</b><div class="d">日薪 ${nt(WAGE)}，每天早上付。會自動清修普通和少見的化石（損壞率 8%）、清洗礦物（5%）。稀有的標本會等你交代。</div></div><button class="btn" type="button" data-hire${S.money<WAGE?' disabled':''}>${nt(WAGE)}</button></div>`;
+  if(S.techs.filter(tc=>!tc.leave).length<TECH_MAX)h+=`<div class="up">${upIcon('hire')}<div><b>雇用修復技師</b><div class="d">日薪 ${nt(WAGE)}，每天早上付。會自動清修普通和少見的化石（損壞率 8%）和礦物（5%）。稀有的標本會等你交代。</div></div><button class="btn" type="button" data-hire${S.money<WAGE?' disabled':''}>${nt(WAGE)}</button></div>`;
   E.staff.innerHTML=h;
 }
 function staffTick(t){
@@ -4867,8 +4867,8 @@ const SK={
   field:{name:'野外',ico:'hammer',how:'敲開岩石、剖出標本。越稀有的標本經驗越多。',lv:L=>`每天體力 +${L}`,
     p5:[{id:'f5a',name:'眼力',d:'露頭上有化石紋路、礦物閃光的岩塊多三成'},{id:'f5b',name:'腳力',d:'每天可以多換 1 片露頭'}],
     p10:[{id:'f10a',name:'老練',d:'用地質鎚敲有紋路的岩塊，不會再敲得太用力'},{id:'f10b',name:'好運',d:'稀有標本出現的機率多兩成'}]},
-  prep:{name:'修復',ico:'kit',how:'自己清修化石、清洗礦物、把碎片黏回去。交給技師或專業修復室的不算。',lv:L=>`自己處理標本的損壞機率 −${4*L}%`,
-    p5:[{id:'p5a',name:'精修',d:'自己清修成功時，品相多 4'},{id:'p5b',name:'快手',d:'自己清修、清洗的時間少 35%'}],
+  prep:{name:'修復',ico:'kit',how:'自己清修化石和礦物、把碎片黏回去。交給技師或專業修復室的不算。',lv:L=>`自己處理標本的損壞機率 −${4*L}%`,
+    p5:[{id:'p5a',name:'精修',d:'自己清修成功時，品相多 4'},{id:'p5b',name:'快手',d:'自己清修的時間少 35%'}],
     p10:[{id:'p10a',name:'大師',d:'自己處理標本的損壞機率再減半'},{id:'p10b',name:'帶徒弟',d:'技師的損壞機率減半，速度快三成'}]},
   eye:{name:'鑑定',ico:'uv',how:'送鑑定、在市集買東西、切賭石。買到假貨、鑑定出假貨，學到的更多。',lv:L=>`鑑定費 −${3*L}%`,
     p5:[{id:'e5a',name:'眼尖',d:'在市集，大約三分之一的假貨會讓你覺得不對勁'},{id:'e5b',name:'議價',d:'市集和化石店的價錢便宜 8%'}],
@@ -9161,7 +9161,7 @@ async function playSplit(r){
     const sc=r.tier>=4?['#FFD23D','#4FA3FF','#FF4A3D','#3BD47A']:r.tier>=3?['#FFC24A','#FF8A4A']:r.tier>=2?['#9FF0C0']:['#FFF3C4'];
     for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(cy+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
     fanfare(r.tier);E.ovBig.textContent=TNAME[r.tier]+'！';E.ovBig.className='ovbig t'+r.tier;
-    E.ovMsg.textContent=d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清洗。');
+    E.ovMsg.textContent=d.name+(d.sci?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清修。');
     if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
     spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
   }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}
