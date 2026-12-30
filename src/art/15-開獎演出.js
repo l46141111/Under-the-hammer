@@ -140,7 +140,7 @@ async function playUnwrap(item,onBench,lot){
   for(let k=0;k<[0,3,5,8][tier];k++)A.spk.push({x:28+(Math.random()*40|0),y:4+(Math.random()*36|0),ph:Math.random()*48|0});
   sfx.find();
   await tween(500,t=>{A.sprite.y=(GROUND-24)+(8-(GROUND-24))*t;},easeBack);A.sprite.settled=true;
-  E.ovBig.textContent=d.name;E.ovBig.className='ovbig t'+tier;
+  E.ovBig.textContent=dxN(item);E.ovBig.className='ovbig t'+tier;
   await ovWait(300);
   E.ovMsg.textContent='你拿起放大鏡，仔細看……';A.mag.show=true;
   await tween(1300,t=>{A.mag.x=34+28*t;A.mag.y=16+12*t+Math.sin(t*Math.PI*3)*4;});
@@ -209,7 +209,7 @@ async function playCrate(items){
   await ovWait(400);A.opened=true;sfx.brk();
   await tween(520,t=>{A.offL.x=-33*t;A.offR.x=33*t;A.offL.y=A.offR.y=-Math.round(2*Math.sin(Math.PI*t));},easeOut);
   const names=[];
-  for(let k=0;k<items.length;k++){const o=A.items[k];o.show=true;const it=items[k];names.push(SPEC[it.id].name);
+  for(let k=0;k<items.length;k++){const o=A.items[k];o.show=true;const it=items[k];names.push(dxN(it));
     E.ovMsg.textContent=`箱子裡有：${names.join('、')}${k<items.length-1?'……':''}`;sfx.find();
     await tween(380,t=>{o.y=(GROUND-20)+(14-(GROUND-20))*t;},easeBack);await ovWait(250);}
   for(let k=0;k<6;k++)A.spk.push({x:10+(Math.random()*76|0),y:4+(Math.random()*30|0),ph:Math.random()*48|0});
