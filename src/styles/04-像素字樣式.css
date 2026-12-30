@@ -48,4 +48,4 @@ h1{font-size:24px;letter-spacing:.08em}
 /* 小手機：格子之間靠近一點，標籤和品相才放得下、不蓋到石頭 */
 @media (max-width:380px){.tray{gap:4px 3px}.tray .slot .tile{inset:3px 3px auto}.chipb{padding:0 1px;letter-spacing:0}.chipb~.qd{left:3px}}
 @media (max-width:365px){.tray .tile .g{width:42.667px;height:42.667px}}
-@media (max-width:340px){.tray .tile .g,.glass .tile .g{width:40px;height:40px}}
+@media (max-width:340px){.wxrow{grid-template-columns:88px minmax(0,1fr)}.wxrow canvas{width:88px;height:88px}.tray .tile .g,.glass .tile .g{width:40px;height:40px}}

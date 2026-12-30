@@ -12,6 +12,11 @@
   {"file": "raw/tools2.png", "names": ["uv", null], "pitch": 9, "crop": [0, 0, 1152, 675], "colors": 40, "sizes": [54, 32], "tidy": true},
   {"file": "raw/amber-hand.png", "names": ["amber"], "pitch": 1, "colors": 32, "sizes": [32, 16]},
   {"file": "raw/quake-hand.png", "names": ["quake"], "pitch": 1, "colors": 40, "sizes": [54]},
-  {"file": "raw/ark-quartz-hand.png", "names": ["ark_quartz"], "pitch": 1, "colors": 28, "sizes": [32, 16]}
- ]
+  {"file": "raw/ark-quartz-hand.png", "names": ["ark_quartz"], "pitch": 1, "colors": 28, "sizes": [32, 16]},
+  {"file": "raw/weather.png", "names": ["wx_sun", null], "crop": [0, 0, 576, 288], "join": 3, "pitch": 9, "colors": 20, "sizes": [40], "tidy": true},
+  {"file": "raw/weather.png", "names": [null, null, "wx_cloud", "wx_rain", null, null, null, "wx_dust", "wx_thermo", null, null, null], "pitch": 9, "colors": 20, "sizes": [40], "tidy": true},
+  {"file": "raw/weather.png", "names": [null, null, null, null, null, null, null, null, null, null, "ui_cal", "ui_watch"], "pitch": 9, "colors": 24, "sizes": [28], "tidy": true},
+  {"file": "raw/weather2.png", "names": ["wx_storm", "wx_monsoon", "wx_snow", null, null, null], "pitch": 9, "colors": 20, "sizes": [40], "tidy": true},
+  {"file": "raw/weather2.png", "names": [null, null, null, null, "wx_plum", null], "pitch": 9, "colors": 20, "sizes": [40], "tidy": true, "sat": 0.2},
+  {"file": "raw/weather2.png", "names": [null, null, null, null, null, "ui_bulb"], "pitch": 9, "colors": 24, "sizes": [30], "tidy": true}]
 }
