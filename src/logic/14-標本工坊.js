@@ -81,7 +81,7 @@ function updateBusy(t){
   const it=sel!=null?S.grid[sel]:null;
   if(it&&it.st==='busy'){paintBusy(E.info,it,t);const ib=document.getElementById('infoBusy');if(ib)ib.textContent=Math.max(0,Math.ceil((it.job.until-t)/1000))+' 秒';}
 }
-function paintBusy(root,it,t){const tile=root.querySelector('.tile');if(!tile||!it.job)return;const left=Math.max(0,it.job.until-t);tile.style.setProperty('--k',(1-left/it.job.dur).toFixed(3));const ct=tile.querySelector('.ct');if(ct)ct.textContent=Math.ceil(left/1000)+'s';}
+function paintBusy(root,it,t){const tile=root.querySelector('.tile');if(!tile||!it.job)return;const left=Math.max(0,it.job.until-t);tile.style.setProperty('--k',(1-left/it.job.dur).toFixed(3));const ct=tile.querySelector('.ct');if(ct)ct.textContent=Math.ceil(left/1000)+'s';prepPaint(tile,it);}
 
 function placeItem(it,prefer){
   if(prefer!=null&&!S.grid[prefer]){S.grid[prefer]=it;popSet.add(prefer);return true;}
