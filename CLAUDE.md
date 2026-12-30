@@ -95,6 +95,7 @@
 |---|---|
 | `index.html` | 建置出來的整個遊戲，玩家載入的就是它。不要讀，也不要直接改 |
 | `og.png` | 分享到社群時顯示的預覽圖 |
+| `icons/` | 手機桌面和分頁的 app 圖示。原圖在 `art/app-icon/`，改了跑 `python tools/art/app_icon.py` 重做各種大小 |
 | `report-server/` | 玩家「回報問題」用的 Google Apps Script（`Code.gs`）和設定說明。改完 `Code.gs` 要照它的 README「管理部署作業 → 新版本」重新部署，網址才不會變 |
 | `LICENSE`、`OFL.txt` | 程式用 MIT 授權；字型用 OFL 授權 |
 
