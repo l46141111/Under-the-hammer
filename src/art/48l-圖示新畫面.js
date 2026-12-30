@@ -28,3 +28,5 @@ function iconTool(id,n){
   let c=iconCanvas(id,n);if(id==='bench'||id==='slots')c=iconPlus(c);
   return iconCv[k]=c;
 }
+// 介面小圖示（20×20，流程在 tools/art/ui_icons.py）：能用圖示講的就不寫字。圖放在樣式裡，存檔裡的通知才不會變大
+{const st=document.createElement('style');st.textContent=Object.keys(ART_ICON).filter(k=>k.startsWith('u_')).map(k=>`.uic.u-${k.slice(2)}{background-image:url(${iconCanvas(k,20).toDataURL()})}`).join('');document.head.appendChild(st);}

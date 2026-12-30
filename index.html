@@ -766,12 +766,27 @@ h1{font-size:24px;letter-spacing:.08em}
 .slot.need{position:relative}
 .slot.need::after{content:"";position:absolute;right:2px;top:2px;width:8px;height:8px;background:#C9A24A;border:2px solid var(--ink);z-index:2;pointer-events:none}
 /* 圖鑑：化石的研究進度 */
-.dxp{display:flex;align-items:center;gap:8px;margin-top:6px;max-width:320px}
-.dxp .meter{flex:1;margin:0}
-.dxp b{font-size:12px;font-weight:400}
-.dxr{font-size:12px!important;color:var(--ink-soft);margin:2px 0 0!important}
+.dxp{display:flex;align-items:flex-end;gap:4px;margin-top:8px;max-width:360px}
+.dxs{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.dxs>span{display:flex;gap:2px;width:100%}
+.dxp>.uic{margin:0 2px -3px 0}
+.dxs>span i{flex:1;min-width:4px;height:10px;box-sizing:border-box;border:1px solid var(--ink-soft);background:var(--tray)}
+.dxs>span i.on{background:#D9962A;border-color:#6E431D}
+.uic{display:inline-block;flex:none;width:20px;height:20px;background:center/20px 20px no-repeat;image-rendering:pixelated;vertical-align:middle;margin:-3px 1px}
+.uic.off{filter:grayscale(1);opacity:.4}
+.uic.big{width:60px;height:60px;background-size:60px 60px;margin:0}
+.bag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bagi{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 10px;font:inherit;color:inherit;background:var(--case);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
+.bagi:disabled{cursor:default}
+.bagi.none .uic{filter:grayscale(1);opacity:.4}
+.bagn{position:absolute;right:6px;top:4px;font-size:12px}
+.bage{display:flex;align-items:center;gap:2px;font-size:12px}
+.dxf{display:flex;gap:4px;align-items:flex-start}
+.dxf .uic{margin:0}
+.sil .tile{background:var(--tray);box-shadow:none;border:1px dashed var(--ink-soft)}
+.sil .tile .g{filter:brightness(0);opacity:.45}
+.sil .tile .qd,.sil .tile .chipb{display:none}
 .dx.full{border-color:#C9A24A}
-.dxq{color:var(--ink-soft);opacity:.75;margin-right:4px}
 /* 市集 */
 .lot .eye{color:var(--warn)}
 .kunp{display:inline-block;margin:2px 4px 2px 0;padding:0 6px;font-size:12px;background:#2F6E5A;color:#fff}
@@ -795,6 +810,7 @@ h1{font-size:24px;letter-spacing:.08em}
 
 /* 窄手機（380px 以下）：狀態列縮小內距和字；放在最後，才蓋得過前面的字級設定 */
 @media (max-width:380px){.stats{gap:5px}.stats .stat{padding:4px 5px}.stats .stat .k{font-size:10.5px;letter-spacing:0}.stats .stat .v{font-size:14px}.snx{font-size:10.5px}.xs-hide{display:none}.log-head span:first-child{white-space:nowrap}}
+@media (max-width:430px){.callab{display:none}}
 </style>
 
 <div class="app" id="app" data-view="field">
@@ -805,8 +821,9 @@ h1{font-size:24px;letter-spacing:.08em}
     </div>
     <div class="mast-actions">
       <button class="btn" id="pauseBtn" type="button" aria-pressed="false"><i class="hico i-pause" aria-hidden="true"></i>暫停</button>
-      <button class="btn" id="calBtn" type="button"><i class="hico i-cal" aria-hidden="true"></i>行事曆<i class="caldot" id="calDot" hidden></i></button>
+      <button class="btn" id="calBtn" type="button" aria-label="行事曆"><i class="hico i-cal" aria-hidden="true"></i><span class="callab">行事曆</span><i class="caldot" id="calDot" hidden></i></button>
       <button class="btn" id="dexBtn" type="button"><span class="bkl">圖鑑</span> <b class="num" id="dexCount">0</b><i class="bkdot" hidden></i></button>
+      <button class="btn" id="bagBtn" type="button" aria-label="包包"><i class="uic u-bag" aria-hidden="true"></i><b class="num" id="bagCount">0</b></button>
       <button class="btn" id="setBtn" type="button">設定</button>
     </div>
   </header>
@@ -856,7 +873,7 @@ h1{font-size:24px;letter-spacing:.08em}
             <li>敲到富集層，之後 8 鎚收穫變多</li>
             <li id="tipTool" hidden>有紋路的岩塊改用鑿子，比較不會敲壞</li>
           </ul>
-          <div class="factions"><span>標本箱 <b class="num" id="boxCountF">0/24</b></span><button class="btn" id="newOc" type="button">換一片露頭</button><button class="btn" id="lunchBtn" type="button" hidden></button><button class="btn" type="button" data-rest>收工，休息到明天</button></div>
+          <div class="factions"><span>標本箱 <b class="num" id="boxCountF">0/24</b></span><button class="btn" id="newOc" type="button">換一片露頭</button><button class="btn" type="button" data-rest>收工，休息到明天</button></div>
         </div>
       </div>
       <div class="notice" id="mmNote" hidden>
@@ -945,12 +962,18 @@ h1{font-size:24px;letter-spacing:.08em}
 <div class="ghost" id="ghost" hidden aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
+<div class="modal" id="bagModal" hidden role="dialog" aria-modal="true" aria-labelledby="bagH">
+  <div class="msheet narrow">
+    <div class="mhead"><h2 id="bagH">包包</h2><button class="btn" data-close type="button">關閉</button></div>
+    <div class="bag" id="bagBody"></div>
+  </div>
+</div>
+
 <div class="modal" id="dexModal" hidden role="dialog" aria-modal="true" aria-labelledby="dexH">
   <div class="msheet">
     <div class="mhead"><h2 id="dexH">標本圖鑑<span class="num" id="dexTitleCount"></span></h2><button class="btn" data-close type="button">關閉</button></div>
     <div class="btabs" id="bookTabs" role="tablist" aria-label="館長手冊" hidden></div>
-    <div data-bp="dex"><p class="fine" style="margin-top:0">自己採集的標本，或送鑑定確認是真品的，才會收進圖鑑。</p>
-    <div id="dexBody"></div></div>
+    <div data-bp="dex">    <div id="dexBody"></div></div>
     <div data-bp="coll" id="collBody" hidden></div>
     <div data-bp="sk" id="skBody" hidden></div>
     <div data-bp="note" id="noteBody" hidden></div>
@@ -1566,7 +1589,7 @@ function pixOverlays(){
 let S=null, sel=null, selCase=null, casePop=null, lastT=0, lastSave=0, drag=null, inTick=false, overEl=null, resetArm=0, booted=false;
 const popSet=new Set();
 const E={};
-['app','column','fx','ghost','toasts','money','dayK','todayV','dayWx','dayClock','dayTime','rep','repBar','stam','stamBar','stamNext','stamStat','badge','mkDot','calBtn','log','logText','logMore','logSr','where','questText','questReward','siteName','siteMeta','travelBtn','fieldBody','mmNote','mmNoteText','goMarket','bugModal','bugBtn','pauseBug','bugMsg','bugContact','bugHp','bugSave','bugSend','bugStatus','outcrop','boxCountF','newOc','boxCount','takeAll','splitAll','tray','info','mkName','mkMeta','mkBody','boxList','benchCount','staff','wxBar','wxClosed','bulkBtn','staffWage','dayLen','dayLenTxt','eshopPick','eshopLog','shopDot','sortBar','eshop','eshopMeta','offer','musDot','dayov','dayDate','dayH','wxIcon','wxName','wxDesc','dayList','dayEv','dayGo','ops','cases','cinfo','ov','ovTitle','ovCues','ovArt','ovBig','ovMsg','ovBatch','shareBtn','shareModal','shareImg','shareTxt','shareDl','shareCopy','npcModal','npcH','npcT','npcPic','npcTx','npcActs','ovActs','ovSkip','feverTag','ofwrap','visitor','yday','shop','dexBtn','dexCount','setBtn','dexModal','dexBody','jnoteModal','jnoteBody','dayRem','digPanel','bigBox','plats','starCard','exCard','calModal','calBody','calDot','calStat','starK','pauseBtn','pauseov','pauseInfo','pauseGo','pauseSave','lockov','lockTake','slots','autoSaveTxt','expBtn','impBtn','xpanel','dexTitleCount','travelModal','travelBody','setModal','soundBtn','resetBtn'].forEach(id=>E[id]=document.getElementById(id));
+['app','bagBtn','bagCount','bagModal','bagBody','column','fx','ghost','toasts','money','dayK','todayV','dayWx','dayClock','dayTime','rep','repBar','stam','stamBar','stamNext','stamStat','badge','mkDot','calBtn','log','logText','logMore','logSr','where','questText','questReward','siteName','siteMeta','travelBtn','fieldBody','mmNote','mmNoteText','goMarket','bugModal','bugBtn','pauseBug','bugMsg','bugContact','bugHp','bugSave','bugSend','bugStatus','outcrop','boxCountF','newOc','boxCount','takeAll','splitAll','tray','info','mkName','mkMeta','mkBody','boxList','benchCount','staff','wxBar','wxClosed','bulkBtn','staffWage','dayLen','dayLenTxt','eshopPick','eshopLog','shopDot','sortBar','eshop','eshopMeta','offer','musDot','dayov','dayDate','dayH','wxIcon','wxName','wxDesc','dayList','dayEv','dayGo','ops','cases','cinfo','ov','ovTitle','ovCues','ovArt','ovBig','ovMsg','ovBatch','shareBtn','shareModal','shareImg','shareTxt','shareDl','shareCopy','npcModal','npcH','npcT','npcPic','npcTx','npcActs','ovActs','ovSkip','feverTag','ofwrap','visitor','yday','shop','dexBtn','dexCount','setBtn','dexModal','dexBody','jnoteModal','jnoteBody','dayRem','digPanel','bigBox','plats','starCard','exCard','calModal','calBody','calDot','calStat','starK','pauseBtn','pauseov','pauseInfo','pauseGo','pauseSave','lockov','lockTake','slots','autoSaveTxt','expBtn','impBtn','xpanel','dexTitleCount','travelModal','travelBody','setModal','soundBtn','resetBtn'].forEach(id=>E[id]=document.getElementById(id));
 
 function fresh(){const t=Date.now();return{v:2,money:5000,stam:20,ocLeft:OC_BASE,box:[],grid:Array(25).fill(null),cases:[null,null,null],
   upg:{hammer:0,case:0,box:0,map:0,kit:0,uv:0,torch:0,plat:0,quake:0,bench:0,slots:0,photo:0,seller:0},jnote:[],dex:{},seen:{},quest:0,region:'tw',site:'dahan',outcrop:null,ocNo:0,
@@ -1773,11 +1796,11 @@ function floatAt(el,text,cls){if(!el)return;const r=el.getBoundingClientRect();i
 function chips(el,color){if(RM||!el)return;const r=el.getBoundingClientRect();for(let k=0;k<7;k++){const c=document.createElement('i');c.className='chip';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';c.style.background=color;c.style.setProperty('--dx',(rnd()*80-40)+'px');c.style.setProperty('--dy',(-15-rnd()*50)+'px');c.style.setProperty('--rot',(rnd()*360)+'deg');E.fx.appendChild(c);setTimeout(()=>c.remove(),650);}}
 
 /* ================= 方塊 ================= */
-const tileName=it=>it.t==='rock'?(ROCK[it.rk]?shortOf(it):'？'):SPEC[it.id]?shortOf(it):'？';   // 格子下面的名字
+const tileName=it=>it.t==='rock'?(ROCK[it.rk]?shortOf(it):''):SPEC[it.id]?shortOf(it):'';   // 格子下面的名字
 function tileHTML(it){
-  if(!it||(it.t==='rock'?!ROCK[it.rk]:!SPEC[it.id]))return '<div class="tile" style="--c:#777"><span class="unk">？</span></div>';
+  if(!it||(it.t==='rock'?!ROCK[it.rk]:!SPEC[it.id]))return '<div class="tile" style="--c:#777"><span class="unk"></span></div>';
   if(it.id==='mbox'){const d=SPEC.mbox;return `<div class="tile dk" style="--c:${d.bg};--p:${texURI('velvet',d.bg)}">${glyph(d.g,d.fg,d.hi)}<span class="chipb">封箱</span></div>`;}
-  if(it.t==='rock'){const r=ROCK[it.rk],dk=isDark(r.color);return `<div class="tile lith${dk?' dk':''}" style="--c:${r.color};--p:${litURI(it.rk)}">${it.rich?`<span class="chipb o">${it.rich==='m'?'晶光':'化石紋'}</span>`:'<span class="chipb">?</span>'}</div>`;}
+  if(it.t==='rock'){const r=ROCK[it.rk],dk=isDark(r.color);return `<div class="tile lith${dk?' dk':''}" style="--c:${r.color};--p:${litURI(it.rk)}">${it.rich?`<span class="chipb o">${it.rich==='m'?'晶光':'化石紋'}</span>`:''}</div>`;}
   const d=SPEC[it.id], dk=isDark(d.bg);
   let cls='tile'+(dk?' dk':'')+(it.st==='raw'?' raw':'')+(it.st==='frag'?' frag':'');
   let over='', chip='', q='';
@@ -1911,23 +1934,22 @@ function renderInfo(){
   if(it.st==='raw'){
     if(d.proc==='prep'){
       const pro=d.size==='l'?2500:800, risk=Math.round((d.size==='l'?45:30)*(S.upg.kit?.5:1)*modM('diyRisk')*dxRisk(it.id));
-      if(!d.res) acts.push(`<button class="btn" type="button" data-act="diy"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round((S.upg.kit?15:25)*modM('diyTime'))} 秒</small></button>`);
+      if(!d.res) acts.push(`<button class="btn" type="button" data-act="diy"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round((S.upg.kit?15:25)*modM('diyTime'))} 秒 ${uic('crack','弄裂的機率')}${risk}%</small></button>`);
       acts.push(`<button class="btn primary" type="button" data-act="pro">送專業清修 <small>${nt(pro)} · 15 秒</small></button>`);
-      if(S.techs.length&&!d.res)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 8%</small></button>`);
-      hint=d.res?'這件太重要了，只能交給專業修復。':`自己清修有約 ${risk}% 的機率把它弄裂${diyBusy()?'；你手上現在有別的標本在修':''}。`+(S.techs.length&&!d.res&&tierOf(it.id)>=3&&!it.toTech?'稀有標本不會自動交給技師。':'');
+      if(S.techs.length&&!d.res)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>${uic('crack','損壞率')}8%</small></button>`);
+      hint=d.res?'這件太重要了，只能交給專業修復。':(S.techs.length&&!d.res&&tierOf(it.id)>=3&&!it.toTech?'稀有標本不會自動交給技師。':'');
     } else if(d.proc==='cut'){acts.push(`<button class="btn primary" type="button" data-act="cut">送切磨 <small>${nt(cutCost(d))} · 20 秒</small></button>`);hint='原石要切開打磨，才看得出它真正的樣子。';}
     else if(d.proc==='clean'){
-      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒</small></button>`);
+      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒 ${uic('crack','碰斷的機率')}${Math.round(15*modM('diyRisk')*dxRisk(it.id))}%</small></button>`);
       acts.push(`<button class="btn primary" type="button" data-act="proclean">送專業清修 <small>${nt(500)} · 10 秒</small></button>`);
-      if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 5%</small></button>`);
-      hint=`礦物表面常包著泥土和其他礦物。自己清修有約 ${Math.round(15*modM('diyRisk')*dxRisk(it.id))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
+      if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>${uic('crack','損壞率')}5%</small></button>`);}
     else if(d.proc==='jade'){acts.push(`<button class="btn primary" type="button" data-act="gamble">${it.jc&&it.jc.length?`繼續賭石（${jStageLabel(it)}）`:'開始賭石'}</button>`);hint='一步步切開，每一步都可以選擇繼續，或把石頭賣給攤商。攤商只照看得到的部分估價，而且會壓價。';}
     if(!d.res&&d.val>0)acts.push(`<button class="btn" type="button" data-act="sell">直接賣給標本商 <small>${nt(offer(it))}</small></button>`);
-    if(aidN('glue')&&!d.res&&dxOn(it.id)&&(d.proc==='prep'||d.proc==='clean'))acts.splice(1,0,`<button class="btn" type="button" data-act="gluejob" data-k="${d.proc==='prep'?'diy':'clean'}"${diyBusy()?' disabled':''}>塗加固膠清修 <small>不會弄壞 · 剩 ${aidN('glue')}</small></button>`);
+    if(aidN('glue')&&!d.res&&dxOn(it.id)&&(d.proc==='prep'||d.proc==='clean'))acts.splice(1,0,`<button class="btn" type="button" data-act="gluejob" aria-label="塗加固膠清修，不會弄壞，剩 ${aidN('glue')}" data-k="${d.proc==='prep'?'diy':'clean'}"${diyBusy()?' disabled':''}>${uic('glue')}${uic('crack')}0% <small>×${aidN('glue')}</small></button>`);
   } else if(it.st==='busy'){hint=`${it.job&&it.job.kind==='tech'?'技師正在處理':'處理中'}，還要 <span class="num" id="infoBusy"></span>。`;}
   else{
     acts.push(`<button class="btn primary" type="button" data-act="show">展示</button>`);
-    if(it.cert===null){const c=apCost(d);acts.push(`<button class="btn" type="button" data-act="appraise">送鑑定 <small>${nt(c)}</small></button>`);if(aidN('cert'))acts.push(`<button class="btn" type="button" data-act="certuse">用鑑定卡 <small>剩 ${aidN('cert')}</small></button>`);}
+    if(it.cert===null){const c=apCost(d);acts.push(`<button class="btn" type="button" data-act="appraise">送鑑定 <small>${nt(c)}</small></button>`);if(aidN('cert'))acts.push(`<button class="btn" type="button" data-act="certuse" aria-label="用鑑定卡，剩 ${aidN('cert')}">${uic('cert')} <small>×${aidN('cert')}</small></button>`);}
     if(!d.res) acts.push(`<button class="btn" type="button" data-act="sell">賣給標本商 <small>${nt(offer(it))}</small></button>`);
     if(it.st==='frag'){
       const pj=S.grid.findIndex((o,j)=>j!==sel&&canMerge(it,o)&&it.pair&&o.pair===it.pair);
@@ -3163,7 +3185,7 @@ function hud(t){
   E.rep.textContent=Math.floor(S.rep);E.repBar.style.width=S.rep+'%';
   const sk='★'+S.star;if(E.starK.textContent!==sk)E.starK.textContent=sk;const cs=!calSoon();if(E.calDot.hidden!==cs)E.calDot.hidden=cs;
   const mx=S.stamCap||stamMax();E.stam.textContent=`${S.stam}/${mx}`;E.stamBar.style.width=(S.stam/mx*100)+'%';
-  E.stamStat.classList.toggle('out',S.stam<=0);lunchBtn();
+  E.stamStat.classList.toggle('out',S.stam<=0);bagHud();
   const cr=canRest();document.querySelectorAll('[data-rest]').forEach(b=>{if(b.disabled===cr)b.disabled=!cr;});
 }
 function renderQuest(){
@@ -3199,7 +3221,7 @@ function tickBody(){
 }
 
 /* ================= 圖鑑 ================= */
-/* 化石的研究進度（Wei 2026/12/30、12/31）：還沒開圖鑑的化石，名字和說明都是一個「？」。
+/* 化石的研究進度（Wei 2026/12/30、12/31）：還沒開圖鑑的化石，名字是一個「？」，說明不顯示。「？」只用在這裡，其他地方都不要（Wei 2026/12/31）。
    清修完開圖鑑，一階一階慢慢開：第 1 階只有名字 → 第 2 階一句話說是什麼（加學名、分類）→ 之後 1～3 段細項。
    每開一階給一點獎勵，全部開完給大的。大型骨架和犀牛不分階，1 件就全開。
    一件標本只算一次：處理好、而且確定是真品（自己採的，或送鑑定）。自己修、交給技師、送專業都算。
@@ -3210,7 +3232,7 @@ const AID={glue:'加固膠',food:'便當',cert:'鑑定卡'},FOOD_ST=5;
 const dxOn=id=>{const d=SPEC[id];return !!d&&d.cat==='化石'&&!d.nodex;};
 const dxTold=it=>!SITES[it.src];                       // 別人賣的、送的：對方說了是什麼，只是還沒確認
 const dxHid=it=>dxOn(it.id)&&!S.dex[it.id]&&it.cert!=='fake';
-function dxN(it,short){const d=SPEC[it.id],n=(short&&d.sn)||d.name;return !dxHid(it)?n:dxTold(it)?n+'？':DXU;}
+function dxN(it,short){const d=SPEC[it.id],n=(short&&d.sn)||d.name;return dxHid(it)&&!dxTold(it)?DXU:n;}
 const dxWhole=id=>!!(SPEC[id].res||BIGART[id]);         // 不分階的
 const dxCache={};
 // 細項：照句子切成 1～3 段，每段長度差不多；稀有的不容易再找到，段數少一點
@@ -3231,41 +3253,47 @@ const dxPerk=id=>!dxWhole(id);
 const dxRisk=id=>dxOn(id)&&dxPerk(id)&&(S.dxd||{})[id]?.5:1;
 const aidN=k=>(S.aid||{})[k]||0;
 const aidAdd=(k,n)=>{S.aid[k]=Math.max(0,aidN(k)+n);};
-const dxGift=id=>`補助 ${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?'，弄壞的機率減半':''}`;
-function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`${SPEC[id].name}的圖鑑 100%：${dxGift(id)}。`,c:'good'});}
+const dxGift=id=>`${uic('medal','100%')} ${uic('coin')}${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?` ${uic('crack','弄壞的機率')}-50%`:''}`;
+function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`${SPEC[id].name} ${dxGift(id)}`,c:'good'});}
+const dxAid=(id,s)=>s<2?'':s===2?(tierOf(id)>=3?'glue':'food'):s===3?'glue':'cert';   // 第 s 階給哪一種道具，第 1 階是錢
 // 開到第 s 階（不是最後一階）的獎勵，回傳要顯示的字
 function dxTip(id,s){
-  const t=tierOf(id);if(s<=1){S.money+=DX_TIP[t];return `補助 ${nt(DX_TIP[t])}`;}
-  const k=s===2?(t>=3?'glue':'food'):s===3?'glue':'cert';aidAdd(k,1);return `${AID[k]} +1`;
+  const t=tierOf(id);if(s<=1){S.money+=DX_TIP[t];return uic('coin')+nt(DX_TIP[t]);}
+  const k=dxAid(id,s);aidAdd(k,1);return `${uic(k,AID[k])}+1`;
 }
 function dxStudy(it){
   const id=it.id;if(!dxOn(id)||it.dx)return;it.dx=1;const a=dxCnt(id);S.dxn[id]=(S.dxn[id]||0)+1;
   if(S.dxd[id]||a>=dxNeed(id))return;
   const s=dxStg(id),got=S.dxr[id]||0;
-  if(s>=dxStages(id)){S.dxr[id]=s;dxPay(id);sfx.fever();toast(`${SPEC[id].name} <b>100%</b>　${dxGift(id)}`);}
-  else if(s>got){S.dxr[id]=s;const g=dxTip(id,s);toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>　${g}`);}
-  else toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>`);
+  if(s>=dxStages(id)){S.dxr[id]=s;dxPay(id);sfx.fever();toast(`${SPEC[id].name} ${dxGift(id)}`);}
+  else if(s>got){S.dxr[id]=s;const g=dxTip(id,s);toast(`${SPEC[id].name} ${g}`);}
+  else toast(`${SPEC[id].name} ${uic('brush','研究')}+1`);
 }
-// 說明文字：還沒開的部分，不管幾段都只放一個「？」
+// 說明文字：還沒開的部分不顯示
 function dxText(id){
   const d=SPEC[id],G=dxSegs(id),full=dxFull(id),s=dxStg(id);if(dxWhole(id))return `${d.tax?`<p class="tax">${d.tax}</p>`:''}<p>${d.desc}</p>`;
   const n=full?G.length:Math.max(0,s-2);
-  return (dxSci(id)?`${d.tax?`<p class="tax">${d.tax}</p>`:''}${n&&DX_DUP.has(id)?'':`<p>${DX_ONE[id]||''}</p>`}`:'')+G.slice(0,n).map(x=>`<p>${x}</p>`).join('')+(n<G.length?`<p class="dxq">${DXU}</p>`:'');
+  return (dxSci(id)?`${d.tax?`<p class="tax">${d.tax}</p>`:''}${n&&DX_DUP.has(id)?'':`<p>${DX_ONE[id]||''}</p>`}`:'')+G.slice(0,n).map(x=>`<p>${x}</p>`).join('');
 }
 let dxDug=null;
+const uic=(k,label)=>`<i class="uic u-${k}"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}></i>`;
+// 進度：一格就是一次清修（買得到、採不到的是鑑定），每一段上面是開到那一階的獎勵，拿到才亮
 function dxBar(id){
-  const p=dxPct(id);if(!dxDug)dxDug=new Set(Object.values(SITES).flatMap(s=>s.rows.flatMap(r=>r.con.map(c=>c[0]))));
-  const at=DX_AT[tierOf(id)],left=p>=100?0:at[dxStg(id)]-dxCnt(id);
-  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div>${left>0?`<p class="dxr">再${dxDug.has(id)?'清修':'鑑定'} ${left} 次，${(S.dxo||{})[id]?'有獎勵':'知道更多'}</p>`:''}`;
+  if(!dxDug)dxDug=new Set(Object.values(SITES).flatMap(s=>s.rows.flatMap(r=>r.con.map(c=>c[0]))));
+  const n=dxCnt(id),N=dxStages(id),at=dxWhole(id)?[1]:DX_AT[tierOf(id)],s=dxStg(id),dug=dxDug.has(id)||dxWhole(id);let h='',c=0;
+  for(let k=0;k<N;k++){const m=at[k]-c;h+=`<span class="dxs" style="flex:${1+m}">${uic(k===N-1?'medal':dxAid(id,k+1)||'coin').replace('uic ',`uic${s>k?'':' off'} `)}<span>${Array.from({length:m},(_,j)=>`<i${c+j<n?' class="on"':''}></i>`).join('')}</span></span>`;c=at[k];}
+  return `<div class="dxp" role="img" aria-label="${dug?'清修':'鑑定'} ${n}/${dxNeed(id)}">${uic(dug?'brush':'loupe')}${h}</div>`;
 }
 function dxInfo(it){
   const d=SPEC[it.id];if(!dxOn(it.id))return `<p>${d.desc}</p>`;
   if(S.dex[it.id])return dxText(it.id)+dxBar(it.id);
-  return `<p>${DXU}</p>`;
+  return '';
 }
+// 還沒收到的：標本的影子，和在哪裡找得到
+const dxSil=id=>`<div class="sw sil">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`,dxFind=d=>`<p class="dxf">${uic('pin','線索')}<span>${d.find}</span></p>`;
 function dxCard(id){
   const d=SPEC[id];
-  if(!S.dex[id])return `<div class="dx"><div class="sw"><span class="unk">？</span></div><div><h4>${DXU}</h4><p>線索：${d.find}</p></div></div>`;
+  if(!S.dex[id])return `<div class="dx">${dxSil(id)}<div><h4>${DXU}</h4>${dxFind(d)}</div></div>`;
   return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci&&dxSci(id)?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
 }
 // 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，後面每一階一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
@@ -3279,13 +3307,25 @@ function dxNorm(){
 }
 // 便當：在野外吃，體力 +5，不會超過上限
 const stamCapN=()=>S.stamCap||stamMax();
-function eatLunch(){if(aidN('food')<1||S.stam>=stamCapN())return;aidAdd('food',-1);const n=Math.min(FOOD_ST,stamCapN()-S.stam);S.stam+=n;sfx.take();toast(`體力 +${n}`);hud(now());save();}
-function lunchBtn(){const b=document.getElementById('lunchBtn');if(!b)return;const n=aidN('food');if(b.hidden!==(n<1))b.hidden=n<1;if(n){const h=`吃便當 <small>體力 +${FOOD_ST} · 剩 ${n}</small>`;if(b.dataset.n!==String(n)){b.dataset.n=n;b.innerHTML=h;}const x=S.stam>=stamCapN();if(b.disabled!==x)b.disabled=x;}}
+function eatLunch(){if(aidN('food')<1||S.stam>=stamCapN())return;aidAdd('food',-1);const n=Math.min(FOOD_ST,stamCapN()-S.stam);S.stam+=n;sfx.take();toast(`${uic('bolt','體力')}+${n}`);hud(now());save();}
+// 包包（Wei 2026/12/31）：道具都放這裡。便當直接吃；加固膠、鑑定卡會帶到工坊，選好用得上的那一件
+const BAG={food:()=>[['bolt','體力'],`+${FOOD_ST}`],glue:()=>[['crack','弄壞的機率'],'0%'],cert:()=>[['coin','鑑定費'],'0']};
+const bagPick=k=>k==='food'?(S.stam<stamCapN()?0:-1):S.grid.findIndex(it=>it&&it.t==='spec'&&(k==='glue'?it.st==='raw'&&dxOn(it.id)&&!SPEC[it.id].res&&(SPEC[it.id].proc==='prep'||SPEC[it.id].proc==='clean'):it.st==='ok'&&it.cert===null));
+function renderBag(){
+  E.bagBody.innerHTML=Object.keys(BAG).map(k=>{const n=aidN(k),[[ic,lb],v]=BAG[k]();
+    return `<button class="bagi${n?'':' none'}" type="button" data-bag="${k}"${n&&bagPick(k)>=0?'':' disabled'} aria-label="${AID[k]}，剩 ${n}"><i class="uic big u-${k}" aria-hidden="true"></i><span class="bagn num">×${n}</span><span class="bage num">${uic(ic,lb)}${v}</span></button>`;}).join('');
+}
+function bagUse(k){
+  const i=bagPick(k);if(aidN(k)<1||i<0)return;
+  if(k==='food'){eatLunch();renderBag();return;}
+  closeModal(E.bagModal);setView('lab');sel=i;renderGrid();renderInfo();E.info.scrollIntoView({block:'nearest'});save();
+}
+function bagHud(){const n=Object.keys(BAG).reduce((a,k)=>a+aidN(k),0);if(E.bagCount.textContent!==String(n))E.bagCount.textContent=n;}
 function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
   E.dexBody.innerHTML=RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(id=>{
     const d=SPEC[id],k=S.dex[id];if(dxOn(id))return dxCard(id);
-    return `<div class="dx"><div class="sw">${k?tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'}):'<span class="unk">？</span>'}</div><div><h4>${k?d.name:DXU}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}<p>${k?d.desc:'線索：'+d.find}</p></div></div>`;
+    return `<div class="dx">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<div><h4>${k?d.name:DXU}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}${k?`<p>${d.desc}</p>`:dxFind(d)}</div></div>`;
   }).join('')}</div>`).join('')}</div>`;}).join('');
   const nv=novList();if(nv.length)E.dexBody.innerHTML+=`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(id=>{const d=SPEC[id];return `<div class="dx"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:90,cert:'real'})}</div><div><h4>${d.name}</h4><p class="sciline">${sciHTML(d)}</p><p>${d.desc}</p></div></div>`;}).join('')}</div></div>`;
   E.dexTitleCount.textContent=`${dexCount()}/${DEX.length}`;E.dexTitleCount.hidden=v80Book();
@@ -3327,7 +3367,8 @@ function bind(){
   E.log.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();advanceLog();}});
   E.outcrop.addEventListener('click',e=>{const b=e.target.closest('.rock');if(!b||b.disabled)return;ctx();strike(+b.dataset.i);});
   E.newOc.addEventListener('click',()=>{if(!S.site)return;if(S.ocLeft<=0){sfx.deny();toast('今天不能再換露頭了。');return;}S.ocLeft--;S.outcrop=newOutcrop(S.site);renderField();renderOcBtn();sfx.take();save();});
-  document.getElementById('lunchBtn').addEventListener('click',eatLunch);
+  E.bagBtn.addEventListener('click',()=>{renderBag();openModal(E.bagModal);});
+  E.bagBody.addEventListener('click',e=>{const b=e.target.closest('[data-bag]');if(b&&!b.disabled)bagUse(b.dataset.bag);});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-rest]');if(b&&!b.disabled)rest();});
   E.travelBtn.addEventListener('click',()=>{renderTravel();openModal(E.travelModal);});
   E.goMarket.addEventListener('click',()=>setView('market'));
@@ -5120,7 +5161,7 @@ function renderColl(){
       <div class="bslots">${b.s.map((sl,k)=>{const it=a[k];
         if(it)return `<div class="bslot full"><div class="sw">${tileHTML(it)}</div><div><b>${dispName(it)}</b><small>品相 ${it.q}${it.dd?` · ${dayName(it.dd)}捐贈`:''}</small></div></div>`;
         const best=dn?null:collBest(b,k),known=sl.s&&S.dex[sl.s],inCase=!best&&S.cases.some(x=>x&&bundleFits(b,k,x));
-        const sw=sl.s&&SPEC[sl.s]&&(known||sl.nov)?`<div class="sw faint">${tileHTML({t:'spec',id:sl.s,st:'ok',q:80,cert:'real'})}</div>`:'<div class="sw faint"><span class="unk">？</span></div>';
+        const sw=sl.s&&SPEC[sl.s]&&(known||sl.nov)?`<div class="sw faint">${tileHTML({t:'spec',id:sl.s,st:'ok',q:80,cert:'real'})}</div>`:sl.s&&SPEC[sl.s]?dxSil(sl.s):'<div class="sw faint"><span class="unk"></span></div>';
         return `<div class="bslot">${sw}<div><b>${slotLabel(sl)}</b><small>${slotHint(sl)}</small>${best?`<button class="btn primary" type="button" data-don="${b.id}:${k}">捐出${best.where==='box'?'標本箱裡':best.where==='big'?'修好的':''}品相 ${best.it.q} 的那件</button>`:inCase?'<small class="w">展示櫃裡有一件，撤展後才能捐</small>':''}</div></div>`;}).join('')}</div></div>`;}).join('');
   h+='</div>';
   el.innerHTML=h;
@@ -5155,7 +5196,7 @@ function wingKey(w){return w.id+':'+w.b.map(b=>collArr(b).map(it=>it?it.id+it.q:
 function wingSrc(w){
   const cases=[],plat=[],ghost=[],groups=[];
   w.b.forEach(b=>{const a=collArr(b),g={b,start:cases.length,n:0};
-    b.s.forEach((sl,k)=>{if(sl.big){plat.push(a[k]||null);return;}cases.push(a[k]||null);ghost.push(a[k]?null:(sl.s&&(S.dex[sl.s]||sl.nov)?sl.s:'?'));g.n++;});
+    b.s.forEach((sl,k)=>{if(sl.big){plat.push(a[k]||null);return;}cases.push(a[k]||null);ghost.push(a[k]?null:(sl.s&&(S.dex[sl.s]||sl.nov)?sl.s:''));g.n++;});
     if(g.n)groups.push(g);});
   return{key:wingKey(w),cases,plat,ghost,groups,wing:w};
 }
@@ -5168,8 +5209,7 @@ function hallSrc(){
 function hallTheme(L){const T=HT[L.T],w=HALL.room!=='main'&&WING_BY[HALL.room];if(!w||!w.col)return T;return Object.assign({},T,{wall:w.col.wall,wallP:w.col.wallP});}
 function hallGhost(c,x,id){
   const B=HCASE_B;
-  if(id&&id!=='?'&&SPEC[id]){const sp=specFit(id,11,14,0,true);if(sp){c.save();c.globalAlpha=.28;c.drawImage(sp,hq(x+13-arW(sp)/2),hq(B-22-arH(sp)));c.restore();}}
-  else{hR(c,'rgba(255,255,255,.18)',x+11,B-34,4,1);hR(c,'rgba(255,255,255,.18)',x+14,B-33,1,3);hR(c,'rgba(255,255,255,.18)',x+12,B-30,2,1);hR(c,'rgba(255,255,255,.18)',x+12,B-28,2,1);}
+  if(id&&SPEC[id]){const sp=specFit(id,11,14,0,true);if(sp){c.save();c.globalAlpha=.28;c.drawImage(sp,hq(x+13-arW(sp)/2),hq(B-22-arH(sp)));c.restore();}}
   hR(c,'#F4EEE2',x+7,B-12,12,6);hR(c,'#B9AC92',x+9,B-10,8,1);hR(c,'#B9AC92',x+9,B-8,5,1);
 }
 // 牆上：展廳名稱的布條、每個計畫一塊小牌子；還沒開放的話，門口擺「整修中」
@@ -5666,7 +5706,7 @@ function renderNote(){
   const el=document.getElementById('noteBody');if(!el)return;noteCheck(true);
   const g=storyGoal();
   el.innerHTML=(g?`<p class="goal"><b>接下來</b>${g}</p>`:'')+`<div class="notes">${NOTE.map(p=>{const on=S.story.pg[p.id],unread=on&&!S.story.read[p.id];
-    if(!on)return `<div class="notep off"><b>？</b><span>${p.d}</span></div>`;
+    if(!on)return `<div class="notep off">${uic('loupe')}<span>${p.d}</span></div>`;
     return `<div class="notep"><h4>${p.t}${unread?'<i class="bdot" aria-label="新的一頁"></i>':''}</h4>${p.tx.map(t=>`<p>${t}</p>`).join('')}${p.id==='last'?`<p class="ann">${lastNote()}</p>`:''}</div>`;}).join('')}</div>`;
   NOTE.forEach(p=>{if(S.story.pg[p.id])S.story.read[p.id]=1;});renderBookBtn();
 }
@@ -8806,6 +8846,9 @@ const ART_FOS={"elrathia":{"48":{"p":"8b857e86807a7c777169645f65605b635e59625d58
 "oyster":{"48":{"p":"ede4cfe2d4bbdfd3b9e0d2b8e2d1b3ded1b8ddd1b4ddcfb5dcceb4daccb1d6c8aed0c3adc5baa6c8baa2c4b8a2c5b6a3c3b7a1c0b6a0c9b89cc2b6a0c2b69dbdb4a0c2b49dc0b39bbcb09ab8aa96b4a792b3a58fafa58fb2a38faea495c39d60c19b58b69e6e8c979886919183766a7d8b8e5b4f47564737","r":".......................CCCC...........................................C33oC..........................................C367kAC........................................C367kAC.........................................Co35k0AC........................................CAg6natAC......................................CA073AnAqC......................................CAmAc0n0ApC....................................CA0A05nnApC.....................................Cqj0cgAmAqC...................................CCA52ec5AfAAC...................................CA0A331A0eAAC...................................CA90AAA06dAAAC.................................CA08AAA06dAAAC..................................C0A3000edbA0AC..................................CA0A7ec64A0eAqC.................................CA4oA11jAAiAsqC.................................CA1j0AAA0xiAAtC................................CA0jeAAA0xiAAtC................................CA0A3j000ewvAsAAC...............................CAb0A6kgkwwApqAsC...............................CAb90A325AAAbArsBC..............................C0A3j0AAA00wvAqAzC..............................CmA33g000evwAAsAzC..............................CmA33gjgeevwAAsAzC.............................CAo0AA7je8havAoqAzC.............................C0A300A577gAA0oAsyC.............................CbA38k0AAAAAAnnAAoC.............................Cb0A66j0000AwmAAApC..............................Cb0A66jggg0Aw0AAApC............................CAA70A66fjgfAAAyAApC............................C0A2e0A3331wAByoAtC.............................CaA7km0AAAAAqznAAuC............................Ct90A5gj000rrxcAAAtC.............................Ct90A5gjggkrrx0AAAtC............................CaA20A7jgg4wtrAstAAC............................C8A99pA256vwAAArAsC..............................C0wA90kAAAAAyptAAAC..............................CfAA2d0yyyyloAA0C................................C0AA2ddyyyyloAAnC...............................C80A33996ynmAByhC................................Cn0eAA786gAABzgC.................................C320uAAAAyzzlC...................................Cm96000ycchC.....................................Cm96eekycchC.....................................CCC757fDCC.........................................CCCCC...................................................................."},"32":{"p":"ede4cfe1d4b9e1d2badfd2b8e3d0b2ded0b7ded1b5ddcfb6ddcfb4dcd0b3dbcdb2d7c9b0d0c3acc6bba5c5b9a5c4ba9fc4b8a1c3b9a3c9b89dc3b7a1c4b499c2b69fc2b69dc0b7a0c2b5a1bfb49fc1b39cbfb29bbaae9abd9e66c29c5ab4a691b1a48e8f989a8a96977d8d9183766a5b4f47","r":"................BBB...........................BB8mB...........................B6mAB...........................BjqbwB.........................B08AqAB........................BAA0qqAB........................Bv0dApAB.......................B0A310gAB.......................Ba0AA6dAAB.....................BA8AA0dAAB......................BAA7e6A0evB.....................BAsA1oAiAvB.....................B0hAA0iAAB.....................B0Al00huAwAB....................BcbA25AAcAwB....................BA30AA0utAAB....................BA1jlfguAAAB...................BA0A8lanuAsAB...................Bc190AAAArrAB...................BcA6l000upAAB...................BA8096ooAAAAAB..................B03gA311AzxAB...................BbA5l00wtdAAB...................Bw0Ajljmvt0AAB..................Bb308lj4wvAwAB...................BuA0fAAAyvAAB....................BA3dxyxpsAB.....................B8A2aaxrqzxB.....................B0hA89gAzzB......................Bk600yenB........................BBBhmyBB...........................BBB............."},"16":{"p":"ede4cfe3d5bce1d3b9ded3b8c4b7a0c2b69dc0b69bbaac93bf9e61b1a590c49d598a918f8c7f7183766a6e6157","r":"........e..............e5e.............e0e............e3de............ecce............e1de...........e20ae...........ecccce..........e24a9e..........e6ddde..........ecccce.........e0408de..........e73d9e...........eccce...........e0dbe............eee......"}},
 "snail":{"48":{"p":"ede2c9dbcaacdbc196cdc7aec2b89cd2b486c6b294c6a779bcaa85b5a98db5a27dac9873b8976aac967a8c78608a62406b5a4a54463b4f3829","r":".......................hh..............................................hh.............................................hgh.............................................h0h.............................................h1h.............................................hggh............................................h16h............................................h6dh...........................................h111h...........................................h6ggh...........................................hg66h...........................................h016dh..........................................h6611h.........................................h1066gh.........................................hegggdh.........................................h61111h.........................................h2576ddh........................................h775116h........................................h2276ggh.......................................h7egggddh.......................................he966555h.......................................h433177ch.......................................h44667777h......................................h6111557ch.....................................h61116ggggh.....................................hdegggddddh.....................................he66661116h.....................................h6100116dddh....................................h1111666666h....................................h666111116dh...................................hd1000166gggh...................................h61116gggdddh...................................hdeggg667777h...................................he6664455557ch..................................h6143348a7ccch.................................h61044499b7777h.................................h6669999441566h.................................hd611334116dggh.................................h6100116ggggd00h................................h6616ggg6000000h...............................h6666666600iiiif0h...............................h66666600iiiiff0h................................hddddd00iiiiff0h.................................hhddd00iiiiff0h...................................hhd00ffffffh......................................hh00ffff0h........................................hhhhhhhh................................................................"},"32":{"p":"ede2c9dbcaaccdc7aedbc196c2b89cd2b486c6b294c6a779b5a98db8976aac967a8c78608a62406b5a4a54463b4f3829","r":"...............ee..............................ee..............................ee..............................ee..............................ee.............................ede.............................e1ae............................e01e............................edde............................e01e............................e66e...........................e336ae..........................ebddde..........................e8115e..........................e4179e..........................e4155e.........................e116dde.........................ebdd666e........................e610116e........................e1166aae........................e611116e........................e0016dde.......................eabddd999e......................eb6884557e......................e1024469ae......................e11666666e......................e6116000c0e.....................e66600fffce.....................eeaa0cffcce.......................ee00cccce.........................eeccce............................eeee..........."},"16":{"p":"d8c8aab8a4868c786054463b5a3f2c","r":".......33..............03.............303.............303.............3023............3213...........30013...........30023...........32213...........300113..........300223.........30223333........32000443........30000443.........3003333..........3333......"}},
 "sanddollar":{"48":{"p":"e2d8bdcfc3a6bdb093aea08394866c7f70585e4d3e","r":".....................................................................................................................................................................................................................................................................................................................666666........................................6660000666....................................66600000000666................................666000000000000666.............................66000000444400000166...........................6600000444114440011166........................66600004441111114441111666.....................6600000441111551111441111166...................660000044111151151222441111166.................66000044411111511522222444111166................60000441111115111152222224411116...............6600044111111151111522222224411166..............6000441111111151111522222222441116.............660004111155111251152222552222411166............600044155111552251152255111552441116............600041151111115225522511111152241116............600441115111111522225111111522244116............600441111511111125521111115222244126............600041111255555525525555552222241226............600041112222222222222222222222242226............660041122222225512215522222222242266.............6004422222255111221115522222244226..............6011422222251115225111522222342226..............6111422222511115225111152223342226..............6611442222511115225111152233442266...............61114222251115222251115333342226................61114422251552222225515333442226................66111422255222222222255333422266.................611144222222222222233333442226..................661114422222222223333334422266...................6111144422222223333344422226....................6611111444422233344442222266.....................66111111144444444222222266.......................666111112222222222222666..........................66661222222222226666...............................66666666666666................................................................................................................................................................................................................................................................................................................."},"32":{"p":"e2d8bdcfc3a6bdb093aea08394866c7f70585e4d3e","r":".............666666.........................66000066......................666000000666..................6660000000000666..............66600000044000011666..........666000000444444111111666........600000044415514441111116.......66000044411155122444111166.....6600044411115115222244411166....6000041111115115222222411116...660004411111151152222224411166..600044111111251152222222441116.66000415555122511522255552411166600044511115522552255111154411166000411511111522225111115224111660044111551111255211115522244116600041122255522552255522222411166000412222222222222222222224112666014422222255122155222222442266.611142222251152251152222242226..611142222511152251115222242226..661144222511152251115222442266...6111422251152222511522242226....6111442215522222255123442226....6611142252222222222533422266.....61114422222222222233442226......66111444222222222344422266.......611111444422224444222226........661111111444444222222266.........6661111111222222222666............666611222222226666.................666666666666.........."},"16":{"p":"c9bd9f7f70585e4d3e","r":"......2222..........22000022.......2000000002.....200001000002...20000010000002.200000010000000220011000001100022000010101000002200000010000000220000010100000022000010001000002.20001000100002..20000000000002...200000000002....220000000022......22222222...."}}};
+
+/* 介面小圖示 20×20，由 tools/art/ui_icons.py 產生，不要手改 */
+Object.assign(ART_ICON,{"u_brush":{"20":{"p":"2a211af0b765d08f3fd99a48b8752f8a5320d5dbe0ffffff8d979ff4e6c4dcc391fff6dda98a57","r":"..................................000................01120..............013450.............013450.............013450.............013450............0013450............0663450............0676850.............076880.............09a680.............09baac0............09baac0............09baac0.............09aac0..............0ac00................00........................................................"}},"u_coin":{"20":{"p":"2a211affe08af2b93bd9962affe9a8b87a1c8a5614","r":"..............................................0000000...........00111111200........0222333332220......022334444433220.....022333333333220.....052223333322250.....0556222222265520.....055555655555220.....052555555522250....0255622222225550....022555556555550.....052225555555250.....055622222226550......0555556555550........00555555500...........0000000..............................................."}},"u_food":{"20":{"p":"2a211ae8bd7c8f5c2b6e431df6f3eaffffffc07a38e0a45c9a5424d8d3c46f3813e8756ac0392f8fc65a5f9a3aa86a34fbf0d03d6b24f0a62c","r":".........................................000000000000000000.011111111111111111200133333333333333332001344544443676668320013444494436667683200134944454388888a3200134444449388a888320013444944438888a8320013454bc443333333320013444cc443deefgg32001349444943ehdfii32001344445443eeefii32001344944943edhfgg3200133333333333333332002222222222222222220.000000000000000000........................................."}},"u_glue":{"20":{"p":"2a211a66727e3d4650222a31d58b3da55f22b5692ae3a2577a4116f7f0dc5aa3d8d9cda9cfeaff","r":".......000000.............01122230............01122230............01122230............01122230.............045550..............045550.............06666660...........0766666660.........077666666680........076666666680........09999aa999b0........0999aaaa99b0........0999acaa99b0........099aaaaaa9b0........0bbbbaabbbb0........076666666680........076666666680........068888888880.........0000000000....."}},"u_cert":{"20":{"p":"2a211afffaf0d6c9a4f7f0dcc9a24a6b76809aa3a9c8372de2584bfff3e8","r":".......................00000000000000.....0111111111111120....0344444444444420....0333333333333320....0333333333333320....0335555555553320....0333333333333320....0336666666333320....0333333333333320....0336666666633320....0333333337773320....0336666378887320....0333333788889720....0333333788898720....0333333798988720....0333333379887320....0222222227772220.....00000000000000......................."}},"u_medal":{"20":{"p":"2a211a4a7fd02f5fa8b63a31dd6156f2b93bffe9a8b87a1cd9962afff3c4","r":"....00000..00000.......01112200334440......01112200334440.......011122334440........011122334440.........0111334440..........0111334440...........05566640...........0666555570.........065588885570.......0565889988550.......05688899888570......05689999998570......05688999988570......05588988988570.......055888888570........075588885770.........0755555770...........00777700..............0000........"}},"u_crack":{"20":{"p":"2a211ae0503fd6b27cf3dcb0b58d58a8804e8a6236","r":"...........................00000001..........0023322001.........023322200100.......02322422001250.....024222666000140.....0224262222000150...023226222000012250..023262220001162250..023262256012262250..043462250001264450..022262225000162250..052226222200012550...0224262000014250.....04222000112240......05222001422550.......005400124500..........05500150.............000010..........................."}},"u_bolt":{"20":{"p":"2a211affe9a8f2b93bc98a1e","r":"...........000................01220..............012230..............012230.............012230.............0122230.............012230.............0122230000.........012222222230.......021222222230........01222222230........022222222230.........0000022230.............022230..............02230...............02230...............0230...............0230................020..................0............"}},"u_pin":{"20":{"p":"2a211ac8372df08a7dfff3e88f221b","r":"........0000..............00121100...........0122111110.........012111111110........011113311110.......02111333311110......02113333331140......02113333331140......01111333311410.......011113311140........011111111410.........0111111140..........0111111410...........01111140............01111440.............011140..............011440...............0140................0140.................00........."}},"u_loupe":{"20":{"p":"2a211ac4ccd27d8790a9d8eeffffff7fb9d68a5320d99a48","r":".....00000.............00111120...........0111111110.........011113331110........0113344333120......011134333331120.....011343333333120.....011343333333120.....011333333333120.....021133333351220......0113333553120........0111333112060........0211112206660........0222220676660........00000.0676660..............0676660..............0676660..............06760................060..................0..."}},"u_bag":{"20":{"p":"2a211a6e431d6fa05f4f7a455d8c50a8702f38582ff2c65a3d6235","r":".......000000.............01111110...........0110000110..........0110000110.........022222222230.......02445444454460......02445444454460......02445444454460......02445444454460......02665666656660.....0023373333733600...048233333333336660..048236666666636660..048234447744436660..048234444444436660..048234444444436660..088236666666636660...0066666666666600......000000000000........................"}}});
 /* ================= 圖示：Gemini 重繪的礦物、玉石、工具 =================
    圖在 assets/48k：ART_ICON[代號][大小]，p 是配色、r 是格子。礦物有 32 和 16（貨架），升級是 54，鎚子和鑿子另外有 32（工具列、展示廳），原始流程在 art/scenes/icons/。
    恆春的螺和貝在 assets/48m（ART_HC），大小是 48、32、16，流程在 art/scenes/fossils-hengchun/；Gemini 重畫的 11 種化石在 assets/48n（ART_FOS），流程在 art/scenes/fossils/；其他化石還是 40-標本畫法 的圖。沒有新圖的就用原本的。
@@ -8836,6 +8879,8 @@ function iconTool(id,n){
   let c=iconCanvas(id,n);if(id==='bench'||id==='slots')c=iconPlus(c);
   return iconCv[k]=c;
 }
+// 介面小圖示（20×20，流程在 tools/art/ui_icons.py）：能用圖示講的就不寫字。圖放在樣式裡，存檔裡的通知才不會變大
+{const st=document.createElement('style');st.textContent=Object.keys(ART_ICON).filter(k=>k.startsWith('u_')).map(k=>`.uic.u-${k.slice(2)}{background-image:url(${iconCanvas(k,20).toDataURL()})}`).join('');document.head.appendChild(st);}
 /* ================= 天氣、行事曆、懷錶、燈泡 =================
    雲、太陽、沙塵、溫度計這些圖在 assets/48k（ART_ICON 的 wx_、ui_），Gemini 畫的，流程在 art/scenes/icons/。
    閃電、大浪、雨、雪、飛沙是照真實照片一格一格畫的，颱風照衛星照片的樣子收成一團（Wei 2026/12/30 退掉 Gemini 畫的那幾種：太 AI、不連續、不符合現實、前後不對），開場那張天氣大圖才會動。整張是 40×40。
@@ -9312,7 +9357,7 @@ async function playSplit(r){
     for(let n=0;n<[0,2,4,7,10][r.tier];n++){const a=Math.random()*6.28;P.stars.push({x:Math.round(SP_CX+Math.cos(a)*(20+Math.random()*9)),y:Math.round(cy+Math.sin(a)*(16+Math.random()*7)),ph:Math.random()*60|0,c:pick(sc)});}
     fanfare(r.tier);E.ovBig.textContent=TNAME[r.tier]+'！';E.ovBig.className='ovbig t'+r.tier;
     const hid=dxHid({id:r.hid,src:r.src});
-    E.ovMsg.textContent=hid?`${DXU}　要清修。`:d.name+(d.sci&&dxSci(r.hid)?`（${sciText(d)}）`:'')+(d.proc==='prep'?'，還卡在岩石裡，要清修。':d.proc==='cut'?'的原石，要切磨。':'，要清修。');
+    E.ovMsg.innerHTML=hid?DXU+uic('brush','要清修'):d.name+(d.sci&&dxSci(r.hid)?`（${sciText(d)}）`:'')+(d.proc==='prep'?uic('brush','要清修'):d.proc==='cut'?'的原石，要切磨。':uic('brush','要清修'));
     if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
     spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
   }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}

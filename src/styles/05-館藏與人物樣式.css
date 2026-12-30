@@ -97,12 +97,27 @@
 .slot.need{position:relative}
 .slot.need::after{content:"";position:absolute;right:2px;top:2px;width:8px;height:8px;background:#C9A24A;border:2px solid var(--ink);z-index:2;pointer-events:none}
 /* 圖鑑：化石的研究進度 */
-.dxp{display:flex;align-items:center;gap:8px;margin-top:6px;max-width:320px}
-.dxp .meter{flex:1;margin:0}
-.dxp b{font-size:12px;font-weight:400}
-.dxr{font-size:12px!important;color:var(--ink-soft);margin:2px 0 0!important}
+.dxp{display:flex;align-items:flex-end;gap:4px;margin-top:8px;max-width:360px}
+.dxs{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.dxs>span{display:flex;gap:2px;width:100%}
+.dxp>.uic{margin:0 2px -3px 0}
+.dxs>span i{flex:1;min-width:4px;height:10px;box-sizing:border-box;border:1px solid var(--ink-soft);background:var(--tray)}
+.dxs>span i.on{background:#D9962A;border-color:#6E431D}
+.uic{display:inline-block;flex:none;width:20px;height:20px;background:center/20px 20px no-repeat;image-rendering:pixelated;vertical-align:middle;margin:-3px 1px}
+.uic.off{filter:grayscale(1);opacity:.4}
+.uic.big{width:60px;height:60px;background-size:60px 60px;margin:0}
+.bag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bagi{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 10px;font:inherit;color:inherit;background:var(--case);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
+.bagi:disabled{cursor:default}
+.bagi.none .uic{filter:grayscale(1);opacity:.4}
+.bagn{position:absolute;right:6px;top:4px;font-size:12px}
+.bage{display:flex;align-items:center;gap:2px;font-size:12px}
+.dxf{display:flex;gap:4px;align-items:flex-start}
+.dxf .uic{margin:0}
+.sil .tile{background:var(--tray);box-shadow:none;border:1px dashed var(--ink-soft)}
+.sil .tile .g{filter:brightness(0);opacity:.45}
+.sil .tile .qd,.sil .tile .chipb{display:none}
 .dx.full{border-color:#C9A24A}
-.dxq{color:var(--ink-soft);opacity:.75;margin-right:4px}
 /* 市集 */
 .lot .eye{color:var(--warn)}
 .kunp{display:inline-block;margin:2px 4px 2px 0;padding:0 6px;font-size:12px;background:#2F6E5A;color:#fff}
@@ -126,3 +141,4 @@
 
 /* 窄手機（380px 以下）：狀態列縮小內距和字；放在最後，才蓋得過前面的字級設定 */
 @media (max-width:380px){.stats{gap:5px}.stats .stat{padding:4px 5px}.stats .stat .k{font-size:10.5px;letter-spacing:0}.stats .stat .v{font-size:14px}.snx{font-size:10.5px}.xs-hide{display:none}.log-head span:first-child{white-space:nowrap}}
+@media (max-width:430px){.callab{display:none}}

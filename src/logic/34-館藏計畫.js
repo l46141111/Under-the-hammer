@@ -170,7 +170,7 @@ function renderColl(){
       <div class="bslots">${b.s.map((sl,k)=>{const it=a[k];
         if(it)return `<div class="bslot full"><div class="sw">${tileHTML(it)}</div><div><b>${dispName(it)}</b><small>品相 ${it.q}${it.dd?` · ${dayName(it.dd)}捐贈`:''}</small></div></div>`;
         const best=dn?null:collBest(b,k),known=sl.s&&S.dex[sl.s],inCase=!best&&S.cases.some(x=>x&&bundleFits(b,k,x));
-        const sw=sl.s&&SPEC[sl.s]&&(known||sl.nov)?`<div class="sw faint">${tileHTML({t:'spec',id:sl.s,st:'ok',q:80,cert:'real'})}</div>`:'<div class="sw faint"><span class="unk">？</span></div>';
+        const sw=sl.s&&SPEC[sl.s]&&(known||sl.nov)?`<div class="sw faint">${tileHTML({t:'spec',id:sl.s,st:'ok',q:80,cert:'real'})}</div>`:sl.s&&SPEC[sl.s]?dxSil(sl.s):'<div class="sw faint"><span class="unk"></span></div>';
         return `<div class="bslot">${sw}<div><b>${slotLabel(sl)}</b><small>${slotHint(sl)}</small>${best?`<button class="btn primary" type="button" data-don="${b.id}:${k}">捐出${best.where==='box'?'標本箱裡':best.where==='big'?'修好的':''}品相 ${best.it.q} 的那件</button>`:inCase?'<small class="w">展示櫃裡有一件，撤展後才能捐</small>':''}</div></div>`;}).join('')}</div></div>`;}).join('');
   h+='</div>';
   el.innerHTML=h;

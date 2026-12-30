@@ -8,8 +8,9 @@
     </div>
     <div class="mast-actions">
       <button class="btn" id="pauseBtn" type="button" aria-pressed="false"><i class="hico i-pause" aria-hidden="true"></i>暫停</button>
-      <button class="btn" id="calBtn" type="button"><i class="hico i-cal" aria-hidden="true"></i>行事曆<i class="caldot" id="calDot" hidden></i></button>
+      <button class="btn" id="calBtn" type="button" aria-label="行事曆"><i class="hico i-cal" aria-hidden="true"></i><span class="callab">行事曆</span><i class="caldot" id="calDot" hidden></i></button>
       <button class="btn" id="dexBtn" type="button"><span class="bkl">圖鑑</span> <b class="num" id="dexCount">0</b><i class="bkdot" hidden></i></button>
+      <button class="btn" id="bagBtn" type="button" aria-label="包包"><i class="uic u-bag" aria-hidden="true"></i><b class="num" id="bagCount">0</b></button>
       <button class="btn" id="setBtn" type="button">設定</button>
     </div>
   </header>
@@ -59,7 +60,7 @@
             <li>敲到富集層，之後 8 鎚收穫變多</li>
             <li id="tipTool" hidden>有紋路的岩塊改用鑿子，比較不會敲壞</li>
           </ul>
-          <div class="factions"><span>標本箱 <b class="num" id="boxCountF">0/24</b></span><button class="btn" id="newOc" type="button">換一片露頭</button><button class="btn" id="lunchBtn" type="button" hidden></button><button class="btn" type="button" data-rest>收工，休息到明天</button></div>
+          <div class="factions"><span>標本箱 <b class="num" id="boxCountF">0/24</b></span><button class="btn" id="newOc" type="button">換一片露頭</button><button class="btn" type="button" data-rest>收工，休息到明天</button></div>
         </div>
       </div>
       <div class="notice" id="mmNote" hidden>
@@ -148,12 +149,18 @@
 <div class="ghost" id="ghost" hidden aria-hidden="true"></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
+<div class="modal" id="bagModal" hidden role="dialog" aria-modal="true" aria-labelledby="bagH">
+  <div class="msheet narrow">
+    <div class="mhead"><h2 id="bagH">包包</h2><button class="btn" data-close type="button">關閉</button></div>
+    <div class="bag" id="bagBody"></div>
+  </div>
+</div>
+
 <div class="modal" id="dexModal" hidden role="dialog" aria-modal="true" aria-labelledby="dexH">
   <div class="msheet">
     <div class="mhead"><h2 id="dexH">標本圖鑑<span class="num" id="dexTitleCount"></span></h2><button class="btn" data-close type="button">關閉</button></div>
     <div class="btabs" id="bookTabs" role="tablist" aria-label="館長手冊" hidden></div>
-    <div data-bp="dex"><p class="fine" style="margin-top:0">自己採集的標本，或送鑑定確認是真品的，才會收進圖鑑。</p>
-    <div id="dexBody"></div></div>
+    <div data-bp="dex">    <div id="dexBody"></div></div>
     <div data-bp="coll" id="collBody" hidden></div>
     <div data-bp="sk" id="skBody" hidden></div>
     <div data-bp="note" id="noteBody" hidden></div>

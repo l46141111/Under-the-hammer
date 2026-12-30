@@ -108,11 +108,11 @@ function floatAt(el,text,cls){if(!el)return;const r=el.getBoundingClientRect();i
 function chips(el,color){if(RM||!el)return;const r=el.getBoundingClientRect();for(let k=0;k<7;k++){const c=document.createElement('i');c.className='chip';c.style.left=(r.left+r.width/2)+'px';c.style.top=(r.top+r.height/2)+'px';c.style.background=color;c.style.setProperty('--dx',(rnd()*80-40)+'px');c.style.setProperty('--dy',(-15-rnd()*50)+'px');c.style.setProperty('--rot',(rnd()*360)+'deg');E.fx.appendChild(c);setTimeout(()=>c.remove(),650);}}
 
 /* ================= 方塊 ================= */
-const tileName=it=>it.t==='rock'?(ROCK[it.rk]?shortOf(it):'？'):SPEC[it.id]?shortOf(it):'？';   // 格子下面的名字
+const tileName=it=>it.t==='rock'?(ROCK[it.rk]?shortOf(it):''):SPEC[it.id]?shortOf(it):'';   // 格子下面的名字
 function tileHTML(it){
-  if(!it||(it.t==='rock'?!ROCK[it.rk]:!SPEC[it.id]))return '<div class="tile" style="--c:#777"><span class="unk">？</span></div>';
+  if(!it||(it.t==='rock'?!ROCK[it.rk]:!SPEC[it.id]))return '<div class="tile" style="--c:#777"><span class="unk"></span></div>';
   if(it.id==='mbox'){const d=SPEC.mbox;return `<div class="tile dk" style="--c:${d.bg};--p:${texURI('velvet',d.bg)}">${glyph(d.g,d.fg,d.hi)}<span class="chipb">封箱</span></div>`;}
-  if(it.t==='rock'){const r=ROCK[it.rk],dk=isDark(r.color);return `<div class="tile lith${dk?' dk':''}" style="--c:${r.color};--p:${litURI(it.rk)}">${it.rich?`<span class="chipb o">${it.rich==='m'?'晶光':'化石紋'}</span>`:'<span class="chipb">?</span>'}</div>`;}
+  if(it.t==='rock'){const r=ROCK[it.rk],dk=isDark(r.color);return `<div class="tile lith${dk?' dk':''}" style="--c:${r.color};--p:${litURI(it.rk)}">${it.rich?`<span class="chipb o">${it.rich==='m'?'晶光':'化石紋'}</span>`:''}</div>`;}
   const d=SPEC[it.id], dk=isDark(d.bg);
   let cls='tile'+(dk?' dk':'')+(it.st==='raw'?' raw':'')+(it.st==='frag'?' frag':'');
   let over='', chip='', q='';
