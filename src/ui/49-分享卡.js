@@ -29,15 +29,15 @@ function shareFindCanvas(f){
   const f2=sz=>`${sz}px PixelTC, "Noto Sans TC", sans-serif`;x.textBaseline='top';let y=110;const X=520;
   x.fillStyle='#98A5A4';x.font=f2(26);x.fillText('今天的大發現',X,y);y+=50;
   x.fillStyle=col;x.font=f2(64);x.fillText(TNAME[f.tier]+'！',X,y);y+=92;
-  x.fillStyle='#F2F1EC';x.font=f2(44);x.fillText(d.name,X,y);y+=60;
-  if(d.sci){x.fillStyle='#C9CDD2';x.font='italic 28px "Noto Sans TC", serif';x.fillText(d.sci+(d.auth?' '+d.auth:''),X,y);y+=50;}
+  x.fillStyle='#F2F1EC';x.font=f2(44);x.fillText(dxN(f),X,y);y+=60;
+  if(d.sci&&!dxHid(f)){x.fillStyle='#C9CDD2';x.font='italic 28px "Noto Sans TC", serif';x.fillText(d.sci+(d.auth?' '+d.auth:''),X,y);y+=50;}
   if(s){x.fillStyle='#98A5A4';x.font=f2(24);x.fillText(s.name,X,y);y+=36;x.fillText(s.age,X,y);}
   x.fillStyle='#98A5A4';x.font=f2(22);const u='Under the Hammer · l46141111.github.io/Under-the-hammer';x.fillText(u,W-40-x.measureText(u).width,H-40);
   return c;
 }
 async function shareFind(f){
   let c;try{c=shareFindCanvas(f);}catch(e){toast('分享圖做不出來。');return;}
-  shareShow(c,`我在 Under the Hammer 剖出了${TNAME[f.tier]}的${SPEC[f.id].name}！${SITE_URL}`,'分享這個發現',`find-${f.id}.png`);
+  shareShow(c,`我在 Under the Hammer 剖出了${TNAME[f.tier]}的${dxHid(f)?'化石':SPEC[f.id].name}！${SITE_URL}`,'分享這個發現',`find-${f.id}.png`);
 }
 async function shareCard(){
   let c;try{c=shareCardCanvas();}catch(e){toast('分享圖做不出來。');return;}
