@@ -4,7 +4,7 @@
 
 | 檔案 | KB | 裡面的段落 |
 | --- | --- | --- |
-| shell/01-開頭.html | 2 |  |
+| shell/01-開頭.html | 7 |  |
 | styles/02-主要樣式.css | 64 | 點陣風介面 |
 | assets/03-embedded-font.txt | 96 | （內嵌資料，不要讀） |
 | styles/04-像素字樣式.css | 3 |  |
