@@ -85,3 +85,11 @@ Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral i
 - 防震固定座：Gemini 畫的太大（`quake-ref1.png`、`quake-ref2.png` 只當參考），改在 `icon_hand.py` 手畫。
 - 技師改由人物那一串重畫，遊戲裡先用原本的圖。
 - 阿肯色石英（2026/12/29）用 Wei 選的 Gemini 那張（`raw/fix1.png` 左半），只把下端的斷口換成跟上端一樣的六面尖頂，由 `tools/art/icon_hand.py` 的 `quartz()` 做。照晶形算出來的那版她不喜歡，不要再用。
+
+## 天氣和介面小圖（2026/12/30）
+
+同一個對話生兩張：`weather.png`（太陽、烈日、白雲、灰雲、雷雲、閃電、颱風、沙塵、溫度計、浪、行事曆、懷錶）和 `weather2.png`（雷雨雲、兩層的豪雨雲、雪雲、被風吹散的雲、毛毛雨的雲、燈泡），一格都是 9 像素。
+
+- 提示詞重點：same big square pixel blocks as the rough mineral specimens sheet；每件最多 24 格；every cloud must have a clearly different silhouette, wide and soft and puffy like cotton, never like a rock；懷錶要 plain empty cream dial, NO hands（指針由遊戲畫）。
+- 第一張的雷雲像石頭堆，沒有用，改用第二張的。
+- 雨、雪、熱浪、飛沙由 `src/art/48p-天氣和介面小圖.js` 一格一格畫，早上那張天氣大圖才會動。颱風逆時針轉（北半球）。

@@ -6,6 +6,8 @@ recipe.json：pack 是輸出的 JS；sources 每張原圖一筆：
   pitch：原圖一格是幾像素（礦物 9、工具 4.5），先還原成一格一像素，不會糊；
   crop：只用原圖的一塊（起點要是 pitch 的倍數）；
   tidy：清掉邊緣沾到的洋紅；glass：玻璃的範圍（還原後的格數）；
+  sat：飽和度，預設 1.05（梅雨的雲太粉紅，調成 0.2）；
+  join：相隔幾格以內算同一件（預設 1；太陽的光芒沒有連著，要 3）；
   sizes：要輸出的大小，例如 [32,16]。比原圖小才縮。
 輸出：out/*.png、contact.png（放大 4 倍檢查用）、pack 指定的 JS。每個圖示自己一份配色，不抖色，沒有半透明。"""
 import json, sys
@@ -59,14 +61,14 @@ def main():
     for s in R['sources']:
         im = Image.open(root / s['file']).convert('RGB'); a = snap(np.asarray(im.crop(s['crop']) if s.get('crop') else im), s['pitch']); fg = ~key_mask(a); a = tidy(a, fg, s.get('glass')) if s.get('tidy') else a; colors = s.get('colors', 32)
         if colors > len(CH): sys.exit(f'每個圖示最多 {len(CH)} 色')
-        boxes = reading_order([b for b in components(fg, 1) if (b[2] - b[0]) * (b[3] - b[1]) > 60])
+        boxes = reading_order([b for b in components(fg, s.get('join', 1)) if (b[2] - b[0]) * (b[3] - b[1]) > 60])
         if len(boxes) != len(s['names']): sys.exit(f"{s['file']}：找到 {len(boxes)} 個，名單有 {len(s['names'])} 個。{boxes}")
         for b, n in zip(boxes, s['names']):
             if n is None: continue
             rgb, m = a[b[1]:b[3], b[0]:b[2]], fg[b[1]:b[3], b[0]:b[2]]
             sizes = s['sizes']; data[n] = {}
             for z in sizes:
-                g = icon(rgb, m, z, colors if z > 16 else 16, 1.05); data[n][z] = code(*g); p = picture(*g); p.save(out / f'{n}-{z}.png')
+                g = icon(rgb, m, z, colors if z > 16 else 16, s.get('sat', 1.05)); data[n][z] = code(*g); p = picture(*g); p.save(out / f'{n}-{z}.png')
                 if z == sizes[0]: pics.append(p)
             print(f'{n} 原圖 {b[2] - b[0]}×{b[3] - b[1]}', end='　')
     top = next(p for p in root.parents if (p / 'src' / 'parts.json').exists())

@@ -29,78 +29,17 @@ const WX_TBL={
   de:[[['sun',.35],['cloud',.35],['rain',.3]],[['sun',.45],['storm',.2],['cloud',.2],['hot',.15]],[['sun',.35],['cloud',.35],['rain',.3]],[['cold',.4],['snow',.3],['cloud',.3]]],
   ma:[[['sun',.6],['hot',.3],['dust',.1]],[['hot',.7],['sun',.25],['dust',.05]],[['sun',.65],['hot',.2],['dust',.15]],[['sun',.7],['cloud',.2],['cold',.1]]]
 };
-function drawWx(x,id,f){
-  x.clearRect(0,0,32,32);const P=(i,j,c)=>{x.fillStyle=c;x.fillRect(Math.round(i),Math.round(j),1,1);};
-  const disk=(cx,cy,r,c)=>{for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+r*.6)P(cx+i,cy+j,c);};
-  const cloud=(ox,oy,lt,dk)=>{disk(ox+7,oy+7,5,dk);disk(ox+14,oy+5,6,dk);disk(ox+21,oy+8,4,dk);x.fillStyle=dk;x.fillRect(ox+3,oy+8,22,5);disk(ox+7,oy+6,4,lt);disk(ox+14,oy+4,5,lt);disk(ox+21,oy+7,3,lt);x.fillStyle=lt;x.fillRect(ox+4,oy+7,20,4);};
-  const sun=(cx,cy,c1,c2,c3)=>{const pl=(f>>5)%2;for(let k=0;k<8;k++){const a=k*Math.PI/4,L=(k%2?2:3)+pl;for(let r=8;r<8+L;r++)P(cx+Math.cos(a)*r,cy+Math.sin(a)*r,c2);}disk(cx,cy,6,c1);P(cx-2,cy-3,c3);P(cx-3,cy-2,c3);P(cx-2,cy-2,c3);};
-  // 雨滴是直的短線；div 是每幾個畫格往下一格（越大越慢），len 是雨滴長度
-  const rain=(n,div,c,len)=>{const cols=[4,8,12,16,20,24,27,6,10,14,18,22,26,5],st=Math.floor(f/div);for(let k=0;k<n;k++){const xx=cols[k%cols.length],y0=17+((st+k*5)%14);for(let j=0;j<len;j++){let y=y0+j;if(y>30)y-=14;P(xx,y,c);}}};
-  if(id==='sun')sun(16,16,'#FFD23D','#FFB52E','#FFF4B0');
-  else if(id==='cloud'){sun(22,10,'#FFD23D','#FFB52E','#FFF4B0');cloud(2+Math.round(Math.sin(f/40)),11,'#E4E8EA','#AEB6BA');}
-  else if(id==='hot'){sun(16,13,'#FF8A3D','#FF5A2E','#FFE0A0');for(const y of[26,29])for(let i=4;i<28;i++)P(i,y+Math.round(Math.sin((i+f/8)/2)),'#FFB070');}
-  else if(id==='storm'){cloud(2,3,'#6E7A80','#454F55');rain(8,3,'#7FB3FF',3);if(f%150<7){[[17,14],[16,15],[15,16],[14,17],[15,18],[16,18],[17,18],[16,19],[15,20],[14,21],[13,22],[12,23]].forEach(([a,b])=>P(a,b,'#FFE14D'));}}
-  else if(id==='typhoon'){
-    // 照衛星雲圖畫：中間是颱風眼和最白的眼牆，外面是濃密的雲團，最外圈是兩條螺旋雨帶；北半球的颱風逆時針轉
-    const n=2,k=.4,RC=7,RM=14.8,SS=4,t0=-f*.02;
-    const on=(px,py)=>{const dx=px-16,dy=py-16,r=Math.hypot(dx,dy);if(r<RC)return true;if(r>RM)return false;return Math.cos(n*(Math.atan2(dy,dx)-k*r-t0))>-1+1.75*(r-RC)/(RM-RC);};
-    for(let j=0;j<32;j++)for(let i=0;i<32;i++){
-      let c=0;for(let sj=0;sj<SS;sj++)for(let si=0;si<SS;si++)if(on(i+(si+.5)/SS,j+(sj+.5)/SS))c++;
-      if(c*2<SS*SS)continue;
-      const dx=i+.5-16,dy=j+.5-16,r=Math.hypot(dx,dy);
-      P(i,j,r<1.6?'#2F4555':r<3.6?'#FFFFFF':r<RC?(r>4.6&&Math.cos(n*(Math.atan2(dy,dx)-k*r-t0))<-.55?'#CFDCE5':'#EEF3F6'):r<RC+2.5?'#D8E3EA':r<RC+4.8?'#AFC1CD':'#8199A8');
-    }
-  }
-  else if(id==='dust'){disk(22,9,4,'#E8C88A');for(let k=0;k<34;k++){const xx=(k*11+Math.floor(f/3))%32,yy=(k*7)%30+1;P(xx,yy,k%3?'#C9A26A':'#A8804E');}}
-  else if(id==='gale'){
-    // 強風大浪：烏雲、被風吹斜的雨、底下翻起白頭的浪
-    cloud(2,2,'#8E9AA0','#5E6A70');
-    const st=Math.floor(f/3);for(let k=0;k<7;k++){const x0=5+k*4,y0=15+((st+k*3)%5);for(let j=0;j<3;j++)P(x0-j,y0+j,'#9CC4FF');}
-    for(let i=0;i<32;i++){const w=Math.sin((i+f/5)/2.6),y=26+Math.round(w*1.6);for(let yy=y;yy<32;yy++)P(i,yy,yy===y?'#4E94E8':yy===y+1?'#3576C8':'#2A5E9E');if(w>.7)P(i,y-1,'#FFFFFF');}
-  }
-  else if(id==='monsoon'){cloud(2,3,'#7E8A90','#556066');rain(12,2,'#8FC0FF',3);}
-  else if(id==='plum'||id==='rain'){cloud(2,3,id==='plum'?'#9AA6AC':'#B4BEC3',id==='plum'?'#6E7A80':'#87939A');rain(id==='plum'?11:7,id==='plum'?7:5,'#9CC4FF',2);}
-  else if(id==='cold'){
-    // 寒流：水銀很低的溫度計，旁邊一個往下的箭頭（氣溫下降）
-    const R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h);},OL='#2F4555',GL='#EEF4F8',MC='#3E86E0',MH='#9CC8F5',cx=11,top=3,bot=24,lvl=17;
-    disk(cx,bot,5,OL);R(cx-3,top+1,7,bot-top,OL);R(cx-2,top,5,1,OL);
-    disk(cx,bot,4,GL);R(cx-2,top+1,5,bot-top,GL);
-    disk(cx,bot,3,MC);R(cx-1,lvl,3,bot-lvl,MC);P(cx-1,bot-2,MH);P(cx-2,bot-1,MH);P(cx-1,bot-1,MH);
-    for(let y=top+3;y<lvl-1;y+=3){P(cx,y,'#B9CAD6');P(cx+1,y,'#B9CAD6');}
-    const dy=[0,1,2,1][Math.floor(f/10)%4],ax=24,y0=5+dy,y1=18+dy;
-    R(ax-1,y0,3,y1-y0,'#5FA8FF');[9,7,5,3,1].forEach((w,k)=>R(ax-(w>>1),y1+k,w,1,'#5FA8FF'));R(ax-1,y0,1,y1-y0,'#B9DCFF');
-  }
-  else if(id==='snow'){cloud(2,3,'#EEF2F5','#C3CDD4');const cols=[5,12,19,26,8,15,22],st=Math.floor(f/10);for(let k=0;k<cols.length;k++){const xx=cols[k],yy=19+((st+k*4)%11);P(xx,yy,'#FFFFFF');P(xx-1,yy,'#C9D8E6');P(xx+1,yy,'#C9D8E6');P(xx,yy-1,'#C9D8E6');P(xx,yy+1,'#C9D8E6');}}
-}
 /* 頂部的小時鐘：遊戲的一天是早上 8 點到傍晚 6 點；金色扇形是今天已經過去的時間 */
 function dayMins(t){const p=clamp((t-S.dayStart)/DAY,0,1);return 480+Math.floor(p*60)*10;}
 function drawDayClock(t){
   const c=E.dayClock;if(!c)return;const mins=dayMins(t),hh=Math.floor(mins/60),mm=mins%60;
   const tt=`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;
   if(E.dayTime.textContent!==tt)E.dayTime.textContent=tt;
-  const W=WX[S.wx];if(E.dayWx._w!==S.wx){E.dayWx._w=S.wx;E.dayWx.style.backgroundImage=`url(${wxIconURL(S.wx)})`;E.dayWx.title=`今天${W.full}`;E.dayWx.setAttribute('aria-label',`今天${W.full}`);}
+  const W=WX[S.wx];if(E.dayWx._w!==S.wx){E.dayWx._w=S.wx;E.dayWx.style.backgroundImage=`url(${wxIconURL(S.wx,true)})`;E.dayWx.title=`今天${W.full}`;E.dayWx.setAttribute('aria-label',`今天${W.full}`);}
   if(c._k===mins)return;c._k=mins;
   c.setAttribute('aria-label',`現在 ${tt}，野外的一天從 08:00 到 18:00`);
-  const x=c.getContext('2d'),N=26,C=13,TAU=Math.PI*2;x.clearRect(0,0,N,N);
-  const P=(i,j,col)=>{x.fillStyle=col;x.fillRect(Math.round(i),Math.round(j),1,1);};
-  const th=h=>((h%12)/12)*TAU,cw=(a,b)=>((b-a)%TAU+TAU)%TAU;
-  const a8=th(8),aNow=th(mins/60),aEnd=th(18),span=cw(a8,aNow),spanEnd=cw(a8,aEnd);
-  for(let j=0;j<N;j++)for(let i=0;i<N;i++){
-    const dx=i+.5-C,dy=j+.5-C,d=Math.hypot(dx,dy);if(d>12.6)continue;
-    if(d>11.2){P(i,j,'#2B2420');continue;}
-    let col='#F6EEDA';
-    if(d<=10.6&&mins>480){const a=(Math.atan2(dx,-dy)+TAU)%TAU,k=cw(a8,a);if(k<=span)col='#F2C14E';else if(k<=spanEnd)col='#EADFC4';}
-    else if(d<=10.6){const a=(Math.atan2(dx,-dy)+TAU)%TAU;if(cw(a8,a)<=spanEnd)col='#EADFC4';}
-    P(i,j,col);
-  }
-  for(let k=0;k<12;k++){const a=k/12*TAU,r=k%3?9.6:9.2;P(C-.5+Math.sin(a)*r,C-.5-Math.cos(a)*r,'#6B5A48');if(k%3===0)P(C-.5+Math.sin(a)*(r-1),C-.5-Math.cos(a)*(r-1),'#6B5A48');}
-  const hand=(a,len,col,w)=>{for(let r=0;r<=len;r+=.5){const px=C-.5+Math.sin(a)*r,py=C-.5-Math.cos(a)*r;P(px,py,col);if(w)P(px+Math.cos(a)*.6,py+Math.sin(a)*.6,col);}};
-  hand(th(mins/60),5.6,'#2B2420',true);
-  hand((mm/60)*TAU,8.6,'#8E3B2E',false);
-  P(C-.5,C-.5,'#2B2420');P(C-1,C-1,'#2B2420');
+  drawWatch(c.getContext('2d'),mins);
 }
-const wxIconCache={};
-function wxIconURL(id){if(wxIconCache[id])return wxIconCache[id];const c=cvs(32,32);drawWx(c.getContext('2d'),id,0);return wxIconCache[id]=c.toDataURL();}
 let lastPm=null;
 function renderWx(){
   if(!E.wxBar||!S.site){if(E.wxBar)E.wxBar.innerHTML='';return;}
