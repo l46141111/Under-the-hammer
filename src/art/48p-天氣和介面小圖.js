@@ -1,6 +1,6 @@
 /* ================= 天氣、行事曆、懷錶、燈泡 =================
    雲、太陽、沙塵、溫度計這些圖在 assets/48k（ART_ICON 的 wx_、ui_），Gemini 畫的，流程在 art/scenes/icons/。
-   閃電、大浪、雨、雪、飛沙是照真實照片一格一格畫的，颱風是真的衛星照片轉的（Wei 2026/12/30 退掉 Gemini 畫的那幾種：太 AI、不連續、不符合現實、前後不對），開場那張天氣大圖才會動。整張是 40×40。
+   閃電、大浪、雨、雪、飛沙是照真實照片一格一格畫的，颱風照衛星照片的樣子收成一團（Wei 2026/12/30 退掉 Gemini 畫的那幾種：太 AI、不連續、不符合現實、前後不對），開場那張天氣大圖才會動。整張是 40×40。
    一律由後往前畫：太陽最後面、雲蓋住太陽和閃電的頭、近的浪蓋住遠的浪。 */
 const WXN=40;
 // 把 40 格的圖放到畫布上，dx、dy 是離正中間幾格
@@ -10,32 +10,53 @@ function wxPut2(x,id,dx,dy,lean,tone){
   const c=iconCanvas('wx_'+id,WXN),d=c.getContext('2d').getImageData(0,0,WXN,WXN).data;let t=WXN,b=0;for(let k=3;k<d.length;k+=4)if(d[k]){const j=(k>>2)/WXN|0;t=Math.min(t,j);b=Math.max(b,j);}
   for(let j=t;j<=b;j++)for(let i=0;i<WXN;i++){const k=(j*WXN+i)*4;if(!d[k+3])continue;x.fillStyle=`rgb(${d[k]*tone[0]|0},${d[k+1]*tone[1]|0},${d[k+2]*tone[2]|0})`;x.fillRect(i+dx+Math.round(lean*(b-j)/(b-t)),j+dy,1,1);}
 }
+// 雲帶：[從哪個角度長出來, 往外繞多長（弧度）, 多粗]。形狀對照 NASA 的尼伯特颱風衛星照片
+const TY_ARMS=[[-2.6,3.5,3],[-.5,2.4,2.3],[1.2,2.9,2.5]],TY_BODY=11,TY_C=['#FFFFFF','#EDF3F8','#CFDDE8','#A9BDCD','#7E98AE'],TY_FRAMES=[];
+function typhoonCanvas(n){
+  if(TY_FRAMES[n])return TY_FRAMES[n];
+  const c=cvs(WXN,WXN),x=c.getContext('2d'),rot=-n*Math.PI/45,TAU=Math.PI*2,lim=(v,a,b)=>Math.max(a,Math.min(b,v));
+  for(let j=0;j<WXN;j++)for(let i=0;i<WXN;i++){
+    if(Math.hypot(i-19.5,j-19.5)<2.05){x.fillStyle='#1F3A52';x.fillRect(i,j,1,1);continue;}
+    let on=0,sum=0;
+    for(let q=0;q<9;q++){
+      const u=i-20+(q%3+.5)/3,v=(j-20+((q/3|0)+.5)/3)/.94,r=Math.hypot(u,v),t=Math.atan2(v,u)-rot;let val=(TY_BODY-r)/2.2,dark=0;
+      for(const[a,len,w]of TY_ARMS){const base=(((t-a)%TAU)+TAU)%TAU;for(const g of[base-TAU,base]){
+        if(g<-1.6||g>len)continue;const rc=(TY_BODY-1.2)*Math.exp(.2*g),grow=Math.min(1,(g+1.6)/1.6),ww=w*Math.pow(Math.min(1,(len-g)/len),.55)*grow;
+        val=Math.max(val,(ww-Math.abs(r-rc))/1.6);dark=Math.max(dark,Math.exp(-Math.pow((r-(rc-ww-.5))/.9,2))*Math.min(1,(g+1.6)/1.2));}}
+      if(val>0)on++;
+      let k=r<TY_BODY?0:(r-TY_BODY)*.275;if(r>3.2)k+=Math.max(0,Math.cos(2*(t-Math.log(r)/.42)))*lim((r-3)/5,0,1)*1.3;
+      sum+=k+dark*2.1+lim(.6-Math.max(-1,val),0,1)*1.3+Math.exp(-Math.pow((r-2.9)/.8,2))*.9+lim((r-TY_BODY+4)/5,0,1.6)+lim((u+v)/22,-.3,1)*.7;
+    }
+    if(on>4){x.fillStyle=TY_C[lim(Math.floor(sum/9+.35),0,4)];x.fillRect(i,j,1,1);}
+  }
+  return TY_FRAMES[n]=c;
+}
 const WX_RAIN={rain:[9,6,3],plum:[12,9,2],storm:[10,3,4],monsoon:[15,2,5]};   // 幾滴、幾個畫格落一格（越大越慢）、雨滴長度
 function drawWx(x,id,f){
   const N=WXN;x.clearRect(0,0,N,N);const P=(i,j,c,w=1,h=1)=>{x.fillStyle=c;x.fillRect(Math.round(i),Math.round(j),w,h);};
   // 太陽：光芒一伸一縮（離中心 9 格以外的往外推一格）
   const sun=()=>{if(!((f>>5)%2)){wxPut(x,'sun');return;}const c=iconCanvas('wx_sun',N),d=c.getContext('2d').getImageData(0,0,N,N).data;
     for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=(j*N+i)*4;if(!d[k+3])continue;const u=i+.5-N/2,v=j+.5-N/2,far=Math.hypot(u,v)>8.6;P(i+(far&&Math.abs(u)>4?Math.sign(u):0),j+(far&&Math.abs(v)>4?Math.sign(v):0),`rgb(${d[k]},${d[k+1]},${d[k+2]})`);}};
-  // 陰天和酷熱的太陽：Wei 選的最原本那顆，實心圓、左上一點亮、短短的光芒
-  const disk=(cx,cy,c1,c2,c3,noDown)=>{const pl=(f>>5)%2;for(let k=0;k<8;k++){if(noDown&&k===2)continue;const a=k*Math.PI/4,L=(k%2?3:4)+pl;for(let q=0;q<L;q++)P(cx+Math.cos(a)*(10+q),cy+Math.sin(a)*(10+q),c2);}
+  // 陰天的太陽：Wei 選的最原本那顆，實心圓、左上一點亮、短短的光芒
+  const disk=(cx,cy,c1,c2,c3)=>{const pl=(f>>5)%2;for(let k=0;k<8;k++){const a=k*Math.PI/4,L=(k%2?3:4)+pl;for(let q=0;q<L;q++)P(cx+Math.cos(a)*(10+q),cy+Math.sin(a)*(10+q),c2);}
     for(let j=-8;j<9;j++)for(let i=-8;i<9;i++)if(i*i+j*j<=69)P(cx+i,cy+j,c1);P(cx-3,cy-5,c3,2);P(cx-4,cy-4,c3,2);P(cx-5,cy-3,c3,1,2);};
   const drops=(top,n,div,len)=>{const st=Math.floor(f/div),H=N-top,cols=[7,13,19,25,31,10,22,28,16,34,5,35,12,24,30],row=[2,9,0,12,5,15,7,16,14,10,8,1,4,11,17];
     for(let k=0;k<n;k++){const y0=(st+row[k%15])%H;for(let j=0;j<len;j++){const y=(y0+j)%H;P(cols[k%15],top+y,j?'#3F86DE':'#8CBCF5');}}};
   if(id==='sun')sun();
   else if(id==='hot'){
-    // 酷熱：熱氣在前面，蓋住太陽的下緣
-    disk(20,16,'#FF8A3D','#FF5A2E','#FFE0A0',true);const T=f/9;
-    for(const[y,h]of[[24,14],[32,17]])for(let i=20-h;i<20+h;i++){const Y=y+Math.round(Math.sin(i/2.5+y+T)*1.4);P(i,Y,'#FFB070',1,2);P(i,Y+2,'#C9531F');}
+    // 酷熱：跟寒流同一支溫度計，換成紅色、水銀快到頂，旁邊箭頭往上（Wei 2026/12/31 說改成氣溫計）
+    const d=iconCanvas('wx_thermo',N).getContext('2d').getImageData(0,0,N,N).data,RED={'3290d8':'#FF6A4A','3288d1':'#F2543A','266abd':'#D93A2B','2365b5':'#C42E24'};
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=(j*N+i)*4;if(!d[k+3])continue;const h=[0,1,2].map(q=>d[k+q].toString(16).padStart(2,'0')).join('');P(i-7,j,RED[h]||(j>10&&j<20&&(i===19||i===20)?(i===19?'#F2543A':'#C42E24'):'#'+h));}
+    const y=11-[0,1,2,1][Math.floor(f/10)%4];
+    P(26,y+5,'#8E2A1E',5,11);P(27,y+4,'#FF7A52',3,11);[11,9,7,5,3].forEach((w,k)=>P(28-(w>>1),y+4-k,'#8E2A1E',w,1));P(28,y-1,'#8E2A1E');[9,7,5,3,1].forEach((w,k)=>P(28-(w>>1),y+4-k,'#FF7A52',w,1));P(27,y+5,'#FFC9A8',1,9);
   }
   else if(id==='cloud'){
     // 陰天：太陽在最後面，灰雲蓋住它，白雲再蓋在灰雲前面
     const s=Math.round(Math.sin(f/40));disk(23,14,'#FFD23D','#FFB52E','#FFF4B0');wxPut2(x,'rain',6-s,2,0,[1,1,1]);wxPut(x,'cloud',-5+s,8);
   }
   else if(id==='typhoon'){
-    // 颱風：NASA 的尼伯特颱風衛星照片（assets/48q），一格取四點的平均亮度再換成六種顏色。北半球逆時針轉
-    const a=f*.02,C=Math.cos(a),D=Math.sin(a),CO=['#FFFFFF','#EDF3F7','#D3DFE8','#B3C5D3','#8FA6B8','#6C8598'];
-    for(let j=0;j<N;j++)for(let i=0;i<N;i++){let t=0;for(const[p,q]of[[.25,.25],[.75,.25],[.25,.75],[.75,.75]]){const u=(i+p-N/2)*2,v=(j+q-N/2)*2,X=Math.floor(u*C-v*D+40),Y=Math.floor(u*D+v*C+40);if(X>=0&&Y>=0&&X<80&&Y<80)t+=parseInt(TYPHOON_LUM[Y*80+X],16)/4;}
-      if(Math.hypot(i+.5-N/2,j+.5-N/2)<2){P(i,j,'#1F3A52');continue;}if(t>=6.6)P(i,j,CO[t>14.4?0:t>13.2?1:t>11.9?2:t>10.4?3:t>8.6?4:5]);}
+    // 颱風：中間厚實的圓雲團、小小的颱風眼，三條粗細不同的雲帶往外甩。北半球逆時針轉。一圈切成 90 格，畫過的留著
+    x.drawImage(typhoonCanvas(Math.floor(f/3)%90),0,0);
   }
   else if(id==='dust'){const s=Math.round(Math.sin(f/30));for(let j=-7;j<7;j++)for(let i=-7;i<7;i++){const r=Math.hypot(i+.5,j+.5);if(r<7)P(14+i,10+j,r>5.8?'#C99A5C':'#EBCB8C');}const D=iconCanvas('wx_dust',N);for(const[i,y]of[[-2,14],[7,17],[0,22],[7,24]])x.drawImage(D,7,14,12,16,i+s,y,12,16);wxPut(x,'dust',7,10);P(0,37,'#C08F5A',15,3);for(let k=0;k<12;k++){const r=(k*13+Math.floor(f/3))%N;P(r,3+(k*7)%14,k%3?'#C9A26A':'#A8804E',2);}}
   else if(id==='gale'){

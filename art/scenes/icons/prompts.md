@@ -93,6 +93,7 @@ Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral i
 - 提示詞重點：same big square pixel blocks as the rough mineral specimens sheet；每件最多 24 格；every cloud must have a clearly different silhouette, wide and soft and puffy like cotton, never like a rock；懷錶要 plain empty cream dial, NO hands（指針由遊戲畫）。
 - 第一張的雷雲像石頭堆，沒有用，改用第二張的。
 - 陰、酷熱、雷雨、颱風、強風：Wei 2026/12/30 圈起來退掉，「圖太AI 不夠連續 不符合現實」「素材前後擺放方式不夠好」。改照真實照片在 `src/art/48p-天氣和介面小圖.js` 一格一格畫：閃電細、有分岔、從雲底出來，浪連成一片、背風面比較陡。
-- 颱風直接用 NASA 的尼伯特颱風衛星照片轉（[來源](https://science.nasa.gov/earth/earth-observatory/typhoon-nepartak-88331/)，`tools/art/typhoon.py`）。公式算出來的兩版 Wei 都退了：「我們之前說過很久了 要符合現實」。颱風眼稍微放大，不然縮小看不到。
-- 陰、酷熱的太陽用最原本那顆（實心圓、短短的光芒），一圈圈漸層的光球「還不如我們一開始的」。
+- 颱風用程式畫（48p 的 `typhoonCanvas`）：緊實的圓雲團、小颱風眼、三條粗細不同的雲帶。直接把 [NASA 衛星照片](https://science.nasa.gov/earth/earth-observatory/typhoon-nepartak-88331/)縮成 40 格，Wei 退了：「不好看 很散」。照片只拿來對形狀。
+- 酷熱是紅色溫度計加往上的箭頭，跟寒流成對（Wei：「可以直接改成氣溫計」）。
+- 陰的太陽用最原本那顆（實心圓、短短的光芒），一圈圈漸層的光球「還不如我們一開始的」。
 - 雨、雪、飛沙也在那個檔畫，早上那張天氣大圖才會動。颱風逆時針轉（北半球）。
