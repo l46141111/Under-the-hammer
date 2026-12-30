@@ -9,6 +9,9 @@ const motRgb=c=>`rgb(${c[0]},${c[1]},${c[2]})`;
 // 標本對到哪一種小樣子：先看代號，再看大類
 const MOT_ID={turritella:'turfil',turfil:'turfil',murexl:'cone',murex:'cone',bonnet:'bonnet',morum:'morum',clio:'tusk',belem:'belem',tusk:'tusk',crassostrea:'oyster',pecten:'pecten',pinna:'pinna',tegil:'tegil',shellhash:'tegil',garscale:'scales',trionyx:'plate',laganum:'urchin',astriclypeus:'lunule',moira:'heart',echinocardium:'heart',prionocidaris:'cidaris',prionospine:'spine',mesolim:'rim',cluster:'cluster',garnet:'garnet',rose:'rose',dendrite:'leaf',itagnostus:'agno',saccoc:'star',pentac:'crinoid',ichthyo:'disc',whalevert:'vert',bulla:'ear',elaphurus:'antler',hadrot:'lozenge',ceratot:'cera',deertooth:'molar'};
 const MOT_G={shell:'shell',urchin:'urchin',spiral:'ammo',tooth:'tooth',bone:'bone',crab:'crab',trilo:'trilo',star:'star',insect:'insect',burrow:'burrow',leaf:'leaf',crystal:'crystal',cluster:'cluster',blob:'nodule'};
+// 露出來多少；埋著的是哪一側（圖還沒轉之前的方向，x 往右、y 往下）。沒寫的隨便哪一側都認得出來
+const MOT_SHOW=.4,MOT_MORE={tooth:.62,fish:.55,trilo:.5},MOT_MID=['ammo','trilo','urchin','lunule','cidaris','star','cera','vert','rose','garnet','leaf'];   // 中間最好認的，洞開在中間偏一點；其他的露出一頭
+const MOT_BURY={tooth:[0,1],belem:[-1,0],turfil:[1,1],bone:[1,0],antler:[-.5,1],crinoid:[0,1],crystal:[0,1],cluster:[0,1],crab:[0,1],spine:[1,-1],vert:[1,1],ear:[0,1],lozenge:[0,1],cera:[0,1],molar:[0,1],insect:[.6,.8],fish:[1,.15],rim:[0,1],trilo:[.6,.8],scales:[1,1],pecten:[0,1],tegil:[0,1],pinna:[0,1],oyster:[1,-1],cone:[1,0],heart:[0,1],bonnet:[0,1],morum:[0,1]};
 // 小魚：直接取標本的圖，裁到有東西的範圍
 let motFish=null;
 function motFishGrid(){
@@ -22,22 +25,39 @@ function motifURL(L,base,seed,lure){
   let id=lure||richTop(L);const f=SPEC[id].cat==='化石';let k=G2M[SPEC[id].g];
   if(id.startsWith('big_'))k='bone';   // 大型化石：外面只看得到一截骨頭
   else if(f){const same=L.con.map(e=>e[0]).filter(q=>SPEC[q].cat==='化石'&&G2M[SPEC[q].g]===k);if(same.length)id=same[0];if(k==='bone'&&same.length>1)id='';}   // 同一層有好幾種骨頭：只畫一截斷骨
-  const fish=k==='fish',nm=id==='bluechal'?'vein':(id&&!id.startsWith('big_')&&MOT_ID[SPEC[id].g])||MOT_G[k]||'nodule',key=nm+(f?'':id)+(fish?'魚':'')+base+seed;if(motifCache[key])return motifCache[key];
+  const fish=k==='fish',nm=fish?'fish':id==='bluechal'?'vein':(id&&!id.startsWith('big_')&&MOT_ID[SPEC[id].g])||MOT_G[k]||'nodule',key=nm+(f?'':id)+(fish?'魚':'')+base+seed;if(motifCache[key])return motifCache[key];
   const rng=seedRng('mot'+seed),flip=rng()<.5,up=!f||fish||['star','insect','leaf','rim','crinoid','trilo'].includes(nm),turn=up?0:rng()*4|0;
   // 先畫出整個小樣子，再翻面、轉向
   let g=fish?motFishGrid():MOT_ART[nm].split('/').map(r=>[...r].map(c=>c==='.'?null:c/9));
-  if(flip)g=g.map(r=>r.slice().reverse());for(let q=0;q<turn;q++)g=g[0].map((_,i)=>g.map(r=>r[i]).reverse());
-  const gh=g.length,gw=g[0].length,rock=hx(base),c=cvs(MOTW,MOTH),x=c.getContext('2d'),ox=Math.round(4+(MOTW-gw-8)*rng()),oy=Math.round(4+(MOTH-gh-8)*rng()),P=(i,j,col)=>{x.fillStyle=col;x.fillRect(ox+i,oy+j,1,1);};
-  // 還埋著的部分：過了這條不規則的線就看不到。礦物從下面埋，化石從任一邊；小魚、樹枝石和礦脈在層面上，整個看得到
-  const all=fish||nm==='leaf'||nm==='vein'||nm==='insect'||nm==='star'||nm==='rim'||nm==='crab'||nm==='trilo',an=f?rng()*Math.PI*2:Math.PI/2+(rng()-.5)*.6,cx=Math.cos(an),cy=Math.sin(an),lim0=(Math.abs(cx)*gw+Math.abs(cy)*gh)/2*(.3+rng()*.2),jag=Array.from({length:60},()=>rng()*2-1);
-  let lim=lim0;const tot=g.flat().filter(v=>v!=null).length,seen=()=>{let n=0;for(let j=0;j<gh;j++)for(let i=0;i<gw;i++)if(at(i,j)!=null)n++;return n;};
-  const at=(i,j)=>{if(i<0||j<0||i>=gw||j>=gh||g[j][i]==null)return null;if(all)return g[j][i];const u=i-(gw-1)/2,v=j-(gh-1)/2;return u*cx+v*cy>lim+jag[Math.floor(-u*cy+v*cx+30)]?null:g[j][i];};
-  while(!all&&seen()<tot*.86)lim+=.7;   // 只埋住一點點邊，不然這麼小看不出是什麼
-  const flat=nm==='leaf'||nm==='vein',dark=motMix(rock,[18,12,8],.72),lite=motMix(rock,[255,244,220],fish?.36:.52),own=f?null:hx(id==='dendrite'?'#34281F':id==='bluechal'?'#2E90AC':SPEC[id].fg);
-  // 旁邊一圈暗的輪廓，跟小魚化石一樣清楚；露出來的那一側才有，埋著的那一側慢慢沒入岩石
-  if(!flat&&!fish)for(let j=-1;j<=gh;j++)for(let i=-1;i<=gw;i++){if(at(i,j)!=null)continue;const n=(a,b)=>at(i+a,j+b)!=null;if(n(1,0)||n(0,1)||n(-1,0)||n(0,-1)){const cut=i>=0&&j>=0&&i<gw&&j<gh&&g[j][i]!=null;if(cut)P(i,j,'rgba(24,16,10,.22)');}else if(n(-1,-1))P(i,j,'rgba(255,246,224,.22)');}
-  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const v=at(i,j);if(v==null)continue;
-    P(i,j,motRgb(own?motMix(id==='dendrite'?own:motMix(motMix(own,[20,14,18],nm==='rose'?.85:.5),motMix(own,[255,255,255],.45),v),rock,.14):motMix(dark,lite,v)));}
+  // 小魚縮這麼小，眼睛和鰓蓋會糊掉，照原圖的位置（頭在左邊）點出來
+  if(fish){g=g.map(r=>r.slice());const h=g.length,ey=Math.round(h*.4),inn=(j,i)=>g[j]&&g[j][i]!=null;let ex=0;while(ex<g[0].length&&!inn(ey,ex))ex++;for(let j=0;j<h;j++)for(let i=0;i<g[0].length;i++)if(inn(j,i)){const a=i-ex-6+Math.abs(j-h/2)*.35;if(i>ex+1&&Math.abs(a)<.5)g[j][i]=.12;else if(a>1&&Math.round(a)%3===0&&inn(j-1,i)&&inn(j+1,i))g[j][i]=.32;else if(a<0&&inn(j-1,i))g[j][i]=Math.max(g[j][i],.5);}[[0,0],[1,0]].forEach(([a,b])=>{if(inn(ey+b,ex+2+a))g[ey+b][ex+2+a]=.02;});}
+  // 大半埋在岩石裡（Wei 2026/12/30：「掩埋的感覺做得不夠好，太多部分露在外面」）：只露出 MOT_SHOW 那麼多。
+  // 先決定哪一側埋著（留下最認得出來的那一側），再翻面、轉向
+  const flat=nm==='leaf',H0=g.length,W0=g[0].length,bd=MOT_BURY[nm]||(a=>[Math.cos(a),Math.sin(a)])(rng()*Math.PI*2),L0=Math.hypot(bd[0],bd[1]),bx=bd[0]/L0,by=bd[1]/L0;
+  // 岩石上敲開的洞：七八個角的多邊形，標本四邊都被岩石壓著，只從洞裡看到一部分
+  const N=7+(rng()*2|0),sh=MOT_MID.includes(nm)?.12:.34,cx=(W0-1)/2-bx*W0*sh,cy=(H0-1)/2-by*H0*sh,vs=Array.from({length:N},(_,q)=>{const a=(q+(rng()-.5)*.55)/N*Math.PI*2,r=.74+rng()*.5;return[Math.cos(a)*r,Math.sin(a)*r];});
+  const dep=(i,j)=>{let b=0;const x=i-cx,y=j-cy;for(let q=0;q<N;q++){const[a0,b0]=vs[q],[a1,b1]=vs[(q+1)%N],nx=b1-b0,ny=a0-a1,e=nx*a0+ny*b0;b=Math.max(b,(x*nx+y*ny)/e);}return b;};
+  let ds=[];g.forEach((r,j)=>r.forEach((v,i)=>{if(v!=null)ds.push(dep(i,j));}));ds.sort((a,b)=>a-b);const lim=flat?1e3:Math.min(nm==='tooth'?12:9,ds[Math.floor(ds.length*(MOT_MORE[nm]||MOT_SHOW))]);
+  // 每一格：v 標本的明暗；d 離斷口多遠（小於 0 是被岩石蓋住）。四周多留 4 格畫碎開的凹洞
+  const PAD=4;let m=Array.from({length:H0+PAD*2},(_,j)=>Array.from({length:W0+PAD*2},(_,i)=>{const a=i-PAD,b=j-PAD;return{v:b>=0&&a>=0&&b<H0&&a<W0?g[b][a]:null,d:lim-dep(a,b)};}));
+  if(flip)m=m.map(r=>r.slice().reverse());for(let q=0;q<turn;q++)m=m[0].map((_,i)=>m.map(r=>r[i]).reverse());
+  const gh=m.length,gw=m[0].length,rock=hx(base),c=cvs(MOTW,MOTH),x=c.getContext('2d'),ox=Math.round(1+(MOTW-gw-2)*rng()),oy=Math.round(1+(MOTH-gh-2)*rng()),P=(i,j,col)=>{x.fillStyle=col;x.fillRect(ox+i,oy+j,1,1);};
+  const M=(i,j)=>i<0||j<0||i>=gw||j>=gh?null:m[j][i],see=(i,j)=>{const q=M(i,j);return!!q&&q.v!=null&&q.d>=0;};
+  const dark=motMix(rock,[18,12,8],.72),lite=motMix(rock,[255,244,220],.56),own=f?null:hx(id==='dendrite'?'#34281F':id==='bluechal'?'#2E90AC':SPEC[id].fg);
+  // 凹洞：露出來的標本四周敲掉一圈岩石，寬窄不一
+  const hole=m.map((r,j)=>r.map((q,i)=>{if(flat||q.d<0)return 0;let b=9;for(let y=-3;y<=3;y++)for(let z=-3;z<=3;z++)if(see(i+z,j+y))b=Math.min(b,Math.hypot(z,y));return b<=1.5?1:0;}));
+  const HO=(i,j)=>i>=0&&j>=0&&i<gw&&j<gh&&hole[j][i];
+  for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const q=m[j][i],s=see(i,j);
+    if(!s&&!HO(i,j)){   // 還在的岩石：洞口的邊受光，往右下的邊亮，蓋在標本上的那一道最亮
+      if(flat)continue;const lip=q.d<0&&(HO(i-1,j)||HO(i+1,j)||HO(i,j-1)||HO(i,j+1));if(lip)P(i,j,'rgba(255,244,216,.42)');else if(HO(i-1,j)||HO(i,j-1))P(i,j,'rgba(255,244,216,.3)');continue;}
+    if(s)P(i,j,motRgb(own?motMix(id==='dendrite'?own:motMix(motMix(own,[20,14,18],nm==='rose'?.85:.5),motMix(own,[255,255,255],.45),q.v),rock,.14):motMix(dark,lite,q.v)));
+    else P(i,j,!HO(i-1,j)&&!see(i-1,j)||!HO(i,j-1)&&!see(i,j-1)?'rgba(18,11,7,.78)':'rgba(18,11,7,.6)');   // 洞的左上邊背光
+    if(flat)continue;
+    // 岩石蓋在上面：光從左上來，左上邊的岩石把影子落在標本上；右下邊的只留一道接縫
+    if(s){const cv=(a,b)=>{const z=M(i+a,j+b);return!!z&&z.v!=null&&z.d<0;},near=cv(-1,0)||cv(0,-1)||cv(-1,-1),far=cv(-2,-1)||cv(-1,-2)||cv(-2,-2);const sh=near?.62:far?.32:cv(1,0)||cv(0,1)?.26:0;if(sh)P(i,j,`rgba(16,10,6,${sh})`);}
+  }
+  // 從洞口裂出去的一條細縫
+  if(!flat){const E=[];for(let j=0;j<gh;j++)for(let i=0;i<gw;i++)if(HO(i,j)&&(!HO(i-1,j)||!HO(i+1,j)))E.push([i,j]);if(E.length){let[i,j]=E[rng()*E.length|0];const sx=i<gw/2?-1:1,n=5+(rng()*5|0);for(let k=0;k<n;k++){i+=sx;if(rng()<.55)j+=rng()<.6?1:-1;if(HO(i,j)||see(i,j))continue;P(i,j,`rgba(20,13,8,${(.6-.05*k).toFixed(2)})`);}}}
   return motifCache[key]=c.toDataURL();
 }
 // 節理：天然的裂縫，貫穿整塊岩石。四種：斜一條、反方向帶分岔、兩條錯開的平行縫、順著層理一階一階往下

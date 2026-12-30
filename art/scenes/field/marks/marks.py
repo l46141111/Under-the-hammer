@@ -27,12 +27,14 @@ def grid(f):
     m = np.minimum(c[..., 0], c[..., 2]) - c[..., 1] < 100
     return c @ [.3, .59, .11] / 255, m
 
+BIG = 1.55   # 遊戲裡只露出四成多，所以整件畫大一點，露出來的部分才跟以前一樣大
 def one(L, m, name, n):
+    n = round(n * BIG)
     ys, xs = np.where(m); L = L[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; m = m[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     if name == 'crab':   # 化石的螯不會舉著：拿掉舉起來的部分；甲殼上的笑臉也拿掉
         if m.shape[1] > 22: m = m.copy(); m[:6] = False; m[6:9, :5] = False; m[6:9, -5:] = False; ys = np.where(m)[0]; L = L[ys.min():]; m = m[ys.min():]
         h, w = m.shape; z = L[h * 4 // 10:h * 7 // 10, w * 3 // 10:w * 7 // 10]; z[z < np.median(z)] = np.median(z)
-    h, w = m.shape; p = np.pad(m, 1); q = p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
+    n = min(n, max(m.shape)); h, w = m.shape; p = np.pad(m, 1); q = p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
     core = m & q; thin = m & ~core                       # 外框；細的地方去掉框就沒了，留一半
     k = n / max(h, w); H, W = max(1, round(h * k)), max(1, round(w * k)); wt = np.where(core, 1., np.where(thin, .12, 0))
     fit = lambda x: np.asarray(Image.fromarray(x.astype('f4')).resize((W, H), Image.BOX))
@@ -40,6 +42,10 @@ def one(L, m, name, n):
     q = np.pad(ok, 1); near = sum(q[1 + a:H + 1 + a, 1 + b:W + 1 + b].astype(int) for a in (-1, 0, 1) for b in (-1, 0, 1)); ok = ok & (near > 1)   # 落單的雜點
     if name in ('antler', 'tusk'):   # 太細，去掉框就沒了：框加在外面
         ok = np.pad(ok, 1); v = np.pad(v, 1); H, W = ok.shape; c0 = ok; q = np.pad(ok, 1); ok = q[1:-1, 1:-1] | q[:-2, 1:-1] | q[2:, 1:-1] | q[1:-1, :-2] | q[1:-1, 2:]
+    if name == 'tooth':   # 縮小後牙尖會變鈍：齒冠照真鯊上顎齒的三角形重修，兩側微微內凹、尖端是尖的
+        c = (W - 1) / 2
+        for j in range(int(H * .75)):
+            for i in range(W): ok[j, i] = abs(i - c) <= .6 + 9 * (j / (H * .75)) ** 1.25
     p = np.pad(ok, 1); inn = p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:]
     if name in ('antler', 'tusk'): inn = c0
     # 縮小後紋路會變淡：跟旁邊比，深的更深、淺的更淺，再拉滿明暗
@@ -52,12 +58,20 @@ def one(L, m, name, n):
                 x, y = i - (W - 1) / 2, j - (H - 1) / 2; r = np.hypot(x, y); d = (np.arctan2(x, -y) + np.pi / 5) % (np.pi * .4) - np.pi / 5
                 v[j, i] = .1 if 1.8 < r < 5.6 and abs(r * np.sin(d)) < .75 else .95 if x + y < -5 else .72 if x + y < 5 else .5
     if name == 'rose': v = np.where(fit((L < .3) * core * 1.) > .3, 0, .35 + .65 * v)   # 粉紅底上的黑色錳紋
-    if name == 'trilo':   # 頭、胸、尾分開：胸節一深一淺，中軸兩側各一道溝
+    if name == 'trilo':   # 頭、胸、尾分開：中軸鼓起來，兩側的肋節往外下方斜，一節一道溝
         for j in range(H):
             for i in range(W):
-                ax = abs(i - (W - 1) / 2); a = j / H
-                v[j, i] = (.15 if (j % 2) else .85) if .38 < a < .86 else .8 if a >= .86 else .95 if ax < W * .17 else .55
-                if abs(ax - W * .2) < .5 and a > .15: v[j, i] = .1
+                x = i - (W - 1) / 2; ax = abs(x); a = j / H; axis = W * .1; lit = .95 if x < -axis * .3 else .78 if x < axis else .6
+                if a < .3: v[j, i] = lit if ax < axis + .5 else .1 if ax < axis + 1.5 else .7 if x < 0 else .52
+                elif a < .33: v[j, i] = .05
+                else: s = j if ax < axis else j - (ax - axis) * .4; v[j, i] = .08 if abs(ax - axis - .5) < .5 else .2 if int(s) % 3 == 0 else lit if ax < axis else .74 if x < 0 else .55
+    if name == 'tooth':   # 齒冠是亮面，中間鼓、兩側暗；邊緣一深一淺是鋸齒
+        for j in range(H):
+            r = np.where(ok[j])[0]
+            for i in r:
+                f = (i - r[0]) / max(1, r[-1] - r[0]); v[j, i] = .95 if .2 < f < .45 else .75 if f <= .2 else .62 if f < .75 else .42
+                if j < H * .75 and i in (r[0], r[-1]): inn[j, i] = j % 2 == 0; v[j, i] = .5
+                if j >= H * .75: v[j, i] *= .55
     if name == 'lozenge': v[:] = [[.95 if i == W // 2 else .1 if i == W // 2 + 1 else .66 if i < W // 2 else .45 for i in range(W)]] * H   # 中間一道直稜
     if name == 'lunule':   # 孔盾海膽：花瓣短，花瓣外面還有五個透孔（科博館標本 F034464）
         for j in range(H):
@@ -81,10 +95,10 @@ a = a[1:29, 8:25]; lu = a[..., :3] @ [.3, .59, .11] / 255
 out['rim'] = one(lu, lu < .62, 'rim', 21)   # 只要深色的鱟，不要石板
 p = ROOT / 'src/assets/48o-岩塊小圖標.js'
 p.write_text('// 岩塊上的小圖標（Gemini 畫，art/scenes/field/marks/marks.py 產生，不要手改）：0 到 9 是明暗，. 是空的\nconst MOT_ART=' + json.dumps({k: '/'.join(v) for k, v in out.items()}, ensure_ascii=False, separators=(',', ':')).replace('","', '",\n"') + ';\n', encoding='utf8')
-S = Image.new('RGB', (8 * 24, 6 * 23), (128, 112, 88)); q = S.load()
+S = Image.new('RGB', (8 * 32, 6 * 32), (128, 112, 88)); q = S.load()
 for n, (k, g) in enumerate(out.items()):
     for j, r in enumerate(g):
         for i, ch in enumerate(r):
-            X, Y = n % 8 * 24 + 2 + i, n // 8 * 23 + 2 + j
-            if ch != '.': t = int(ch) / 9; q[X, Y] = tuple(int(a + (b - a) * t) for a, b in ((60, 215), (50, 200), (40, 170)))
-S.resize((1536, 1104), 0).save('/tmp/ab.png'); print(p.stat().st_size)
+            X, Y = n % 8 * 32 + 2 + i, n // 8 * 32 + 2 + j
+            if ch != '.' and X < S.width and Y < S.height: t = int(ch) / 9; q[X, Y] = tuple(int(a + (b - a) * t) for a, b in ((60, 215), (50, 200), (40, 170)))
+S.resize((1536, 1152), 0).save('/tmp/ab.png'); print(p.stat().st_size)
