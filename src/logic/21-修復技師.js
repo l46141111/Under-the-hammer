@@ -34,13 +34,13 @@ function payWages(){
 function techLine(id,t){
   const it=S.grid.find(x=>x&&x.st==='busy'&&x.job&&x.job.kind==='tech'&&x.job.tech===id);
   if(!it)return '閒置中，等工作台上有可以處理的標本。';
-  return `正在${SPEC[it.id].proc==='clean'?'清洗':'清修'}：${dxN(it)}，還要 ${Math.max(0,Math.ceil((it.job.until-t)/1000))} 秒`;
+  return `正在清修：${dxN(it)}，還要 ${Math.max(0,Math.ceil((it.job.until-t)/1000))} 秒`;
 }
 function renderStaff(){
   if(!E.staff)return;
   if(E.staffWage){const stay=S.techs.filter(tc=>!tc.leave).length;E.staffWage.hidden=!stay;E.staffWage.textContent=`技師日薪共 ${nt(WAGE*stay)}，每天早上從經費扣除。`;}const t=now();
   let h=S.techs.map((tc,k)=>`<div class="up">${upIcon('tech')}<div><b>修復技師 ${k+1}${tc.leave?'<small class="lastday">今天是最後一天</small>':''}</b><div class="d" data-tk="${tc.id}">${techLine(tc.id,t)}</div></div><button class="btn" type="button" data-fire="${tc.id}">${tc.leave?'請他留下':'解雇'}</button></div>`).join('');
-  if(S.techs.filter(tc=>!tc.leave).length<TECH_MAX)h+=`<div class="up">${upIcon('hire')}<div><b>雇用修復技師</b><div class="d">日薪 ${nt(WAGE)}，每天早上付。會自動清修普通和少見的化石（損壞率 8%）、清洗礦物（5%）。稀有的標本會等你交代。</div></div><button class="btn" type="button" data-hire${S.money<WAGE?' disabled':''}>${nt(WAGE)}</button></div>`;
+  if(S.techs.filter(tc=>!tc.leave).length<TECH_MAX)h+=`<div class="up">${upIcon('hire')}<div><b>雇用修復技師</b><div class="d">日薪 ${nt(WAGE)}，每天早上付。會自動清修普通和少見的化石（損壞率 8%）和礦物（5%）。稀有的標本會等你交代。</div></div><button class="btn" type="button" data-hire${S.money<WAGE?' disabled':''}>${nt(WAGE)}</button></div>`;
   E.staff.innerHTML=h;
 }
 function staffTick(t){

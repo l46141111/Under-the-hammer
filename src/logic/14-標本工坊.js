@@ -42,10 +42,10 @@ function renderInfo(){
       hint=d.res?'這件太重要了，只能交給專業修復。':`自己清修有約 ${risk}% 的機率把它弄裂${diyBusy()?'；你手上現在有別的標本在修':''}。`+(S.techs.length&&!d.res&&tierOf(it.id)>=3&&!it.toTech?'稀有標本不會自動交給技師。':'');
     } else if(d.proc==='cut'){acts.push(`<button class="btn primary" type="button" data-act="cut">送切磨 <small>${nt(cutCost(d))} · 20 秒</small></button>`);hint='原石要切開打磨，才看得出它真正的樣子。';}
     else if(d.proc==='clean'){
-      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清洗 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒</small></button>`);
-      acts.push(`<button class="btn primary" type="button" data-act="proclean">送專業清洗 <small>${nt(500)} · 10 秒</small></button>`);
+      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒</small></button>`);
+      acts.push(`<button class="btn primary" type="button" data-act="proclean">送專業清修 <small>${nt(500)} · 10 秒</small></button>`);
       if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 5%</small></button>`);
-      hint=`礦物表面常包著泥土和其他礦物。自己清洗有約 ${Math.round(15*modM('diyRisk')*dxRisk(it.id))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
+      hint=`礦物表面常包著泥土和其他礦物。自己清修有約 ${Math.round(15*modM('diyRisk')*dxRisk(it.id))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
     else if(d.proc==='jade'){acts.push(`<button class="btn primary" type="button" data-act="gamble">${it.jc&&it.jc.length?`繼續賭石（${jStageLabel(it)}）`:'開始賭石'}</button>`);hint='一步步切開，每一步都可以選擇繼續，或把石頭賣給攤商。攤商只照看得到的部分估價，而且會壓價。';}
     if(!d.res&&d.val>0)acts.push(`<button class="btn" type="button" data-act="sell">直接賣給標本商 <small>${nt(offer(it))}</small></button>`);
   } else if(it.st==='busy'){hint=`${it.job&&it.job.kind==='tech'?'技師正在處理':'處理中'}，還要 <span class="num" id="infoBusy"></span>。`;}
@@ -81,7 +81,7 @@ function updateBusy(t){
   const it=sel!=null?S.grid[sel]:null;
   if(it&&it.st==='busy'){paintBusy(E.info,it,t);const ib=document.getElementById('infoBusy');if(ib)ib.textContent=Math.max(0,Math.ceil((it.job.until-t)/1000))+' 秒';}
 }
-function paintBusy(root,it,t){const tile=root.querySelector('.tile');if(!tile||!it.job)return;const left=Math.max(0,it.job.until-t);tile.style.setProperty('--k',(1-left/it.job.dur).toFixed(3));const ct=tile.querySelector('.ct');if(ct)ct.textContent=Math.ceil(left/1000)+'s';}
+function paintBusy(root,it,t){const tile=root.querySelector('.tile');if(!tile||!it.job)return;const left=Math.max(0,it.job.until-t);tile.style.setProperty('--k',(1-left/it.job.dur).toFixed(3));const ct=tile.querySelector('.ct');if(ct)ct.textContent=Math.ceil(left/1000)+'s';prepPaint(tile,it);}
 
 function placeItem(it,prefer){
   if(prefer!=null&&!S.grid[prefer]){S.grid[prefer]=it;popSet.add(prefer);return true;}
@@ -132,7 +132,7 @@ function finishJob(i){
   const it=S.grid[i],d=SPEC[it.id],k=it.job.kind;delete it.job;S.stats.prepped++;
   if(d.proc==='clean'&&(k==='tech'||k==='clean'||k==='proclean')){it.st='ok';
     if(k==='proclean')it.q=clamp(it.q+rint(1,4),5,99);
-    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))*dxRisk(it.id)){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清洗${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
+    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))*dxRisk(it.id)){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清修${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
   }
   else if(k==='diy'||k==='tech'){
     const risk=(k==='tech'?TECH_RISK*modM('techRisk'):(d.size==='l'?.45:.3)*(S.upg.kit?.5:1)*modM('diyRisk'))*dxRisk(it.id);

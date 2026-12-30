@@ -118,7 +118,7 @@ function tileHTML(it){
   let over='', chip='', q='';
   if(it.st==='raw'){
     if(d.proc==='prep') over=`<span class="matrix" style="background-image:${texURI(d.mp||'mud',d.bg)}"></span>`;
-    chip=`<span class="chipb">${d.proc==='prep'?'未清修':d.proc==='clean'?'未清洗':d.proc==='jade'?jStageLabel(it):'原石'}</span>`;
+    chip=`<span class="chipb">${d.proc==='prep'?'未清修':d.proc==='clean'?'未清修':d.proc==='jade'?jStageLabel(it):'原石'}</span>`;
   } else if(it.st==='busy'){over='<span class="prog"></span><span class="ct"></span>';chip=`<span class="chipb">${it.job&&it.job.kind==='tech'?'技師':'處理中'}</span>`;}
   else{
     if(it.cert==='fake') chip=`<span class="chipb w">${it.comp?'組合':'仿品'}</span>`;
