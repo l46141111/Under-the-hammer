@@ -66,7 +66,7 @@ Exactly the same style, pixel size, lighting, magenta background and layout rule
 
 對話：https://gemini.google.com/app/3e853e188079e577 （sheet1）、https://gemini.google.com/app/9d3e46e4b9552985 （sheet2-fine）、https://gemini.google.com/app/3d3d00e1cd0a0dec （sheet5：古菱齒象臼齒）、https://gemini.google.com/app/3ccadc632b4be902 （sheet6：鹿角）。Wei 12/30 看過放行，7 種都接進遊戲（`src/assets/48n-化石圖.js`，由 `tools/art/fossil_hand.py` 產生 48、32、16 三種大小）。
 
-## 第二批：大溪的四種（2026/12/30，等 Wei 看對照圖，未合併）
+## 第二批：大溪的四種（Wei 2026/12/31 放行，已接進遊戲）
 
 先看標本照片再寫提示詞。Gemini 送了兩次（四種同一張）：第一次像素太細、海膽邊緣太厚、背甲太小、牡蠣和塔螺太寬；第二次開新對話改寫，用這張（`raw/sheet7.png`，一格 9 像素）。
 
