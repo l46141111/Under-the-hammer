@@ -21,7 +21,7 @@ function refreshMarket(){S.mk={day:S.day,region:S.region,lots:mkOpen()?genLots()
 function renderMarket(){
   const M=MARKETS[mkKey()];
   if(!S.mk||S.mk.day!==S.day||S.mk.region!==S.region)refreshMarket();
-  E.mkName.textContent=M.name;
+  E.mkName.textContent=M.name;setTimeout(renderAuc,0);
   const open=mkOpen();E.mkDot.hidden=!open||!S.mk.lots.some(l=>!l.sold);
   if(!open){
     const next=(5-wd()+7)%7,shut=M.shut&&M.shut.includes(seasonOf(S.day));

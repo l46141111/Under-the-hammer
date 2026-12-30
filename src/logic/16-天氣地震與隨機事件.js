@@ -130,6 +130,7 @@ function showDayCard(){
   if(S.bonus>1)li.push({t:S.region==='uk'?(S.bonus>=1.8?'昨天的暴風雨讓懸崖又崩了一些，海灘上多了新的岩塊。今天收穫大增。':'昨天的雨讓懸崖滑下一些泥，海灘上多了新的岩塊。今天收穫增加。'):S.bonus>=1.8?'颱風帶來的大水沖刷了河床和海岸，翻出不少新東西。今天收穫大增。':'昨天的雨把岩面洗乾淨了，化石的輪廓比較明顯。今天收穫增加。',c:'good'});
   li.push({t:S.day===1?`今天的體力有 ${S.stamCap} 點。從地表開始往下挖吧。`:(S.site?'露頭換了一片新的，':'')+`體力恢復了（今天 ${S.stamCap} 點）。`});
   if(unl('market')&&S.region==='tw'&&[5,6].includes(wd())&&!W.mkClosed)li.push({t:'今天是週末，建國假日玉市有開。'});
+  if(aucToday())li.push({t:`${uic('gavel')} 今天有拍賣會。`,c:'good'});
   S.cardNotes.slice(-6).forEach(n=>li.push(n));S.cardNotes=[];
   E.dayList.innerHTML=li.map(n=>`<li${n.c?` class="${n.c}"`:''}>${n.t}</li>`).join('');
   renderDayEv();renderDayRem();{const y=document.getElementById('dayYr');if(y){y.innerHTML=yrAskHTML();y.hidden=!y.innerHTML;}}

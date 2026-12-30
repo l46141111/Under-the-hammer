@@ -89,6 +89,8 @@
     "art/55-新人物.js",
     "art/56-清修動畫.js",
     "logic/57-拼化石.js",
+    "logic/58-小拍賣.js",
+    "art/59-小拍賣場景.js",
     "ui/49-分享卡.js",
     "core/50-暫停與存檔.js",
     "shell/51-結尾.html"

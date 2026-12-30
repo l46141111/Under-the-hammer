@@ -10,6 +10,7 @@ function renderGrid(hold){
 }
 function originText(it){
   if(it.src&&it.src.startsWith('mk:')){const M=MARKETS[it.src.slice(3)];return `購自${M.name} · 賣家說產地是${it.claim||SPEC[it.id].from||'不明'}${SPEC[it.id].age?' · '+SPEC[it.id].age:''}`;}
+  if(it.src==='auc')return '拍賣會';
   const s=SITES[it.src];return s?`${s.name} · ${s.strat} · ${s.age}`:'';
 }
 function certText(it){
@@ -96,12 +97,14 @@ function checkDiscover(it){
   S.dex[it.id]=1;if(SPEC[it.id].ln&&dxOn(it.id))narrateOnce('ln_'+it.id,SPEC[it.id].ln);toast(`新發現：<b>${SPEC[it.id].name}</b>　圖鑑 ${dexCount()}/${DEX.length}`);
   E.dexCount.textContent=dexCount();
 }
+// 野外挖到的品相：極品只有 0.5%，其他最多 94（Wei 2026/12/31）
+const fieldQ=b=>rnd()<.005?rint(TOPQ,99):clamp(rint(35,92)+b,10,TOPQ-1);
 function resolveSplit(i){
   const it=S.grid[i];if(!it||it.t!=='rock')return null;
   const hid=it.hid;
   S.stats.splits++;
   const res={rk:it.rk,rich:it.rich||null,hid,tier:tierOf(hid),src:it.src};
-  if(hid){const d=SPEC[hid];if(/^unk_/.test(hid))narrateOnce('unk','這件……好像跟圖鑑上的都不一樣。處理好之後，可以寄給大學的研究室看看。');S.grid[i]={t:'spec',id:hid,st:'raw',q:clamp(rint(35,95)+(it.qb||0),10,99),cert:'self',fake:false,comp:false,src:it.src};popSet.add(i);skXP('field',[1,1,1.5,3,6][tierOf(hid)]||1);narrateOnce('firstFind',LINES.firstFind);if(d.ln&&!dxHid(S.grid[i]))narrateOnce('ln_'+hid,d.ln);}
+  if(hid){const d=SPEC[hid];if(/^unk_/.test(hid))narrateOnce('unk','這件……好像跟圖鑑上的都不一樣。處理好之後，可以寄給大學的研究室看看。');S.grid[i]={t:'spec',id:hid,st:'raw',q:fieldQ(it.qb||0),cert:'self',fake:false,comp:false,src:it.src};popSet.add(i);skXP('field',[1,1,1.5,3,6][tierOf(hid)]||1);narrateOnce('firstFind',LINES.firstFind);if(d.ln&&!dxHid(S.grid[i]))narrateOnce('ln_'+hid,d.ln);}
   else{const pz=S.grid[i]=pzRoll(it);if(pz){res.pz=true;popSet.add(i);}else narrateOnce('firstEmpty',LINES.firstEmpty);}
   return res;
 }
@@ -133,7 +136,7 @@ function startJob(i,kind,safe){
 function finishJob(i){
   const it=S.grid[i],d=SPEC[it.id],k=it.job.kind,safe=it.job.safe?0:1;delete it.job;S.stats.prepped++;
   if(d.proc==='clean'&&(k==='tech'||k==='clean'||k==='proclean')){it.st='ok';
-    if(k==='proclean')it.q=clamp(it.q+rint(1,4),5,99);
+    if(k==='proclean')it.q=qUp(it.q,rint(1,4));
     else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))*dxRisk(it.id)*safe){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清修${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
   }
   else if(k==='diy'||k==='tech'){
@@ -143,9 +146,9 @@ function finishJob(i){
       const twin=Object.assign({},it,{dx:2});   // 另一半不重複算進圖鑑研究
       if(!placeItem(twin,null)) toast('另一半碎片沒地方放，只好先丟掉了。');
       sfx.bad();narrateOnce('prepBreak',LINES.prepBreak);if(S.seen.prepBreak)floatAt(slotEl(i),'裂開了','miss');
-    } else {it.st='ok';it.q=clamp(it.q+rint(-5,3)+(k==='diy'?modA('diyQ'):0),5,99);}
-  } else if(k==='pro'){it.st='ok';it.q=clamp(it.q+rint(2,8),5,99);}
-  else if(k==='cut'){it.st='ok';if(it.cert==='self')it.q=clamp(it.q+rint(-10,10),5,99);}
+    } else {it.st='ok';it.q=qUp(it.q,rint(-5,3)+(k==='diy'?modA('diyQ'):0));}
+  } else if(k==='pro'){it.st='ok';it.q=qUp(it.q,rint(2,8));}
+  else if(k==='cut'){it.st='ok';if(it.cert==='self')it.q=qUp(it.q,rint(-10,10));}
   else if(k==='jade'){
     const fakeWin=it.fake;it.id='jadeite';it.st='ok';it.cert='self';it.fake=false;it.treat=null;
     if(fakeWin){it.q=rint(3,8);narrate(LINES.jadeFake);sfx.bad();}
