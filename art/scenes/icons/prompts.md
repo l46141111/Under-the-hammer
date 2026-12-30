@@ -92,4 +92,5 @@ Row 2: (5) Photo light box: white cube tent with one open side, a pink mineral i
 
 - 提示詞重點：same big square pixel blocks as the rough mineral specimens sheet；每件最多 24 格；every cloud must have a clearly different silhouette, wide and soft and puffy like cotton, never like a rock；懷錶要 plain empty cream dial, NO hands（指針由遊戲畫）。
 - 第一張的雷雲像石頭堆，沒有用，改用第二張的。
-- 雨、雪、熱浪、飛沙由 `src/art/48p-天氣和介面小圖.js` 一格一格畫，早上那張天氣大圖才會動。颱風逆時針轉（北半球）。
+- 陰、酷熱、雷雨、颱風、強風：Wei 2026/12/30 圈起來退掉，「圖太AI 不夠連續 不符合現實」「素材前後擺放方式不夠好」。改照真實照片在 `src/art/48p-天氣和介面小圖.js` 一格一格畫：颱風照衛星雲圖（[Nepartak](https://www.jpl.nasa.gov/images/pia20719-supertyphoon-nepartak-barreling-toward-taiwan-viewed-by-nasas-misr/)），閃電細、有分岔、從雲底出來，浪連成一片、背風面比較陡。
+- 雨、雪、飛沙也在那個檔畫，早上那張天氣大圖才會動。颱風逆時針轉（北半球）。
