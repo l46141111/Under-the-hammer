@@ -29,6 +29,7 @@
 .bslot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:start;padding:6px 8px;border:2px solid var(--rule);background:var(--sheet)}
 .bslot.full{border-color:var(--ink)}
 .bslot .sw{width:44px;height:44px}
+.bslot .tile .g{width:32px;height:32px}
 .bslot .tile .qd,.bslot .tile .chipb{display:none}
 .bslot .sw.faint{opacity:.35;filter:grayscale(1)}
 .bslot .sw .unk{display:grid;place-items:center;width:44px;height:44px;border:2px dashed var(--rule);font-size:18px;color:var(--ink-soft)}
@@ -117,4 +118,4 @@
 @media (max-width:520px){.rock,.tile.lith{background-size:32px 32px}}
 
 /* 窄手機（380px 以下）：狀態列縮小內距和字；放在最後，才蓋得過前面的字級設定 */
-@media (max-width:380px){.stats{gap:5px}.stats .stat{padding:4px 5px}.stats .stat .k{font-size:10.5px;letter-spacing:0}.stats .stat .v{font-size:14px}.xs-hide{display:none}.log-head span:first-child{white-space:nowrap}}
+@media (max-width:380px){.stats{gap:5px}.stats .stat{padding:4px 5px}.stats .stat .k{font-size:10.5px;letter-spacing:0}.stats .stat .v{font-size:14px}.snx{font-size:10.5px}.xs-hide{display:none}.log-head span:first-child{white-space:nowrap}}
