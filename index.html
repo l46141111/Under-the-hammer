@@ -783,6 +783,10 @@ h1{font-size:24px;letter-spacing:.08em}
 .bage{display:flex;align-items:center;gap:2px;font-size:12px}
 .dxf{display:flex;gap:4px;align-items:flex-start}
 .dxf .uic{margin:0}
+.pzk{display:flex;gap:10px;margin-left:auto}
+.pzcv{display:block;width:100%;max-width:min(100%,calc((100dvh - 210px)*.853));margin:0 auto;height:auto;image-rendering:pixelated;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pzb{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:12px}
+.tile.frag.pz .g{clip-path:polygon(0 0,46% 0,38% 40%,0 46%,0 54%,40% 48%,46% 100%,54% 100%,47% 47%,54% 0,100% 0,100% 42%,58% 50%,100% 52%,100% 100%,0 100%)}
 .sil .tile{background:var(--tray);box-shadow:none;border:1px dashed var(--ink-soft)}
 .sil .tile .g{filter:brightness(0);opacity:.45}
 .sil .tile .qd,.sil .tile .chipb{display:none}
@@ -966,6 +970,14 @@ h1{font-size:24px;letter-spacing:.08em}
   <div class="msheet narrow">
     <div class="mhead"><h2 id="bagH">包包</h2><button class="btn" data-close type="button">關閉</button></div>
     <div class="bag" id="bagBody"></div>
+  </div>
+</div>
+
+<div class="modal" id="pzModal" hidden role="dialog" aria-modal="true" aria-labelledby="pzH">
+  <div class="msheet narrow">
+    <div class="mhead"><h2 id="pzH">拼化石</h2><span class="pzk" aria-label="拖曳搬動，點一下旋轉"><i class="uic u-move" aria-hidden="true"></i><i class="uic u-turn" aria-hidden="true"></i></span><button class="btn" data-close type="button">關閉</button></div>
+    <canvas class="pzcv" id="pzCv" width="84" height="98" role="img" aria-label="沙盤上的碎片"></canvas>
+    <div class="pzb"><button class="btn" type="button" id="pzSkip"></button><button class="btn primary" type="button" id="pzGlue"></button></div>
   </div>
 </div>
 
@@ -1589,7 +1601,7 @@ function pixOverlays(){
 let S=null, sel=null, selCase=null, casePop=null, lastT=0, lastSave=0, drag=null, inTick=false, overEl=null, resetArm=0, booted=false;
 const popSet=new Set();
 const E={};
-['app','bagBtn','bagCount','bagModal','bagBody','column','fx','ghost','toasts','money','dayK','todayV','dayWx','dayClock','dayTime','rep','repBar','stam','stamBar','stamNext','stamStat','badge','mkDot','calBtn','log','logText','logMore','logSr','where','questText','questReward','siteName','siteMeta','travelBtn','fieldBody','mmNote','mmNoteText','goMarket','bugModal','bugBtn','pauseBug','bugMsg','bugContact','bugHp','bugSave','bugSend','bugStatus','outcrop','boxCountF','newOc','boxCount','takeAll','splitAll','tray','info','mkName','mkMeta','mkBody','boxList','benchCount','staff','wxBar','wxClosed','bulkBtn','staffWage','dayLen','dayLenTxt','eshopPick','eshopLog','shopDot','sortBar','eshop','eshopMeta','offer','musDot','dayov','dayDate','dayH','wxIcon','wxName','wxDesc','dayList','dayEv','dayGo','ops','cases','cinfo','ov','ovTitle','ovCues','ovArt','ovBig','ovMsg','ovBatch','shareBtn','shareModal','shareImg','shareTxt','shareDl','shareCopy','npcModal','npcH','npcT','npcPic','npcTx','npcActs','ovActs','ovSkip','feverTag','ofwrap','visitor','yday','shop','dexBtn','dexCount','setBtn','dexModal','dexBody','jnoteModal','jnoteBody','dayRem','digPanel','bigBox','plats','starCard','exCard','calModal','calBody','calDot','calStat','starK','pauseBtn','pauseov','pauseInfo','pauseGo','pauseSave','lockov','lockTake','slots','autoSaveTxt','expBtn','impBtn','xpanel','dexTitleCount','travelModal','travelBody','setModal','soundBtn','resetBtn'].forEach(id=>E[id]=document.getElementById(id));
+['app','bagBtn','bagCount','bagModal','bagBody','pzModal','pzCv','pzSkip','pzGlue','column','fx','ghost','toasts','money','dayK','todayV','dayWx','dayClock','dayTime','rep','repBar','stam','stamBar','stamNext','stamStat','badge','mkDot','calBtn','log','logText','logMore','logSr','where','questText','questReward','siteName','siteMeta','travelBtn','fieldBody','mmNote','mmNoteText','goMarket','bugModal','bugBtn','pauseBug','bugMsg','bugContact','bugHp','bugSave','bugSend','bugStatus','outcrop','boxCountF','newOc','boxCount','takeAll','splitAll','tray','info','mkName','mkMeta','mkBody','boxList','benchCount','staff','wxBar','wxClosed','bulkBtn','staffWage','dayLen','dayLenTxt','eshopPick','eshopLog','shopDot','sortBar','eshop','eshopMeta','offer','musDot','dayov','dayDate','dayH','wxIcon','wxName','wxDesc','dayList','dayEv','dayGo','ops','cases','cinfo','ov','ovTitle','ovCues','ovArt','ovBig','ovMsg','ovBatch','shareBtn','shareModal','shareImg','shareTxt','shareDl','shareCopy','npcModal','npcH','npcT','npcPic','npcTx','npcActs','ovActs','ovSkip','feverTag','ofwrap','visitor','yday','shop','dexBtn','dexCount','setBtn','dexModal','dexBody','jnoteModal','jnoteBody','dayRem','digPanel','bigBox','plats','starCard','exCard','calModal','calBody','calDot','calStat','starK','pauseBtn','pauseov','pauseInfo','pauseGo','pauseSave','lockov','lockTake','slots','autoSaveTxt','expBtn','impBtn','xpanel','dexTitleCount','travelModal','travelBody','setModal','soundBtn','resetBtn'].forEach(id=>E[id]=document.getElementById(id));
 
 function fresh(){const t=Date.now();return{v:2,money:5000,stam:20,ocLeft:OC_BASE,box:[],grid:Array(25).fill(null),cases:[null,null,null],
   upg:{hammer:0,case:0,box:0,map:0,kit:0,uv:0,torch:0,plat:0,quake:0,bench:0,slots:0,photo:0,seller:0},jnote:[],dex:{},seen:{},quest:0,region:'tw',site:'dahan',outcrop:null,ocNo:0,
@@ -1802,7 +1814,7 @@ function tileHTML(it){
   if(it.id==='mbox'){const d=SPEC.mbox;return `<div class="tile dk" style="--c:${d.bg};--p:${texURI('velvet',d.bg)}">${glyph(d.g,d.fg,d.hi)}<span class="chipb">封箱</span></div>`;}
   if(it.t==='rock'){const r=ROCK[it.rk],dk=isDark(r.color);return `<div class="tile lith${dk?' dk':''}" style="--c:${r.color};--p:${litURI(it.rk)}">${it.rich?`<span class="chipb o">${it.rich==='m'?'晶光':'化石紋'}</span>`:''}</div>`;}
   const d=SPEC[it.id], dk=isDark(d.bg);
-  let cls='tile'+(dk?' dk':'')+(it.st==='raw'?' raw':'')+(it.st==='frag'?' frag':'');
+  let cls='tile'+(dk?' dk':'')+(it.st==='raw'?' raw':'')+(it.st==='frag'?' frag'+(it.pz?' pz':''):'');
   let over='', chip='', q='';
   if(it.st==='raw'){
     if(d.proc==='prep') over=`<span class="matrix" style="background-image:${texURI(d.mp||'mud',d.bg)}"></span>`;
@@ -1954,10 +1966,11 @@ function renderInfo(){
     if(it.st==='frag'){
       const pj=S.grid.findIndex((o,j)=>j!==sel&&canMerge(it,o)&&it.pair&&o.pair===it.pair);
       const cj=S.grid.findIndex((o,j)=>j!==sel&&canMerge(it,o)&&!(it.pair&&o.pair===it.pair));
-      if(pj>=0)acts.unshift(`<button class="btn primary" type="button" data-act="glue" data-j="${pj}">黏回另一半</button>`);
+      if(pj>=0)acts.unshift(`<button class="btn primary" type="button" data-act="glue" data-j="${pj}">${uic('puz')}拼起來</button>`);
+      if(it.pz)acts.unshift(`<button class="btn primary" type="button" data-act="puzzle">${uic('puz')}拼起來</button>`);
       if(cj>=0)acts.push(`<button class="btn" type="button" data-act="glue" data-j="${cj}">拼上別件的碎片</button>`);
       const inBox=S.box.some(o=>o.st==='frag'&&o.pair&&o.pair===it.pair),inCase=S.cases.some(o=>o&&o.st==='frag'&&o.pair&&o.pair===it.pair);
-      hint=pj>=0?'另一半就在工作台上，可以黏回去。':inBox?'另一半在標本箱裡，先「全部取出」才能黏回去。':inCase?'另一半在展示櫃裡，撤展後就能黏回去。':'這是碎片，找不到它的另一半。';
+      hint=it.pz||pj>=0?'':inBox?'另一半在標本箱裡，先「全部取出」才能黏回去。':inCase?'另一半在展示櫃裡，撤展後就能黏回去。':'這是碎片，找不到它的另一半。';
       if(cj>=0)hint+='拼上別件的碎片會變漂亮，但會變成組合化石。';
     }
     else if(it.cert===null) hint='沒鑑定過的標本也能展示，但如果是假的，遲早會被懂的人認出來。';
@@ -1999,16 +2012,16 @@ function resolveSplit(i){
   S.stats.splits++;
   const res={rk:it.rk,rich:it.rich||null,hid,tier:tierOf(hid),src:it.src};
   if(hid){const d=SPEC[hid];if(/^unk_/.test(hid))narrateOnce('unk','這件……好像跟圖鑑上的都不一樣。處理好之後，可以寄給大學的研究室看看。');S.grid[i]={t:'spec',id:hid,st:'raw',q:clamp(rint(35,95)+(it.qb||0),10,99),cert:'self',fake:false,comp:false,src:it.src};popSet.add(i);skXP('field',[1,1,1.5,3,6][tierOf(hid)]||1);narrateOnce('firstFind',LINES.firstFind);if(d.ln&&!dxHid(S.grid[i]))narrateOnce('ln_'+hid,d.ln);}
-  else{S.grid[i]=null;narrateOnce('firstEmpty',LINES.firstEmpty);}
+  else{const pz=S.grid[i]=pzRoll(it);if(pz){res.pz=true;popSet.add(i);}else narrateOnce('firstEmpty',LINES.firstEmpty);}
   return res;
 }
 function splitShow(i){if(ovBusy)return;const r=resolveSplit(i);if(!r)return;sel=S.grid[i]?i:null;renderGrid();renderInfo();save();playSplit(r);}
 function splitAll(){
   const idx=[];S.grid.forEach((it,i)=>{if(it&&it.t==='rock')idx.push(i);});if(!idx.length)return;
-  const got=[];
-  idx.forEach(i=>{const el=slotEl(i),r=resolveSplit(i);if(r.hid){got.push(r);floatAt(el,'+'+dxN({id:r.hid,src:r.src}),'bonus');}else floatAt(el,'只是石頭','miss');});
+  const got=[];let bits=0;
+  idx.forEach(i=>{const el=slotEl(i),r=resolveSplit(i);if(r.hid){got.push(r);floatAt(el,'+'+dxN({id:r.hid,src:r.src}),'bonus');}else floatAt(el,r.pz?'碎片':'只是石頭',r.pz?'bonus':'miss');if(r.pz)bits++;});
   sel=null;renderGrid();renderInfo();save();
-  if(!got.length){toast(`剖開 ${idx.length} 塊，什麼都沒有`);sfx.brk();return;}
+  if(!got.length){toast(bits?`${uic('puz','碎片')}+${bits}`:`剖開 ${idx.length} 塊，什麼都沒有`);sfx.brk();return;}
   if(ovBusy){toast(`剖開 ${idx.length} 塊，找到 <b>${got.length}</b> 件標本`);sfx.find();return;}
   const best=got.reduce((a,b)=>b.tier>a.tier?b:a),cnt={};
   got.forEach(r=>{if(r===best)return;const n=dxN({id:r.hid,src:r.src});cnt[n]=(cnt[n]||0)+1;});
@@ -2052,6 +2065,8 @@ function finishJob(i){
   if(k==='diy')skXP('prep',it.st==='ok'?(d.size==='l'?3:1.5):1);else if(k==='clean')skXP('prep',1);
   popSet.add(i);checkDiscover(it);
 }
+// 同一件的兩半打開沙盤拼（57-拼化石），別件的碎片照舊直接拼上
+const joinFrag=(i,j)=>{const a=S.grid[i],b=S.grid[j];if(a.pair&&a.pair===b.pair)openPz(a,b);else mergeFrag(i,j);};
 function mergeFrag(from,to){
   const a=S.grid[from],b=S.grid[to],honest=!!a.pair&&a.pair===b.pair;S.grid[from]=null;
   const it=Object.assign({},b,{st:'ok'});delete it.pair;
@@ -2060,7 +2075,7 @@ function mergeFrag(from,to){
   else{it.comp=true;it.q=clamp(Math.max(a.q,b.q)+12,5,99);if(a.cert==='fake'||b.cert==='fake')it.cert='fake';else if(a.cert===null||b.cert===null)it.cert=null;narrateOnce('composite',LINES.composite);}
   it.fake=!!(a.fake||b.fake);S.grid[to]=it;sel=to;popSet.add(to);sfx.find();checkDiscover(it);
 }
-const canMerge=(a,b)=>a&&b&&a.t==='spec'&&b.t==='spec'&&a.st==='frag'&&b.st==='frag'&&a.id===b.id;
+const canMerge=(a,b)=>a&&b&&!a.pz&&!b.pz&&a.t==='spec'&&b.t==='spec'&&a.st==='frag'&&b.st==='frag'&&a.id===b.id;
 function tapSlot(i,kb){
   const it=S.grid[i];
   if(bulk){if(bulkOK(it)){bulk.has(it)?bulk.delete(it):bulk.add(it);sfx.take();renderGrid(true);renderBulk();}return;}
@@ -2068,7 +2083,7 @@ function tapSlot(i,kb){
   if(sel!=null&&sel!==i&&S.grid[sel]){
     const a=S.grid[sel];
     if(!it){manualMove();S.grid[i]=a;S.grid[sel]=null;sel=i;sfx.take();}
-    else if(canMerge(a,it)){mergeFrag(sel,i);hold=false;}
+    else if(canMerge(a,it)){joinFrag(sel,i);hold=false;}
     else sel=i;
   } else sel=(sel===i||!it)?null:i;
   renderGrid(hold);renderInfo();save();
@@ -2078,7 +2093,7 @@ function dropSlot(from,to){
   const a=S.grid[from],b=S.grid[to];
   if(from===to||!a){renderGrid(true);return;}
   if(!b){manualMove();S.grid[to]=a;S.grid[from]=null;sel=to;sfx.take();}
-  else if(canMerge(a,b)) mergeFrag(from,to);
+  else if(canMerge(a,b)) joinFrag(from,to);
   else{manualMove();S.grid[to]=a;S.grid[from]=b;sel=to;}
   renderGrid();renderInfo();save();
 }
@@ -3422,7 +3437,8 @@ function bind(){
   E.info.addEventListener('click',e=>{
     const b=e.target.closest('[data-act]');if(!b||b.disabled||sel==null)return;const a=b.dataset.act;
     if(a==='close'){sel=null;listMode=null;renderGrid(true);renderInfo();return;}
-    if(a==='glue'){const j=+b.dataset.j;if(canMerge(S.grid[sel],S.grid[j])){mergeFrag(sel,j);renderGrid();renderInfo();save();}return;}
+    if(a==='glue'){const j=+b.dataset.j;if(canMerge(S.grid[sel],S.grid[j])){joinFrag(sel,j);renderGrid();renderInfo();save();}return;}
+    if(a==='puzzle'){const it=S.grid[sel];if(it&&it.pz)openPz(it);return;}
     if(a==='listopen'){if(!unl('shop'))return;listMode=sel;renderInfo();return;}
     if(a==='listcancel'){listMode=null;renderInfo();return;}
     if(a==='list'){listItem(sel,+b.dataset.tier);return;}
@@ -8848,7 +8864,7 @@ const ART_FOS={"elrathia":{"48":{"p":"8b857e86807a7c777169645f65605b635e59625d58
 "sanddollar":{"48":{"p":"e2d8bdcfc3a6bdb093aea08394866c7f70585e4d3e","r":".....................................................................................................................................................................................................................................................................................................................666666........................................6660000666....................................66600000000666................................666000000000000666.............................66000000444400000166...........................6600000444114440011166........................66600004441111114441111666.....................6600000441111551111441111166...................660000044111151151222441111166.................66000044411111511522222444111166................60000441111115111152222224411116...............6600044111111151111522222224411166..............6000441111111151111522222222441116.............660004111155111251152222552222411166............600044155111552251152255111552441116............600041151111115225522511111152241116............600441115111111522225111111522244116............600441111511111125521111115222244126............600041111255555525525555552222241226............600041112222222222222222222222242226............660041122222225512215522222222242266.............6004422222255111221115522222244226..............6011422222251115225111522222342226..............6111422222511115225111152223342226..............6611442222511115225111152233442266...............61114222251115222251115333342226................61114422251552222225515333442226................66111422255222222222255333422266.................611144222222222222233333442226..................661114422222222223333334422266...................6111144422222223333344422226....................6611111444422233344442222266.....................66111111144444444222222266.......................666111112222222222222666..........................66661222222222226666...............................66666666666666................................................................................................................................................................................................................................................................................................................."},"32":{"p":"e2d8bdcfc3a6bdb093aea08394866c7f70585e4d3e","r":".............666666.........................66000066......................666000000666..................6660000000000666..............66600000044000011666..........666000000444444111111666........600000044415514441111116.......66000044411155122444111166.....6600044411115115222244411166....6000041111115115222222411116...660004411111151152222224411166..600044111111251152222222441116.66000415555122511522255552411166600044511115522552255111154411166000411511111522225111115224111660044111551111255211115522244116600041122255522552255522222411166000412222222222222222222224112666014422222255122155222222442266.611142222251152251152222242226..611142222511152251115222242226..661144222511152251115222442266...6111422251152222511522242226....6111442215522222255123442226....6611142252222222222533422266.....61114422222222222233442226......66111444222222222344422266.......611111444422224444222226........661111111444444222222266.........6661111111222222222666............666611222222226666.................666666666666.........."},"16":{"p":"c9bd9f7f70585e4d3e","r":"......2222..........22000022.......2000000002.....200001000002...20000010000002.200000010000000220011000001100022000010101000002200000010000000220000010100000022000010001000002.20001000100002..20000000000002...200000000002....220000000022......22222222...."}}};
 
 /* 介面小圖示 20×20，由 tools/art/ui_icons.py 產生，不要手改 */
-Object.assign(ART_ICON,{"u_brush":{"20":{"p":"2a211af0b765d08f3fd99a48b8752f8a5320d5dbe0ffffff8d979ff4e6c4dcc391fff6dda98a57","r":"..................................000................01120..............013450.............013450.............013450.............013450............0013450............0663450............0676850.............076880.............09a680.............09baac0............09baac0............09baac0.............09aac0..............0ac00................00........................................................"}},"u_coin":{"20":{"p":"2a211affe08af2b93bd9962affe9a8b87a1c8a5614","r":"..............................................0000000...........00111111200........0222333332220......022334444433220.....022333333333220.....052223333322250.....0556222222265520.....055555655555220.....052555555522250....0255622222225550....022555556555550.....052225555555250.....055622222226550......0555556555550........00555555500...........0000000..............................................."}},"u_food":{"20":{"p":"2a211ae8bd7c8f5c2b6e431df6f3eaffffffc07a38e0a45c9a5424d8d3c46f3813e8756ac0392f8fc65a5f9a3aa86a34fbf0d03d6b24f0a62c","r":".........................................000000000000000000.011111111111111111200133333333333333332001344544443676668320013444494436667683200134944454388888a3200134444449388a888320013444944438888a8320013454bc443333333320013444cc443deefgg32001349444943ehdfii32001344445443eeefii32001344944943edhfgg3200133333333333333332002222222222222222220.000000000000000000........................................."}},"u_glue":{"20":{"p":"2a211a66727e3d4650222a31d58b3da55f22b5692ae3a2577a4116f7f0dc5aa3d8d9cda9cfeaff","r":".......000000.............01122230............01122230............01122230............01122230.............045550..............045550.............06666660...........0766666660.........077666666680........076666666680........09999aa999b0........0999aaaa99b0........0999acaa99b0........099aaaaaa9b0........0bbbbaabbbb0........076666666680........076666666680........068888888880.........0000000000....."}},"u_cert":{"20":{"p":"2a211afffaf0d6c9a4f7f0dcc9a24a6b76809aa3a9c8372de2584bfff3e8","r":".......................00000000000000.....0111111111111120....0344444444444420....0333333333333320....0333333333333320....0335555555553320....0333333333333320....0336666666333320....0333333333333320....0336666666633320....0333333337773320....0336666378887320....0333333788889720....0333333788898720....0333333798988720....0333333379887320....0222222227772220.....00000000000000......................."}},"u_medal":{"20":{"p":"2a211a4a7fd02f5fa8b63a31dd6156f2b93bffe9a8b87a1cd9962afff3c4","r":"....00000..00000.......01112200334440......01112200334440.......011122334440........011122334440.........0111334440..........0111334440...........05566640...........0666555570.........065588885570.......0565889988550.......05688899888570......05689999998570......05688999988570......05588988988570.......055888888570........075588885770.........0755555770...........00777700..............0000........"}},"u_crack":{"20":{"p":"2a211ae0503fd6b27cf3dcb0b58d58a8804e8a6236","r":"...........................00000001..........0023322001.........023322200100.......02322422001250.....024222666000140.....0224262222000150...023226222000012250..023262220001162250..023262256012262250..043462250001264450..022262225000162250..052226222200012550...0224262000014250.....04222000112240......05222001422550.......005400124500..........05500150.............000010..........................."}},"u_bolt":{"20":{"p":"2a211affe9a8f2b93bc98a1e","r":"...........000................01220..............012230..............012230.............012230.............0122230.............012230.............0122230000.........012222222230.......021222222230........01222222230........022222222230.........0000022230.............022230..............02230...............02230...............0230...............0230................020..................0............"}},"u_pin":{"20":{"p":"2a211ac8372df08a7dfff3e88f221b","r":"........0000..............00121100...........0122111110.........012111111110........011113311110.......02111333311110......02113333331140......02113333331140......01111333311410.......011113311140........011111111410.........0111111140..........0111111410...........01111140............01111440.............011140..............011440...............0140................0140.................00........."}},"u_loupe":{"20":{"p":"2a211ac4ccd27d8790a9d8eeffffff7fb9d68a5320d99a48","r":".....00000.............00111120...........0111111110.........011113331110........0113344333120......011134333331120.....011343333333120.....011343333333120.....011333333333120.....021133333351220......0113333553120........0111333112060........0211112206660........0222220676660........00000.0676660..............0676660..............0676660..............06760................060..................0..."}},"u_bag":{"20":{"p":"2a211a6e431d6fa05f4f7a455d8c50a8702f38582ff2c65a3d6235","r":".......000000.............01111110...........0110000110..........0110000110.........022222222230.......02445444454460......02445444454460......02445444454460......02445444454460......02665666656660.....0023373333733600...048233333333336660..048236666666636660..048234447744436660..048234444444436660..048234444444436660..088236666666636660...0066666666666600......000000000000........................"}}});
+Object.assign(ART_ICON,{"u_brush":{"20":{"p":"2a211af0b765d08f3fd99a48b8752f8a5320d5dbe0ffffff8d979ff4e6c4dcc391fff6dda98a57","r":"..................................000................01120..............013450.............013450.............013450.............013450............0013450............0663450............0676850.............076880.............09a680.............09baac0............09baac0............09baac0.............09aac0..............0ac00................00........................................................"}},"u_coin":{"20":{"p":"2a211affe08af2b93bd9962affe9a8b87a1c8a5614","r":"..............................................0000000...........00111111200........0222333332220......022334444433220.....022333333333220.....052223333322250.....0556222222265520.....055555655555220.....052555555522250....0255622222225550....022555556555550.....052225555555250.....055622222226550......0555556555550........00555555500...........0000000..............................................."}},"u_food":{"20":{"p":"2a211ae8bd7c8f5c2b6e431df6f3eaffffffc07a38e0a45c9a5424d8d3c46f3813e8756ac0392f8fc65a5f9a3aa86a34fbf0d03d6b24f0a62c","r":".........................................000000000000000000.011111111111111111200133333333333333332001344544443676668320013444494436667683200134944454388888a3200134444449388a888320013444944438888a8320013454bc443333333320013444cc443deefgg32001349444943ehdfii32001344445443eeefii32001344944943edhfgg3200133333333333333332002222222222222222220.000000000000000000........................................."}},"u_glue":{"20":{"p":"2a211a66727e3d4650222a31d58b3da55f22b5692ae3a2577a4116f7f0dc5aa3d8d9cda9cfeaff","r":".......000000.............01122230............01122230............01122230............01122230.............045550..............045550.............06666660...........0766666660.........077666666680........076666666680........09999aa999b0........0999aaaa99b0........0999acaa99b0........099aaaaaa9b0........0bbbbaabbbb0........076666666680........076666666680........068888888880.........0000000000....."}},"u_cert":{"20":{"p":"2a211afffaf0d6c9a4f7f0dcc9a24a6b76809aa3a9c8372de2584bfff3e8","r":".......................00000000000000.....0111111111111120....0344444444444420....0333333333333320....0333333333333320....0335555555553320....0333333333333320....0336666666333320....0333333333333320....0336666666633320....0333333337773320....0336666378887320....0333333788889720....0333333788898720....0333333798988720....0333333379887320....0222222227772220.....00000000000000......................."}},"u_medal":{"20":{"p":"2a211a4a7fd02f5fa8b63a31dd6156f2b93bffe9a8b87a1cd9962afff3c4","r":"....00000..00000.......01112200334440......01112200334440.......011122334440........011122334440.........0111334440..........0111334440...........05566640...........0666555570.........065588885570.......0565889988550.......05688899888570......05689999998570......05688999988570......05588988988570.......055888888570........075588885770.........0755555770...........00777700..............0000........"}},"u_crack":{"20":{"p":"2a211ae0503fd6b27cf3dcb0b58d58a8804e8a6236","r":"...........................00000001..........0023322001.........023322200100.......02322422001250.....024222666000140.....0224262222000150...023226222000012250..023262220001162250..023262256012262250..043462250001264450..022262225000162250..052226222200012550...0224262000014250.....04222000112240......05222001422550.......005400124500..........05500150.............000010..........................."}},"u_bolt":{"20":{"p":"2a211affe9a8f2b93bc98a1e","r":"...........000................01220..............012230..............012230.............012230.............0122230.............012230.............0122230000.........012222222230.......021222222230........01222222230........022222222230.........0000022230.............022230..............02230...............02230...............0230...............0230................020..................0............"}},"u_pin":{"20":{"p":"2a211ac8372df08a7dfff3e88f221b","r":"........0000..............00121100...........0122111110.........012111111110........011113311110.......02111333311110......02113333331140......02113333331140......01111333311410.......011113311140........011111111410.........0111111140..........0111111410...........01111140............01111440.............011140..............011440...............0140................0140.................00........."}},"u_loupe":{"20":{"p":"2a211ac4ccd27d8790a9d8eeffffff7fb9d68a5320d99a48","r":".....00000.............00111120...........0111111110.........011113331110........0113344333120......011134333331120.....011343333333120.....011343333333120.....011333333333120.....021133333351220......0113333553120........0111333112060........0211112206660........0222220676660........00000.0676660..............0676660..............0676660..............06760................060..................0..."}},"u_bag":{"20":{"p":"2a211a6e431d6fa05f4f7a455d8c50a8702f38582ff2c65a3d6235","r":".......000000.............01111110...........0110000110..........0110000110.........022222222230.......02445444454460......02445444454460......02445444454460......02445444454460......02665666656660.....0023373333733600...048233333333336660..048236666666636660..048234447744436660..048234444444436660..048234444444436660..088236666666636660...0066666666666600......000000000000........................"}},"u_puz":{"20":{"p":"2a211aecd6a6d9bd86b8935a","r":"...........................00..0.............001100200..........01111001120........0111110011120......021111100111220.....011111300111120....02111131101111220...021113110.0111220...02110000000111220....0000000110012220.....001133110012220....022111333100220.....022221111200220......0222222222000........0222222220...........00222220..............00000................................................"}},"u_move":{"20":{"p":"2a211af2b93b","r":".........00.................0110...............011110.............01111110.............001100...............0110...........0....0110....0.....010...0110...010...011000001100000110.0111111111111111111001111111111111111110.011000001100000110...010...0110...010.....0....0110....0...........0110...............001100.............01111110.............011110...............0110.................00........."}},"u_turn":{"20":{"p":"2a211af2b93b","r":"..............................0..................010...............0001100...........0011111110.........0111111111100......011111111111110....011110001111100.....01110..011110......01110...01100.......01110...010.........01110....0..........01110......000.......01110....01110......01111000011110.......011111111110.........0111111110...........00111100..............0000............................."}}});
 /* ================= 圖示：Gemini 重繪的礦物、玉石、工具 =================
    圖在 assets/48k：ART_ICON[代號][大小]，p 是配色、r 是格子。礦物有 32 和 16（貨架），升級是 54，鎚子和鑿子另外有 32（工具列、展示廳），原始流程在 art/scenes/icons/。
    恆春的螺和貝在 assets/48m（ART_HC），大小是 48、32、16，流程在 art/scenes/fossils-hengchun/；Gemini 重畫的 11 種化石在 assets/48n（ART_FOS），流程在 art/scenes/fossils/；其他化石還是 40-標本畫法 的圖。沒有新圖的就用原本的。
@@ -9360,7 +9376,7 @@ async function playSplit(r){
     E.ovMsg.innerHTML=hid?DXU+uic('brush','要清修'):d.name+(d.sci&&dxSci(r.hid)?`（${sciText(d)}）`:'')+(d.proc==='prep'?uic('brush','要清修'):d.proc==='cut'?'的原石，要切磨。':uic('brush','要清修'));
     if(r.tier>=2)spTween(320,t=>{P.halo=t;},easeOut);
     spTween(400,t=>{P.dim=Math.max(r.tier>=3?.5:0,P.dim*(1-t));});await spTween(520,t=>{P.shine=t;});P.shine=0;
-  }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.textContent='只是石頭。';await spWait(200);}
+  }else{spTween(400,t=>{P.dim*=1-t;});sfx.thud();E.ovBig.textContent='';E.ovMsg.innerHTML=r.pz?`${uic('puz')}碎片`:'只是石頭。';await spWait(200);}
   if(r.batch&&r.batch.others.length){E.ovBatch.innerHTML=`<div class="obh">這次剖開 ${r.batch.n} 塊，其他收穫</div><ul>${r.batch.others.map(n=>`<li>${n}</li>`).join('')}</ul>`;E.ovBatch.hidden=false;}
   await spWait(250);
   ovBusy=false;ovFast=false;E.ovSkip.hidden=true;
@@ -9564,6 +9580,112 @@ function prepLoop(t){
   prepRaf=0;const L=[...document.querySelectorAll('.prepcv')].filter(c=>prepOn(c.__it));if(!L.length||S.view!=='lab')return;
   if(t-prepLast>66&&!dayOpen&&!S.pausedAt){prepLast=t;L.forEach(prepFrame);}
   prepRaf=requestAnimationFrame(prepLoop);
+}
+
+/* ================= 拼化石（Wei 2026/12/31） =================
+   主線以外的小玩法，不拼也可以按「直接黏」，結果跟以前一樣。
+   兩種來源：清修時裂成兩半的；剖開沒東西的岩塊裡，偶爾有一件碎掉的化石（it.pz＝幾片）。
+   最大的一片放在沙盤中間不動，其他的拖過來、點一下轉 90 度。對得越準品相越高，最多 +16，不會超過 90（修過的不會是極品）。
+   碎片每次打開現算，不存檔。 */
+const PZ_P=.07,PZ_UP=16,PZ_CAP=90,PZ_TOL=4;
+// 沒東西的岩塊裡有沒有碎化石：只給這一層本來就有的、不稀有的化石。前幾塊不會出現，讓玩家先學會剖開和清修
+function pzRoll(rk){
+  const s=SITES[rk.src],L=s&&s.rows[rk.row];if(!L||S.stats.splits<8||S.stats.prepped<1||rnd()>=PZ_P)return null;
+  const c=L.con.filter(([id])=>dxOn(id)&&!dxWhole(id)&&!SPEC[id].res&&SPEC[id].proc==='prep'&&tierOf(id)<=2);if(!c.length)return null;
+  return{t:'spec',id:pick(c)[0],st:'frag',q:rint(40,80),cert:'self',fake:false,comp:false,src:rk.src,pz:rint(4,5)};
+}
+const pzBase=(a,b)=>clamp(Math.round(b?(a.q+b.q)/2:a.q)-6,5,99);
+const pzQ=(base,sc)=>Math.max(base,Math.min(PZ_CAP,base+Math.round(PZ_UP*sc)));
+function pzArt(id){const d=SPEC[id],ic=iconOfSpec(d.g,d.fg,d.hi);return ic&&ART_ICON[ic][48]?iconCanvas(ic,48):specArt(d.g,d.fg,d.hi);}
+// 把標本圖切成 K 片：斷口不規則，每一片都連在一起
+function pzCut(src,K){
+  const W=src.width,H=src.height,D=src.getContext('2d').getImageData(0,0,W,H).data,on=i=>D[i*4+3]>40,px=[];for(let i=0;i<W*H;i++)if(on(i))px.push(i);
+  let best=null,bs=-1;
+  for(let t=0;t<14;t++){
+    const sd=[pick(px)],G=Math.ceil(W/3)+1,nz=Array.from({length:G*(Math.ceil(H/3)+1)},()=>Math.random()*5);
+    while(sd.length<K){let m=null,md=-1;for(let n=0;n<60;n++){const p=pick(px),d=Math.min(...sd.map(q=>Math.hypot(p%W-q%W,(p/W|0)-(q/W|0))))*(.6+Math.random()*.4);if(d>md){md=d;m=p;}}sd.push(m);}
+    const own=new Int8Array(W*H).fill(-1);
+    px.forEach(p=>{const x=p%W,y=p/W|0;let b=1e9;sd.forEach((q,k)=>{const d=Math.hypot(x-q%W,y-(q/W|0))+nz[(((y+k*5)/3|0)%Math.ceil(H/3))*G+(x/3|0)];if(d<b){b=d;own[p]=k;}});});
+    // 被切散的小塊併到旁邊那一片
+    const seen=new Uint8Array(W*H),comp=[];
+    px.forEach(p=>{if(seen[p])return;const q=[p],k=own[p];seen[p]=1;for(let n=0;n<q.length;n++){const c=q[n],x=c%W;[x?c-1:-1,x<W-1?c+1:-1,c-W,c+W].forEach(j=>{if(j>=0&&j<W*H&&!seen[j]&&own[j]===k){seen[j]=1;q.push(j);}});}comp.push({k,q});});
+    comp.sort((a,b)=>b.q.length-a.q.length);const got={};
+    comp.forEach(c=>{if(!got[c.k]){got[c.k]=1;return;}for(const p of c.q){const x=p%W,j=[x?p-1:-1,x<W-1?p+1:-1,p-W,p+W].find(j=>j>=0&&j<W*H&&own[j]>=0&&own[j]!==c.k);if(j!=null){const k=own[j];c.q.forEach(e=>{own[e]=k;});return;}}});
+    const n=Array(K).fill(0);px.forEach(p=>n[own[p]]++);const mn=Math.min(...n);if(mn>bs){bs=mn;best={own,n};}if(mn>px.length/K*.45)break;
+  }
+  const {own,n}=best;
+  return n.map((num,k)=>{if(!num)return null;let l=W,t=H,r=0,b=0;px.forEach(p=>{if(own[p]!==k)return;const x=p%W,y=p/W|0;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);});
+    const w=r-l+1,h=b-t+1,c=cvs(w,h),x=c.getContext('2d'),im=x.createImageData(w,h),d=im.data;
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=(j+t)*W+i+l;if(own[p]!==k)continue;const X=i+l,Y=j+t,cut=[[X-1,Y],[X+1,Y],[X,Y-1],[X,Y+1]].some(([a,e])=>a>=0&&e>=0&&a<W&&e<H&&own[e*W+a]>=0&&own[e*W+a]!==k),s=cut?.74:1,o=(j*w+i)*4;d[o]=D[p*4]*s;d[o+1]=D[p*4+1]*s;d[o+2]=D[p*4+2]*s;d[o+3]=255;}
+    x.putImageData(im,0,0);return{n:num,c:[c],l,t,r:0,x:0,y:0};}).filter(Boolean).sort((a,b)=>b.n-a.n);
+}
+const pzImg=p=>{while(p.c.length<=p.r){const s=p.c[p.c.length-1],c=cvs(s.height,s.width),x=c.getContext('2d');x.translate(s.height,0);x.rotate(Math.PI/2);x.drawImage(s,0,0);p.c.push(c);}return p.c[p.r];};
+let PZ=null;
+const pzOff=p=>p.r?99:Math.max(Math.abs(p.x-PZ.ox-p.l),Math.abs(p.y-PZ.oy-p.t));
+const pzPts=d=>d<=1?1:d===2?.6:d===3?.35:d<=PZ_TOL?.15:0;
+const pzScore=()=>{const L=PZ.ps.slice(1);return L.reduce((a,p)=>a+pzPts(pzOff(p)),0)/L.length;};
+const pzReady=()=>PZ.ps.slice(1).every(p=>pzOff(p)<=PZ_TOL);
+// a：工作台上選的那件；b：它的另一半（碎化石沒有）
+function openPz(a,b){
+  const m=E.pzModal,src=pzArt(a.id),n=src.width,W=Math.round(n*1.75),H=Math.round(n*2.05),cv=E.pzCv;
+  const ps=pzCut(src,a.pz||4);if(ps.length<2){pzDone(a,b,0);return;}
+  cv.width=W;cv.height=H;PZ={a,b,ps,ox:(W-n)>>1,oy:(H-n)>>1,base:pzBase(a,b),on:null,bg:pzTray(W,H),pop:0};
+  const f=ps[0];f.x=PZ.ox+f.l;f.y=PZ.oy+f.t;const put=[f];
+  ps.slice(1).forEach(p=>{p.r=rint(1,3);const c=pzImg(p),w=c.width,h=c.height;let bd=1e9,bx=0,by=0;
+    for(let k=0;k<160;k++){const x=rint(4,W-w-4),y=rint(4,H-h-4);let o=0;put.forEach(q=>{const e=pzImg(q),X=Math.min(x+w+2,q.x+e.width)-Math.max(x-2,q.x),Y=Math.min(y+h+2,q.y+e.height)-Math.max(y-2,q.y);if(X>0&&Y>0)o+=X*Y;});if(o<bd){bd=o;bx=x;by=y;if(!o)break;}}
+    p.x=bx;p.y=by;put.push(p);});
+  pzDraw();pzBtns();openModal(m);
+}
+function pzTray(W,H){   // 修復室用的沙盤：木框、細沙
+  const c=cvs(W,H),x=c.getContext('2d'),R=(k,a,b,w,h)=>{x.fillStyle=k;x.fillRect(a,b,w,h);};
+  R('#5A3A22',0,0,W,H);R('#8A5C36',1,1,W-2,H-2);R('#A97848',1,1,W-2,1);R('#4A2F1B',3,3,W-6,H-6);R('#D9C59A',4,4,W-8,H-8);R('#C4AE80',4,4,W-8,1);R('#C4AE80',4,4,1,H-8);
+  const r=scRng(41);for(let k=0;k<W*H/38;k++)R(r()<.5?'#CDB788':'#E4D3AD',5+Math.floor(r()*(W-11)),6+Math.floor(r()*(H-12)),r()<.4?2:1,1);
+  return c;
+}
+function pzDraw(){
+  const x=E.pzCv.getContext('2d');x.drawImage(PZ.bg,0,0);
+  PZ.ps.forEach(p=>{const c=pzImg(p),up=p===PZ.on?2:1;if(!p.sh||p.shr!==p.r){p.sh=cvs(c.width,c.height);p.shr=p.r;const s=p.sh.getContext('2d');s.drawImage(c,0,0);s.globalCompositeOperation='source-in';s.fillStyle='rgba(74,48,24,.42)';s.fillRect(0,0,c.width,c.height);}x.drawImage(p.sh,p.x+up,p.y+up);});
+  PZ.ps.forEach(p=>x.drawImage(pzImg(p),p.x,p.y));
+  if(PZ.on)x.drawImage(pzImg(PZ.on),PZ.on.x,PZ.on.y);
+}
+function pzBtns(){
+  const ok=pzReady();E.pzSkip.innerHTML=`直接黏 <small>品相 ${PZ.base}</small>`;E.pzGlue.innerHTML=`黏起來 <small>品相 ${pzQ(PZ.base,pzScore())}</small>`;E.pzGlue.disabled=!ok;E.pzSkip.disabled=false;
+}
+function pzCommit(sc){
+  if(!PZ||PZ.end)return;const P=PZ,ok=pzDone(P.a,P.b,sc);
+  if(!ok||!sc){PZ=null;closeModal(E.pzModal);return;}
+  P.end=true;E.pzSkip.disabled=E.pzGlue.disabled=true;
+  P.ps.forEach(p=>{p.r=0;p.x=P.ox+p.l;p.y=P.oy+p.t;});pzDraw();   // 黏好：一道光掃過去
+  const x=E.pzCv.getContext('2d'),art=pzArt(P.a.id),n=art.width;let f=0;const go=()=>{if(PZ!==P)return;pzDraw();const w=cvs(n,n),z=w.getContext('2d');z.fillStyle='#FFF8DC';for(let j=0;j<n;j++)z.fillRect(Math.round(f*(n*1.6)-j*.5),j,5,1);z.globalCompositeOperation='destination-in';z.drawImage(art,0,0);x.globalAlpha=.8;x.drawImage(w,P.ox,P.oy);x.globalAlpha=1;f+=1/22;if(f<1&&!RM)setTimeout(go,33);else setTimeout(()=>{if(PZ===P){PZ=null;closeModal(E.pzModal);}},350);};go();
+}
+// 真的黏起來。中途標本被賣掉、搬走就不做
+function pzDone(a,b,sc){
+  const i=S.grid.indexOf(a),j=b?S.grid.indexOf(b):-1;if(i<0||a.st!=='frag'||(b&&(j<0||!canMerge(a,b)))){sfx.deny();return false;}
+  const q=pzQ(pzBase(a,b),sc);
+  if(b){mergeFrag(i,j);S.grid[j].q=q;}
+  else{const it=Object.assign({},a,{st:'ok',q});delete it.pz;S.grid[i]=it;sel=i;popSet.add(i);skXP('prep',2);sfx.find();checkDiscover(it);}
+  renderGrid();renderInfo();renderComm();save();return true;
+}
+{ // 拖曳：照手指移動的距離搬，不用剛好按在碎片上；點一下轉 90 度
+  const cv=E.pzCv;let g=null;
+  const at=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
+  cv.addEventListener('pointerdown',e=>{
+    if(!PZ||PZ.end||g)return;e.preventDefault();const[x,y]=at(e);let b=null,bd=7;
+    PZ.ps.slice(1).forEach(p=>{const c=pzImg(p),D=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++)if(D[(j*c.width+i)*4+3]){const d=Math.hypot(p.x+i+.5-x,p.y+j+.5-y);if(d<=bd){bd=d;b=p;}}});
+    if(!b)return;const k=PZ.ps.indexOf(b);PZ.ps.push(PZ.ps.splice(k,1)[0]);PZ.on=b;g={id:e.pointerId,p:b,x,y,px:b.x,py:b.y,t:performance.now(),mv:false};try{cv.setPointerCapture(e.pointerId);}catch(_){}sfx.take();pzDraw();
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!g||e.pointerId!==g.id||!PZ)return;const[x,y]=at(e);if(!g.mv&&Math.hypot(x-g.x,y-g.y)<1.5)return;g.mv=true;const c=pzImg(g.p);
+    g.p.x=clamp(Math.round(g.px+x-g.x),2,cv.width-c.width-2);g.p.y=clamp(Math.round(g.py+y-g.y),2,cv.height-c.height-2);pzDraw();
+  });
+  const up=e=>{
+    if(!g||e.pointerId!==g.id)return;const p=g.p,o=g;g=null;if(!PZ)return;PZ.on=null;
+    if(!o.mv&&e.type==='pointerup'){const a=pzImg(p),w=a.width,h=a.height;p.r=(p.r+1)%4;p.x=clamp(p.x+Math.round((w-h)/2),2,cv.width-h-2);p.y=clamp(p.y+Math.round((h-w)/2),2,cv.height-w-2);}
+    const d=pzOff(p);if(d<=1){p.x=PZ.ox+p.l;p.y=PZ.oy+p.t;sfx.ding();}else if(d<=PZ_TOL)sfx.hit();
+    pzDraw();pzBtns();
+  };
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  E.pzSkip.addEventListener('click',()=>pzCommit(0));E.pzGlue.addEventListener('click',()=>{if(PZ&&pzReady())pzCommit(pzScore());});
 }
 /* ================= 分享卡 ================= */
 // 把展示廳畫面和博物館的數字做成一張圖，方便貼到社群

@@ -56,10 +56,11 @@ function renderInfo(){
     if(it.st==='frag'){
       const pj=S.grid.findIndex((o,j)=>j!==sel&&canMerge(it,o)&&it.pair&&o.pair===it.pair);
       const cj=S.grid.findIndex((o,j)=>j!==sel&&canMerge(it,o)&&!(it.pair&&o.pair===it.pair));
-      if(pj>=0)acts.unshift(`<button class="btn primary" type="button" data-act="glue" data-j="${pj}">黏回另一半</button>`);
+      if(pj>=0)acts.unshift(`<button class="btn primary" type="button" data-act="glue" data-j="${pj}">${uic('puz')}拼起來</button>`);
+      if(it.pz)acts.unshift(`<button class="btn primary" type="button" data-act="puzzle">${uic('puz')}拼起來</button>`);
       if(cj>=0)acts.push(`<button class="btn" type="button" data-act="glue" data-j="${cj}">拼上別件的碎片</button>`);
       const inBox=S.box.some(o=>o.st==='frag'&&o.pair&&o.pair===it.pair),inCase=S.cases.some(o=>o&&o.st==='frag'&&o.pair&&o.pair===it.pair);
-      hint=pj>=0?'另一半就在工作台上，可以黏回去。':inBox?'另一半在標本箱裡，先「全部取出」才能黏回去。':inCase?'另一半在展示櫃裡，撤展後就能黏回去。':'這是碎片，找不到它的另一半。';
+      hint=it.pz||pj>=0?'':inBox?'另一半在標本箱裡，先「全部取出」才能黏回去。':inCase?'另一半在展示櫃裡，撤展後就能黏回去。':'這是碎片，找不到它的另一半。';
       if(cj>=0)hint+='拼上別件的碎片會變漂亮，但會變成組合化石。';
     }
     else if(it.cert===null) hint='沒鑑定過的標本也能展示，但如果是假的，遲早會被懂的人認出來。';
@@ -101,16 +102,16 @@ function resolveSplit(i){
   S.stats.splits++;
   const res={rk:it.rk,rich:it.rich||null,hid,tier:tierOf(hid),src:it.src};
   if(hid){const d=SPEC[hid];if(/^unk_/.test(hid))narrateOnce('unk','這件……好像跟圖鑑上的都不一樣。處理好之後，可以寄給大學的研究室看看。');S.grid[i]={t:'spec',id:hid,st:'raw',q:clamp(rint(35,95)+(it.qb||0),10,99),cert:'self',fake:false,comp:false,src:it.src};popSet.add(i);skXP('field',[1,1,1.5,3,6][tierOf(hid)]||1);narrateOnce('firstFind',LINES.firstFind);if(d.ln&&!dxHid(S.grid[i]))narrateOnce('ln_'+hid,d.ln);}
-  else{S.grid[i]=null;narrateOnce('firstEmpty',LINES.firstEmpty);}
+  else{const pz=S.grid[i]=pzRoll(it);if(pz){res.pz=true;popSet.add(i);}else narrateOnce('firstEmpty',LINES.firstEmpty);}
   return res;
 }
 function splitShow(i){if(ovBusy)return;const r=resolveSplit(i);if(!r)return;sel=S.grid[i]?i:null;renderGrid();renderInfo();save();playSplit(r);}
 function splitAll(){
   const idx=[];S.grid.forEach((it,i)=>{if(it&&it.t==='rock')idx.push(i);});if(!idx.length)return;
-  const got=[];
-  idx.forEach(i=>{const el=slotEl(i),r=resolveSplit(i);if(r.hid){got.push(r);floatAt(el,'+'+dxN({id:r.hid,src:r.src}),'bonus');}else floatAt(el,'只是石頭','miss');});
+  const got=[];let bits=0;
+  idx.forEach(i=>{const el=slotEl(i),r=resolveSplit(i);if(r.hid){got.push(r);floatAt(el,'+'+dxN({id:r.hid,src:r.src}),'bonus');}else floatAt(el,r.pz?'碎片':'只是石頭',r.pz?'bonus':'miss');if(r.pz)bits++;});
   sel=null;renderGrid();renderInfo();save();
-  if(!got.length){toast(`剖開 ${idx.length} 塊，什麼都沒有`);sfx.brk();return;}
+  if(!got.length){toast(bits?`${uic('puz','碎片')}+${bits}`:`剖開 ${idx.length} 塊，什麼都沒有`);sfx.brk();return;}
   if(ovBusy){toast(`剖開 ${idx.length} 塊，找到 <b>${got.length}</b> 件標本`);sfx.find();return;}
   const best=got.reduce((a,b)=>b.tier>a.tier?b:a),cnt={};
   got.forEach(r=>{if(r===best)return;const n=dxN({id:r.hid,src:r.src});cnt[n]=(cnt[n]||0)+1;});
@@ -154,6 +155,8 @@ function finishJob(i){
   if(k==='diy')skXP('prep',it.st==='ok'?(d.size==='l'?3:1.5):1);else if(k==='clean')skXP('prep',1);
   popSet.add(i);checkDiscover(it);
 }
+// 同一件的兩半打開沙盤拼（57-拼化石），別件的碎片照舊直接拼上
+const joinFrag=(i,j)=>{const a=S.grid[i],b=S.grid[j];if(a.pair&&a.pair===b.pair)openPz(a,b);else mergeFrag(i,j);};
 function mergeFrag(from,to){
   const a=S.grid[from],b=S.grid[to],honest=!!a.pair&&a.pair===b.pair;S.grid[from]=null;
   const it=Object.assign({},b,{st:'ok'});delete it.pair;
@@ -162,7 +165,7 @@ function mergeFrag(from,to){
   else{it.comp=true;it.q=clamp(Math.max(a.q,b.q)+12,5,99);if(a.cert==='fake'||b.cert==='fake')it.cert='fake';else if(a.cert===null||b.cert===null)it.cert=null;narrateOnce('composite',LINES.composite);}
   it.fake=!!(a.fake||b.fake);S.grid[to]=it;sel=to;popSet.add(to);sfx.find();checkDiscover(it);
 }
-const canMerge=(a,b)=>a&&b&&a.t==='spec'&&b.t==='spec'&&a.st==='frag'&&b.st==='frag'&&a.id===b.id;
+const canMerge=(a,b)=>a&&b&&!a.pz&&!b.pz&&a.t==='spec'&&b.t==='spec'&&a.st==='frag'&&b.st==='frag'&&a.id===b.id;
 function tapSlot(i,kb){
   const it=S.grid[i];
   if(bulk){if(bulkOK(it)){bulk.has(it)?bulk.delete(it):bulk.add(it);sfx.take();renderGrid(true);renderBulk();}return;}
@@ -170,7 +173,7 @@ function tapSlot(i,kb){
   if(sel!=null&&sel!==i&&S.grid[sel]){
     const a=S.grid[sel];
     if(!it){manualMove();S.grid[i]=a;S.grid[sel]=null;sel=i;sfx.take();}
-    else if(canMerge(a,it)){mergeFrag(sel,i);hold=false;}
+    else if(canMerge(a,it)){joinFrag(sel,i);hold=false;}
     else sel=i;
   } else sel=(sel===i||!it)?null:i;
   renderGrid(hold);renderInfo();save();
@@ -180,7 +183,7 @@ function dropSlot(from,to){
   const a=S.grid[from],b=S.grid[to];
   if(from===to||!a){renderGrid(true);return;}
   if(!b){manualMove();S.grid[to]=a;S.grid[from]=null;sel=to;sfx.take();}
-  else if(canMerge(a,b)) mergeFrag(from,to);
+  else if(canMerge(a,b)) joinFrag(from,to);
   else{manualMove();S.grid[to]=a;S.grid[from]=b;sel=to;}
   renderGrid();renderInfo();save();
 }

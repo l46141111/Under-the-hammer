@@ -114,6 +114,10 @@
 .bage{display:flex;align-items:center;gap:2px;font-size:12px}
 .dxf{display:flex;gap:4px;align-items:flex-start}
 .dxf .uic{margin:0}
+.pzk{display:flex;gap:10px;margin-left:auto}
+.pzcv{display:block;width:100%;max-width:min(100%,calc((100dvh - 210px)*.853));margin:0 auto;height:auto;image-rendering:pixelated;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.pzb{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:12px}
+.tile.frag.pz .g{clip-path:polygon(0 0,46% 0,38% 40%,0 46%,0 54%,40% 48%,46% 100%,54% 100%,47% 47%,54% 0,100% 0,100% 42%,58% 50%,100% 52%,100% 100%,0 100%)}
 .sil .tile{background:var(--tray);box-shadow:none;border:1px dashed var(--ink-soft)}
 .sil .tile .g{filter:brightness(0);opacity:.45}
 .sil .tile .qd,.sil .tile .chipb{display:none}

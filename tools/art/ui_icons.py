@@ -91,7 +91,22 @@ def bag():   # 採集背包
     s.r('#5d8c50', 6, 12, 8, 4); s.r('#38582f', 6, 12, 8, 1); s.r('#38582f', 6, 16, 8, 1); s.p('#f2c65a', (9, 13), (10, 13))
     return s.edge()
 
-ALL = {k: globals()[k] for k in 'brush coin food glue cert medal crack bolt pin loupe bag'.split()}
+def puz():   # 裂成三片的化石
+    s = P(); s.d.ellipse([2, 3, 16, 17], fill='#d9bd86'); s.d.ellipse([3, 3, 14, 14], fill='#ecd6a6'); s.d.ellipse([6, 7, 12, 13], fill='#b8935a'); s.d.ellipse([7, 7, 12, 12], fill='#ecd6a6')
+    a = s.im.load()
+    for q in [(9, y) for y in range(2, 8)] + [(10, y) for y in range(2, 9)] + [(x, 9 + (12 - x) // 4) for x in range(1, 10)] + [(x, 10 + (12 - x) // 4) for x in range(1, 10)] + [(10 + k // 2, 9 + k) for k in range(9)] + [(11 + k // 2, 9 + k) for k in range(9)]: a[q] = (0, 0, 0, 0)
+    return s.edge()
+
+def move():   # 四個方向的箭頭：拖著搬
+    s = P()
+    for t in range(4):
+        s.g('#f2b93b', (9, 1), (10, 1), (12, 3), (7, 3)); s.r('#f2b93b', 9, 4, 2, 6); s.im = s.im.rotate(90); s.d = ImageDraw.Draw(s.im)
+    return s.edge()
+
+def turn():   # 轉一圈的箭頭：點一下轉
+    s = P(); s.d.arc([3, 3, 16, 16], 20, 300, fill='#f2b93b', width=3); s.g('#f2b93b', (11, 1), (17, 5), (11, 9)); return s.edge()
+
+ALL = {k: globals()[k] for k in 'brush coin food glue cert medal crack bolt pin loupe bag puz move turn'.split()}
 def main():
     out = {}; ims = []
     for k, f in ALL.items():

@@ -86,7 +86,8 @@ function bind(){
   E.info.addEventListener('click',e=>{
     const b=e.target.closest('[data-act]');if(!b||b.disabled||sel==null)return;const a=b.dataset.act;
     if(a==='close'){sel=null;listMode=null;renderGrid(true);renderInfo();return;}
-    if(a==='glue'){const j=+b.dataset.j;if(canMerge(S.grid[sel],S.grid[j])){mergeFrag(sel,j);renderGrid();renderInfo();save();}return;}
+    if(a==='glue'){const j=+b.dataset.j;if(canMerge(S.grid[sel],S.grid[j])){joinFrag(sel,j);renderGrid();renderInfo();save();}return;}
+    if(a==='puzzle'){const it=S.grid[sel];if(it&&it.pz)openPz(it);return;}
     if(a==='listopen'){if(!unl('shop'))return;listMode=sel;renderInfo();return;}
     if(a==='listcancel'){listMode=null;renderInfo();return;}
     if(a==='list'){listItem(sel,+b.dataset.tier);return;}
