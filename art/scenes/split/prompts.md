@@ -35,5 +35,5 @@ Three items in one row: (1) a small bulky parcel wrapped in old yellowed newspap
 
 - 只生一張：工具架、層架、吊燈、老虎鉗、工作台、沙袋（https://gemini.google.com/app/1c25fecacb8f15d3），原圖 `raw/stage-parts.png`，備份在專案檔案 `scenes-raw/split/`。提示詞照第 2 段，寫「grid only 144 blocks wide and 108 tall」，每件寫明幾塊寬、幾塊高。
 - 沙袋生出來是斜的，沒有用，改由 `stage.py` 照左右對稱畫。
-- 牆、光、木板也由 `stage.py` 畫，整張排成 112×106 寫進 `src/assets/54a` 的 `wall`。改位置或明暗只動這個檔，再跑 `node tools/build.mjs`。
-- 構圖：正中間（x 27～85）只留牆和光；工具架、老虎鉗在左，層架在右，都壓暗、往畫面外延伸；燈和沙袋對正中央。燈光不畫成一束束。
+- Wei 看過第一版說：「背景原本的好 後面加太多不必要的素材了 桌上左邊那個也不需要 燈跟桌子新版的好」。所以牆用原本那張（`wall.png`），工具架、層架、老虎鉗都不用，只留新的燈和木桌；沙袋 Wei 沒提到，先沿用新版。
+- 整張由 `stage.py` 排成 112×106，寫進 `src/assets/54a` 的 `wall`。改了再跑 `node tools/build.mjs`。

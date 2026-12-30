@@ -101,8 +101,8 @@ function spChisel(x,tx,ty,flat){
   flat?spR(x,'#1A1512',tx+L,ty-2,1,5):spR(x,'#1A1512',tx-2,ty-L,5,1);
 }
 
-/* ---------- 背景：牆、燈、工具、工作台、沙袋 ----------
-   一整張圖（112×106），由 art/scenes/split/stage.py 排好；桌面從 y 71 開始，沙袋在 x 26～85、y 75～85。正中間只有牆和光，標本後面不放東西。 */
+/* ---------- 背景：牆、燈、工作台、沙袋 ----------
+   一整張圖（112×106），由 art/scenes/split/stage.py 排好；桌面從 y 71 開始，沙袋在 x 26～85、y 75～85。牆上和桌上不擺東西（Wei：「後面加太多不必要的素材了」）。 */
 function spBg(){
   if(SPI.im.wall)return SPI.im.wall;if(spBg.c)return spBg.c;const x=(spBg.c=cvs(SPW,SPH+SPT)).getContext('2d');   // 圖還沒載入時先用三塊顏色
   spR(x,'#253433',0,0,SPW,SPT+71);spR(x,'#7A5530',0,SPT+71,SPW,25);spR(x,'#B7A273',26,SPT+76,60,10);return spBg.c;
