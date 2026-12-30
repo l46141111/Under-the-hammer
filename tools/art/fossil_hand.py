@@ -169,6 +169,76 @@ def fish():
             for j in range(wd): o[e + sg * j, 36 + i] = D if j == 0 else (B if (i + j) % 2 else M)
     return o
 
+def outline(o, c):
+    """最外圈補成一格深色描邊。"""
+    m = ~key_mask(o); p = np.pad(m, 1); o[m & ~(p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:])] = c; return o
+
+def galene(a):
+    """顆粒靜蟹（raw/sheet7.png）。照三件台灣標本的照片：背甲很大、寬約長的 1.4 倍、前面圓後面收窄，兩道縱溝，表面細顆粒；螯收在背甲前面，指尖幾乎碰到。
+    Gemini 的螯舉得太高，往下收 2 格；顆粒手補。"""
+    o = np.full_like(a, MAG); cut_y = next(y for y in range(8, 20) if (~key_mask(a[y:y + 1, 18:30])).all()); claw = a[:cut_y].copy(); m = ~key_mask(a)
+    o[cut_y:] = a[cut_y:]; o[:cut_y] = MAG; W = a.shape[1]
+    body = m.copy(); body[:cut_y] = False; body[:cut_y, 0:6] = m[:cut_y, 0:6]; body[:cut_y, W - 6:] = m[:cut_y, W - 6:]   # 兩側的步足不動
+    o[:cut_y, :6] = a[:cut_y, :6]; o[:cut_y, W - 6:] = a[:cut_y, W - 6:]
+    for y in range(cut_y):
+        for x in range(6, W - 6):
+            if m[y, x] and key_mask(o[y + 2:y + 3, x:x + 1])[0, 0]: o[y + 2, x] = a[y, x]
+    c = W // 2; top = [next(y for y in range(8, 30) if a[y:y + 4, x].astype(int).sum(-1).min() > 0 and (~key_mask(a[y:y + 6, x:x + 1])).all()) for x in range(c - 11, c + 11)]
+    for x, y in zip(range(c - 11, c + 11), top):   # 背甲前緣的描邊
+        if y > cut_y - 4: o[y, x] = rgb('#6B4022')
+    dark, light, line = rgb('#A5713A'), rgb('#D6A562'), rgb('#7F5228')
+    for y in range(cut_y + 2, cut_y + 15):   # 兩道縱溝：前面往外張，往後靠攏
+        k = round(np.interp(y - cut_y, (2, 7, 14), (6, 4, 3)))
+        for x in (c - 1 - k, c + k): o[y, x] = line
+    r = np.random.default_rng(7); n = 0
+    while n < 26:
+        y, x = r.integers(cut_y + 2, cut_y + 14), r.integers(13, W - 13)
+        if abs(o[y, x].astype(int) - np.array(rgb('#BC8845'))).sum() < 60: o[y, x] = dark if n % 2 else light; n += 1
+    ys = np.nonzero((~key_mask(o)).any(1))[0]; return o[ys[0]:ys[-1] + 1]
+
+def oyster(a):
+    """巨牡蠣（raw/sheet7.png）：真標本長是寬的兩倍多、上下差不多寬、往一邊彎。拉長到 47 格、再照弧線一列一列平移。"""
+    h, w, n = 47, 21, 7; b = squash(a, w, h); o = np.full((h, w + n, 3), MAG, np.uint8); D, S = rgb('#5B4F47'), rgb('#83766A')
+    for y in range(h):
+        d = round(n * (1 - np.sin(np.pi * (.1 + .8 * y / (h - 1)))) / (1 - np.sin(np.pi * .1))); o[y, d:d + w] = b[y]
+    g = o.astype(int).sum(-1); m = ~key_mask(o); f = o.astype(int); grey = (f[..., 0] - f[..., 2] < 55) & (f[..., 0] > f[..., 2]); g[~grey] = 500; up = np.roll(g, 1, 0)
+    o[m & (g < 480) & (g > 330)] = S   # 殼層的邊緣加深，底下那一格提亮，一層一層才看得出來
+    o[1:][m[1:] & (up[1:] < 480) & (up[1:] > 330) & (g[1:] > 520)] = rgb('#EDE4CF')
+    return outline(o, D)
+
+def tower(a):
+    """塔螺：高是寬的三倍，螺層約十層、一層比一層寬一點，縫線窄而深，每層兩道螺肋，開口小而圓。Gemini 兩次都畫太胖，用它的顏色照標本照片的比例重畫。"""
+    D, S, M, L, H, K = map(rgb, ('#5B3A22', '#8A5F38', '#AE7E4E', '#C99A66', '#E0BB88', '#4A2F1E')); hgt = 47; o = np.full((hgt, 19, 3), MAG, np.uint8); c = 8
+    edge = [0]; step = 2.6
+    while edge[-1] < 41: edge.append(edge[-1] + step); step *= 1.13
+    for y in range(hgt - 3):
+        for x in range(19):
+            hw = 1.6 + 6 * min(y, 41) / 41; q = y - (x - c) * .22   # 縫線往右下斜
+            k = max(i for i, e in enumerate(edge) if e <= max(q, 0)); f = (max(q, 0) - edge[k]) / ((edge[k + 1] if k + 1 < len(edge) else edge[k] + 6) - edge[k]); b = hw - (.7 if f < .16 or f > .86 else 0)
+            if y > 40: b = hw - (y - 40) * 1.7
+            if abs(x - c) > b: continue
+            t = (x - c) / hw; col = S if f < .22 and y > 3 else M
+            if f >= .22: col = (H if t < -.1 else L if t < .45 else M) if abs(f - .4) < .1 or abs(f - .74) < .1 else (L if t < -.3 else M if t < .5 else S)
+            o[y, x] = D if max(q, 0) - edge[k] < 1 and 4 < y < 41 else col
+    outline(o, D); o[2:5, c] = L
+    yy, xx = np.mgrid[:hgt, :19]; e = ((yy - 41.5) / 4.6) ** 2 + ((xx - 12) / 3.7) ** 2; o[e <= 1] = D; o[e <= .62] = H; e = ((yy - 41.6) / 2.7) ** 2 + ((xx - 12.2) / 2) ** 2; o[e <= 1] = K
+    return o
+
+def dollar(a):
+    """餅乾海膽 Laganum（raw/sheet7.png 的輪廓和顏色）。照兩件大漢溪的標本：圓角五邊形，邊緣一圈隆起，內側一圈淺溝，中間微凸；五片細長花瓣到半徑的三分之二，兩條孔帶在末端快要閉合。沒有透孔。"""
+    m = ~key_mask(a); h, w = m.shape; D, S, B, L, H = map(rgb, ('#5E4D3E', '#94866C', '#BDB093', '#CFC3A6', '#E2D8BD')); o = np.full_like(a, MAG); o[m] = B
+    d = np.zeros((h, w), int); q = m.copy()   # 離邊緣幾格
+    while q.any(): d[q] += 1; p = np.pad(q, 1); q = q & p[:-2, 1:-1] & p[2:, 1:-1] & p[1:-1, :-2] & p[1:-1, 2:] & p[:-2, :-2] & p[2:, 2:] & p[:-2, 2:] & p[2:, :-2]
+    yy, xx = np.mgrid[:h, :w]; cy, cx = h / 2 - .2, (w - 1) / 2; lit = (yy - cy) + (xx - cx) * .8
+    o[d == 1] = D; o[(d == 2) | (d == 3)] = L; o[((d == 2) | (d == 3)) & (lit < -8)] = H; o[((d == 2) | (d == 3)) & (lit > 12)] = B
+    o[d == 4] = S; o[(d > 4) & (lit < -7)] = L; o[(d > 4) & (lit > 13)] = rgb('#AEA083')
+    R = h * .475
+    for t in (-90, -18, 198, 54, 126):
+        cs, sn = np.cos(np.radians(t)), np.sin(np.radians(t)); dy, dx = yy - cy, xx - cx; al = dx * cs + dy * sn; ac = abs(dy * cs - dx * sn); Ln = R * .68
+        hw = (2.3 if h > 32 else 1.75) * np.sin(np.pi * np.clip((al - 1.5) / (Ln - 1.5), 0, 1)); on = (al > 2) & (al < Ln); o[on & (ac < hw + .45)] = rgb('#7F7058'); o[on & (ac < hw - .55)] = L
+    o[(abs(yy - cy) < 1) & (abs(xx - cx) < 1)] = rgb('#7F7058')
+    return o
+
 def less(a, n, keep):
     """縮到 n 格以內（展示廳用 32、貨架用 16）：每一格取最接近中間的顏色，不混色；外圈換成深色描邊。keep：佔多少才算有，細長的要低一點才不會斷。"""
     h, w = a.shape[:2]; k = min(1, n / max(h, w)); fg = ~key_mask(a)
@@ -219,6 +289,24 @@ def small(n, a, z):
             o[4, 3] = D; o[1, 6] = o[2, 6] = D; o[8, 8] = o[7, 9] = D
             for i in range(3): o[4 - i, x1 + i] = o[6 + i, x1 + i] = D
         return o
+    if z == 32 and n == 'sanddollar': return dollar(squash(a, 32, 32))
+    if z == 16 and n == 'sanddollar':
+        o = squash(a, 16, 16); m = ~key_mask(o); o[m] = rgb('#C9BD9F'); outline(o, rgb('#5E4D3E'))
+        for y, x in ((3, 7), (4, 7), (5, 7), (6, 3), (6, 4), (7, 5), (6, 11), (6, 10), (7, 9), (9, 6), (10, 5), (11, 5), (9, 8), (10, 9), (11, 9), (7, 7), (8, 7)): o[y, x] = rgb('#7F7058')
+        return o
+    if z == 16 and n == 'snail':   # 縮成 16 格尖端只剩一條線，加寬後重畫縫線
+        o = np.full((16, 9, 3), MAG, np.uint8); D, M, L = map(rgb, ('#5B3A22', '#B98753', '#DDB27C'))
+        for y in range(16):
+            hw = 1 + 3 * y / 13 if y < 14 else 4 - (y - 13) * .9
+            for x in range(9):
+                if abs(x - 4) <= hw + .2: o[y, x] = L if x < 4 else M
+        for y in (3, 6, 9, 12): o[y][~key_mask(o[y:y + 1])[0]] = rgb('#7D5433')
+        outline(o, D); o[1:3, 4] = M; o[12:15, 5:7] = D; return o
+    if z == 16 and n == 'oyster':
+        o = squash(a, 9, 16); outline(o, rgb('#6E6157'))
+        for y in (4, 7, 10, 13): q = np.nonzero(~key_mask(o[y:y + 1])[0])[0]; o[y, q[1]:q[-1]] = rgb('#8C7F71')
+        return o
+    if n == 'oyster': return outline(squash(a, round(a.shape[1] * z / 48), z), rgb('#5B4F47'))
     if n in ('eleph', 'mesolim'): return squash(a, round(a.shape[1] * z / 48), round(a.shape[0] * z / 48))
     return less(a, z, .4 if n == 'deer' else .5)
 
@@ -228,7 +316,8 @@ def main():
     pics['elrathia'], pics['star_urchin'], pics['mesolim'] = trilobite(tri), urchin(urc), horseshoe(crab)
     fine, two, one = cut('sheet2-fine.png', 4.5), cut('sheet5.png', 8), cut('sheet6.png', 16)
     pics['sharktooth'], pics['deer'], pics['eleph'], pics['diplomystus'] = tooth(fine[0]), antler(one[0]), molar(two[1]), fish()
-    sheet = Image.new('RGB', (4 * 300 + 12, 2 * 300 + 12), '#2C3134')
+    c, y, t, d = cut('sheet7.png', 9); pics.update(crab=galene(c), oyster=oyster(y), snail=tower(t), sanddollar=dollar(d))   # 大溪的四種
+    sheet = Image.new('RGB', (4 * 300 + 12, 3 * 300 + 12), '#2C3134')
     data = {}
     for i, (n, a) in enumerate(pics.items()):
         data[n] = {}
