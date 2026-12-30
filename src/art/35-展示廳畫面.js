@@ -27,7 +27,7 @@ function wingKey(w){return w.id+':'+w.b.map(b=>collArr(b).map(it=>it?it.id+it.q:
 function wingSrc(w){
   const cases=[],plat=[],ghost=[],groups=[];
   w.b.forEach(b=>{const a=collArr(b),g={b,start:cases.length,n:0};
-    b.s.forEach((sl,k)=>{if(sl.big){plat.push(a[k]||null);return;}cases.push(a[k]||null);ghost.push(a[k]?null:(sl.s&&(S.dex[sl.s]||sl.nov)?sl.s:'?'));g.n++;});
+    b.s.forEach((sl,k)=>{if(sl.big){plat.push(a[k]||null);return;}cases.push(a[k]||null);ghost.push(a[k]?null:(sl.s&&(S.dex[sl.s]||sl.nov)?sl.s:''));g.n++;});
     if(g.n)groups.push(g);});
   return{key:wingKey(w),cases,plat,ghost,groups,wing:w};
 }
@@ -40,8 +40,7 @@ function hallSrc(){
 function hallTheme(L){const T=HT[L.T],w=HALL.room!=='main'&&WING_BY[HALL.room];if(!w||!w.col)return T;return Object.assign({},T,{wall:w.col.wall,wallP:w.col.wallP});}
 function hallGhost(c,x,id){
   const B=HCASE_B;
-  if(id&&id!=='?'&&SPEC[id]){const sp=specFit(id,11,14,0,true);if(sp){c.save();c.globalAlpha=.28;c.drawImage(sp,hq(x+13-arW(sp)/2),hq(B-22-arH(sp)));c.restore();}}
-  else{hR(c,'rgba(255,255,255,.18)',x+11,B-34,4,1);hR(c,'rgba(255,255,255,.18)',x+14,B-33,1,3);hR(c,'rgba(255,255,255,.18)',x+12,B-30,2,1);hR(c,'rgba(255,255,255,.18)',x+12,B-28,2,1);}
+  if(id&&SPEC[id]){const sp=specFit(id,11,14,0,true);if(sp){c.save();c.globalAlpha=.28;c.drawImage(sp,hq(x+13-arW(sp)/2),hq(B-22-arH(sp)));c.restore();}}
   hR(c,'#F4EEE2',x+7,B-12,12,6);hR(c,'#B9AC92',x+9,B-10,8,1);hR(c,'#B9AC92',x+9,B-8,5,1);
 }
 // 牆上：展廳名稱的布條、每個計畫一塊小牌子；還沒開放的話，門口擺「整修中」

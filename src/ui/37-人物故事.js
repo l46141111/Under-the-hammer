@@ -181,7 +181,7 @@ function renderNote(){
   const el=document.getElementById('noteBody');if(!el)return;noteCheck(true);
   const g=storyGoal();
   el.innerHTML=(g?`<p class="goal"><b>接下來</b>${g}</p>`:'')+`<div class="notes">${NOTE.map(p=>{const on=S.story.pg[p.id],unread=on&&!S.story.read[p.id];
-    if(!on)return `<div class="notep off"><b>？</b><span>${p.d}</span></div>`;
+    if(!on)return `<div class="notep off">${uic('loupe')}<span>${p.d}</span></div>`;
     return `<div class="notep"><h4>${p.t}${unread?'<i class="bdot" aria-label="新的一頁"></i>':''}</h4>${p.tx.map(t=>`<p>${t}</p>`).join('')}${p.id==='last'?`<p class="ann">${lastNote()}</p>`:''}</div>`;}).join('')}</div>`;
   NOTE.forEach(p=>{if(S.story.pg[p.id])S.story.read[p.id]=1;});renderBookBtn();
 }

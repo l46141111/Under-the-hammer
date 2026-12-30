@@ -57,7 +57,7 @@ function hud(t){
   E.rep.textContent=Math.floor(S.rep);E.repBar.style.width=S.rep+'%';
   const sk='★'+S.star;if(E.starK.textContent!==sk)E.starK.textContent=sk;const cs=!calSoon();if(E.calDot.hidden!==cs)E.calDot.hidden=cs;
   const mx=S.stamCap||stamMax();E.stam.textContent=`${S.stam}/${mx}`;E.stamBar.style.width=(S.stam/mx*100)+'%';
-  E.stamStat.classList.toggle('out',S.stam<=0);lunchBtn();
+  E.stamStat.classList.toggle('out',S.stam<=0);bagHud();
   const cr=canRest();document.querySelectorAll('[data-rest]').forEach(b=>{if(b.disabled===cr)b.disabled=!cr;});
 }
 function renderQuest(){
@@ -93,7 +93,7 @@ function tickBody(){
 }
 
 /* ================= 圖鑑 ================= */
-/* 化石的研究進度（Wei 2026/12/30、12/31）：還沒開圖鑑的化石，名字和說明都是一個「？」。
+/* 化石的研究進度（Wei 2026/12/30、12/31）：還沒開圖鑑的化石，名字是一個「？」，說明不顯示。「？」只用在這裡，其他地方都不要（Wei 2026/12/31）。
    清修完開圖鑑，一階一階慢慢開：第 1 階只有名字 → 第 2 階一句話說是什麼（加學名、分類）→ 之後 1～3 段細項。
    每開一階給一點獎勵，全部開完給大的。大型骨架和犀牛不分階，1 件就全開。
    一件標本只算一次：處理好、而且確定是真品（自己採的，或送鑑定）。自己修、交給技師、送專業都算。
@@ -104,7 +104,7 @@ const AID={glue:'加固膠',food:'便當',cert:'鑑定卡'},FOOD_ST=5;
 const dxOn=id=>{const d=SPEC[id];return !!d&&d.cat==='化石'&&!d.nodex;};
 const dxTold=it=>!SITES[it.src];                       // 別人賣的、送的：對方說了是什麼，只是還沒確認
 const dxHid=it=>dxOn(it.id)&&!S.dex[it.id]&&it.cert!=='fake';
-function dxN(it,short){const d=SPEC[it.id],n=(short&&d.sn)||d.name;return !dxHid(it)?n:dxTold(it)?n+'？':DXU;}
+function dxN(it,short){const d=SPEC[it.id],n=(short&&d.sn)||d.name;return dxHid(it)&&!dxTold(it)?DXU:n;}
 const dxWhole=id=>!!(SPEC[id].res||BIGART[id]);         // 不分階的
 const dxCache={};
 // 細項：照句子切成 1～3 段，每段長度差不多；稀有的不容易再找到，段數少一點
@@ -125,41 +125,47 @@ const dxPerk=id=>!dxWhole(id);
 const dxRisk=id=>dxOn(id)&&dxPerk(id)&&(S.dxd||{})[id]?.5:1;
 const aidN=k=>(S.aid||{})[k]||0;
 const aidAdd=(k,n)=>{S.aid[k]=Math.max(0,aidN(k)+n);};
-const dxGift=id=>`補助 ${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?'，弄壞的機率減半':''}`;
-function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`${SPEC[id].name}的圖鑑 100%：${dxGift(id)}。`,c:'good'});}
+const dxGift=id=>`${uic('medal','100%')} ${uic('coin')}${nt(DX_PAY[tierOf(id)])}${dxPerk(id)?` ${uic('crack','弄壞的機率')}-50%`:''}`;
+function dxPay(id){S.dxd[id]=1;S.money+=DX_PAY[tierOf(id)];S.cardNotes.push({t:`${SPEC[id].name} ${dxGift(id)}`,c:'good'});}
+const dxAid=(id,s)=>s<2?'':s===2?(tierOf(id)>=3?'glue':'food'):s===3?'glue':'cert';   // 第 s 階給哪一種道具，第 1 階是錢
 // 開到第 s 階（不是最後一階）的獎勵，回傳要顯示的字
 function dxTip(id,s){
-  const t=tierOf(id);if(s<=1){S.money+=DX_TIP[t];return `補助 ${nt(DX_TIP[t])}`;}
-  const k=s===2?(t>=3?'glue':'food'):s===3?'glue':'cert';aidAdd(k,1);return `${AID[k]} +1`;
+  const t=tierOf(id);if(s<=1){S.money+=DX_TIP[t];return uic('coin')+nt(DX_TIP[t]);}
+  const k=dxAid(id,s);aidAdd(k,1);return `${uic(k,AID[k])}+1`;
 }
 function dxStudy(it){
   const id=it.id;if(!dxOn(id)||it.dx)return;it.dx=1;const a=dxCnt(id);S.dxn[id]=(S.dxn[id]||0)+1;
   if(S.dxd[id]||a>=dxNeed(id))return;
   const s=dxStg(id),got=S.dxr[id]||0;
-  if(s>=dxStages(id)){S.dxr[id]=s;dxPay(id);sfx.fever();toast(`${SPEC[id].name} <b>100%</b>　${dxGift(id)}`);}
-  else if(s>got){S.dxr[id]=s;const g=dxTip(id,s);toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>　${g}`);}
-  else toast(`${SPEC[id].name} <b>${dxPct(id)}%</b>`);
+  if(s>=dxStages(id)){S.dxr[id]=s;dxPay(id);sfx.fever();toast(`${SPEC[id].name} ${dxGift(id)}`);}
+  else if(s>got){S.dxr[id]=s;const g=dxTip(id,s);toast(`${SPEC[id].name} ${g}`);}
+  else toast(`${SPEC[id].name} ${uic('brush','研究')}+1`);
 }
-// 說明文字：還沒開的部分，不管幾段都只放一個「？」
+// 說明文字：還沒開的部分不顯示
 function dxText(id){
   const d=SPEC[id],G=dxSegs(id),full=dxFull(id),s=dxStg(id);if(dxWhole(id))return `${d.tax?`<p class="tax">${d.tax}</p>`:''}<p>${d.desc}</p>`;
   const n=full?G.length:Math.max(0,s-2);
-  return (dxSci(id)?`${d.tax?`<p class="tax">${d.tax}</p>`:''}${n&&DX_DUP.has(id)?'':`<p>${DX_ONE[id]||''}</p>`}`:'')+G.slice(0,n).map(x=>`<p>${x}</p>`).join('')+(n<G.length?`<p class="dxq">${DXU}</p>`:'');
+  return (dxSci(id)?`${d.tax?`<p class="tax">${d.tax}</p>`:''}${n&&DX_DUP.has(id)?'':`<p>${DX_ONE[id]||''}</p>`}`:'')+G.slice(0,n).map(x=>`<p>${x}</p>`).join('');
 }
 let dxDug=null;
+const uic=(k,label)=>`<i class="uic u-${k}"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}></i>`;
+// 進度：一格就是一次清修（買得到、採不到的是鑑定），每一段上面是開到那一階的獎勵，拿到才亮
 function dxBar(id){
-  const p=dxPct(id);if(!dxDug)dxDug=new Set(Object.values(SITES).flatMap(s=>s.rows.flatMap(r=>r.con.map(c=>c[0]))));
-  const at=DX_AT[tierOf(id)],left=p>=100?0:at[dxStg(id)]-dxCnt(id);
-  return `<div class="dxp"><div class="meter" role="img" aria-label="圖鑑 ${p}%"><i style="width:${p}%"></i></div><b class="num">${p}%</b></div>${left>0?`<p class="dxr">再${dxDug.has(id)?'清修':'鑑定'} ${left} 次，${(S.dxo||{})[id]?'有獎勵':'知道更多'}</p>`:''}`;
+  if(!dxDug)dxDug=new Set(Object.values(SITES).flatMap(s=>s.rows.flatMap(r=>r.con.map(c=>c[0]))));
+  const n=dxCnt(id),N=dxStages(id),at=dxWhole(id)?[1]:DX_AT[tierOf(id)],s=dxStg(id),dug=dxDug.has(id)||dxWhole(id);let h='',c=0;
+  for(let k=0;k<N;k++){const m=at[k]-c;h+=`<span class="dxs" style="flex:${1+m}">${uic(k===N-1?'medal':dxAid(id,k+1)||'coin').replace('uic ',`uic${s>k?'':' off'} `)}<span>${Array.from({length:m},(_,j)=>`<i${c+j<n?' class="on"':''}></i>`).join('')}</span></span>`;c=at[k];}
+  return `<div class="dxp" role="img" aria-label="${dug?'清修':'鑑定'} ${n}/${dxNeed(id)}">${uic(dug?'brush':'loupe')}${h}</div>`;
 }
 function dxInfo(it){
   const d=SPEC[it.id];if(!dxOn(it.id))return `<p>${d.desc}</p>`;
   if(S.dex[it.id])return dxText(it.id)+dxBar(it.id);
-  return `<p>${DXU}</p>`;
+  return '';
 }
+// 還沒收到的：標本的影子，和在哪裡找得到
+const dxSil=id=>`<div class="sw sil">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`,dxFind=d=>`<p class="dxf">${uic('pin','線索')}<span>${d.find}</span></p>`;
 function dxCard(id){
   const d=SPEC[id];
-  if(!S.dex[id])return `<div class="dx"><div class="sw"><span class="unk">？</span></div><div><h4>${DXU}</h4><p>線索：${d.find}</p></div></div>`;
+  if(!S.dex[id])return `<div class="dx">${dxSil(id)}<div><h4>${DXU}</h4>${dxFind(d)}</div></div>`;
   return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci&&dxSci(id)?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
 }
 // 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，後面每一階一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
@@ -173,13 +179,25 @@ function dxNorm(){
 }
 // 便當：在野外吃，體力 +5，不會超過上限
 const stamCapN=()=>S.stamCap||stamMax();
-function eatLunch(){if(aidN('food')<1||S.stam>=stamCapN())return;aidAdd('food',-1);const n=Math.min(FOOD_ST,stamCapN()-S.stam);S.stam+=n;sfx.take();toast(`體力 +${n}`);hud(now());save();}
-function lunchBtn(){const b=document.getElementById('lunchBtn');if(!b)return;const n=aidN('food');if(b.hidden!==(n<1))b.hidden=n<1;if(n){const h=`吃便當 <small>體力 +${FOOD_ST} · 剩 ${n}</small>`;if(b.dataset.n!==String(n)){b.dataset.n=n;b.innerHTML=h;}const x=S.stam>=stamCapN();if(b.disabled!==x)b.disabled=x;}}
+function eatLunch(){if(aidN('food')<1||S.stam>=stamCapN())return;aidAdd('food',-1);const n=Math.min(FOOD_ST,stamCapN()-S.stam);S.stam+=n;sfx.take();toast(`${uic('bolt','體力')}+${n}`);hud(now());save();}
+// 包包（Wei 2026/12/31）：道具都放這裡。便當直接吃；加固膠、鑑定卡會帶到工坊，選好用得上的那一件
+const BAG={food:()=>[['bolt','體力'],`+${FOOD_ST}`],glue:()=>[['crack','弄壞的機率'],'0%'],cert:()=>[['coin','鑑定費'],'0']};
+const bagPick=k=>k==='food'?(S.stam<stamCapN()?0:-1):S.grid.findIndex(it=>it&&it.t==='spec'&&(k==='glue'?it.st==='raw'&&dxOn(it.id)&&!SPEC[it.id].res&&(SPEC[it.id].proc==='prep'||SPEC[it.id].proc==='clean'):it.st==='ok'&&it.cert===null));
+function renderBag(){
+  E.bagBody.innerHTML=Object.keys(BAG).map(k=>{const n=aidN(k),[[ic,lb],v]=BAG[k]();
+    return `<button class="bagi${n?'':' none'}" type="button" data-bag="${k}"${n&&bagPick(k)>=0?'':' disabled'} aria-label="${AID[k]}，剩 ${n}"><i class="uic big u-${k}" aria-hidden="true"></i><span class="bagn num">×${n}</span><span class="bage num">${uic(ic,lb)}${v}</span></button>`;}).join('');
+}
+function bagUse(k){
+  const i=bagPick(k);if(aidN(k)<1||i<0)return;
+  if(k==='food'){eatLunch();renderBag();return;}
+  closeModal(E.bagModal);setView('lab');sel=i;renderGrid();renderInfo();E.info.scrollIntoView({block:'nearest'});save();
+}
+function bagHud(){const n=Object.keys(BAG).reduce((a,k)=>a+aidN(k),0);if(E.bagCount.textContent!==String(n))E.bagCount.textContent=n;}
 function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
   E.dexBody.innerHTML=RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(id=>{
     const d=SPEC[id],k=S.dex[id];if(dxOn(id))return dxCard(id);
-    return `<div class="dx"><div class="sw">${k?tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'}):'<span class="unk">？</span>'}</div><div><h4>${k?d.name:DXU}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}<p>${k?d.desc:'線索：'+d.find}</p></div></div>`;
+    return `<div class="dx">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<div><h4>${k?d.name:DXU}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}${k?`<p>${d.desc}</p>`:dxFind(d)}</div></div>`;
   }).join('')}</div>`).join('')}</div>`;}).join('');
   const nv=novList();if(nv.length)E.dexBody.innerHTML+=`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(id=>{const d=SPEC[id];return `<div class="dx"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:90,cert:'real'})}</div><div><h4>${d.name}</h4><p class="sciline">${sciHTML(d)}</p><p>${d.desc}</p></div></div>`;}).join('')}</div></div>`;
   E.dexTitleCount.textContent=`${dexCount()}/${DEX.length}`;E.dexTitleCount.hidden=v80Book();

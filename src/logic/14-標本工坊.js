@@ -36,23 +36,22 @@ function renderInfo(){
   if(it.st==='raw'){
     if(d.proc==='prep'){
       const pro=d.size==='l'?2500:800, risk=Math.round((d.size==='l'?45:30)*(S.upg.kit?.5:1)*modM('diyRisk')*dxRisk(it.id));
-      if(!d.res) acts.push(`<button class="btn" type="button" data-act="diy"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round((S.upg.kit?15:25)*modM('diyTime'))} 秒</small></button>`);
+      if(!d.res) acts.push(`<button class="btn" type="button" data-act="diy"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round((S.upg.kit?15:25)*modM('diyTime'))} 秒 ${uic('crack','弄裂的機率')}${risk}%</small></button>`);
       acts.push(`<button class="btn primary" type="button" data-act="pro">送專業清修 <small>${nt(pro)} · 15 秒</small></button>`);
-      if(S.techs.length&&!d.res)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 8%</small></button>`);
-      hint=d.res?'這件太重要了，只能交給專業修復。':`自己清修有約 ${risk}% 的機率把它弄裂${diyBusy()?'；你手上現在有別的標本在修':''}。`+(S.techs.length&&!d.res&&tierOf(it.id)>=3&&!it.toTech?'稀有標本不會自動交給技師。':'');
+      if(S.techs.length&&!d.res)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>${uic('crack','損壞率')}8%</small></button>`);
+      hint=d.res?'這件太重要了，只能交給專業修復。':(S.techs.length&&!d.res&&tierOf(it.id)>=3&&!it.toTech?'稀有標本不會自動交給技師。':'');
     } else if(d.proc==='cut'){acts.push(`<button class="btn primary" type="button" data-act="cut">送切磨 <small>${nt(cutCost(d))} · 20 秒</small></button>`);hint='原石要切開打磨，才看得出它真正的樣子。';}
     else if(d.proc==='clean'){
-      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒</small></button>`);
+      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒 ${uic('crack','碰斷的機率')}${Math.round(15*modM('diyRisk')*dxRisk(it.id))}%</small></button>`);
       acts.push(`<button class="btn primary" type="button" data-act="proclean">送專業清修 <small>${nt(500)} · 10 秒</small></button>`);
-      if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 5%</small></button>`);
-      hint=`礦物表面常包著泥土和其他礦物。自己清修有約 ${Math.round(15*modM('diyRisk')*dxRisk(it.id))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
+      if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>${uic('crack','損壞率')}5%</small></button>`);}
     else if(d.proc==='jade'){acts.push(`<button class="btn primary" type="button" data-act="gamble">${it.jc&&it.jc.length?`繼續賭石（${jStageLabel(it)}）`:'開始賭石'}</button>`);hint='一步步切開，每一步都可以選擇繼續，或把石頭賣給攤商。攤商只照看得到的部分估價，而且會壓價。';}
     if(!d.res&&d.val>0)acts.push(`<button class="btn" type="button" data-act="sell">直接賣給標本商 <small>${nt(offer(it))}</small></button>`);
-    if(aidN('glue')&&!d.res&&dxOn(it.id)&&(d.proc==='prep'||d.proc==='clean'))acts.splice(1,0,`<button class="btn" type="button" data-act="gluejob" data-k="${d.proc==='prep'?'diy':'clean'}"${diyBusy()?' disabled':''}>塗加固膠清修 <small>不會弄壞 · 剩 ${aidN('glue')}</small></button>`);
+    if(aidN('glue')&&!d.res&&dxOn(it.id)&&(d.proc==='prep'||d.proc==='clean'))acts.splice(1,0,`<button class="btn" type="button" data-act="gluejob" aria-label="塗加固膠清修，不會弄壞，剩 ${aidN('glue')}" data-k="${d.proc==='prep'?'diy':'clean'}"${diyBusy()?' disabled':''}>${uic('glue')}${uic('crack')}0% <small>×${aidN('glue')}</small></button>`);
   } else if(it.st==='busy'){hint=`${it.job&&it.job.kind==='tech'?'技師正在處理':'處理中'}，還要 <span class="num" id="infoBusy"></span>。`;}
   else{
     acts.push(`<button class="btn primary" type="button" data-act="show">展示</button>`);
-    if(it.cert===null){const c=apCost(d);acts.push(`<button class="btn" type="button" data-act="appraise">送鑑定 <small>${nt(c)}</small></button>`);if(aidN('cert'))acts.push(`<button class="btn" type="button" data-act="certuse">用鑑定卡 <small>剩 ${aidN('cert')}</small></button>`);}
+    if(it.cert===null){const c=apCost(d);acts.push(`<button class="btn" type="button" data-act="appraise">送鑑定 <small>${nt(c)}</small></button>`);if(aidN('cert'))acts.push(`<button class="btn" type="button" data-act="certuse" aria-label="用鑑定卡，剩 ${aidN('cert')}">${uic('cert')} <small>×${aidN('cert')}</small></button>`);}
     if(!d.res) acts.push(`<button class="btn" type="button" data-act="sell">賣給標本商 <small>${nt(offer(it))}</small></button>`);
     if(it.st==='frag'){
       const pj=S.grid.findIndex((o,j)=>j!==sel&&canMerge(it,o)&&it.pair&&o.pair===it.pair);
