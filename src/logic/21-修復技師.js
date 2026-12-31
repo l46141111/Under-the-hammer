@@ -165,7 +165,7 @@ const dexNov=id=>!DEX.includes(id),dexHas=id=>!!S.dex[id]||dexNov(id);
 // 格子牆的一格：有收到的是標本加進度，沒收到的是影子
 function dxCell(id){
   const k=dexHas(id),p=k&&dxOn(id)?dxPct(id):null;
-  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
+  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${k?SPEC[id].name:DXU}</span>${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
 }
 function dxPage(id){
   const d=SPEC[id],k=dexHas(id),on=dxOn(id),ic=iconOfSpec(d.g,d.fg,d.hi),x3=ic&&ART_ICON[ic][48];

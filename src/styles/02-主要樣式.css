@@ -304,7 +304,7 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .dexg h3{font-family:var(--f-display);font-size:17px;margin:18px 0 4px;display:flex;align-items:baseline;gap:8px}
 .dexg h3 small{font-size:12px;color:var(--ink-soft);font-weight:400}
 .dexc{margin:10px 0 6px;font-size:12px;font-weight:400;color:var(--ink-soft);letter-spacing:.1em}
-.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
 .dxc .tile .qd,.dxc .tile .chipb,.dxv .qd,.dxv .chipb{display:none}
 .dxc .tile .g,.dxv .tile .g,.bslot .tile .g{top:50%}
 .unk{position:absolute;inset:0;border:1px dashed var(--ink-soft);border-radius:4px;display:grid;place-items:center;font-family:var(--f-display);color:var(--ink-soft);font-size:20px}

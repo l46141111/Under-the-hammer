@@ -107,7 +107,10 @@
 .dxp.full .dxg{border-color:#C9A24A}
 .dxc{position:relative;padding:4px;font:inherit;color:inherit;background:var(--case);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
 .dxc .sw{position:relative;width:auto;height:auto;aspect-ratio:1}
-.dxc .dxb{margin-top:4px}
+.dxc{display:flex;flex-direction:column}
+.dxc .sw{width:100%}
+.dxn{flex:1;margin:0 -4px;display:grid;place-items:center;min-height:36px;font-size:14px;line-height:1.25;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+.dxc .dxb{margin-top:3px}
 .dxc.lock{background:var(--tray);border-color:var(--rule)}
 .dxc.full{border-color:#C9A24A;box-shadow:0 0 0 1px #C9A24A}
 .dxc.lock .tile,.dxv .sil .tile{border:0;background:none}
@@ -190,4 +193,5 @@ button.auci:not(:disabled){cursor:pointer}
 .auact.sold{grid-template-columns:auto minmax(80px,1fr)}.auinf{min-height:28px;align-items:center}.auinf .now{margin-left:auto;font-size:16px}
 .aur{white-space:nowrap;display:flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:17px}.aur.win{color:#9A6206}
 .dxd .tax{text-align:center;margin-bottom:12px}
-@media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}}
+@media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+@media (max-width:380px){.dxn{font-size:12px}}

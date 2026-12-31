@@ -331,7 +331,7 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .dexg h3{font-family:var(--f-display);font-size:17px;margin:18px 0 4px;display:flex;align-items:baseline;gap:8px}
 .dexg h3 small{font-size:12px;color:var(--ink-soft);font-weight:400}
 .dexc{margin:10px 0 6px;font-size:12px;font-weight:400;color:var(--ink-soft);letter-spacing:.1em}
-.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
 .dxc .tile .qd,.dxc .tile .chipb,.dxv .qd,.dxv .chipb{display:none}
 .dxc .tile .g,.dxv .tile .g,.bslot .tile .g{top:50%}
 .unk{position:absolute;inset:0;border:1px dashed var(--ink-soft);border-radius:4px;display:grid;place-items:center;font-family:var(--f-display);color:var(--ink-soft);font-size:20px}
@@ -771,7 +771,10 @@ h1{font-size:24px;letter-spacing:.08em}
 .dxp.full .dxg{border-color:#C9A24A}
 .dxc{position:relative;padding:4px;font:inherit;color:inherit;background:var(--case);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
 .dxc .sw{position:relative;width:auto;height:auto;aspect-ratio:1}
-.dxc .dxb{margin-top:4px}
+.dxc{display:flex;flex-direction:column}
+.dxc .sw{width:100%}
+.dxn{flex:1;margin:0 -4px;display:grid;place-items:center;min-height:36px;font-size:14px;line-height:1.25;text-align:center;overflow-wrap:anywhere;text-wrap:balance}
+.dxc .dxb{margin-top:3px}
 .dxc.lock{background:var(--tray);border-color:var(--rule)}
 .dxc.full{border-color:#C9A24A;box-shadow:0 0 0 1px #C9A24A}
 .dxc.lock .tile,.dxv .sil .tile{border:0;background:none}
@@ -854,7 +857,8 @@ button.auci:not(:disabled){cursor:pointer}
 .auact.sold{grid-template-columns:auto minmax(80px,1fr)}.auinf{min-height:28px;align-items:center}.auinf .now{margin-left:auto;font-size:16px}
 .aur{white-space:nowrap;display:flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:17px}.aur.win{color:#9A6206}
 .dxd .tax{text-align:center;margin-bottom:12px}
-@media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}}
+@media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+@media (max-width:380px){.dxn{font-size:12px}}
 </style>
 
 <div class="app" id="app" data-view="field">
@@ -3366,7 +3370,7 @@ const dexNov=id=>!DEX.includes(id),dexHas=id=>!!S.dex[id]||dexNov(id);
 // 格子牆的一格：有收到的是標本加進度，沒收到的是影子
 function dxCell(id){
   const k=dexHas(id),p=k&&dxOn(id)?dxPct(id):null;
-  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
+  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${k?SPEC[id].name:DXU}</span>${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
 }
 function dxPage(id){
   const d=SPEC[id],k=dexHas(id),on=dxOn(id),ic=iconOfSpec(d.g,d.fg,d.hi),x3=ic&&ART_ICON[ic][48];
