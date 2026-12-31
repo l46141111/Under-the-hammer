@@ -162,13 +162,14 @@ function dxInfo(it){
 const dxSil=id=>`<div class="sw sil">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`,dxFind=d=>`<p class="dxf">${uic('pin','線索')}<span>${d.find}</span></p>`;
 let dexSel=null,dexTop=0;                             // 圖鑑正在看哪一種；null 是格子牆
 const dexNov=id=>!DEX.includes(id),dexHas=id=>!!S.dex[id]||dexNov(id);
+const dx48=id=>{const d=SPEC[id],ic=iconOfSpec(d.g,d.fg,d.hi);return !!(ic&&ART_ICON[ic][48]);};   // 有 48 格的圖就放 1.5 倍，32 格的放 2 倍，像素才整齊
 // 格子牆的一格：有收到的是標本加進度，沒收到的是影子
 function dxCell(id){
   const k=dexHas(id),p=k&&dxOn(id)?dxPct(id):null;
-  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${k?SPEC[id].name:DXU}</span>${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
+  return `<button class="dxc${dx48(id)?' x3':''}${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${k?SPEC[id].name:DXU}</span>${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
 }
 function dxPage(id){
-  const d=SPEC[id],k=dexHas(id),on=dxOn(id),ic=iconOfSpec(d.g,d.fg,d.hi),x3=ic&&ART_ICON[ic][48];
+  const d=SPEC[id],k=dexHas(id),on=dxOn(id),x3=dx48(id);
   return `<div class="dxd"><button class="btn" type="button" data-dex="">返回</button><div class="dxv${x3?' x3':''}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}</div><h3>${k?d.name:DXU}</h3>${!k?dxFind(d):`${d.sci&&(!on||dxSci(id))?`<p class="sciline">${sciHTML(d)}</p>`:''}${on?dxText(id)+dxBar(id):`<p>${d.desc}</p>`}`}</div>`;
 }
 function dexGo(id){
