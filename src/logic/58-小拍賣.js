@@ -69,7 +69,7 @@ function aucAct(a,i){
 /* ---------- 現場 ---------- */
 let AU=null;
 function aucOpen(){
-  AU={A:S.auc,L:aucList(),k:S.auc.k,ph:'show',last:0,pads:[0,0,0,0],P:0,ham:0,men:S.auc.who.map(w=>pplMake(null,w).back),me:pplMakeMe().back,host:pplMake(null,'uncle').fr[0][0]};
+  AU={A:S.auc,L:aucList(),k:S.auc.k,ph:'show',last:0,pads:[0,0,0,0],P:0,ham:0,men:S.auc.who.map(w=>pplMake(null,w).back),me:pplMakeMe().back,host:pplMake(null,'uncle').fr[0][0],tel:pplMake(null,AUC_WHO.find(w=>!S.auc.who.includes(w)&&w!=='tourist')).fr[0][0]};
   aucLotUp();openModal(E.auModal);requestAnimationFrame(aucLoop);
 }
 function aucLotUp(){
@@ -104,7 +104,8 @@ function aucClose(){const a=AU;AU=null;if(!a)return;if(a.end)aucNew(Math.max(S.d
 function aucUI(){
   const l=AU.l,it=aucIt(l),d=SPEC[it.id],run=AU.ph==='run',sold=AU.ph==='sold',me=AU.lead===3;
   E.auPips.innerHTML=AU.L.map((x,k)=>`<i class="${k<AU.k-(sold?1:0)?'on':k===AU.k-(sold?1:0)?'now':''}"></i>`).join('');
-  E.auInfo.innerHTML=`<b>${d.name}</b>${run&&AU.lead>=0?'':`<span class="num${it.q>=TOPQ?' top':''}">品相 ${it.q}</span>`}<span class="num">行情 ${nt(aucNice(AU.v))}</span>${run&&AU.lead>=0?`<span class="aur now${me?' win':''}">${uic('gavel')}${nt(AU.P)}</span>`:''}`;
+  E.auInfo.innerHTML=`<b>${d.name}</b><span class="num${it.q>=TOPQ?' top':''}">品相 ${it.q}</span><span class="num">行情 ${nt(aucNice(AU.v))}</span>`;
+  E.auCv.setAttribute('aria-label',AU.lead<0?'拍賣會現場':`現在 ${nt(AU.P)}`);
   E.auActs.classList.toggle('sold',sold);
   const p=aucNextP(),j=AU.P+AU.step*3;
   E.auActs.innerHTML=AU.ph==='show'?'<button class="btn primary wide" type="button" data-au="go">開始</button>'

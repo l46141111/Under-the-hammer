@@ -27,7 +27,7 @@ T('舉到底會得標、扣剛好的錢、收進工坊',await e(`AU.ph==='sold'&
 await p.click('#auModal [data-close]');await p.waitForTimeout(100);T('關掉還留著',await e(`!AU&&S.auc.k===1`));await e(`save();S=JSON.parse(localStorage.getItem(KEY));normalize();sanitize();renderMarket();0`);await p.waitForTimeout(60);await p.click('[data-auc=go]');T('接到第二件',await e(`AU.k===1&&AU.L.length===4`));
 const fin=async()=>{let g=0;while(await e(`AU.ph==='run'`)&&g++<400){await e('AU.t+=.5;0');await p.waitForTimeout(18);}};
 await p.click('[data-au=go]');const m1=await e('S.money');await fin();T('不出手就是別人買走',await e(`AU.lead>=0&&AU.lead<3&&S.auc.k===2`)&&await e('S.money')===m1);
-await p.click('[data-au=go]');T('第三件是自己的',await e(`AU.own&&!E.auActs.querySelector('[data-au=bid]')`));await p.click('[data-au=go]');await p.waitForTimeout(500);await shot('7-自己的');T('看得到現在的價錢',await e(`AU.lead<0||AU.ph!=='run'||!!E.auInfo.querySelector('.now')`));await fin();
+await p.click('[data-au=go]');T('第三件是自己的',await e(`AU.own&&!E.auActs.querySelector('[data-au=bid]')`));await p.click('[data-au=go]');await p.waitForTimeout(500);await shot('7-自己的');T('看得到現在的價錢',await e(`AU.lead<0||AU.ph!=='run'||E.auCv.getAttribute('aria-label').includes('NT')`));await fin();
 T('賣掉收九成',await e(`!S.auc.mine&&S.auc.k===2`)&&await e('S.money')-m1===await e('Math.round(AU.P*.9/10)*10'),[await e('S.money')-m1,await e('AU.P')]);await shot('8-賣掉');
 await p.click('[data-au=go]');await p.waitForTimeout(150);T('壓軸是極品',await e(`aucIt(AU.l).q>=95`));await shot('9-極品');
 // 錢不夠不能舉
