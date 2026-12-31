@@ -26,7 +26,7 @@ function startDay(){
     else S.ev={type:'press'};}
   if(!S.ev&&S.day>1&&unl('market')&&S.region==='tw'&&S.wxHome!=='typhoon'&&(S.lastOpen==null||S.lastOpen>=.5)&&rnd()<.25)S.ev=pickEvent();
   if(S.bonusV===S.day){for(let k=0;k<5;k++)S.arr.push(rnd()*DAY*.7);S.arr.sort((a,b)=>a-b);S.cardNotes.push({t:'小柚的同學和家人今天會來看展。',c:'good'});}
-  aucMorning();commMorning();novMorning();if(!storyStep(true))pstMorning();
+  aucMorning();pkMorning();commMorning();novMorning();if(!storyStep(true))pstMorning();
   payWages();processClaims();
   S.shop.forEach(l=>rollSale(l,1,0));S.todayShop=0;
   S.cardPending=true;if(S.cardNotes.length>12)S.cardNotes=S.cardNotes.slice(-12);

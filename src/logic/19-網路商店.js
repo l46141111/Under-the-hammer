@@ -80,7 +80,7 @@ function renderTravel(){
       }).join('');
     }
     const fare=r!==S.region&&RG.fare?`來回機票 ${nt(RG.fare)} · 住宿每天 ${nt(RG.stay)}`:r==='tw'&&S.region!=='tw'?'回程機票已經付過了，回台灣免費':r===S.region&&r!=='tw'&&!RG.mk?'境內移動只付車資':'';
-    return `<div class="region"><h3>${RG.name}<small>${[RG.note,fare].filter(Boolean).join(' · ')}</small></h3>${items}</div>`;
+    return `<div class="region"><h3>${RG.name}<small>${[RG.note,fare].filter(Boolean).join(' · ')}</small></h3>${items}</div>`+(r==='tw'&&unl('east')?pkRow():'');
   }).join('');
 }
 function travel(region,site){

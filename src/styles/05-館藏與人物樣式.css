@@ -191,3 +191,6 @@ button.auci:not(:disabled){cursor:pointer}
 .aur{white-space:nowrap;display:flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:17px}.aur.win{color:#9A6206}
 .dxd .tax{text-align:center;margin-bottom:12px}
 @media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}}
+
+.pkcv{touch-action:none;cursor:pointer}.pkic,.pkinf{display:flex;align-items:center;gap:6px}.pkic img,.pkinf img{width:18px;height:16px;image-rendering:pixelated}.pkinf{justify-content:center;flex-wrap:nowrap;gap:12px}
+.pkt{flex:1;height:14px;border:2px solid var(--ink);background:var(--case);box-sizing:border-box}.pkt i{display:block;height:100%;width:100%;background:#4F9DB8}.pkt i.lo{background:#C0392F}.pkinf .off{opacity:.25}.pkar{font-style:normal}

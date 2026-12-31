@@ -123,7 +123,15 @@ def jump():   # 跳價：連三級往上
         for t in range(2): s.l(c, 3, 8 + k * 5 - t, 9, 2 + k * 5 - t); s.l(c, 10, 2 + k * 5 - t, 16, 8 + k * 5 - t)
     return s.edge()
 
-ALL = {k: globals()[k] for k in 'brush coin food glue cert medal crack bolt pin loupe bag puz move turn gavel plus paddle jump'.split()}
+def key():   # 寶石公園的小鑰匙
+    s = P(); s.r('#f2b93b', 2, 4, 7, 9); s.r('#ffe9a0', 3, 4, 4, 1); s.r('#c4861e', 2, 11, 7, 2); s.im.paste((0, 0, 0, 0), (4, 7, 7, 10)); s.r('#f2b93b', 9, 7, 9, 3); s.r('#ffe9a0', 9, 7, 9, 1); s.r('#f2b93b', 12, 10, 2, 4); s.r('#f2b93b', 16, 10, 2, 3); return s.edge()
+
+def qz():   # 水晶柱：三個柱面、尖頂
+    s = P(); s.g('#dceef6', (9, 1), (5, 7), (8, 7)); s.g('#ffffff', (9, 1), (8, 7), (12, 7), (10, 1)); s.g('#a9c8d8', (10, 1), (12, 7), (14, 7)); s.r('#c6deea', 5, 7, 3, 11); s.r('#eef8fc', 8, 7, 4, 11); s.r('#8fb2c6', 12, 7, 3, 11)
+    for y in (10, 13, 16): s.r('#b4d0de', 9, y, 2, 1)
+    return s.edge('#3f5a6e')
+
+ALL = {k: globals()[k] for k in 'brush coin food glue cert medal crack bolt pin loupe bag puz move turn gavel plus paddle jump key qz'.split()}
 def main():
     out = {}; ims = []
     for k, f in ALL.items():
