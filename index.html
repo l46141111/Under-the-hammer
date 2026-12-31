@@ -328,7 +328,7 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
 .mhead h2{font-family:var(--f-display);margin:0;font-size:24px}
 .mhead h2 .num{font-size:15px;color:var(--ink-soft);margin-left:6px}
-.dexg h3{font-family:var(--f-display);font-size:18px;margin:18px 0 8px;padding:5px 10px;display:flex;align-items:baseline;gap:8px;color:#FBFAF6;background:#3A4A46;border-radius:4px}
+.dexg h3{font-family:var(--f-display);font-size:18px;margin:18px 0 8px;padding:7px 10px 4px;display:flex;align-items:baseline;gap:8px;color:#FBFAF6;background:#3A4A46;border-radius:4px}
 .dexg h3 small{font-size:14px;color:#E3D6AE;font-weight:400}
 .dexc{margin:8px 0 6px;display:flex;align-items:center;gap:6px;font-size:16px;font-weight:400;color:var(--ink);letter-spacing:.1em;text-shadow:.7px 0 currentColor}
 .dexc i{width:32px;height:32px;background:center/100% 100% no-repeat;image-rendering:pixelated}
@@ -775,14 +775,14 @@ h1{font-size:24px;letter-spacing:.08em}
 .dxc{display:flex;flex-direction:column}
 .dxc .sw{width:100%}
 .dxn{margin:5px -2px 4px;display:block}
-.dxl{display:grid;place-content:center;box-sizing:border-box;width:100%;height:42px;padding:0;border:solid transparent;border-width:0 9px;font-size:14px;line-height:16px;text-align:center;white-space:nowrap;color:#1F1A14}
+.dxl{display:grid;place-content:center;box-sizing:border-box;width:100%;height:42px;padding:3px 0 0;border:solid transparent;border-width:0 9px;font-size:14px;line-height:16px;text-align:center;white-space:nowrap;color:#1F1A14}
 .dxl small{font-size:inherit}
 .dxl.la small{font-size:11px}
 @media (max-width:384px){.dxl{font-size:13px}.dxl.la small{font-size:10px}}
 .lock .dxl{color:var(--ink-soft)}
 .dxc .tile .g{width:var(--gs,55%);height:auto;aspect-ratio:1;transform:translate(calc(-50% + var(--ox,0%)),calc(-50% + var(--oy,0%)))}
 .dxc .dxb{margin-top:auto}
-.dxc .dxb.no{visibility:hidden}
+.dxc.lock .dxb{border-color:#A9B0AA}
 .dxc.lock{background:var(--tray);border-color:var(--rule)}
 .dxc.full{border-color:#C9A24A;box-shadow:0 0 0 1px #C9A24A}
 .dxd{max-width:440px;margin:0 auto}
@@ -808,7 +808,7 @@ h1{font-size:24px;letter-spacing:.08em}
 .bagn{position:absolute;right:6px;top:4px;font-size:12px}
 .bage{display:flex;align-items:center;gap:2px;font-size:12px}
 .dxf{display:flex;gap:4px;align-items:flex-start}
-.dxf .uic{margin:0}
+.dxf .uic{margin:0;top:1px}
 .pzk{display:flex;gap:10px;margin-left:auto}
 .pzcv{display:block;width:100%;max-width:min(100%,calc((100dvh - 210px)*.853));margin:0 auto;height:auto;image-rendering:pixelated;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .pzb{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:12px}
@@ -864,6 +864,10 @@ button.auci:not(:disabled){cursor:pointer}
 .aur{white-space:nowrap;display:flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:17px}.aur.win{color:#9A6206}
 .dxd .tax{text-align:center;margin-bottom:12px}
 @media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+/* 圖示和字對齊同一條水平線：像素字的字面比行框高一點，圖示跟著往上。改完跑 python tools/art/align.py */
+.uic,.dwx,.wxi,.dexc i{position:relative;top:-1px}.hico,.btn .uic{position:relative;top:-.5px}.uic.big,.dxg .uic{top:0}
+.dexg h3,#dexH{display:flex;align-items:center}
+@media (min-width:521px){.brand>div{position:relative;top:-3px}}
 </style>
 
 <div class="app" id="app" data-view="field">
@@ -3384,8 +3388,8 @@ function dxFit(id){
   const m=Math.max((r-l)/70,(b-t)*11/9/78);return dxFitC[id]=r>l?`--gs:${(n/m).toFixed(1)}%;--oy:${((n-t-b)/2/n*100).toFixed(1)}%`:'';
 }
 function dxCell(id){
-  const k=dexHas(id),p=k&&dxOn(id)?dxPct(id):null;
-  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" style="${dxFit(id)}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${dxLabel(k?SPEC[id].name:DXU)}</span><span class="dxb${p===null?' no':''}">${p===null?'':`<i style="width:${p}%"></i>`}</span></button>`;
+  const k=dexHas(id),p=dxOn(id)?(k?dxPct(id):0):null;
+  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" style="${dxFit(id)}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${dxLabel(k?SPEC[id].name:DXU)}</span>${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
 }
 function dxPage(id){
   const d=SPEC[id],k=dexHas(id),on=dxOn(id),ic=iconOfSpec(d.g,d.fg,d.hi),x3=ic&&ART_ICON[ic][48];

@@ -174,8 +174,8 @@ function dxFit(id){
   const m=Math.max((r-l)/70,(b-t)*11/9/78);return dxFitC[id]=r>l?`--gs:${(n/m).toFixed(1)}%;--oy:${((n-t-b)/2/n*100).toFixed(1)}%`:'';
 }
 function dxCell(id){
-  const k=dexHas(id),p=k&&dxOn(id)?dxPct(id):null;
-  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" style="${dxFit(id)}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${dxLabel(k?SPEC[id].name:DXU)}</span><span class="dxb${p===null?' no':''}">${p===null?'':`<i style="width:${p}%"></i>`}</span></button>`;
+  const k=dexHas(id),p=dxOn(id)?(k?dxPct(id):0):null;
+  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" style="${dxFit(id)}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${dxLabel(k?SPEC[id].name:DXU)}</span>${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
 }
 function dxPage(id){
   const d=SPEC[id],k=dexHas(id),on=dxOn(id),ic=iconOfSpec(d.g,d.fg,d.hi),x3=ic&&ART_ICON[ic][48];
