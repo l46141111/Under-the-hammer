@@ -110,14 +110,14 @@
 .dxc{display:flex;flex-direction:column}
 .dxc .sw{width:100%}
 .dxn{margin:5px -2px 4px;display:block}
-.dxl{display:grid;place-content:center;box-sizing:border-box;width:100%;height:42px;padding:0;border:solid transparent;border-width:0 9px;font-size:14px;line-height:16px;text-align:center;white-space:nowrap;color:#1F1A14}
+.dxl{display:grid;place-content:center;box-sizing:border-box;width:100%;height:42px;padding:3px 0 0;border:solid transparent;border-width:0 9px;font-size:14px;line-height:16px;text-align:center;white-space:nowrap;color:#1F1A14}
 .dxl small{font-size:inherit}
 .dxl.la small{font-size:11px}
 @media (max-width:384px){.dxl{font-size:13px}.dxl.la small{font-size:10px}}
 .lock .dxl{color:var(--ink-soft)}
 .dxc .tile .g{width:var(--gs,55%);height:auto;aspect-ratio:1;transform:translate(calc(-50% + var(--ox,0%)),calc(-50% + var(--oy,0%)))}
 .dxc .dxb{margin-top:auto}
-.dxc .dxb.no{visibility:hidden}
+.dxc.lock .dxb{border-color:#A9B0AA}
 .dxc.lock{background:var(--tray);border-color:var(--rule)}
 .dxc.full{border-color:#C9A24A;box-shadow:0 0 0 1px #C9A24A}
 .dxd{max-width:440px;margin:0 auto}
@@ -143,7 +143,7 @@
 .bagn{position:absolute;right:6px;top:4px;font-size:12px}
 .bage{display:flex;align-items:center;gap:2px;font-size:12px}
 .dxf{display:flex;gap:4px;align-items:flex-start}
-.dxf .uic{margin:0}
+.dxf .uic{margin:0;top:1px}
 .pzk{display:flex;gap:10px;margin-left:auto}
 .pzcv{display:block;width:100%;max-width:min(100%,calc((100dvh - 210px)*.853));margin:0 auto;height:auto;image-rendering:pixelated;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .pzb{display:grid;grid-template-columns:1fr 1.3fr;gap:8px;margin-top:12px}
@@ -199,3 +199,7 @@ button.auci:not(:disabled){cursor:pointer}
 .aur{white-space:nowrap;display:flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:17px}.aur.win{color:#9A6206}
 .dxd .tax{text-align:center;margin-bottom:12px}
 @media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+/* 圖示和字對齊同一條水平線：像素字的字面比行框高一點，圖示跟著往上。改完跑 python tools/art/align.py */
+.uic,.dwx,.wxi,.dexc i{position:relative;top:-1px}.hico,.btn .uic{position:relative;top:-.5px}.uic.big,.dxg .uic{top:0}
+.dexg h3,#dexH{display:flex;align-items:center}
+@media (min-width:521px){.brand>div{position:relative;top:-3px}}
