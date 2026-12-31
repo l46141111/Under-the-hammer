@@ -147,14 +147,11 @@ function dxText(id){
   const n=full?G.length:Math.max(0,s-2);
   return (dxSci(id)?`${d.tax?`<p class="tax">${d.tax}</p>`:''}${n&&DX_DUP.has(id)?'':`<p>${DX_ONE[id]||''}</p>`}`:'')+G.slice(0,n).map(x=>`<p>${x}</p>`).join('');
 }
-let dxDug=null;
 const uic=(k,label)=>`<i class="uic u-${k}"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}></i>`;
-// 進度：一格就是一次清修（買得到、採不到的是鑑定），每一段上面是開到那一階的獎勵，拿到才亮
+// 進度（Wei 2026/12/31 選的版面）：一條進度，走到底就拿到右邊那一個獎勵，再換下一個
 function dxBar(id){
-  if(!dxDug)dxDug=new Set(Object.values(SITES).flatMap(s=>s.rows.flatMap(r=>r.con.map(c=>c[0]))));
-  const n=dxCnt(id),N=dxStages(id),at=dxWhole(id)?[1]:DX_AT[tierOf(id)],s=dxStg(id),dug=dxDug.has(id)||dxWhole(id);let h='',c=0;
-  for(let k=0;k<N;k++){const m=at[k]-c;h+=`<span class="dxs" style="flex:${1+m}">${uic(k===N-1?'medal':dxAid(id,k+1)||'coin').replace('uic ',`uic${s>k?'':' off'} `)}<span>${Array.from({length:m},(_,j)=>`<i${c+j<n?' class="on"':''}></i>`).join('')}</span></span>`;c=at[k];}
-  return `<div class="dxp" role="img" aria-label="${dug?'清修':'鑑定'} ${n}/${dxNeed(id)}">${uic(dug?'brush':'loupe')}${h}</div>`;
+  const n=dxCnt(id),need=dxNeed(id),s=dxStg(id),to=n>=need?need:dxWhole(id)?1:DX_AT[tierOf(id)][s],k=to>=need?'medal':dxAid(id,s+1)||'coin';
+  return `<div class="dxp${n>=need?' full':''}"><b class="num">${n}/${to}</b><div class="dxb" role="img" aria-label="研究 ${n}/${to}"><i style="width:${n/to*100}%"></i></div><span class="dxg">${uic(k,k==='medal'?'全部完成':k==='coin'?'補助':AID[k])}</span></div>`;
 }
 function dxInfo(it){
   const d=SPEC[it.id];if(!dxOn(it.id))return `<p>${d.desc}</p>`;
@@ -163,10 +160,20 @@ function dxInfo(it){
 }
 // 還沒收到的：標本的影子，和在哪裡找得到
 const dxSil=id=>`<div class="sw sil">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`,dxFind=d=>`<p class="dxf">${uic('pin','線索')}<span>${d.find}</span></p>`;
-function dxCard(id){
-  const d=SPEC[id];
-  if(!S.dex[id])return `<div class="dx">${dxSil(id)}<div><h4>${DXU}</h4>${dxFind(d)}</div></div>`;
-  return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci&&dxSci(id)?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
+let dexSel=null,dexTop=0;                             // 圖鑑正在看哪一種；null 是格子牆
+const dexNov=id=>!DEX.includes(id),dexHas=id=>!!S.dex[id]||dexNov(id);
+// 格子牆的一格：有收到的是標本加進度，沒收到的是影子
+function dxCell(id){
+  const k=dexHas(id),p=k&&dxOn(id)?dxPct(id):null;
+  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
+}
+function dxPage(id){
+  const d=SPEC[id],k=dexHas(id),on=dxOn(id),ic=iconOfSpec(d.g,d.fg,d.hi),x3=ic&&ART_ICON[ic][48];
+  return `<div class="dxd"><button class="btn" type="button" data-dex="">返回</button><div class="dxv${x3?' x3':''}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}</div><h3>${k?d.name:DXU}</h3>${!k?dxFind(d):`${d.sci&&(!on||dxSci(id))?`<p class="sciline">${sciHTML(d)}</p>`:''}${on?dxText(id)+dxBar(id):`<p>${d.desc}</p>`}`}</div>`;
+}
+function dexGo(id){
+  const m=E.dexModal;if(id&&!dexSel)dexTop=m.scrollTop;const was=dexSel;dexSel=id||null;renderDex();m.scrollTop=dexSel?0:dexTop;
+  const f=E.dexBody.querySelector(`[data-dex="${dexSel?'':was||''}"]`);if(f)f.focus({preventScroll:true});
 }
 // 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，後面每一階一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
 function dxNorm(){
@@ -195,11 +202,8 @@ function bagUse(k){
 function bagHud(){const n=Object.keys(BAG).reduce((a,k)=>a+aidN(k),0);if(E.bagCount.textContent!==String(n))E.bagCount.textContent=n;}
 function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
-  E.dexBody.innerHTML=RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(id=>{
-    const d=SPEC[id],k=S.dex[id];if(dxOn(id))return dxCard(id);
-    return `<div class="dx">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<div><h4>${k?d.name:DXU}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}${k?`<p>${d.desc}</p>`:dxFind(d)}</div></div>`;
-  }).join('')}</div>`).join('')}</div>`;}).join('');
-  const nv=novList();if(nv.length)E.dexBody.innerHTML+=`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(id=>{const d=SPEC[id];return `<div class="dx"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:90,cert:'real'})}</div><div><h4>${d.name}</h4><p class="sciline">${sciHTML(d)}</p><p>${d.desc}</p></div></div>`;}).join('')}</div></div>`;
+  const nv=novList();
+  E.dexBody.innerHTML=dexSel&&SPEC[dexSel]?dxPage(dexSel):RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(dxCell).join('')}</div>`).join('')}</div>`;}).join('')+(nv.length?`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(dxCell).join('')}</div></div>`:'');
   E.dexTitleCount.textContent=`${dexCount()}/${DEX.length}`;E.dexTitleCount.hidden=v80Book();
 }
 let lastFocus=null;
