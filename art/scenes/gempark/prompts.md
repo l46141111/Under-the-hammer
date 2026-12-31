@@ -43,3 +43,16 @@ Grid only 192 blocks wide and 144 tall. EIGHT items, two rows of four. Row 1, fo
 | 海藍寶石 | 六角柱、頂端平的；和祖母綠同樣是綠柱石 | [geology.com](https://geology.com/gemstones/aquamarine/) |
 | 螢石 | 立方體；很多會有螢光，fluorescence 就是照它取名 | [geology.com](https://geology.com/minerals/fluorite.shtml) |
 | 鑽石 | 原石常是八面體；硬度 10；在地底一兩百公里形成，由金伯利岩帶上來 | [柏克萊大學講義](https://nature.berkeley.edu/classes/eps2/wisc/Lect6.html) |
+
+# 第四批（2026/12/31，Wei 退回第三版的畫面之後）
+
+同一個對話：https://gemini.google.com/app/cb232de3a9ca8c47 ，提示詞都在裡面。原圖備份在專案檔案 `scenes-raw/gempark/`。
+
+做法（第三版失敗的原因是地面用程式塗、素材太少）：
+
+1. 先看真實照片（SAGASO、那須 Treasure Stone Park、富士河口湖），寫一段完整的場景描述，畫一整張參考圖（`mapRef`、`rivRef`）。要寫每樣東西為什麼在那裡，也要寫不要什麼：no symmetry, no evenly spaced trees, no glowing crystals, no perfect shapes。
+2. 請它把同一張圖拆成層，鏡頭完全不變：`mapGround`（站著的東西都拿掉，地面補畫）、`mapFar`、`mapForest`、`mapBuild`；河川是 `rivBed`、`rivBank2`、`rivWater`。
+3. 再畫單件：`sTrees`、`sTrees2` 各 12 種樹，`sPlants` 20 種草木石頭，`sFacil` 16 種設施，`sThings2` 20 種小東西，`sPeople` 12 種遊客，`sRiver` 18 種水裡和岸邊的東西。
+4. 用 `layout/maplist.py` 排：大小用公尺算，越遠越小（`pm`）；一叢一叢放，留空地；每種東西盡量只用一次。
+
+踩過的坑：說「把鏡頭轉平」它會照舊圖畫，要寫 NEW PICTURE, do not reuse the composition。原圖一格是 4 點，縮小時先還原成 288×216 再縮，才不會糊。沒去乾淨的洋紅會讓乾草變粉紅，`mapmock.py` 有壓掉。
