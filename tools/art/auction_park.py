@@ -32,9 +32,10 @@ put('AUC', 'pic1', fit(s['pic1'], 32, 'mid', 48), 'mid'); put('AUC', 'pic2', fit
 t = cut('gempark/raw/things.png', ['mine', 'stall', 'qz', 'key', 'shovel', 'bucket', 'full'])
 put('PARK', 'park', plate('gempark/raw/park.png', 200, 150, 110), 'back')
 put('PARK', 'mine', fit(t['mine'], 52, 'mid', 48), 'mid'); put('PARK', 'stall', fit(t['stall'], 62, 'mid', 48), 'mid')
-put('PARK', 'qz', fit(t['qz'], 28, 'small', 40), 'small'); put('PARK', 'key', fit(t['key'], 24, 'back', 16), 'back'); put('PARK', 'skey', fit(t['key'], 18, 'small', 16), 'small'); put('PARK', 'shovel', fit(t['shovel'], 9, 'front', 20), 'front'); put('PARK', 'bucket', fit(t['bucket'], 13, 'front', 24), 'front'); put('PARK', 'full', fit(t['full'], 13, 'front', 40), 'front')
+put('PARK', 'qz', fit(t['qz'], 28, 'small', 40), 'small'); t['key'] = (np.clip(t['key'][0] * np.array([1.22, 1.18, .95]), 0, 255).astype(np.uint8), t['key'][1])   # 銅鑰匙調亮成金色，在砂上才看得到
+put('PARK', 'sqz', fit(t['qz'], 5, 'small', 16), 'small'); put('PARK', 'key', fit(t['key'], 24, 'back', 16), 'back'); put('PARK', 'skey', fit(t['key'], 18, 'small', 16), 'small'); put('PARK', 'shovel', fit(t['shovel'], 9, 'front', 20), 'front'); put('PARK', 'bucket', fit(t['bucket'], 13, 'front', 24), 'front'); put('PARK', 'full', fit(t['full'], 13, 'front', 40), 'front')
 # 河床：砂的地方挖空，下面由遊戲畫
-b = plate('gempark/raw/bed.png', 200, 150, 60).copy(); c = b[..., :3].astype(int); sand = (c[..., 0] > 165) & (c[..., 0] - c[..., 2] > 40) & (c[..., 1] > 140); keep = ~sand; keep[34:116] = False
+b = plate('gempark/raw/bed.png', 200, 150, 60).copy(); c = b[..., :3].astype(int); blue = c[..., 2] > c[..., 0] + 4; sand = (c[..., 0] > 165) & (c[..., 0] - c[..., 2] > 40) & (c[..., 1] > 140); keep = ~sand & ~blue; keep[34:116] = False
 lab = components(keep, 1); keep2 = np.zeros_like(keep)
 for x0, y0, x1, y1 in lab:
     if (x1 - x0) * (y1 - y0) >= 20: keep2[y0:y1, x0:x1] |= keep[y0:y1, x0:x1]

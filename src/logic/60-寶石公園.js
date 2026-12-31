@@ -3,7 +3,7 @@
    東部開放以後從「移動」去，當天來回，不去也沒關係。機票一天付一次，一天最多挖三場。
    河床是一張高低圖 h：手指拖過去把砂撥開，砂會慢慢滑回來。東西埋在 l 這麼高的地方，砂比它低就露出來；露出八成就撿得起來。
    S.pk：day 哪一天去的、n 那天挖了幾場、hi 小柚說過了沒。 */
-const PK_AIR=7000,PK_FEE=170,PK_MAX=3,PK_T=40,PK_KEY=.35,PK_PAY=35,PKW=168,PKH=126,PK_TOP=12,PK_BOT=114;
+const PK_AIR=7000,PK_FEE=170,PK_MAX=3,PK_T=40,PK_KEY=.35,PK_PAY=35,PKW=200,PKH=150,PK_TOP=8,PK_BOT=142,PK_Y0=36,PK_Y1=114;   // 上下的石頭岸會蓋住一點砂，東西只埋在 Y0 到 Y1
 const PK_COL=[['#F4F8FA','#C2D4DE','#7C95A5'],['#C79AE8','#8C5CB8','#4F2F72'],['#F8C2CE','#DC8A9E','#93506A'],['#F4B26A','#CB7430','#7A3C18'],['#A8DDAE','#5BA56C','#2C623F'],['#A9DCEB','#569FBC','#28596F']];
 const pkToday=()=>!!S.pk&&S.pk.day===S.day,pkLeft=()=>pkToday()?PK_MAX-S.pk.n:PK_MAX;
 const pkCost=()=>PK_FEE+(pkToday()?0:PK_AIR);
@@ -23,22 +23,18 @@ function pkGem(k,big){
   x.fillStyle='#FFFFFF';x.fillRect(Math.round(cx-w*.2),2,big?2:1,1);return pkGemC[id]=c;
 }
 const pkImgC=[];const pkImg=k=>`<img src="${pkImgC[k]||(pkImgC[k]=pkGem(k).toDataURL())}" alt="">`;
-let pkKeyC=null;
-function pkKey(){
-  if(pkKeyC)return pkKeyC;const c=cvs(21,11),x=c.getContext('2d'),R=(k,a,b,w,h)=>{x.fillStyle=k;x.fillRect(a,b,w,h);},D='#5A3A0C',G='#F2B93B';
-  R(D,1,0,7,10);R(D,0,1,9,8);R(G,1,1,7,8);R('#FFE9A0',2,1,4,1);R('#C4861E',1,7,7,2);R(D,3,3,3,4);x.clearRect(4,4,1,2);R(D,9,3,12,4);R(G,8,4,12,2);R('#FFE9A0',9,4,10,1);R(D,12,6,4,5);R(G,13,6,2,4);R(D,17,6,4,4);R(G,18,6,2,3);return pkKeyC=c;
-}
+const pkKey=()=>GART.park.im.key;
 /* ---------- 一場 ---------- */
 let PK=null;
 function pkOpen(){
-  if(!unl('east')||S.region!=='tw'||!pkLeft()||S.money<pkCost()){sfx.deny();return;}
+  if(!unl('east')||S.region!=='tw'||!GART.park.ok||!pkLeft()||S.money<pkCost()){sfx.deny();return;}
   if(!pkToday()){S.money-=PK_AIR;S.pk={day:S.day,n:0};}
   closeModal(E.travelModal);PK={ph:'show',clk:0,last:0,cost:0};pkBed();pkUI();openModal(E.pkModal);hud(now());save();requestAnimationFrame(pkLoop);
 }
 function pkBed(){
   const n=PKW*PKH,h=new Float32Array(n),tx=new Float32Array(n),a=rnd()*9,b=rnd()*9;
   for(let y=0;y<PKH;y++)for(let x=0;x<PKW;x++){const i=y*PKW+x;tx[i]=rnd()<.12?(rnd()<.5?-14:12):rnd()*8-4;h[i]=16+1.1*Math.sin(x/9+a+Math.sin(y/14)*1.6)+.8*Math.sin(y/7+x/23+b);}
-  const it=[],put=(im,l,o)=>{for(let t=0;t<200;t++){const x=rint(5,PKW-im.width-5),y=rint(PK_TOP+4,PK_BOT-im.height-4);if(it.some(q=>Math.abs(q.x+q.w/2-x-im.width/2)<(q.w+im.width)/2+2&&Math.abs(q.y+q.h/2-y-im.height/2)<(q.h+im.height)/2+2))continue;
+  const it=[],put=(im,l,o)=>{for(let t=0;t<200;t++){const x=rint(5,PKW-im.width-5),y=rint(PK_Y0,PK_Y1-im.height);if(it.some(q=>Math.abs(q.x+q.w/2-x-im.width/2)<(q.w+im.width)/2+2&&Math.abs(q.y+q.h/2-y-im.height/2)<(q.h+im.height)/2+2))continue;
     const d=im.getContext('2d').getImageData(0,0,im.width,im.height).data;it.push(Object.assign({im,d,x,y,w:im.width,h:im.height,l,got:0},o));return;}};
   if(rnd()<PK_KEY)put(pkKey(),2.5+rnd()*2.5,{key:1});
   for(let k=0;k<4;k++){const c=rint(0,5);put(pkGem(c,1),2.5+rnd()*3,{c,v:3});}for(let k=0;k<30;k++){const c=rint(0,5);put(pkGem(c),5+rnd()*7,{c,v:1});}
@@ -52,7 +48,7 @@ function pkGo(){
   S.money-=PK_FEE;S.pk.n++;PK.ph='dig';sfx.take();pkUI();hud(now());save();
 }
 function pkDig(x,y,p){
-  const R=9,h=PK.h;for(let j=Math.max(PK_TOP,y-R|0);j<=Math.min(PK_BOT-1,y+R|0);j++)for(let i=Math.max(0,x-R|0);i<=Math.min(PKW-1,x+R|0);i++){const d=((i-x)**2+(j-y)**2)/(R*R);if(d<1)h[j*PKW+i]=Math.max(0,h[j*PKW+i]-p*(1-d*d));}
+  const R=9.5,h=PK.h;for(let j=Math.max(PK_TOP,y-R|0);j<=Math.min(PK_BOT-1,y+R|0);j++)for(let i=Math.max(0,x-R|0);i<=Math.min(PKW-1,x+R|0);i++){const d=((i-x)**2+(j-y)**2)/(R*R);if(d<1)h[j*PKW+i]=Math.max(0,h[j*PKW+i]-p*(1-d*d));}
   PK.it.forEach(q=>{if(q.got||Math.abs(q.x+q.w/2-x)>q.w/2+6||Math.abs(q.y+q.h/2-y)>q.h/2+6)return;let n=0,o=0;for(let j=0;j<q.h;j++)for(let i=0;i<q.w;i++)if(q.d[(j*q.w+i)*4+3]){n++;if(h[(q.y+j)*PKW+q.x+i]<q.l)o++;}
     if(o<n*.8)return;q.got=1;PK.fly.push({q,t:0});if(q.key){PK.key=1;sfx.fever();}else{PK.cnt[q.c]+=q.v;PK.sum+=q.v;sfx.ding();}pkUI();});
 }
