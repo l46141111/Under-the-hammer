@@ -232,7 +232,6 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .sci i{font-style:italic;font-synthesis:style;letter-spacing:.01em}
 .sci .au{color:var(--ink-soft);font-size:.88em}
 .tax{margin:0 0 4px!important;font-size:12px!important;color:var(--ink-soft);line-height:1.4}
-.dx .sciline{font-size:12.5px!important;margin:0 0 2px!important}
 .info .st{font-size:13px}
 .info .st b.w{color:var(--warn)}
 .info .hint{font-size:13.5px;color:var(--accent)}
@@ -305,14 +304,10 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .dexg h3{font-family:var(--f-display);font-size:17px;margin:18px 0 4px;display:flex;align-items:baseline;gap:8px}
 .dexg h3 small{font-size:12px;color:var(--ink-soft);font-weight:400}
 .dexc{margin:10px 0 6px;font-size:12px;font-weight:400;color:var(--ink-soft);letter-spacing:.1em}
-.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.dx{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;padding:10px;border:1px solid var(--rule);border-radius:4px;background:var(--case)}
-.dx .sw{width:60px;height:60px}
-.dx .tile .qd,.dx .tile .chipb{display:none}
-.dx .tile .g,.bslot .tile .g{top:50%}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.dxc .tile .qd,.dxc .tile .chipb,.dxv .qd,.dxv .chipb{display:none}
+.dxc .tile .g,.dxv .tile .g,.bslot .tile .g{top:50%}
 .unk{position:absolute;inset:0;border:1px dashed var(--ink-soft);border-radius:4px;display:grid;place-items:center;font-family:var(--f-display);color:var(--ink-soft);font-size:20px}
-.dx h4{margin:0;font-family:var(--f-display);font-size:16px}
-.dx p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
 .region h3{font-family:var(--f-display);font-size:18px;margin:14px 0 8px}
 .region h3 small{font-family:var(--f-body);font-size:12px;color:var(--ink-soft);font-weight:400;margin-left:8px}
 .dest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--case);margin-bottom:8px}
