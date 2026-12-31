@@ -162,12 +162,20 @@ function dxInfo(it){
 const dxSil=id=>`<div class="sw sil">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`,dxFind=d=>`<p class="dxf">${uic('pin','線索')}<span>${d.find}</span></p>`;
 let dexSel=null,dexTop=0;                             // 圖鑑正在看哪一種；null 是格子牆
 const dexNov=id=>!DEX.includes(id),dexHas=id=>!!S.dex[id]||dexNov(id);
-// 名稱的小標籤：有學名的、超過五個字的分兩行，斷在詞的中間會很怪，所以從最後一個詞斷
-const dxLabel=t=>{const la=t.indexOf(' '),k=la>0?la:t.length>5?t.length-(/(三葉蟲|磨光片)$/.test(t)?3:t.length>7?4:2):0;return `<span class="dxl${k?' two':''}${la>0?' la':''}">${k?`${t.slice(0,k)}<br><small>${t.slice(k).trim()}</small>`:t}</span>`;};
+// 名稱的小標籤：有學名的、超過四個字的分兩行，斷在詞的中間會很怪，所以從最後一個詞斷
+const dxLabel=t=>{const la=t.indexOf(' '),k=la>0?la:t.length>4?t.length-(/(三葉蟲|磨光片|大眼蟹|翼足螺|楊桃螺|江瑤蛤|海扇蛤|脊椎骨)$/.test(t)?3:t.length>7?4:2):0;return `<span class="dxl${k?' two':''}${la>0?' la':''}">${k?`${t.slice(0,k)}<br><small>${t.slice(k).trim()}</small>`:t}</span>`;};
 // 格子牆的一格：有收到的是標本加進度，沒收到的是影子
+// 格子裡的標本照實際外形放大：寬不超過地層底的七成、高不超過七成八，上下也對正
+const dxFitC={};
+function dxFit(id){
+  if(dxFitC[id])return dxFitC[id];
+  const d=SPEC[id],c=specArt(d.g,d.fg,d.hi),n=c.width,p=c.getContext('2d').getImageData(0,0,n,n).data;let l=n,r=0,t=n,b=0;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(p[(y*n+x)*4+3]>40){l=Math.min(l,x);r=Math.max(r,x+1);t=Math.min(t,y);b=Math.max(b,y+1);}
+  const m=Math.max((r-l)/70,(b-t)*11/9/78);return dxFitC[id]=r>l?`--gs:${(n/m).toFixed(1)}%;--oy:${((n-t-b)/2/n*100).toFixed(1)}%`:'';
+}
 function dxCell(id){
   const k=dexHas(id),p=k&&dxOn(id)?dxPct(id):null;
-  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${dxLabel(k?SPEC[id].name:DXU)}</span>${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
+  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" style="${dxFit(id)}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<span class="dxn">${dxLabel(k?SPEC[id].name:DXU)}</span><span class="dxb${p===null?' no':''}">${p===null?'':`<i style="width:${p}%"></i>`}</span></button>`;
 }
 function dxPage(id){
   const d=SPEC[id],k=dexHas(id),on=dxOn(id),ic=iconOfSpec(d.g,d.fg,d.hi),x3=ic&&ART_ICON[ic][48];
@@ -202,10 +210,12 @@ function bagUse(k){
   closeModal(E.bagModal);setView('lab');sel=i;renderGrid();renderInfo();E.info.scrollIntoView({block:'nearest'});save();
 }
 function bagHud(){const n=Object.keys(BAG).reduce((a,k)=>a+aidN(k),0);if(E.bagCount.textContent!==String(n))E.bagCount.textContent=n;}
+// 圖鑑分類前面的小圖示：化石是菊石、礦物是晶簇、寶石是紅寶石（32 格，一格一像素）
+const dxCatIc=c=>{const d=SPEC[c==='化石'?'ammonite':c==='寶石'?'ruby':'ark_cluster'];return specArt(d.g,d.fg,d.hi).toDataURL();};
 function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
   const nv=novList();
-  E.dexBody.innerHTML=dexSel&&SPEC[dexSel]?dxPage(dexSel):RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(dxCell).join('')}</div>`).join('')}</div>`;}).join('')+(nv.length?`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(dxCell).join('')}</div></div>`:'');
+  E.dexBody.innerHTML=dexSel&&SPEC[dexSel]?dxPage(dexSel):RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc"><i style="background-image:url(${dxCatIc(g.c)})"></i>${g.c}</h4><div class="dex">${g.ids.map(dxCell).join('')}</div>`).join('')}</div>`;}).join('')+(nv.length?`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(dxCell).join('')}</div></div>`:'');
   E.dexTitleCount.textContent=`${dexCount()}/${DEX.length}`;E.dexTitleCount.hidden=v80Book();
 }
 let lastFocus=null;
