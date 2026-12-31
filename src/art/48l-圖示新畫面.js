@@ -30,3 +30,8 @@ function iconTool(id,n){
 }
 // 介面小圖示（20×20，流程在 tools/art/ui_icons.py）：能用圖示講的就不寫字。圖放在樣式裡，存檔裡的通知才不會變大
 {const st=document.createElement('style');st.textContent=Object.keys(ART_ICON).filter(k=>k.startsWith('u_')).map(k=>`.uic.u-${k.slice(2)}{background-image:url(${iconCanvas(k,20).toDataURL()})}`).join('');document.head.appendChild(st);}
+// 圖鑑名稱後面的小標籤：左右兩端固定、中間接長；一行高 22、兩行高 34，釘子在正中間不變形
+{const P=DX_PLATE,N=P.r[0].length,M=P.r.length,cut=(h,x0,w,off)=>{const c=cvs(w,h),g=c.getContext('2d'),e=h-M,u=e>>1;
+    for(let j=0;j<h;j++){const y=j<5?j:j<5+u?5:j<15+u?j-u:j<15+e?14:j-e;for(let i=0;i<w;i++){const ch=P.r[y][x0+i];if(ch==='.')continue;let col='#'+P.p[parseInt(ch,36)];
+      if(off){const[r,q,b]=hx(col),l=Math.round(130+(r*.3+q*.59+b*.11)*.45);col=`rgb(${l},${l+3},${l-1})`;}g.fillStyle=col;g.fillRect(i,j,1,1);}}return `url(${c.toDataURL()})`;};
+  const st=document.createElement('style');st.textContent=[['',0],['.lock ',1]].map(([p,off])=>[['',22],['.two',34]].map(([t,h])=>`${p}.dxl${t}{height:${h}px;background:${cut(h,0,9,off)} left/9px ${h}px no-repeat border-box,${cut(h,N-9,9,off)} right/9px ${h}px no-repeat border-box,${cut(h,N>>1,1,off)} left/1px ${h}px repeat-x padding-box;image-rendering:pixelated}`).join('')).join('');document.head.appendChild(st);}
