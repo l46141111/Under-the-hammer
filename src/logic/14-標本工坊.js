@@ -11,7 +11,7 @@ function renderGrid(hold){
 function originText(it){
   if(it.src&&it.src.startsWith('mk:')){const M=MARKETS[it.src.slice(3)];return `購自${M.name} · 賣家說產地是${it.claim||SPEC[it.id].from||'不明'}${SPEC[it.id].age?' · '+SPEC[it.id].age:''}`;}
   if(it.src==='auc')return '拍賣會';
-  if(it.src==='pk')return '日本 那須 寶石公園';
+  if(it.src==='pk')return '日本 寶石公園';
   const s=SITES[it.src];return s?`${s.name} · ${s.strat} · ${s.age}`:'';
 }
 function certText(it){

@@ -51,7 +51,7 @@ const SPEC={
   mioplosus:{name:'魚化石 Mioplosus',sn:'Mioplosus',sci:'Mioplosus labracoides',auth:'Cope, 1877',tax:'脊索動物門 · 輻鰭魚綱 · 尖吻鱸科 Latidae',cat:'化石',proc:'prep',size:'s',ap:4,val:9000,g:'mioplosus',bg:'#D8CDB4',fg:'#4E3A26',hi:'#A68460',vk:'fish',mp:'shale',desc:'掠食性的魚，背上有兩片背鰭，前面那片是硬棘。有些化石的喉嚨裡還卡著最後一口吞下的魚。化石多半單獨出現，研究者推測牠習慣獨來獨往。',find:'懷俄明州 Kemmerer，稀有。'},
   gr_insect:{name:'豆娘化石',sn:'豆娘',sci:'Tynskysagrion brookeae',auth:'Bechly et al., 2020',tax:'節肢動物門 · 昆蟲綱 · 蜻蛉目 Odonata · 豆娘亞目 Zygoptera',cat:'化石',proc:'prep',size:'s',ap:3,val:4000,g:'damsel',bg:'#D8CDB4',fg:'#8A6A44',hi:'#C4A57E',mp:'shale',desc:'化石湖挖到的大多是魚，昆蟲很少見。這種豆娘的翅膀上還保留著顏色花紋，研究者靠花紋就能分辨雌雄。',find:'懷俄明州 Kemmerer，稀有。'},
   qz_jp:{name:'大水晶柱',sn:'水晶柱',cat:'礦物',proc:'clean',ap:2.4,val:3500,g:'crystal',bg:'#2C3134',fg:'#A6C4D2',hi:'#6E94A8',
-    desc:'透明的石英叫做水晶。晶體是六角柱，頂端收成尖的。',find:'日本那須的寶石公園，用小鑰匙換。'},
+    desc:'透明的石英叫做水晶。晶體是六角柱，頂端收成尖的。',find:'日本的寶石公園，用小鑰匙換，或是抽獎抽到。'},
   ark_quartz:{name:'阿肯色石英',cat:'礦物',proc:'clean',ap:1.4,val:900,g:'crystal',bg:'#2C3134',fg:'#F2F5F6',hi:'#C7D2D8',
     desc:'Mount Ida 號稱「世界石英水晶之都」，有些地方的晶體就躺在地上。',find:'阿肯色州 Mount Ida。'},
   ark_cluster:{name:'石英晶簇',sn:'晶簇',cat:'礦物',proc:'clean',ap:3,val:4000,g:'cluster',bg:'#2C3134',fg:'#F2F5F6',hi:'#C7D2D8',

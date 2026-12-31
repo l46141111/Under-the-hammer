@@ -131,7 +131,13 @@ def qz():   # 水晶柱：三個柱面、尖頂
     for y in (10, 13, 16): s.r('#b4d0de', 9, y, 2, 1)
     return s.edge('#3f5a6e')
 
-ALL = {k: globals()[k] for k in 'brush coin food glue cert medal crack bolt pin loupe bag puz move turn gavel plus paddle jump key qz'.split()}
+def vis():   # 來館的人：前面一個、後面兩個
+    s = P()
+    for x, hr, c in ((1, '#3a2a22', '#7f9a6a'), (13, '#8a5a34', '#a8705a')): s.r('#e8b48c', x + 1, 5, 4, 4); s.r(hr, x + 1, 4, 4, 2); s.r(c, x, 10, 6, 6)
+    s.r('#2b1a12', 6, 1, 8, 10); s.r('#2b1a12', 4, 9, 12, 10); s.r('#f0c49c', 7, 3, 6, 6); s.r('#6b4226', 7, 2, 6, 3); s.r('#3f6fb4', 5, 11, 10, 7); s.r('#6e96cf', 5, 11, 10, 1); s.r('#2b1a12', 8, 6, 1, 2); s.r('#2b1a12', 11, 6, 1, 2)
+    return s.edge()
+
+ALL = {k: globals()[k] for k in 'brush coin food glue cert medal crack bolt pin loupe bag puz move turn gavel plus paddle jump key qz vis'.split()}
 def main():
     out = {}; ims = []
     for k, f in ALL.items():
