@@ -109,10 +109,12 @@
 .dxc .sw{position:relative;width:auto;height:auto;aspect-ratio:1}
 .dxc{display:flex;flex-direction:column}
 .dxc .sw{width:100%}
-.dxn{flex:1;margin:0 -4px;display:grid;place-items:center;min-height:36px;font-size:14px;line-height:1.25;text-align:center;overflow-wrap:anywhere;word-break:keep-all;text-wrap:balance}
-.dxc .tile .g{width:64px;height:64px;background-size:64px 64px}
-.dxc.x3 .tile .g{width:72px;height:72px;background-size:72px 72px}
-@media (max-width:384px){.dxc.x3 .tile .g{width:64px;height:64px;background-size:64px 64px}}
+.dxn{flex:1;margin:0 -4px;display:grid;place-items:center;min-height:40px}
+.dxl{display:grid;place-content:center;box-sizing:border-box;min-width:46px;padding:0;border:solid transparent;border-width:0 9px;font-size:12px;line-height:13px;text-align:center;white-space:nowrap;color:#1F1A14}
+.dxl small{font-size:inherit}
+@media (max-width:384px){.dxl.la small{font-size:10px}}
+.lock .dxl{color:var(--ink-soft)}
+.dxc .tile .g{width:48px;height:48px;background-size:48px 48px}
 .dxc .dxb{margin-top:3px}
 .dxc.lock{background:var(--tray);border-color:var(--rule)}
 .dxc.full{border-color:#C9A24A;box-shadow:0 0 0 1px #C9A24A}
@@ -197,4 +199,3 @@ button.auci:not(:disabled){cursor:pointer}
 .aur{white-space:nowrap;display:flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:17px}.aur.win{color:#9A6206}
 .dxd .tax{text-align:center;margin-bottom:12px}
 @media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
-@media (max-width:380px){.dxn{font-size:12px}}
