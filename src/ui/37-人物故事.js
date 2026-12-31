@@ -323,7 +323,8 @@ function v80Bind(){
     if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();dlgAdvance();}},true);
   // 館長手冊
   E.dexModal.addEventListener('click',e=>{
-    const t=e.target.closest('[data-bt]');if(t){bookTab=t.dataset.bt;renderBook();return;}
+    const x=e.target.closest('[data-dex]');if(x){dexGo(x.dataset.dex);return;}
+    const t=e.target.closest('[data-bt]');if(t){bookTab=t.dataset.bt;dexSel=null;renderBook();return;}
     const w=e.target.closest('[data-wing]');if(w&&!w.disabled){collWing=w.dataset.wing;renderColl();return;}
     const d=e.target.closest('[data-don]');if(d&&!d.disabled){const[bid,k]=d.dataset.don.split(':');armBtn(d,'再按一次確認捐出（之後不能賣）',()=>collDonate(bid,+k));return;}
     const sp=e.target.closest('[data-skp]');if(sp&&!sp.disabled){const[k,lv,id]=sp.dataset.skp.split(':');armBtn(sp,'再按一次確定（不能換）',()=>skPick(k,+lv,id));return;}

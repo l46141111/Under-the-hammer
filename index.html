@@ -259,7 +259,6 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .sci i{font-style:italic;font-synthesis:style;letter-spacing:.01em}
 .sci .au{color:var(--ink-soft);font-size:.88em}
 .tax{margin:0 0 4px!important;font-size:12px!important;color:var(--ink-soft);line-height:1.4}
-.dx .sciline{font-size:12.5px!important;margin:0 0 2px!important}
 .info .st{font-size:13px}
 .info .st b.w{color:var(--warn)}
 .info .hint{font-size:13.5px;color:var(--accent)}
@@ -332,14 +331,10 @@ h1{font-family:var(--f-display);font-size:clamp(22px,4.6vw,30px);line-height:1.1
 .dexg h3{font-family:var(--f-display);font-size:17px;margin:18px 0 4px;display:flex;align-items:baseline;gap:8px}
 .dexg h3 small{font-size:12px;color:var(--ink-soft);font-weight:400}
 .dexc{margin:10px 0 6px;font-size:12px;font-weight:400;color:var(--ink-soft);letter-spacing:.1em}
-.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.dx{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;padding:10px;border:1px solid var(--rule);border-radius:4px;background:var(--case)}
-.dx .sw{width:60px;height:60px}
-.dx .tile .qd,.dx .tile .chipb{display:none}
-.dx .tile .g,.bslot .tile .g{top:50%}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.dxc .tile .qd,.dxc .tile .chipb,.dxv .qd,.dxv .chipb{display:none}
+.dxc .tile .g,.dxv .tile .g,.bslot .tile .g{top:50%}
 .unk{position:absolute;inset:0;border:1px dashed var(--ink-soft);border-radius:4px;display:grid;place-items:center;font-family:var(--f-display);color:var(--ink-soft);font-size:20px}
-.dx h4{margin:0;font-family:var(--f-display);font-size:16px}
-.dx p{margin:2px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
 .region h3{font-family:var(--f-display);font-size:18px;margin:14px 0 8px}
 .region h3 small{font-family:var(--f-body);font-size:12px;color:var(--ink-soft);font-weight:400;margin-left:8px}
 .dest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--case);margin-bottom:8px}
@@ -627,8 +622,8 @@ h1{font-size:24px;letter-spacing:.08em}
 .sub{font-size:12px}
 .phead h2,.mhead h2{font-size:24px}
 .panel,.msheet{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--rule)}
-.stat,.tabs,.up,.dx,.lot,.dest,.notice,.cinfo{border:2px solid var(--ink)}
-.stat .k,.meta,.dest p,.yday,.ops,.dx p,.lot .claim,.up .d,.fine,.setrow p,.mfoot,.lyr{font-size:12px}
+.stat,.tabs,.up,.lot,.dest,.notice,.cinfo{border:2px solid var(--ink)}
+.stat .k,.meta,.dest p,.yday,.ops,.lot .claim,.up .d,.fine,.setrow p,.mfoot,.lyr{font-size:12px}
 .stat .v{font-size:18px}
 .btn{border:2px solid var(--ink);box-shadow:inset -2px -2px 0 rgba(0,0,0,.18),inset 2px 2px 0 rgba(255,255,255,.4);font-size:16px;padding:5px 12px}
 .btn small{font-size:12px}
@@ -649,7 +644,7 @@ h1{font-size:24px;letter-spacing:.08em}
 .log-text{font-size:18px}
 .log-head,.qk,.qr{font-size:12px}
 .quest{font-size:16px}
-.info h3,.cinfo h3,.dx h4,.lot h4,.up b,.dest b{font-size:18px}
+.info h3,.cinfo h3,.lot h4,.up b,.dest b{font-size:18px}
 .info p,.cinfo p,.lot .pitch,.ftips{font-size:16px;line-height:1.5}
 .info .from,.info .st,.info .hint{font-size:12px}
 .visitor{font-size:16px}
@@ -766,10 +761,31 @@ h1{font-size:24px;letter-spacing:.08em}
 .slot.need{position:relative}
 .slot.need::after{content:"";position:absolute;right:2px;top:2px;width:8px;height:8px;background:#C9A24A;border:2px solid var(--ink);z-index:2;pointer-events:none}
 /* 圖鑑：化石的研究進度 */
-.dxp{display:flex;align-items:flex-end;gap:4px;margin-top:8px;max-width:360px}
-.dxs{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.dxs>span{display:flex;gap:2px;width:100%}
-.dxp>.uic{margin:0 2px -3px 0}
+.dxb{display:block;height:8px;border:1px solid var(--ink);background:var(--sheet)}
+.dxb i{display:block;height:100%;background:#D9962A}
+.dxp{display:flex;align-items:center;gap:10px;margin:10px 0 4px;max-width:360px}
+.dxp b{font-size:16px;font-weight:400}
+.dxp .dxb{flex:1;height:14px;border-width:2px}
+.dxg{display:grid;place-items:center;width:52px;height:52px;box-sizing:border-box;border:2px solid var(--ink);border-radius:4px;background:var(--case)}
+.dxg .uic{width:40px;height:40px;background-size:40px 40px;margin:0}
+.dxp.full .dxg{border-color:#C9A24A}
+.dxc{position:relative;padding:4px;font:inherit;color:inherit;background:var(--case);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
+.dxc .sw{position:relative;width:auto;height:auto;aspect-ratio:1}
+.dxc .dxb{margin-top:4px}
+.dxc.lock{background:var(--tray);border-color:var(--rule)}
+.dxc.full{border-color:#C9A24A;box-shadow:0 0 0 1px #C9A24A}
+.dxc.lock .tile,.dxv .sil .tile{border:0;background:none}
+.dxd{max-width:440px;margin:0 auto}
+.dxd h3{font-family:var(--f-display);font-size:24px;font-weight:400;text-align:center;margin:14px 0 2px}
+.dxd p{font-size:14px;line-height:1.65;margin:0 0 8px}
+.dxd .sciline{text-align:center;font-size:14px;margin-bottom:10px}
+.dxd .dxp{max-width:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.dxd .dxf{justify-content:center;margin-top:8px}
+.dxv{position:relative;width:190px;height:190px;box-sizing:border-box;margin:4px auto 0;border:2px solid var(--ink);border-radius:4px}
+.dxv .sw{position:absolute;inset:0;width:auto;height:auto}
+.dxv .tile .g{width:128px;height:128px;background-size:128px 128px}
+.dxv.x3 .tile .g{width:144px;height:144px;background-size:144px 144px}
+.uic{margin:0 2px -3px 0}
 .dxs>span i{flex:1;min-width:4px;height:10px;box-sizing:border-box;border:1px solid var(--ink-soft);background:var(--tray)}
 .dxs>span i.on{background:#D9962A;border-color:#6E431D}
 .uic{display:inline-block;flex:none;width:20px;height:20px;background:center/20px 20px no-repeat;image-rendering:pixelated;vertical-align:middle;margin:-3px 1px}
@@ -790,7 +806,6 @@ h1{font-size:24px;letter-spacing:.08em}
 .sil .tile{background:var(--tray);box-shadow:none;border:1px dashed var(--ink-soft)}
 .sil .tile .g{filter:brightness(0);opacity:.45}
 .sil .tile .qd,.sil .tile .chipb{display:none}
-.dx.full{border-color:#C9A24A}
 /* 市集 */
 .lot .eye{color:var(--warn)}
 .kunp{display:inline-block;margin:2px 4px 2px 0;padding:0 6px;font-size:12px;background:#2F6E5A;color:#fff}
@@ -838,6 +853,8 @@ button.auci:not(:disabled){cursor:pointer}
 .auact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;min-height:44px}.auact .wide{grid-column:1/-1}.auact .btn{padding:0 4px;gap:4px;white-space:nowrap;min-width:0;min-height:44px}
 .auact.sold{grid-template-columns:auto minmax(80px,1fr)}.auinf{min-height:28px;align-items:center}.auinf .now{margin-left:auto;font-size:16px}
 .aur{white-space:nowrap;display:flex;align-items:center;gap:4px;font-family:var(--f-display);font-size:17px}.aur.win{color:#9A6206}
+.dxd .tax{text-align:center;margin-bottom:12px}
+@media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(82px,1fr))}}
 </style>
 
 <div class="app" id="app" data-view="field">
@@ -3331,14 +3348,11 @@ function dxText(id){
   const n=full?G.length:Math.max(0,s-2);
   return (dxSci(id)?`${d.tax?`<p class="tax">${d.tax}</p>`:''}${n&&DX_DUP.has(id)?'':`<p>${DX_ONE[id]||''}</p>`}`:'')+G.slice(0,n).map(x=>`<p>${x}</p>`).join('');
 }
-let dxDug=null;
 const uic=(k,label)=>`<i class="uic u-${k}"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}></i>`;
-// 進度：一格就是一次清修（買得到、採不到的是鑑定），每一段上面是開到那一階的獎勵，拿到才亮
+// 進度（Wei 2026/12/31 選的版面）：一條進度，走到底就拿到右邊那一個獎勵，再換下一個
 function dxBar(id){
-  if(!dxDug)dxDug=new Set(Object.values(SITES).flatMap(s=>s.rows.flatMap(r=>r.con.map(c=>c[0]))));
-  const n=dxCnt(id),N=dxStages(id),at=dxWhole(id)?[1]:DX_AT[tierOf(id)],s=dxStg(id),dug=dxDug.has(id)||dxWhole(id);let h='',c=0;
-  for(let k=0;k<N;k++){const m=at[k]-c;h+=`<span class="dxs" style="flex:${1+m}">${uic(k===N-1?'medal':dxAid(id,k+1)||'coin').replace('uic ',`uic${s>k?'':' off'} `)}<span>${Array.from({length:m},(_,j)=>`<i${c+j<n?' class="on"':''}></i>`).join('')}</span></span>`;c=at[k];}
-  return `<div class="dxp" role="img" aria-label="${dug?'清修':'鑑定'} ${n}/${dxNeed(id)}">${uic(dug?'brush':'loupe')}${h}</div>`;
+  const n=dxCnt(id),need=dxNeed(id),s=dxStg(id),to=n>=need?need:dxWhole(id)?1:DX_AT[tierOf(id)][s],k=to>=need?'medal':dxAid(id,s+1)||'coin';
+  return `<div class="dxp${n>=need?' full':''}"><b class="num">${n}/${to}</b><div class="dxb" role="img" aria-label="研究 ${n}/${to}"><i style="width:${n/to*100}%"></i></div><span class="dxg">${uic(k,k==='medal'?'全部完成':k==='coin'?'補助':AID[k])}</span></div>`;
 }
 function dxInfo(it){
   const d=SPEC[it.id];if(!dxOn(it.id))return `<p>${d.desc}</p>`;
@@ -3347,10 +3361,20 @@ function dxInfo(it){
 }
 // 還沒收到的：標本的影子，和在哪裡找得到
 const dxSil=id=>`<div class="sw sil">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`,dxFind=d=>`<p class="dxf">${uic('pin','線索')}<span>${d.find}</span></p>`;
-function dxCard(id){
-  const d=SPEC[id];
-  if(!S.dex[id])return `<div class="dx">${dxSil(id)}<div><h4>${DXU}</h4>${dxFind(d)}</div></div>`;
-  return `<div class="dx${dxCnt(id)>=dxNeed(id)?' full':''}"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div><div><h4>${d.name}${catTag(d)}</h4>${d.sci&&dxSci(id)?`<p class="sciline">${sciHTML(d)}</p>`:''}${dxText(id)}${dxBar(id)}</div></div>`;
+let dexSel=null,dexTop=0;                             // 圖鑑正在看哪一種；null 是格子牆
+const dexNov=id=>!DEX.includes(id),dexHas=id=>!!S.dex[id]||dexNov(id);
+// 格子牆的一格：有收到的是標本加進度，沒收到的是影子
+function dxCell(id){
+  const k=dexHas(id),p=k&&dxOn(id)?dxPct(id):null;
+  return `<button class="dxc${k?'':' lock'}${p===100?' full':''}" type="button" data-dex="${id}" aria-label="${k?SPEC[id].name:'還沒收到'}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}${p===null?'':`<span class="dxb"><i style="width:${p}%"></i></span>`}</button>`;
+}
+function dxPage(id){
+  const d=SPEC[id],k=dexHas(id),on=dxOn(id),ic=iconOfSpec(d.g,d.fg,d.hi),x3=ic&&ART_ICON[ic][48];
+  return `<div class="dxd"><button class="btn" type="button" data-dex="">返回</button><div class="dxv${x3?' x3':''}">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}</div><h3>${k?d.name:DXU}</h3>${!k?dxFind(d):`${d.sci&&(!on||dxSci(id))?`<p class="sciline">${sciHTML(d)}</p>`:''}${on?dxText(id)+dxBar(id):`<p>${d.desc}</p>`}`}</div>`;
+}
+function dexGo(id){
+  const m=E.dexModal;if(id&&!dexSel)dexTop=m.scrollTop;const was=dexSel;dexSel=id||null;renderDex();m.scrollTop=dexSel?0:dexTop;
+  const f=E.dexBody.querySelector(`[data-dex="${dexSel?'':was||''}"]`);if(f)f.focus({preventScroll:true});
 }
 // 舊存檔：開過的圖鑑說明全部保留；進度從 1 件算起，後面每一階一樣有獎勵。只要 1 件就滿的（大型骨架、犀牛），獎勵直接補發
 function dxNorm(){
@@ -3379,11 +3403,8 @@ function bagUse(k){
 function bagHud(){const n=Object.keys(BAG).reduce((a,k)=>a+aidN(k),0);if(E.bagCount.textContent!==String(n))E.bagCount.textContent=n;}
 function renderDex(){
   const RG=[];DEXG.forEach(g=>{let x=RG.find(e=>e.r===g.r);if(!x)RG.push(x={r:g.r,gs:[]});x.gs.push(g);});
-  E.dexBody.innerHTML=RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(id=>{
-    const d=SPEC[id],k=S.dex[id];if(dxOn(id))return dxCard(id);
-    return `<div class="dx">${k?`<div class="sw">${tileHTML({t:'spec',id,st:'ok',q:80,cert:'real'})}</div>`:dxSil(id)}<div><h4>${k?d.name:DXU}${k?catTag(d):''}</h4>${k&&d.sci?`<p class="sciline">${sciHTML(d)}</p>`:''}${k?`<p>${d.desc}</p>`:dxFind(d)}</div></div>`;
-  }).join('')}</div>`).join('')}</div>`;}).join('');
-  const nv=novList();if(nv.length)E.dexBody.innerHTML+=`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(id=>{const d=SPEC[id];return `<div class="dx"><div class="sw">${tileHTML({t:'spec',id,st:'ok',q:90,cert:'real'})}</div><div><h4>${d.name}</h4><p class="sciline">${sciHTML(d)}</p><p>${d.desc}</p></div></div>`;}).join('')}</div></div>`;
+  const nv=novList();
+  E.dexBody.innerHTML=dexSel&&SPEC[dexSel]?dxPage(dexSel):RG.map(x=>{const all=x.gs.flatMap(g=>g.ids);return `<div class="dexg"><h3>${x.r}<small class="num">${all.filter(id=>S.dex[id]).length}/${all.length}</small></h3>${x.gs.map(g=>`<h4 class="dexc">${g.c}</h4><div class="dex">${g.ids.map(dxCell).join('')}</div>`).join('')}</div>`;}).join('')+(nv.length?`<div class="dexg"><h3>我們發表的新種<small class="num">${nv.length}</small></h3><div class="dex">${nv.map(dxCell).join('')}</div></div>`:'');
   E.dexTitleCount.textContent=`${dexCount()}/${DEX.length}`;E.dexTitleCount.hidden=v80Book();
 }
 let lastFocus=null;
@@ -4889,7 +4910,7 @@ function bookDot(id){
   return false;
 }
 function openBook(tab){
-  if(tab&&bookTabOn(tab))bookTab=tab;else if(!bookTabOn(bookTab))bookTab='dex';
+  if(tab&&bookTabOn(tab))bookTab=tab;else if(!bookTabOn(bookTab))bookTab='dex';dexSel=null;
   renderBook();openModal(E.dexModal);
 }
 function renderBook(){
@@ -5905,7 +5926,8 @@ function v80Bind(){
     if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();dlgAdvance();}},true);
   // 館長手冊
   E.dexModal.addEventListener('click',e=>{
-    const t=e.target.closest('[data-bt]');if(t){bookTab=t.dataset.bt;renderBook();return;}
+    const x=e.target.closest('[data-dex]');if(x){dexGo(x.dataset.dex);return;}
+    const t=e.target.closest('[data-bt]');if(t){bookTab=t.dataset.bt;dexSel=null;renderBook();return;}
     const w=e.target.closest('[data-wing]');if(w&&!w.disabled){collWing=w.dataset.wing;renderColl();return;}
     const d=e.target.closest('[data-don]');if(d&&!d.disabled){const[bid,k]=d.dataset.don.split(':');armBtn(d,'再按一次確認捐出（之後不能賣）',()=>collDonate(bid,+k));return;}
     const sp=e.target.closest('[data-skp]');if(sp&&!sp.disabled){const[k,lv,id]=sp.dataset.skp.split(':');armBtn(sp,'再按一次確定（不能換）',()=>skPick(k,+lv,id));return;}
