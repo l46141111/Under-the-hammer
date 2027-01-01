@@ -36,22 +36,22 @@ function renderInfo(){
   if(it.st==='raw'){
     if(d.proc==='prep'){
       const pro=d.size==='l'?2500:800, risk=Math.round((d.size==='l'?45:30)*(S.upg.kit?.5:1)*modM('diyRisk')*dxRisk(it.id));
-      if(!d.res) acts.push(`<button class="btn" type="button" data-act="diy"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round((S.upg.kit?15:25)*modM('diyTime'))} 秒</small></button>`);
+      if(!d.res) acts.push(`<button class="btn" type="button" data-act="diy"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round((S.upg.kit?15:25)*modM('diyTime'))} 秒 ${uic('crack','弄裂的機率')}${risk}%</small></button>`);
       acts.push(`<button class="btn primary" type="button" data-act="pro">送專業清修 <small>${nt(pro)} · 15 秒</small></button>`);
-      if(S.techs.length&&!d.res)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 8%</small></button>`);
-      hint=d.res?'這件太重要了，只能交給專業修復。':`自己清修有約 ${risk}% 的機率把它弄裂${diyBusy()?'；你手上現在有別的標本在修':''}。`+(S.techs.length&&!d.res&&tierOf(it.id)>=3&&!it.toTech?'稀有標本不會自動交給技師。':'');
+      if(S.techs.length&&!d.res)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>${uic('crack','損壞率')}8%</small></button>`);
+      hint=d.res?'這件太重要了，只能交給專業修復。':(S.techs.length&&!d.res&&tierOf(it.id)>=3&&!it.toTech?'稀有標本不會自動交給技師。':'');
     } else if(d.proc==='cut'){acts.push(`<button class="btn primary" type="button" data-act="cut">送切磨 <small>${nt(cutCost(d))} · 20 秒</small></button>`);hint='原石要切開打磨，才看得出它真正的樣子。';}
     else if(d.proc==='clean'){
-      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒</small></button>`);
+      acts.push(`<button class="btn" type="button" data-act="clean"${diyBusy()?' disabled':''}>自己清修 <small>免費 · ${Math.round(15*modM('diyTime'))} 秒 ${uic('crack','碰斷的機率')}${Math.round(15*modM('diyRisk')*dxRisk(it.id))}%</small></button>`);
       acts.push(`<button class="btn primary" type="button" data-act="proclean">送專業清修 <small>${nt(500)} · 10 秒</small></button>`);
-      if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>損壞率 5%</small></button>`);
-      hint=`礦物表面常包著泥土和其他礦物。自己清修有約 ${Math.round(15*modM('diyRisk')*dxRisk(it.id))}% 的機率碰斷晶體尖端，品相會下降${diyBusy()?'；你手上現在有別的標本在處理':''}。`;}
+      if(S.techs.length)acts.push(`<button class="btn" type="button" data-act="totech"${it.toTech?' disabled':''}>${it.toTech?'排隊等技師':'交給技師'} <small>${uic('crack','損壞率')}5%</small></button>`);}
     else if(d.proc==='jade'){acts.push(`<button class="btn primary" type="button" data-act="gamble">${it.jc&&it.jc.length?`繼續賭石（${jStageLabel(it)}）`:'開始賭石'}</button>`);hint='一步步切開，每一步都可以選擇繼續，或把石頭賣給攤商。攤商只照看得到的部分估價，而且會壓價。';}
     if(!d.res&&d.val>0)acts.push(`<button class="btn" type="button" data-act="sell">直接賣給標本商 <small>${nt(offer(it))}</small></button>`);
+    if(aidN('glue')&&!d.res&&dxOn(it.id)&&(d.proc==='prep'||d.proc==='clean'))acts.splice(1,0,`<button class="btn" type="button" data-act="gluejob" aria-label="塗加固膠清修，不會弄壞，剩 ${aidN('glue')}" data-k="${d.proc==='prep'?'diy':'clean'}"${diyBusy()?' disabled':''}>${uic('glue')}${uic('crack')}0% <small>×${aidN('glue')}</small></button>`);
   } else if(it.st==='busy'){hint=`${it.job&&it.job.kind==='tech'?'技師正在處理':'處理中'}，還要 <span class="num" id="infoBusy"></span>。`;}
   else{
     acts.push(`<button class="btn primary" type="button" data-act="show">展示</button>`);
-    if(it.cert===null){const c=apCost(d);acts.push(`<button class="btn" type="button" data-act="appraise">送鑑定 <small>${nt(c)}</small></button>`);}
+    if(it.cert===null){const c=apCost(d);acts.push(`<button class="btn" type="button" data-act="appraise">送鑑定 <small>${nt(c)}</small></button>`);if(aidN('cert'))acts.push(`<button class="btn" type="button" data-act="certuse" aria-label="用鑑定卡，剩 ${aidN('cert')}">${uic('cert')} <small>×${aidN('cert')}</small></button>`);}
     if(!d.res) acts.push(`<button class="btn" type="button" data-act="sell">賣給標本商 <small>${nt(offer(it))}</small></button>`);
     if(it.st==='frag'){
       const pj=S.grid.findIndex((o,j)=>j!==sel&&canMerge(it,o)&&it.pair&&o.pair===it.pair);
@@ -73,7 +73,7 @@ function renderInfo(){
     TIERS.forEach((t,k)=>acts.push(`<button class="btn${k===1?' primary':''}" type="button" data-act="list" data-tier="${k}">${t.name} ${nt(shopPrice(b,t))} <small>每天約 ${Math.round(saleP(k)*100)}% 會賣出</small></button>`));
     acts.push('<button class="btn" type="button" data-act="listcancel">取消</button>');
     hint=`網路商店會抽 ${feeTxt()} 手續費。${it.cert==='real'?'有鑑定證明，價格比較好。':it.cert===null?'沒有鑑定過，價格會打折；如果賣出去的是假貨，買家可能會退貨。':''}`;}
-  E.info.innerHTML=`<div class="sw">${tileHTML(it)}</div><div><button class="btn xclose" type="button" data-act="close" aria-label="取消選取">×</button><h3>${dispName(it)}${dxHid(it)&&!dxTold(it)?`<span class="cls">${d.cat}</span>`:catTag(d)}</h3>${dxHid(it)?'':sciBlock(d,dxOn(it.id))}<p class="from">${originText(it)}</p>${dxInfo(it)}${jInfoExtra(it)}${it.st==='ok'||it.st==='frag'?`<p class="st">品相 <b class="num">${it.q}</b> · ${certText(it)}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}<div class="acts">${acts.join('')}</div></div>`;
+  E.info.innerHTML=`<div class="sw">${tileHTML(it)}</div><div><button class="btn xclose" type="button" data-act="close" aria-label="取消選取">×</button><h3>${dispName(it)}${dxHid(it)&&!dxTold(it)?`<span class="cls">${d.cat}</span>`:catTag(d)}</h3>${dxHid(it)||!dxSci(it.id)?'':sciBlock(d,dxOn(it.id))}<p class="from">${originText(it)}</p>${dxInfo(it)}${jInfoExtra(it)}${it.st==='ok'||it.st==='frag'?`<p class="st">品相 <b class="num">${it.q}</b> · ${certText(it)}</p>`:''}${hint?`<p class="hint">${hint}</p>`:''}<div class="acts">${acts.join('')}</div></div>`;
   updateBusy(now());
 }
 function updateBusy(t){
@@ -117,7 +117,8 @@ function splitAll(){
   best.batch={n:idx.length,others:Object.entries(cnt).map(([n,c])=>c>1?`${n} ×${c}`:n)};
   playSplit(best);
 }
-function startJob(i,kind){
+function startJob(i,kind,safe){
+  if(safe&&aidN('glue')<1)return;
   const it=S.grid[i];if(!it||it.t!=='spec'||it.st!=='raw')return;const d=SPEC[it.id];let cost=0,dur=0;
   if(kind==='diy'||kind==='clean'){if(diyBusy()){toast('你手上正在處理另一件，等它好了再開始下一件。');return;}dur=Math.round((kind==='clean'?15000:S.upg.kit?15000:25000)*modM('diyTime'));}
   else if(kind==='pro'){cost=d.size==='l'?2500:800;dur=15000;}
@@ -125,17 +126,17 @@ function startJob(i,kind){
   else if(kind==='proclean'){cost=500;dur=10000;}
   else if(kind==='jade'){cost=800;dur=10000;}
   if(S.money<cost){sfx.deny();toast(`經費不夠，需要 ${nt(cost)}。`);return;}
-  S.money-=cost;it.st='busy';it.job={kind,until:now()+dur,dur};sfx.take();
+  S.money-=cost;it.st='busy';it.job={kind,until:now()+dur,dur};if(safe){it.job.safe=1;aidAdd('glue',-1);}sfx.take();
   renderGrid();renderInfo();hud(now());save();
 }
 function finishJob(i){
-  const it=S.grid[i],d=SPEC[it.id],k=it.job.kind;delete it.job;S.stats.prepped++;
+  const it=S.grid[i],d=SPEC[it.id],k=it.job.kind,safe=it.job.safe?0:1;delete it.job;S.stats.prepped++;
   if(d.proc==='clean'&&(k==='tech'||k==='clean'||k==='proclean')){it.st='ok';
     if(k==='proclean')it.q=clamp(it.q+rint(1,4),5,99);
-    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))*dxRisk(it.id)){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清修${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
+    else if(rnd()<(k==='tech'?.05*modM('techRisk'):.15*modM('diyRisk'))*dxRisk(it.id)*safe){const n=rint(10,20);it.q=Math.max(5,it.q-n);sfx.bad();floatAt(slotEl(i),'晶體尖端斷了','miss');toast(`清修${d.name}時碰斷了晶體尖端（品相 -${n}）。`);}
   }
   else if(k==='diy'||k==='tech'){
-    const risk=(k==='tech'?TECH_RISK*modM('techRisk'):(d.size==='l'?.45:.3)*(S.upg.kit?.5:1)*modM('diyRisk'))*dxRisk(it.id);
+    const risk=(k==='tech'?TECH_RISK*modM('techRisk'):(d.size==='l'?.45:.3)*(S.upg.kit?.5:1)*modM('diyRisk'))*dxRisk(it.id)*safe;
     if(rnd()<risk){
       it.st='frag';it.q=Math.max(15,it.q-rint(5,15));it.pair=++S.pairN;
       const twin=Object.assign({},it,{dx:2});   // 另一半不重複算進圖鑑研究
@@ -198,15 +199,15 @@ function renderBox(){
   if(E.boxList){const cnt={};S.box.forEach(it=>{const n=shortOf(it);cnt[n]=(cnt[n]||0)+1;});const parts=Object.entries(cnt).map(([n,c])=>c>1?`${n} ×${c}`:n);
     E.boxList.innerHTML=parts.length?`<b>標本箱裡還有：</b>${parts.join('、')}。按「全部取出」放到工作台上。`:'標本箱是空的。野外敲下來的岩塊會先放在這裡。';}
 }
-function appraiseItem(it){
-  if(!it||it.t!=='spec'||it.cert!==null)return false;const c=apCost(SPEC[it.id]);
+function appraiseItem(it,free){
+  if(!it||it.t!=='spec'||it.cert!==null)return false;const c=free?0:apCost(SPEC[it.id]);if(free){if(aidN('cert')<1)return false;aidAdd('cert',-1);}
   if(S.money<c){sfx.deny();toast(`經費不夠，需要 ${nt(c)}。`);return false;}
   S.money-=c;S.stats.appraised++;skXP('eye',it.fake||it.comp?6:3);if(it.fake||it.comp)S.stats.fakeHit=(S.stats.fakeHit||0)+1;
   if(it.fake||it.comp){it.cert='fake';sfx.bad();toast(`鑑定結果：<b>${fakeLabel(it)}</b>`);narrateOnce('appraiseFake',LINES.appraiseFake);}
   else{it.cert='real';sfx.find();toast('鑑定結果：<b>真品</b>');checkDiscover(it);}
   hud(now());save();return true;
 }
-function appraise(i){if(appraiseItem(S.grid[i])){renderGrid();renderInfo();}}
+function appraise(i,free){if(appraiseItem(S.grid[i],free)){renderGrid();renderInfo();}}
 function sell(i){
   const it=S.grid[i];if(!it||it.t!=='spec'||SPEC[it.id].res)return;
   if((it.fake||it.comp)&&it.cert!=='fake'&&rnd()<.5){it.cert='fake';sfx.bad();narrate(LINES.dealerCaught);toast(`標本商認出這是<b>${fakeLabel(it)}</b>。`);renderGrid();renderInfo();save();return;}

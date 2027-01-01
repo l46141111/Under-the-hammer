@@ -9,8 +9,8 @@ h1{font-size:24px;letter-spacing:.08em}
 .sub{font-size:12px}
 .phead h2,.mhead h2{font-size:24px}
 .panel,.msheet{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--rule)}
-.stat,.tabs,.up,.dx,.lot,.dest,.notice,.cinfo{border:2px solid var(--ink)}
-.stat .k,.meta,.dest p,.yday,.ops,.dx p,.lot .claim,.up .d,.fine,.setrow p,.mfoot,.lyr{font-size:12px}
+.stat,.tabs,.up,.lot,.dest,.notice,.cinfo{border:2px solid var(--ink)}
+.stat .k,.meta,.dest p,.yday,.ops,.lot .claim,.up .d,.fine,.setrow p,.mfoot,.lyr{font-size:12px}
 .stat .v{font-size:18px}
 .btn{border:2px solid var(--ink);box-shadow:inset -2px -2px 0 rgba(0,0,0,.18),inset 2px 2px 0 rgba(255,255,255,.4);font-size:16px;padding:5px 12px}
 .btn small{font-size:12px}
@@ -31,7 +31,7 @@ h1{font-size:24px;letter-spacing:.08em}
 .log-text{font-size:18px}
 .log-head,.qk,.qr{font-size:12px}
 .quest{font-size:16px}
-.info h3,.cinfo h3,.dx h4,.lot h4,.up b,.dest b{font-size:18px}
+.info h3,.cinfo h3,.lot h4,.up b,.dest b{font-size:18px}
 .info p,.cinfo p,.lot .pitch,.ftips{font-size:16px;line-height:1.5}
 .info .from,.info .st,.info .hint{font-size:12px}
 .visitor{font-size:16px}

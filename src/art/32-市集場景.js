@@ -204,7 +204,7 @@ function bookDot(id){
   return false;
 }
 function openBook(tab){
-  if(tab&&bookTabOn(tab))bookTab=tab;else if(!bookTabOn(bookTab))bookTab='dex';
+  if(tab&&bookTabOn(tab))bookTab=tab;else if(!bookTabOn(bookTab))bookTab='dex';dexSel=null;
   renderBook();openModal(E.dexModal);
 }
 function renderBook(){

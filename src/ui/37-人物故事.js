@@ -181,7 +181,7 @@ function renderNote(){
   const el=document.getElementById('noteBody');if(!el)return;noteCheck(true);
   const g=storyGoal();
   el.innerHTML=(g?`<p class="goal"><b>接下來</b>${g}</p>`:'')+`<div class="notes">${NOTE.map(p=>{const on=S.story.pg[p.id],unread=on&&!S.story.read[p.id];
-    if(!on)return `<div class="notep off"><b>？</b><span>${p.d}</span></div>`;
+    if(!on)return `<div class="notep off">${uic('loupe')}<span>${p.d}</span></div>`;
     return `<div class="notep"><h4>${p.t}${unread?'<i class="bdot" aria-label="新的一頁"></i>':''}</h4>${p.tx.map(t=>`<p>${t}</p>`).join('')}${p.id==='last'?`<p class="ann">${lastNote()}</p>`:''}</div>`;}).join('')}</div>`;
   NOTE.forEach(p=>{if(S.story.pg[p.id])S.story.read[p.id]=1;});renderBookBtn();
 }
@@ -323,7 +323,8 @@ function v80Bind(){
     if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();dlgAdvance();}},true);
   // 館長手冊
   E.dexModal.addEventListener('click',e=>{
-    const t=e.target.closest('[data-bt]');if(t){bookTab=t.dataset.bt;renderBook();return;}
+    const x=e.target.closest('[data-dex]');if(x){dexGo(x.dataset.dex);return;}
+    const t=e.target.closest('[data-bt]');if(t){bookTab=t.dataset.bt;dexSel=null;renderBook();return;}
     const w=e.target.closest('[data-wing]');if(w&&!w.disabled){collWing=w.dataset.wing;renderColl();return;}
     const d=e.target.closest('[data-don]');if(d&&!d.disabled){const[bid,k]=d.dataset.don.split(':');armBtn(d,'再按一次確認捐出（之後不能賣）',()=>collDonate(bid,+k));return;}
     const sp=e.target.closest('[data-skp]');if(sp&&!sp.disabled){const[k,lv,id]=sp.dataset.skp.split(':');armBtn(sp,'再按一次確定（不能換）',()=>skPick(k,+lv,id));return;}

@@ -97,11 +97,55 @@
 .slot.need{position:relative}
 .slot.need::after{content:"";position:absolute;right:2px;top:2px;width:8px;height:8px;background:#C9A24A;border:2px solid var(--ink);z-index:2;pointer-events:none}
 /* 圖鑑：化石的研究進度 */
-.dxp{display:flex;align-items:center;gap:8px;margin-top:6px;max-width:320px}
-.dxp .meter{flex:1;margin:0}
-.dxp b{font-size:12px;font-weight:400}
-.dx.full{border-color:#C9A24A}
-.dxq{color:var(--ink-soft);opacity:.75;margin-right:4px}
+.dxb{display:block;height:8px;border:1px solid var(--ink);background:var(--sheet)}
+.dxb i{display:block;height:100%;background:#D9962A}
+.dxp{display:flex;align-items:center;gap:10px;margin:10px 0 4px;max-width:360px}
+.dxp b{font-size:16px;font-weight:400}
+.dxp .dxb{flex:1;height:14px;border-width:2px}
+.dxg{display:grid;place-items:center;width:52px;height:52px;box-sizing:border-box;border:2px solid var(--ink);border-radius:4px;background:var(--case)}
+.dxg .uic{width:40px;height:40px;background-size:40px 40px;margin:0}
+.dxp.full .dxg{border-color:#C9A24A}
+.dxc{position:relative;padding:4px;font:inherit;color:inherit;background:var(--case);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
+.dxc .sw{position:relative;width:auto;height:auto;aspect-ratio:11/9}
+.dxc{display:flex;flex-direction:column}
+.dxc .sw{width:100%}
+.dxn{margin:5px -2px 4px;display:block}
+.dxl{display:grid;place-content:center;box-sizing:border-box;width:100%;height:42px;padding:3px 0 0;border:solid transparent;border-width:0 9px;font-size:14px;line-height:16px;text-align:center;white-space:nowrap;color:#1F1A14}
+.dxl small{font-size:inherit}
+.dxl.la small{font-size:11px}
+@media (max-width:384px){.dxl{font-size:13px}.dxl.la small{font-size:10px}}
+.lock .dxl{color:var(--ink-soft)}
+.dxc .tile .g{width:var(--gs,55%);height:auto;aspect-ratio:1;transform:translate(calc(-50% + var(--ox,0%)),calc(-50% + var(--oy,0%)))}
+.dxc .dxb{margin-top:auto}
+.dxc.lock .dxb{border-color:#A9B0AA}
+.dxc.lock{background:var(--tray);border-color:var(--rule)}
+.dxc.full{border-color:#C9A24A;box-shadow:0 0 0 1px #C9A24A}
+.dxd{max-width:440px;margin:0 auto}
+.dxd h3{font-family:var(--f-display);font-size:24px;font-weight:400;text-align:center;margin:14px 0 2px}
+.dxd p{font-size:14px;line-height:1.65;margin:0 0 8px}
+.dxd .sciline{text-align:center;font-size:14px;margin-bottom:10px}
+.dxd .dxp{max-width:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+.dxd .dxf{justify-content:center;margin-top:8px}
+.dxv{position:relative;width:190px;height:190px;box-sizing:border-box;margin:4px auto 0;border:2px solid var(--ink);border-radius:4px}
+.dxv .sw{position:absolute;inset:0;width:auto;height:auto}
+.dxv .tile .g{width:128px;height:128px;background-size:128px 128px}
+.dxv.x3 .tile .g{width:144px;height:144px;background-size:144px 144px}
+.uic{margin:0 2px -3px 0}
+.dxs>span i{flex:1;min-width:4px;height:10px;box-sizing:border-box;border:1px solid var(--ink-soft);background:var(--tray)}
+.dxs>span i.on{background:#D9962A;border-color:#6E431D}
+.uic{display:inline-block;flex:none;width:20px;height:20px;background:center/20px 20px no-repeat;image-rendering:pixelated;vertical-align:middle;margin:-3px 1px}
+.uic.off{filter:grayscale(1);opacity:.4}
+.uic.big{width:60px;height:60px;background-size:60px 60px;margin:0}
+.bag{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bagi{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 6px 10px;font:inherit;color:inherit;background:var(--case);border:2px solid var(--ink);border-radius:4px;cursor:pointer}
+.bagi:disabled{cursor:default}
+.bagi.none .uic{filter:grayscale(1);opacity:.4}
+.bagn{position:absolute;right:6px;top:4px;font-size:12px}
+.bage{display:flex;align-items:center;gap:2px;font-size:12px}
+.dxf{display:flex;gap:4px;align-items:flex-start}
+.dxf .uic{margin:0;top:1px}
+.sil .tile .g{filter:brightness(0);opacity:.62}
+.sil .tile .qd,.sil .tile .chipb{display:none}
 /* 市集 */
 .lot .eye{color:var(--warn)}
 .kunp{display:inline-block;margin:2px 4px 2px 0;padding:0 6px;font-size:12px;background:#2F6E5A;color:#fff}
@@ -125,3 +169,10 @@
 
 /* 窄手機（380px 以下）：狀態列縮小內距和字；放在最後，才蓋得過前面的字級設定 */
 @media (max-width:380px){.stats{gap:5px}.stats .stat{padding:4px 5px}.stats .stat .k{font-size:10.5px;letter-spacing:0}.stats .stat .v{font-size:14px}.snx{font-size:10.5px}.xs-hide{display:none}.log-head span:first-child{white-space:nowrap}}
+@media (max-width:430px){.callab{display:none}}
+.dxd .tax{text-align:center;margin-bottom:12px}
+@media (min-width:600px){.dex{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}}
+/* 圖示和字對齊同一條水平線：像素字的字面比行框高一點，圖示跟著往上。改完跑 python tools/art/align.py */
+.uic,.dwx,.wxi,.dexc i{position:relative;top:-1px}.hico,.btn .uic{position:relative;top:-.5px}.uic.big,.dxg .uic{top:0}
+.dexg h3,#dexH{display:flex;align-items:center}
+@media (min-width:521px){.brand>div{position:relative;top:-3px}}
