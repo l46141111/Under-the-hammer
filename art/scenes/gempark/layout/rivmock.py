@@ -18,7 +18,7 @@ def gem(k,cx,cy,bury=0):
     if bury:
         r,cc=np.mgrid[0:hh,0:ww];al=al&(r<hh*(1-bury)+np.sin(cc*1.7+cx)*.9)
     D[y:y+hh,x:x+ww][al]=(a[...,:3][al]*.92+np.array([62,92,94])*.08).astype(np.uint8)
-gem('b0',66,98);gem('g4',78,99);gem('g1',126,119);gem('g5',133,113,.3);gem('g2',150,87,.45);gem('g3',40,118,.5);gem('b1',171,106,.55)
+gem('b0',66,98);gem('g4',78,99);gem('g1',126,119);gem('g5',133,113,.3);gem('g2',150,87,.45);gem('g3',40,118,.5);gem('b1',168,112,.55)
 M.paste(np.dstack([D,np.full((170,200),255,np.uint8)]),0,0,1)
 # 水面波紋（自己一層，慢慢漂）：不蓋到挖開的地方
 a=rd('rivWater');r=a.astype(np.int16);dist=np.abs(r-np.array([255,0,255])).sum(-1);al=dist>150
@@ -38,10 +38,8 @@ b=native('rivBank2');bk=q2(b[0][20:94,24:264],b[1][20:94,24:264],90)
 Z=Image.new('L',(200,170),0);ZZ=np.zeros((170,200));ZZ[58:80]=np.linspace(.5,0,22)[:,None]   # 岸邊的水比較深、有岸的倒影
 Zm=Image.fromarray((np.round(ZZ*6)/6*255).astype(np.uint8)).resize((1200,1020),0);M.cv.alpha_composite(Image.merge('RGBA',[Image.new('L',Zm.size,q) for q in (34,58,58)]+[Zm]))
 M.paste(bk,0,0,1.2)
-for a in [('nhydra',88,29,20),('nbuck',118,40,14),('nbench',164,30,28)]: put(*a,u=1.2)
-for a in [('r1',24,84,24),('r2',181,80,21),('r6',101,74,11),('r5',52,76,13),('r4',188,136,17),('r3',12,126,15)]: rk(*a)
-for a in [('lR',84,78,6),('l3',142,74,11),('lY',34,100,5.5),('lB',110,142,6),('twig',93,130,12)]: rk(*a)
-for a in [('nbould',14,182,40),('ngrass',38,178,28),('npampas',2,176,34),('nfern',156,180,24)]: rk(*a)
+for a in [('r1',24,84,24),('r2',181,80,21)]: rk(*a)
+for a in [('nbould',14,182,40),('npampas',2,176,34)]: rk(*a)
 sv,su=art('full');M.paste(sv,185-sv.shape[1]/su/2,167-sv.shape[0]/su,su)
 sv,su=art('shovel');M.paste(sv,137-sv.shape[1]/su/2,116-sv.shape[0]/su,su)
 M.cv.convert('RGB').save(HERE/'river.png')

@@ -69,7 +69,7 @@ function aucAct(a,i){
 /* ---------- 現場 ---------- */
 let AU=null;
 function aucOpen(){
-  AU={A:S.auc,L:aucList(),k:S.auc.k,ph:'show',last:0,pads:[0,0,0,0],P:0,ham:0,men:S.auc.who.map(w=>pplMake(null,w).back),me:pplMakeMe().back,host:pplMake(null,'uncle').fr[0][0],tel:pplMake(null,AUC_WHO.find(w=>!S.auc.who.includes(w)&&w!=='tourist')).fr[0][0]};
+  AU={A:S.auc,L:aucList(),k:S.auc.k,ph:'show',last:0,pads:[0,0,0,0],P:0,ham:0,men:S.auc.who.map(w=>pplMake(null,w).back),me:pplMakeMe().back,host:pplMake(null,'uncle').fr[0][0],telWho:AUC_WHO.find(w=>!S.auc.who.includes(w)&&w!=='tourist')};AU.tel=pplMake(null,AU.telWho).fr[0][0];AU.hostV=pplVi.uncle;
   aucLotUp();openModal(E.auModal);requestAnimationFrame(aucLoop);
 }
 function aucLotUp(){

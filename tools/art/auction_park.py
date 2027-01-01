@@ -25,9 +25,10 @@ def nine(q, w, h, layer, e=.09):   # 框：四邊照比例，中間拉到要的�
 out = {}; U = {}
 def put(g, k, a, layer): out.setdefault(g, {})[k] = a; U.setdefault(g, {})[k] = L[layer]
 f = cut('auction/raw/furn.png', ['rostrum', 'board', 'spot', 'desk', 'plinth']); s = cut('auction/raw/seats.png', ['ch0', 'ch1', 'ch2', 'ch3', 'pic1', 'pic2', 'gavel', 'block'])
-put('AUC', 'room', plate('auction/raw/room.png', 200, 150, 60), 'back')
+rm = Image.open(S / 'auction/raw/room.png').convert('RGB'); fl = 612   # 房間：牆照原比例，地板從第 fl 列往下拉長，多出來的地方坐觀眾
+rm = np.concatenate([np.asarray(rm.crop((0, 0, 1152, fl)).resize((200, 106), Image.BOX)), np.asarray(rm.crop((0, fl, 1152, 864)).resize((200, 60), Image.BOX))]); put('AUC', 'room', quant(rm, np.ones(rm.shape[:2], bool), 60), 'back')
 put('AUC', 'rostrum', fit(f['rostrum'], 44, 'mid'), 'mid'); put('AUC', 'board', nine(f['board'], 58, 15, 'mid'), 'mid'); put('AUC', 'spot', fit(f['spot'], 10, 'mid', 20), 'mid'); put('AUC', 'desk', fit(f['desk'], 46, 'mid'), 'mid'); put('AUC', 'plinth', fit(f['plinth'], 54, 'mid'), 'mid')
-for i in range(4): put('AUC', f'ch{i}', fit(s[f'ch{i}'], 23, 'front', 30), 'front')
+put('AUC', 'chair', fit(s['ch1'], 20, 'front', 30), 'front')   # 全場同一種椅子
 put('AUC', 'pic1', fit(s['pic1'], 32, 'mid', 48), 'mid'); put('AUC', 'pic2', fit(s['pic2'], 21, 'mid', 30), 'mid'); put('AUC', 'gavel', fit(s['gavel'], 13, 'small', 20), 'small'); put('AUC', 'block', fit(s['block'], 10, 'small', 16), 'small')
 t = cut('gempark/raw/things.png', ['mine', 'stall', 'qz', 'key', 'shovel', 'bucket', 'full'])
 put('PARK', 'qz', fit(t['qz'], 28, 'small', 40), 'small'); t['key'] = (np.clip(t['key'][0] * np.array([1.22, 1.18, .95]), 0, 255).astype(np.uint8), t['key'][1])   # 銅鑰匙調亮成金色，在砂上才看得到
